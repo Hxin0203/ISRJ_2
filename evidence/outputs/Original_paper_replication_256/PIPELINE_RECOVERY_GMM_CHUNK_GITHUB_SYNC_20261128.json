@@ -1,0 +1,12 @@
+{
+  "remote": "paper2",
+  "branch": "codex/submission-critical-pipeline",
+  "commit": "38f171f8ca63e473fd246b50a32206cb5b9222d3",
+  "verified_with": "git ls-remote paper2 refs/heads/codex/submission-critical-pipeline",
+  "verified_utc": "2026-11-28T22:33:00Z",
+  "staged_paths": [
+    "tools/submission_critical_eval.py",
+    "reports/Original_paper_replication_256/PIPELINE_RECOVERY_GMM_CHUNK_20261128.md",
+    "evidence/outputs/Original_paper_replication_256/PIPELINE_RECOVERY_GMM_CHUNK_20261128.json"
+  ]
+}
