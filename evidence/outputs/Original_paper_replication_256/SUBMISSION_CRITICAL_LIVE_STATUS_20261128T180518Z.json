@@ -1,0 +1,88 @@
+{
+    "checked_utc":  "2026-11-28T18:05:18Z",
+    "server":  "rsdr-b",
+    "root":  "D:/code/Xin/ISRJ_222",
+    "scope":  "single-seed submission-critical sparse-v2",
+    "controller":  {
+                       "alive":  true,
+                       "processes":  [
+                                         {
+                                             "pid":  18388,
+                                             "parent_pid":  6604,
+                                             "process":  "powershell.exe"
+                                         },
+                                         {
+                                             "pid":  3912,
+                                             "parent_pid":  18388,
+                                             "process":  "python.exe"
+                                         },
+                                         {
+                                             "pid":  34932,
+                                             "parent_pid":  3912,
+                                             "process":  "python.exe"
+                                         }
+                                     ],
+                       "heartbeat_utc":  "2026-11-28T18:04:05Z",
+                       "state":  "RUNNING",
+                       "last_error_present":  false,
+                       "source_sha256":  "D763484AFBAD3C322140D274FE06191EB4F1427A3BB6F85D684657B8D8FC72E4"
+                   },
+    "queue":  {
+                  "sha256":  "CEC9F54CB11F9FC7E7725F7779A5884E3C7C2FCB5F0C74EFA008770A6171BB9B",
+                  "total":  95,
+                  "state_counts":  {
+                                       "WAITING_DEPENDENCIES":  10,
+                                       "RUNNING":  8,
+                                       "WAITING_MEMORY":  38,
+                                       "COMPLETED_VERIFIED":  5,
+                                       "ARCHIVED_USER_SCOPE":  34
+                                   },
+                  "running_ids":  [
+                                      "train_stage1_only",
+                                      "train_refiner_only",
+                                      "train_alpha_one",
+                                      "train_no_damage",
+                                      "train_no_pc",
+                                      "train_leave_ISDRJ",
+                                      "train_leave_ISCRJ",
+                                      "sparse_main_CVEDNet"
+                                  ],
+                  "deferred":  {
+                                   "Hybrid_other_four_seeds":  "WAITING_USER_MESSAGE",
+                                   "CVEDNet_training":  "WAITING_USER_MESSAGE",
+                                   "epoch512":  "PAUSED",
+                                   "out_of_scope_comparator_grids_and_metrics":  "WAITING_USER_MESSAGE",
+                                   "additional_Hybrid_grid_points_beyond_150":  "WAITING_USER_MESSAGE",
+                                   "comparison_dense_grid":  "ARCHIVED_PER_USER_SCOPE_UPDATE",
+                                   "legacy_comparator_and_width_runs":  "ARCHIVED_PER_USER_SCOPE_UPDATE"
+                               }
+              },
+    "detection_seed67":  {
+                             "state":  "WAITING_MEMORY",
+                             "completed_cells":  25,
+                             "priority_target_cells":  150,
+                             "registered_total_cells":  310,
+                             "last_update_utc":  "2026-11-28T15:30:47Z",
+                             "live_processes":  [
+
+                                                ]
+                         },
+    "resources":  {
+                      "gpus":  [
+                                   {
+                                       "index":  0,
+                                       "utilization_percent":  99,
+                                       "memory_used_mib":  9009,
+                                       "memory_total_mib":  16311
+                                   },
+                                   {
+                                       "index":  1,
+                                       "utilization_percent":  99,
+                                       "memory_used_mib":  10742,
+                                       "memory_total_mib":  16311
+                                   }
+                               ],
+                      "physical_memory_utilization_percent":  99.28,
+                      "new_task_dispatch":  "waiting_for_resource_threshold"
+                  }
+}
