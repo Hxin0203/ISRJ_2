@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-11-28T17:25:51.331457Z",
+  "pipeline": {
+    "controller_alive": true,
+    "heartbeat_utc": "2026-11-28T17:25:26Z",
+    "state": "RUNNING",
+    "scope": "single-seed submission-critical sparse-v2"
+  },
+  "queue": {
+    "state_counts": {
+      "ARCHIVED_USER_SCOPE": 34,
+      "COMPLETED_VERIFIED": 5,
+      "RUNNING": 8,
+      "WAITING_DEPENDENCIES": 10,
+      "WAITING_MEMORY": 38
+    },
+    "deferred": {
+      "Hybrid_other_four_seeds": "WAITING_USER_MESSAGE",
+      "CVEDNet_training": "WAITING_USER_MESSAGE",
+      "epoch512": "PAUSED",
+      "out_of_scope_comparator_grids_and_metrics": "WAITING_USER_MESSAGE",
+      "additional_Hybrid_grid_points_beyond_150": "WAITING_USER_MESSAGE",
+      "comparison_dense_grid": "ARCHIVED_PER_USER_SCOPE_UPDATE",
+      "legacy_comparator_and_width_runs": "ARCHIVED_PER_USER_SCOPE_UPDATE"
+    }
+  },
+  "resources": {
+    "physical_gpu_utilization_percent": {
+      "gpu0": 90,
+      "gpu1": 99
+    },
+    "physical_memory_utilization_percent": 96.73128447784866,
+    "new_task_dispatch": "WAITING_RESOURCE_THRESHOLD"
+  },
+  "seed67_detection": {
+    "state": "WAITING_MEMORY",
+    "completed_cells": 25,
+    "priority_target_cells": 150,
+    "registered_total_cells": 310,
+    "last_update_utc": "2026-11-28T15:30:47Z"
+  },
+  "archive": {
+    "timestamp": "2026-11-28T17:19:11Z",
+    "old_queue_sha256": "fa9bb4c1f4cdce73009feda464a33978d4db1c8a9b9644b5ed87d58becff764b"
+  },
+  "verification": {
+    "controller_heartbeat_advanced_after_restart": true,
+    "old_controller_absent_before_restart": true,
+    "deployed_python_sources_compile": true,
+    "old_scope_registrations_archived": true,
+    "existing_training_and_evaluation_processes_preserved": true
+  },
+  "deployed_controller_sha256": "d763484afbad3c322140d274fe06191eb4f1427a3bb6f85d684657b8d8fc72e4"
+}

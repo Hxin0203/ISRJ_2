@@ -1,3 +1,9 @@
+## 2026-11-28 近期投稿核心实验优先级
+
+- 每次ISRJ_2实验先读 `C:/Users/admin/.codex/memories/extensions/ad_hoc/notes/2026-11-28T13-49-02Z-isrj2-submission-critical-priority.md`。该记录包含用户最新单seed检测网格、CVED-Net重训等待明确通知、Hybrid其他四seed暂缓、传统方法仅核心评价，以及Hybrid必要消融和留一机制实验要求。它优先于下方早期全量扩展安排。
+
+- 当前执行入口为 `reports/Original_paper_replication_256/SUBMISSION_CRITICAL_PLAN_20261128.md` 和 `tools/submission_critical_pipeline.py`。主检测seed67，配对消融seed17。其余四seed重复网格与CVED-Net重训为 `WAITING_USER_MESSAGE`，即使有空闲算力也等待用户明确通知。当前7项Hybrid消融和3项留一机制训练已经获准执行，512续训暂停。
+
 # ISRJ_2 workspace rules
 
 ## 2026-11-28 user override for server experiments and unattended pipelines

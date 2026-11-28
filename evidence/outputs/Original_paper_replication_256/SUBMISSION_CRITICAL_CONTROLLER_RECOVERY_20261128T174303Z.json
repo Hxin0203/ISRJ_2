@@ -1,0 +1,63 @@
+{
+  "checked_utc": "2026-11-28T17:43:03Z",
+  "pipeline": {
+    "controller_alive": true,
+    "controller_processes": [
+      3912,
+      34932
+    ],
+    "root_controller_count": 1,
+    "heartbeat_utc": "2026-11-28T17:42:46Z",
+    "state": "RUNNING",
+    "scope": "single-seed submission-critical sparse-v2",
+    "controller_last_error_present": false,
+    "remote_python_compile": "passed",
+    "controller_sha256": "D763484AFBAD3C322140D274FE06191EB4F1427A3BB6F85D684657B8D8FC72E4"
+  },
+  "queue": {
+    "state_counts": {
+      "ARCHIVED_USER_SCOPE": 34,
+      "COMPLETED_VERIFIED": 5,
+      "RUNNING": 8,
+      "WAITING_DEPENDENCIES": 10,
+      "WAITING_MEMORY": 38
+    },
+    "deferred": {
+      "Hybrid_other_four_seeds": "WAITING_USER_MESSAGE",
+      "CVEDNet_training": "WAITING_USER_MESSAGE",
+      "epoch512": "PAUSED",
+      "out_of_scope_comparator_grids_and_metrics": "WAITING_USER_MESSAGE",
+      "additional_Hybrid_grid_points_beyond_150": "WAITING_USER_MESSAGE",
+      "comparison_dense_grid": "ARCHIVED_PER_USER_SCOPE_UPDATE",
+      "legacy_comparator_and_width_runs": "ARCHIVED_PER_USER_SCOPE_UPDATE"
+    }
+  },
+  "resources": {
+    "queried_utc": "2026-11-28T17:43:03.209560Z",
+    "gpu0_utilization_percent": 98,
+    "gpu1_utilization_percent": 99,
+    "physical_memory_utilization_percent": 96.9464129593916,
+    "new_task_dispatch": "WAITING_RESOURCE_THRESHOLD"
+  },
+  "seed67_detection": {
+    "state": "WAITING_MEMORY",
+    "completed_cells": 25,
+    "priority_target_cells": 150,
+    "registered_total_cells": 310,
+    "last_update_utc": "2026-11-28T15:30:47Z",
+    "processes": []
+  },
+  "cleanup": {
+    "removed_remote_diagnostic_files": [
+      ".tmp_remote_diag.ps1",
+      "_diag_sha.py",
+      ".tmp_remote_check.py"
+    ],
+    "remaining_remote_diagnostic_files": [],
+    "verified_utc": "2026-11-28T17:39:28.1878548Z"
+  },
+  "archive": {
+    "timestamp": "2026-11-28T17:19:11Z",
+    "old_queue_sha256": "fa9bb4c1f4cdce73009feda464a33978d4db1c8a9b9644b5ed87d58becff764b"
+  }
+}
