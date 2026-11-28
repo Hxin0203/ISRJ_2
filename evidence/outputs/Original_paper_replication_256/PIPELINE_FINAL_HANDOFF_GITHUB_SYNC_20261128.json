@@ -1,0 +1,8 @@
+{
+  "updated_utc": "2026-11-28T21:30:48Z",
+  "remote": "paper2",
+  "branch": "codex/submission-critical-pipeline",
+  "commit": "d0955270839926688fb72dd0ddcc41841e0c8b42",
+  "scope": "submission-critical queue binding compatibility, persistent controller handoff, and final status report",
+  "excluded": ["training data", "weights", "raw arrays", "caches", "credentials", "full logs"]
+}
