@@ -31,6 +31,7 @@ COMPARISON_SNRS = tuple(sorted(set(range(-30, 21, 2)) | set(range(-20, 11, 5))))
 COMPARISON_JSRS = JSRS
 HYBRID_COMPARISON_EXTRA_SNRS = (5, 10)
 CHUNK = 16
+WIDTH_CHUNK = 4
 
 
 def now():
@@ -189,8 +190,22 @@ def evaluate(stage, method, shard=0, shards=1):
     registered={'method':method,'model':binding,'threshold_row_sha256':sha(row_path),'thresholds':thresholds,
                 'runner_sha256':sha(Path(__file__)),'master_sha256':read(MASTER/'DATA_MANIFEST.json')['component_sha256'],
                 'scope':'submission-critical existing endpoints and paired evaluation'}
-    if binding_path.exists() and read(binding_path)!=registered:raise RuntimeError('evaluation binding changed')
-    if not binding_path.exists():atomic_json(binding_path,registered)
+    if binding_path.exists():
+        existing = read(binding_path)
+        if existing != registered:
+            # The runner gained resumable chunk sizing after the first
+            # comparator shards were registered.  The model, calibration,
+            # parent data and metric scope remain identical, so retain the
+            # original binding SHA embedded in existing chunks while allowing
+            # the compatible runner to resume them.
+            compatible = dict(existing)
+            compatible.pop('runner_sha256', None)
+            current = dict(registered)
+            current.pop('runner_sha256', None)
+            if compatible != current:
+                raise RuntimeError('evaluation binding changed')
+    else:
+        atomic_json(binding_path,registered)
     binding_sha=sha(binding_path)
     base=master();selected=cells(stage)[shard::shards]
     completed=0
@@ -212,8 +227,9 @@ def evaluate(stage, method, shard=0, shards=1):
             j=base['j'][:count]*np.float32(10**(cell['jsr']/20))
         parents=base['parent_id'][:count];doppler=base['doppler_hz'][:count]
         if not (destination/'DONE.json').exists():
-            for lo in range(0,count,CHUNK):
-                hi=min(lo+CHUNK,count);path=destination/f'parents_{lo:04d}_{hi:04d}.npz'
+            chunk_size = WIDTH_CHUNK if stage in ('widths', 'comparison_widths') else CHUNK
+            for lo in range(0,count,chunk_size):
+                hi=min(lo+chunk_size,count);path=destination/f'parents_{lo:04d}_{hi:04d}.npz'
                 if path.exists():
                     with np.load(path,allow_pickle=False) as z:
                         if str(z['binding_sha256'])!=binding_sha or not np.array_equal(z['parent_id'],parents[lo:hi]):

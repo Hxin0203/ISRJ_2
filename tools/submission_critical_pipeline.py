@@ -116,10 +116,11 @@ def matches(command):
 
 def keep_single_detection(state):
     command=['tools.original_replication_detection','worker','--seed','67']
-    folder=ROOT/'outputs/original_paper_replication_256_v1/R5_detection_sparse_scope_20261128/seed_67'
+    folder=ROOT/'outputs/original_paper_replication_256_v1/R5_detection/seed_67'
     status=read(folder/'WORKER_STATUS.json') if (folder/'WORKER_STATUS.json').exists() else {}
     live=matches(command)
     record=state.setdefault('detection_seed67',{})
+    task_record=state.setdefault('tasks',{}).setdefault('grid_Hybrid67',{})
     record.update(status)
     record.update(processes=live,priority_target_cells=150)
     if status.get('completed_cells',0)>=150:
@@ -127,17 +128,25 @@ def keep_single_detection(state):
             try:psutil.Process(row['pid']).terminate()
             except psutil.NoSuchProcess:pass
         state['detection_seed67']['state']='DENSE_GRID_COMPLETE'
+        task_record.update(state='COMPLETED_VERIFIED', completed_cells=status.get('completed_cells',0),
+                           completed_parent_chunks=status.get('completed_parent_chunks',0))
         return
-    if live:return
+    if live:
+        record.update(state='RUNNING', processes=live, last_worker_observed_utc=now())
+        task_record.update(state='RUNNING', processes=live, pid=live[0]['pid'],
+                           last_worker_observed_utc=now())
+        return
     resources=query_resources()
     if resources['memory']['utilization_percent']>=90:
         record.update(state='WAITING_MEMORY',resource_snapshot=resources)
+        task_record.update(state='WAITING_MEMORY', resource_snapshot=resources)
         return
     previous=state.get('tasks',{}).get('grid_Hybrid67',{}).get('gpu')
     if previous:
         candidate=next((row for row in resources['gpus'] if row['gpu_uuid']==previous['gpu_uuid']),None)
         if candidate is None or candidate['utilization_percent']>=85:
             record.update(state='WAITING_FROZEN_GPU',resource_snapshot=resources,gpu=previous)
+            task_record.update(state='WAITING_FROZEN_GPU', resource_snapshot=resources, gpu=previous)
             return
         gpu={**candidate,'host_memory':resources['memory']}
     else:
@@ -145,8 +154,10 @@ def keep_single_detection(state):
             gpu=select_gpu(resources['gpus'],resources['memory'])
         except NoGpuAvailable:
             record.update(state='WAITING_RESOURCES',resource_snapshot=resources)
+            task_record.update(state='WAITING_RESOURCES', resource_snapshot=resources)
             return
         record['gpu']=gpu
+    task_record['gpu']=gpu
     launch({'id':'grid_Hybrid67','command':command,'gpu':True},gpu,state)
 
 
@@ -176,7 +187,11 @@ def resource_wait_record(task):
         shard=command[command.index('--shard')+1] if '--shard' in command else '0'
         path=EVAL_BASE/stage/method/f'ERROR_{shard}.json'
     else:return None
-    if path.exists() and 'NoGpuAvailable' in read(path).get('error',''):
+    if path.exists():
+        error = read(path).get('error','')
+        recoverable_memory = 'ArrayMemoryError' in error or 'Unable to allocate' in error
+        if 'NoGpuAvailable' not in error and not recoverable_memory:
+            return None
         target=BASE/'history'/f"{task['id']}_resource_wait_{time.time_ns()}.json"
         target.parent.mkdir(parents=True,exist_ok=True)
         path.rename(target)
@@ -197,7 +212,9 @@ def main():
     state.update(heartbeat_utc=now(),state='RECOVERING_REGISTERED_TASKS')
     atomic_json(queue_path,state)
     tasks=jobs();children={}
-    active_ids={task['id'] for task in tasks}
+    # The dense Hybrid67 grid is supervised by keep_single_detection rather
+    # than the ordinary task list, so retain its registration across restarts.
+    active_ids={task['id'] for task in tasks} | {'grid_Hybrid67'}
     # The queue file survives scope revisions. Mark registrations from the
     # superseded dense-comparator plan as archived so they can never be
     # relaunched after a controller restart. Completed receipts remain on disk.

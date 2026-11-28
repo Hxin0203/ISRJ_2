@@ -26,6 +26,7 @@ OUT = ROOT / "outputs" / "paper2_baseline_suite_20261126" / "E6"
 DEV = ROOT / "data" / "paper2_1103" / "dev.npz"
 DEV_SHA = "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
 CHUNK = 16
+CLASSICAL_RESTORE_BATCH = max(1, int(os.environ.get("ISRJ_CLASSICAL_RESTORE_BATCH", "4")))
 METHODS = ("max_tf", "max_tf_isrj1", "gmm_omp", "bcs_oracle")
 # max_tf: 1103 adapter (window 51, hop 12, smoothing 3, q 0.7).
 # max_tf_isrj1: exactly the first-paper comparison (max_tf_waveform_v7_7.suppress):
@@ -47,19 +48,21 @@ def restore(method: str, states: np.ndarray, j: np.ndarray) -> np.ndarray:
     """states [n,4,3,8,T]; j [n,3,8,T] -> restored [n,4,3,8,T]."""
     from paper2.baselines_1103 import run_bcs_oracle, run_gmm_omp, run_max_tf
     out = np.empty_like(states, dtype=np.complex64)
-    n = states.shape[0]
+    flat_j = j.reshape(-1, j.shape[-1])
     for st in range(states.shape[1]):
         flat = states[:, st].reshape(-1, states.shape[-1])
-        if method == "max_tf":
-            out[:, st] = run_max_tf(flat).reshape(states[:, st].shape)
-        elif method == "max_tf_isrj1":
-            out[:, st] = run_max_tf_isrj1(flat).reshape(states[:, st].shape)
-        elif method == "gmm_omp":
-            out[:, st] = run_gmm_omp(flat).reshape(states[:, st].shape)
-        else:
-            jf = j.reshape(-1, j.shape[-1])
-            rec, _ = run_bcs_oracle(flat, jf)
-            out[:, st] = rec.reshape(states[:, st].shape)
+        restored = out[:, st].reshape(-1, states.shape[-1])
+        for lo in range(0, len(flat), CLASSICAL_RESTORE_BATCH):
+            hi = min(lo + CLASSICAL_RESTORE_BATCH, len(flat))
+            if method == "max_tf":
+                restored[lo:hi] = run_max_tf(flat[lo:hi])
+            elif method == "max_tf_isrj1":
+                restored[lo:hi] = run_max_tf_isrj1(flat[lo:hi])
+            elif method == "gmm_omp":
+                restored[lo:hi] = run_gmm_omp(flat[lo:hi])
+            else:
+                rec, _ = run_bcs_oracle(flat[lo:hi], flat_j[lo:hi])
+                restored[lo:hi] = rec
     return out
 
 

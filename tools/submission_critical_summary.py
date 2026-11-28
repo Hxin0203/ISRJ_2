@@ -164,7 +164,8 @@ def draw_topics():
                 peak=int(np.argmax(np.mean(np.abs(jam_pc)**2,axis=0)))
                 reference=max(float(np.max(np.abs(pc['Target S']))),1e-24)
                 styles={'Input':('#999999',.75),'S + noise':('#66aabb',.8),'Target S':('#aa8844',.9),'Output':('#4477aa',1.0)}
-                fig,axes=plt.subplots(2,3,figsize=(10.8,5.8),layout='constrained')
+                fig,axes=plt.subplots(2,3,figsize=(10.8,5.8),layout=None)
+                fig.subplots_adjust(left=.08,right=.985,bottom=.10,top=.96,wspace=.22,hspace=.32)
                 for name,wave in waves.items():
                     color,width=styles[name];t=np.arange(1800)/FS_HZ*1e6
                     axes[0,0].plot(t,wave[first].real,color=color,lw=width,label=name)
@@ -182,7 +183,8 @@ def draw_topics():
                 from tools.submission_figure_export import export
                 export(fig,output/f'{mechanism}_full_view')
                 plt.close(fig)
-                fig,axes=plt.subplots(1,2,figsize=(7.2,2.6),layout='constrained')
+                fig,axes=plt.subplots(1,2,figsize=(7.2,2.6),layout=None)
+                fig.subplots_adjust(left=.10,right=.985,bottom=.18,top=.96,wspace=.28)
                 for name in waves:
                     color,width=styles[name]
                     axes[0].plot(fd/1e3,20*np.log10(np.maximum(np.abs(rd[name][:,peak])/(reference*8),1e-12)),color=color,lw=width,label=name)
