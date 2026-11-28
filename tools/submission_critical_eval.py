@@ -32,6 +32,10 @@ COMPARISON_JSRS = JSRS
 HYBRID_COMPARISON_EXTRA_SNRS = (5, 10)
 CHUNK = 16
 WIDTH_CHUNK = 4
+# Classical restorers allocate larger temporary CPU arrays during radar
+# metrics. Keep their main sparse evaluation chunks smaller so a transient
+# host-memory spike remains recoverable under the server admission policy.
+CLASSICAL_MAIN_CHUNK = 4
 
 
 def now():
@@ -227,7 +231,12 @@ def evaluate(stage, method, shard=0, shards=1):
             j=base['j'][:count]*np.float32(10**(cell['jsr']/20))
         parents=base['parent_id'][:count];doppler=base['doppler_hz'][:count]
         if not (destination/'DONE.json').exists():
-            chunk_size = WIDTH_CHUNK if stage in ('widths', 'comparison_widths') else CHUNK
+            if stage in ('widths', 'comparison_widths'):
+                chunk_size = WIDTH_CHUNK
+            elif stage in ('main', 'comparison', 'ablation_reference') and method in ('Max-TF', 'GMM-OMP'):
+                chunk_size = CLASSICAL_MAIN_CHUNK
+            else:
+                chunk_size = CHUNK
             for lo in range(0,count,chunk_size):
                 hi=min(lo+chunk_size,count);path=destination/f'parents_{lo:04d}_{hi:04d}.npz'
                 if path.exists():

@@ -1,0 +1,46 @@
+{
+  "queried_utc": "2026-11-28T22:32:27.7199962Z",
+  "server": "rsdr-b",
+  "server_root": "D:/code/Xin/ISRJ_222",
+  "controller_pid": 39612,
+  "queue_state": "RUNNING",
+  "heartbeat_utc": "2026-11-28T22:32:10Z",
+  "detection_seed67": {
+    "state": "WAITING_MEMORY",
+    "completed_cells": 86,
+    "priority_target_cells": 150,
+    "completed_parent_chunks": 2753,
+    "last_update_utc": "2026-11-28T21:41:07Z"
+  },
+  "selected_tasks": {
+    "sparse_main_GMM-OMP": "WAITING_MEMORY",
+    "sparse_main_Max-TF": "WAITING_MEMORY",
+    "sparse_main_CVEDNet": "RUNNING",
+    "sparse_postprocessing": "RUNNING",
+    "sparse_widths_GMM-OMP_1": "RUNNING",
+    "sparse_widths_GMM-OMP_3": "RUNNING",
+    "grid_Hybrid67": "WAITING_MEMORY"
+  },
+  "resource_snapshot": {
+    "host_memory_used_pct": 97.64,
+    "host_memory_total_gb": 127.69,
+    "host_memory_free_gb": 3.01,
+    "gpu_utilization_pct_at_query": {
+      "gpu0": 0.0,
+      "gpu1": 0.0
+    },
+    "admission_block": "host physical memory is above 90 percent"
+  },
+  "runner_fix": {
+    "file": "tools/submission_critical_eval.py",
+    "change": "classical main sparse evaluation chunk reduced from 16 to 4 parent scenes",
+    "sha256": "B641897D7A01E3571E7B8E08ED2AC0BAA8A35819F22791C483DB3C65AF018CC8"
+  },
+  "scope_guard": {
+    "hybrid_dense_grid_seed": 67,
+    "cvednet_retraining": "deferred",
+    "hybrid_other_seeds": "deferred",
+    "epoch512": "paused",
+    "legacy_dense_comparator_tasks": "archived"
+  }
+}
