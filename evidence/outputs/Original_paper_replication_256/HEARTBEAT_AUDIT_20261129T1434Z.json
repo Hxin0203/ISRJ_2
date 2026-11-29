@@ -1,0 +1,60 @@
+{
+  "captured_utc": "2026-11-29T14:34:41Z",
+  "server": "rsdr-b",
+  "project_root": "D:/code/Xin/ISRJ_222",
+  "controller": {
+    "pid": 14556,
+    "state": "RUNNING",
+    "heartbeat_utc": "2026-11-29T14:34:02Z"
+  },
+  "resources": {
+    "gpu0_utilization_percent": 88,
+    "gpu1_utilization_percent": 99,
+    "host_memory_utilization_percent": 32.25,
+    "admission_note": "No new dispatch was made because both GPUs were at or above the strict below-85-percent threshold."
+  },
+  "coverage": {
+    "grid_Hybrid67": 150,
+    "main_Hybrid67": 145,
+    "main_Max-TF": 145,
+    "main_CVEDNet": 145,
+    "main_GMM-OMP": 35,
+    "comparison_widths_Hybrid67": 726,
+    "comparison_widths_Max-TF": 1450,
+    "comparison_widths_CVEDNet": 876,
+    "comparison_widths_GMM-OMP": 911,
+    "comparison_widths_UNet17": 725,
+    "comparison_widths_UNetTail17": 1088,
+    "topics_each_method": 4,
+    "ablation_reference_Hybrid17": 145
+  },
+  "gmm_omp_status": {
+    "stage": "main",
+    "completed_cells": 35,
+    "total_cells": 145,
+    "cell": "snr_-16_jsr_0",
+    "last_parent_stop": 108,
+    "width_completed_cells": 911,
+    "width_total_cells": 1450,
+    "previous_snapshot_utc": "2026-11-29T12:51:22Z",
+    "previous_main_completed_cells": 28,
+    "previous_width_completed_cells": 749,
+    "window_main_delta": 7,
+    "window_width_delta": 162,
+    "window_hours": 1.72,
+    "estimated_main_hours_remaining": 27.0,
+    "estimated_width_hours_remaining": 5.7
+  },
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "scope": {
+    "dense_gmm_grid": "ARCHIVED_USER_SCOPE",
+    "gmm_omp_role": "sparse_comparison_only",
+    "cvednet_retraining": "WAITING_USER_MESSAGE",
+    "epoch512": "PAUSED",
+    "starfans": "protected"
+  }
+}
