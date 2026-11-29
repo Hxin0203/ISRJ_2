@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-29T08:59:08Z",
+  "updated_utc": "2026-11-29T10:43:51Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -116,9 +116,12 @@
       "scope": "Hybrid own width protocol plus sparse comparator width metrics",
       "classical_completion_reset_receipt": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLASSICAL_ARCHIVE_20261129.json",
       "current_comparison_width_progress": {
-        "completed_units": 5025,
+        "completed_units": 5339,
         "total_units": 8700,
-        "unit": "method-width-SNR-JSR cell"
+        "unit": "method-width-SNR-JSR cell",
+        "automatic_qa_pages": 14,
+        "automatic_qa_failures": 0,
+        "visually_reviewed_pages": 4
       },
       "reference_width_progress": {
         "completed_units": 55,
@@ -137,7 +140,7 @@
         "P2"
       ],
       "status": "RUNNING_CORRECTED_CLASSICAL_RECOMPUTATION",
-      "completed_units": 407,
+      "completed_units": 431,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -242,9 +245,9 @@
       ],
       "current_core_main_cells": {
         "Hybrid67": 145,
+        "CVEDNet": 121,
         "Max-TF": 145,
-        "CVEDNet": 104,
-        "GMM-OMP": 13
+        "GMM-OMP": 20
       }
     },
     {
@@ -371,16 +374,16 @@
       "current_new_epochs": 2560,
       "paired_seed": 17,
       "saved_epochs_at_heartbeat": {
-        "alpha_one": 65,
+        "alpha_one": 74,
         "leave_ISCRJ": 22,
         "leave_ISDRJ": 30,
-        "leave_ISRRJ": 1,
+        "leave_ISRRJ": 10,
         "no_aux": null,
         "no_damage": 34,
-        "no_pc": 76,
-        "no_tail": 40,
-        "refiner_only": 183,
-        "stage1_only": 111
+        "no_pc": 86,
+        "no_tail": 50,
+        "refiner_only": 205,
+        "stage1_only": 129
       }
     },
     {
@@ -1654,18 +1657,19 @@
     }
   },
   "latest_periodic_review": {
-    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261129T0836Z.md",
-    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261129T0836Z.json",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261129T1043Z.md",
+    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261129T1043Z.json",
+    "heartbeat_utc": "2026-11-29T10:43:08Z",
     "coverage": {
-      "main/CVEDNet": 101,
-      "main/GMM-OMP": 13,
+      "main/CVEDNet": 121,
+      "main/GMM-OMP": 20,
       "main/Hybrid67": 145,
       "main/Max-TF": 145,
       "main/UNet17": 145,
       "main/UNetTail17": 145,
       "ablation_reference/Hybrid17": 145,
-      "comparison_widths/CVEDNet": 705,
-      "comparison_widths/GMM-OMP": 331,
+      "comparison_widths/CVEDNet": 824,
+      "comparison_widths/GMM-OMP": 526,
       "comparison_widths/Hybrid67": 726,
       "comparison_widths/Max-TF": 1450,
       "comparison_widths/UNet17": 725,
@@ -1679,71 +1683,76 @@
     },
     "training": {
       "alpha_one": {
-        "saved_epoch": 65,
-        "checkpoint_sha256": "f841c65d782530e42b2f963465422f77c7729544f96f8ad60f140f5beacc828f",
-        "queue_state": "RUNNING"
+        "state": "RUNNING",
+        "saved_epoch": 74,
+        "checkpoint_sha256": "e10e653c6182a88c1cf2fa0bbcca1eb74540c3b475493253c804b7ac0abc21d1",
+        "receipt_identity_matches": true
       },
       "leave_ISCRJ": {
+        "state": "WAITING_RESOURCES",
         "saved_epoch": 22,
         "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9",
-        "queue_state": "WAITING_RESOURCES"
+        "receipt_identity_matches": true
       },
       "leave_ISDRJ": {
+        "state": "WAITING_RESOURCES",
         "saved_epoch": 30,
         "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
-        "queue_state": "WAITING_RESOURCES"
+        "receipt_identity_matches": true
       },
       "leave_ISRRJ": {
-        "saved_epoch": 1,
-        "checkpoint_sha256": "82a4ed726dea628cb6a9cb668393635bf878df7af72e30d2f0a5c6cad6e8346b",
-        "queue_state": "RUNNING"
+        "state": "RUNNING",
+        "saved_epoch": 10,
+        "checkpoint_sha256": "ef09657346ea99d386c7788cd217da58c7095fd6dfb0117e42693540388f0b27",
+        "receipt_identity_matches": true
       },
       "no_aux": {
-        "saved_epoch": null,
-        "queue_state": "WAITING_RESOURCES"
+        "state": "WAITING_RESOURCES",
+        "saved_epoch": null
       },
       "no_damage": {
+        "state": "WAITING_RESOURCES",
         "saved_epoch": 34,
         "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
-        "queue_state": "WAITING_RESOURCES"
+        "receipt_identity_matches": true
       },
       "no_pc": {
-        "saved_epoch": 76,
-        "checkpoint_sha256": "2451c0fdbc28d3579e4c98a53f9fc367f8932baca1f3de6d704a6903679ee4fd",
-        "queue_state": "RUNNING"
+        "state": "RUNNING",
+        "saved_epoch": 86,
+        "checkpoint_sha256": "6a4e706513e60c5f74900e26a8b346cda0ae12694b5ff96619061ecdea334922",
+        "receipt_identity_matches": true
       },
       "no_tail": {
-        "saved_epoch": 40,
-        "checkpoint_sha256": "dc99edf13d81b7b642b8a380061bf43a8b2d82feb259827ea08d456172d63a23",
-        "queue_state": "RUNNING"
+        "state": "RUNNING",
+        "saved_epoch": 50,
+        "checkpoint_sha256": "080a655e2066fdda458e5d11732cea4f7cef86b46c5f83df40a12c9c799808fc",
+        "receipt_identity_matches": true
       },
       "refiner_only": {
-        "saved_epoch": 183,
-        "checkpoint_sha256": "6b85de0bbe6aee7f148530da2477b633a72783883536fc9d80e250eea6151753",
-        "queue_state": "RUNNING"
+        "state": "RUNNING",
+        "saved_epoch": 205,
+        "checkpoint_sha256": "dd5fd68e5f54c7d2b3f028ffb2f900c68d8770d333696a2c8f916572eac64fcc",
+        "receipt_identity_matches": true
       },
       "stage1_only": {
-        "saved_epoch": 111,
-        "checkpoint_sha256": "c08e39ba3f2243f9136d2b488b6f5fc764ffd92ee19189cd3ece2721c2d51f11",
-        "queue_state": "RUNNING"
+        "state": "RUNNING",
+        "saved_epoch": 129,
+        "checkpoint_sha256": "8e8efe64fb86befbe62bf97a99686b4cd7c85d3e79191514846bc7f5ba541ae4",
+        "receipt_identity_matches": true
       }
     },
-    "heartbeat_utc": "2026-11-29T08:41:39Z",
-    "closeout_evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLOSEOUT_20261129T0836Z.json",
-    "postprocessing_status": {
+    "postprocessing": {
       "state": "WATCHING_NEW_RESULTS",
-      "at_unix": 1795942748.379222,
+      "at_unix": 1795949026.2861836,
       "skipped_cells": 0,
       "warnings": []
     }
   },
   "post_core_seed_supplement": {
-    "status": "AUTHORIZED_AFTER_CORE_PLANNING",
+    "status": "AUTHORIZED_AFTER_CORE_TASKS",
     "candidate_seed": 97,
     "alternative_for_review": 41,
-    "user_basis": "After all preceding core tasks finish, add another existing 256-epoch seed with no special issues and strong key metrics.",
-    "selection_basis": "Review traceability and DEV Pd, actual FA, E_U, D_S, E_0 and SJRIF before final selection.",
-    "report": "reports/Original_paper_replication_256/CURRENT_PROGRESS_COMPARISON_20261128.md",
-    "execution_started": false
+    "execution_started": false,
+    "evaluation_scope": "seed97 existing epoch256 endpoint with the approved sparse main table and seed67 dense grid after all core tasks finish"
   }
 }

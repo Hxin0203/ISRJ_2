@@ -1,0 +1,356 @@
+{
+  "at_utc": "2026-11-29T10:43:51Z",
+  "queue_heartbeat_utc": "2026-11-29T10:43:08Z",
+  "controller_pid": 14556,
+  "coverage": {
+    "main/CVEDNet": 121,
+    "main/GMM-OMP": 20,
+    "main/Hybrid67": 145,
+    "main/Max-TF": 145,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "ablation_reference/Hybrid17": 145,
+    "comparison_widths/CVEDNet": 824,
+    "comparison_widths/GMM-OMP": 526,
+    "comparison_widths/Hybrid67": 726,
+    "comparison_widths/Max-TF": 1450,
+    "comparison_widths/UNet17": 725,
+    "comparison_widths/UNetTail17": 1088,
+    "reference_widths/Hybrid67": 55,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 4,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "grid/Hybrid67": 150
+  },
+  "tasks": {
+    "sparse_main_GMM-OMP": {
+      "state": "RUNNING",
+      "pid": 26676,
+      "processes": [
+        {
+          "pid": 13304,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        },
+        {
+          "pid": 26676,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        }
+      ]
+    },
+    "sparse_main_CVEDNet": {
+      "state": "RUNNING",
+      "pid": 8860,
+      "processes": [
+        {
+          "pid": 8860,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_cved_eval",
+            "--stage",
+            "main",
+            "--method",
+            "CVEDNet"
+          ]
+        },
+        {
+          "pid": 40580,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_cved_eval",
+            "--stage",
+            "main",
+            "--method",
+            "CVEDNet"
+          ]
+        }
+      ]
+    },
+    "sparse_main_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "pid": 5484,
+      "processes": [
+        {
+          "pid": 5484,
+          "alive": false
+        },
+        {
+          "pid": 39736,
+          "alive": false
+        }
+      ]
+    },
+    "sparse_main_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "pid": 33980,
+      "processes": [
+        {
+          "pid": 33844,
+          "alive": false
+        },
+        {
+          "pid": 33980,
+          "alive": false
+        }
+      ]
+    },
+    "sparse_postprocessing": {
+      "state": "RUNNING",
+      "pid": 3364,
+      "processes": [
+        {
+          "pid": 3364,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        },
+        {
+          "pid": 26540,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        }
+      ]
+    }
+  },
+  "training": {
+    "alpha_one": {
+      "state": "RUNNING",
+      "saved_epoch": 74,
+      "checkpoint_sha256": "e10e653c6182a88c1cf2fa0bbcca1eb74540c3b475493253c804b7ac0abc21d1",
+      "receipt_identity_matches": true
+    },
+    "leave_ISCRJ": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 22,
+      "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9",
+      "receipt_identity_matches": true
+    },
+    "leave_ISDRJ": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 30,
+      "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+      "receipt_identity_matches": true
+    },
+    "leave_ISRRJ": {
+      "state": "RUNNING",
+      "saved_epoch": 10,
+      "checkpoint_sha256": "ef09657346ea99d386c7788cd217da58c7095fd6dfb0117e42693540388f0b27",
+      "receipt_identity_matches": true
+    },
+    "no_aux": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": null
+    },
+    "no_damage": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 34,
+      "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+      "receipt_identity_matches": true
+    },
+    "no_pc": {
+      "state": "RUNNING",
+      "saved_epoch": 86,
+      "checkpoint_sha256": "6a4e706513e60c5f74900e26a8b346cda0ae12694b5ff96619061ecdea334922",
+      "receipt_identity_matches": true
+    },
+    "no_tail": {
+      "state": "RUNNING",
+      "saved_epoch": 50,
+      "checkpoint_sha256": "080a655e2066fdda458e5d11732cea4f7cef86b46c5f83df40a12c9c799808fc",
+      "receipt_identity_matches": true
+    },
+    "refiner_only": {
+      "state": "RUNNING",
+      "saved_epoch": 205,
+      "checkpoint_sha256": "dd5fd68e5f54c7d2b3f028ffb2f900c68d8770d333696a2c8f916572eac64fcc",
+      "receipt_identity_matches": true
+    },
+    "stage1_only": {
+      "state": "RUNNING",
+      "saved_epoch": 129,
+      "checkpoint_sha256": "8e8efe64fb86befbe62bf97a99686b4cd7c85d3e79191514846bc7f5ba541ae4",
+      "receipt_identity_matches": true
+    }
+  },
+  "width_figure_qa": {
+    "comparison_widths_GMM-OMP_M2_support_JSR0.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR10.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR20.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR0.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR10.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR20.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR30.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR35.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR0.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR10.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR20.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR30.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR35.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "reference_widths_Hybrid67_M2_energy_JSR20.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    }
+  },
+  "detection_figure_qa": {
+    "Hybrid67_ISCRJ.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "visual_inspection": "PNG_REVIEWED_PASS"
+    },
+    "Hybrid67_ISDRJ.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "visual_inspection": "PNG_REVIEWED_PASS"
+    },
+    "Hybrid67_ISRRJ.qa.json": {
+      "pdf_text_exit": 0,
+      "pdf_collision_exit": 0,
+      "visual_inspection": "PNG_REVIEWED_PASS"
+    }
+  },
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "at_unix": 1795949026.2861836,
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "postprocessing_last_error_exists": false,
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 10319.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 7877.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 93564854272,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 43542540288,
+      "utilization_percent": 31.75798098106606
+    },
+    "queried_utc": "2026-11-29T10:43:51.370765+00:00"
+  }
+}
