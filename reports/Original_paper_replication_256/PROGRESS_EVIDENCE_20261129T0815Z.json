@@ -1,0 +1,179 @@
+﻿{
+  "read_utc": "2026-11-29T08:15:51+00:00",
+  "heartbeat_utc": "2026-11-29T08:15:40Z",
+  "controller_state": "RUNNING",
+  "summary_utc": "2026-11-29T08:15:34+00:00",
+  "coverage": {
+    "main/CVEDNet": 97,
+    "main/GMM-OMP": 12,
+    "main/Hybrid67": 145,
+    "main/Max-TF": 145,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "ablation_reference/Hybrid17": 145,
+    "comparison_widths/CVEDNet": 683,
+    "comparison_widths/GMM-OMP": 312,
+    "comparison_widths/Hybrid67": 726,
+    "comparison_widths/Max-TF": 1450,
+    "comparison_widths/UNet17": 725,
+    "comparison_widths/UNetTail17": 1018,
+    "reference_widths/Hybrid67": 55,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 4,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "grid/Hybrid67": 150
+  },
+  "original35": {
+    "Hybrid67": 30,
+    "Max-TF": 30,
+    "CVEDNet": 30,
+    "GMM-OMP": 5
+  },
+  "common_original35": [
+    [
+      -30,
+      0
+    ],
+    [
+      -30,
+      10
+    ],
+    [
+      -30,
+      20
+    ],
+    [
+      -30,
+      30
+    ],
+    [
+      -30,
+      35
+    ]
+  ],
+  "grid_axes": [
+    [
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -15,
+      -10,
+      -5,
+      0
+    ],
+    [
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ]
+  ],
+  "training": {
+    "alpha_one": {
+      "epoch": 62,
+      "state": "RUNNING"
+    },
+    "leave_ISCRJ": {
+      "epoch": 22,
+      "state": "WAITING_RESOURCES"
+    },
+    "leave_ISDRJ": {
+      "epoch": 30,
+      "state": "WAITING_RESOURCES"
+    },
+    "leave_ISRRJ": {
+      "epoch": null,
+      "state": "WAITING_RESOURCES"
+    },
+    "no_aux": {
+      "epoch": null,
+      "state": "STARTING"
+    },
+    "no_damage": {
+      "epoch": 34,
+      "state": "WAITING_RESOURCES"
+    },
+    "no_pc": {
+      "epoch": 74,
+      "state": "RUNNING"
+    },
+    "no_tail": {
+      "epoch": 37,
+      "state": "RUNNING"
+    },
+    "refiner_only": {
+      "epoch": 178,
+      "state": "RUNNING"
+    },
+    "stage1_only": {
+      "epoch": 107,
+      "state": "RUNNING"
+    }
+  },
+  "figures": {
+    "detection": {
+      "pdf": 3,
+      "qa_pass": 3,
+      "visual_pending": 3
+    },
+    "waveforms": {
+      "pdf": 96,
+      "qa_pass": 96,
+      "visual_pending": 96
+    },
+    "widths": {
+      "pdf": 13,
+      "qa_pass": 0,
+      "visual_pending": 13
+    }
+  },
+  "means": {
+    "Hybrid67": {
+      "ordinary": {
+        "pd": 0.9969752,
+        "rows": 195,
+        "frame_pfa_jammer": 0.0849359,
+        "E_U": 0.0799478,
+        "D_S": 0.0449778
+      },
+      "very_low": {
+        "pd": 0.3186458,
+        "rows": 75,
+        "frame_pfa_jammer": 0.0817188,
+        "E_U": 0.0281792,
+        "D_S": 0.0231581
+      }
+    },
+    "Max-TF": {
+      "ordinary": {
+        "pd": 0.9456731,
+        "rows": 195,
+        "frame_pfa_jammer": 0.4631611,
+        "E_U": 1.5948687,
+        "D_S": 3.0440811
+      },
+      "very_low": {
+        "pd": 0.2723437,
+        "rows": 75,
+        "frame_pfa_jammer": 0.1984375,
+        "E_U": 0.1239362,
+        "D_S": 0.4858209
+      }
+    }
+  }
+}
