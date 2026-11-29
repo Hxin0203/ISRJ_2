@@ -1,0 +1,373 @@
+{
+  "checked_utc": "2026-11-29T04:15:26+00:00",
+  "superseded_sources_sha256": {
+    "manuscript/recovp_draft_v7_20261127/ReCoVP_Hybrid_中文_draft_v7.md": "1604cb737e651fa28d6ee06cf5c3b7d182108d7606be2f7ac8f69925aec99e5c",
+    "manuscript/jest_concise/ReCoVP_Hybrid_JEST_EN.md": "ecb06bdc55ff4fbb9e8d694753e4adb4b5e86dacbcc9f8b0ca7f372e224c1c68",
+    "manuscript/jest_concise/ReCoVP_Hybrid_JEST_ZH.md": "1d0d1eeda716d2a4e867e7ea6ec24e7cce01bc0abfdc21e667342cdd33add996"
+  },
+  "manuscript_document_checks": {
+    "JEST_Title_page_to_complete": {
+      "sha256": "2324300285061c2328e76b9907b27b43cd2a28684269dcef01b2ba6266cbc4f9",
+      "tables": 0,
+      "word_version": "16.0",
+      "pages": 1,
+      "open_check": "Previous Word receipt verified against identical final file SHA-256."
+    },
+    "ReCoVP_Hybrid_JEST_EN": {
+      "sha256": "59530614c5b585a9146ba8c7df2b798ae699de43f61cf4526d36a458e74ada77",
+      "tables": 3,
+      "numbered_equations": 8,
+      "bibliography_entries": 25,
+      "figures_match_source_bytes": 4,
+      "Equation.DSMT4": 72,
+      "figure": 4,
+      "pages": 9,
+      "word_version": "16.0",
+      "open_check": "Opened read-only in desktop Word without repair after the final text edits.",
+      "proof_pdf_pages": 9
+    },
+    "ReCoVP_Hybrid_JEST_ZH": {
+      "sha256": "fbedadba24b25987e162507b23a31bef17a2f44d1c5024d561537bd318832e37",
+      "tables": 3,
+      "numbered_equations": 8,
+      "bibliography_entries": 25,
+      "figures_match_source_bytes": 4,
+      "Equation.DSMT4": 73,
+      "figure": 4,
+      "pages": 8,
+      "word_version": "16.0",
+      "open_check": "Opened read-only in desktop Word without repair after the final text edits.",
+      "proof_pdf_pages": 8
+    },
+    "Supplement": {
+      "sha256": "56e2aa5a6dc5ef17cc2d0510d9afd2bc141138c20bbf37dcc9fc1bbd36b9e073",
+      "tables": 5,
+      "word_version": "16.0",
+      "pages": 5,
+      "Equation.DSMT4": 25,
+      "proof_pdf_pages": 5,
+      "open_check": "Previous Word receipt verified against identical final file SHA-256."
+    }
+  },
+  "table_checks": {
+    "scope": "Agreement of displayed numeric cells with frozen aggregate sources at their printed precision, including sample SD. Word body table rows were matched to Markdown, as were the Chinese and English main-text numeric columns.",
+    "checked": {
+      "Table 1": 18,
+      "Table 2": 30,
+      "Table 3": 35,
+      "Table S1": 40,
+      "Table S2 (four repeated conditions)": 32,
+      "Table S3": 6,
+      "Table S4": 70,
+      "Table S5": 240,
+      "Long Table 16": 20
+    },
+    "source_sha256": {
+      "reports/Hybrid_5seed_20261127/ANALYSIS.json": "a53d863560fabf66d905f3660063c7edc938cf8a11c33b2015db6c10d7fb8aba",
+      "reports/Original_paper_replication_256/SEED_RANKING.csv": "ef5829f0ad1383706df8a68ebe9ee73591466f1992ede8a90eb9f8ed6715a3b9",
+      "reports/Hybrid_condition_benchmark_20261127/REGIME_SUMMARY.csv": "555292503da200177ae2386509328345d02b11858bf991d5fff0904823d3ed7a",
+      "reports/Hybrid_condition_benchmark_20261127/SEED_REGIME_METRICS.csv": "2a8d0eac6eb728f10432193760f758a0746f28a7029b3d56641a5061f7f37f8b",
+      "reports/Hybrid_condition_benchmark_20261127/CONDITION_METRICS.csv": "9bb287b52e4b08f47bd177ad8b0ac75a71724e0c1808b7a1aef55e634e3ebfe6",
+      "manuscript/recovp_jest_revision_20261128/audit/background_power_check.json": "7dccdd0386bad5692e4144b427b2e767978830ada0ff0e9bba79ea27d27da210",
+      "reports/RECoVP_graph_extension_20261127/CONDITION_METRICS.csv": "d630ed078ea3292b761164ccd2eea7e41f3a926cca50aac67c27d084270e8076",
+      "reports/RECoVP_graph_extension_20261127/PAIRED_BOOTSTRAP.csv": "baab27f61be46b4d1af6e063630fff28a6fba21799dd596ab9ab94fe8aae0110"
+    }
+  },
+  "reference_metadata_checks": {
+    "scope": "Crossref registered DOI, normalized title and first-author family name. The two short manuscripts have identical reference lists. All 25 entries are cited in each text.",
+    "rows": [
+      {
+        "number": 1,
+        "doi": "10.1007/s11432-007-2017-y",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Mathematic principles of interrupted-sampling repeater jamming (ISRJ)",
+        "status": "match"
+      },
+      {
+        "number": 2,
+        "doi": "10.1049/rsn2.12300",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "A new scheme of target detection for pulse Doppler radar in interrupted sampling repeater jamming environment",
+        "status": "match"
+      },
+      {
+        "number": 3,
+        "doi": "10.1049/iet-rsn.2018.5658",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Band pass filter design against interrupted‐sampling repeater jamming based on time‐frequency analysis",
+        "status": "match"
+      },
+      {
+        "number": 4,
+        "doi": "10.1016/j.dsp.2025.105132",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Interrupted sampling repeater jamming suppression based on Gaussian mixture model and sparse reconstruction",
+        "status": "match"
+      },
+      {
+        "number": 5,
+        "doi": "10.1109/TIT.2011.2146090",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Orthogonal Matching Pursuit for Sparse Signal Recovery With Noise",
+        "status": "match"
+      },
+      {
+        "number": 6,
+        "doi": "10.3390/rs14143445",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Interrupted-Sampling Repeater Jamming-Suppression Method Based on a Multi-Stages Multi-Domains Joint Anti-Jamming Depth Network",
+        "status": "match"
+      },
+      {
+        "number": 7,
+        "doi": "10.1016/j.sigpro.2023.109329",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "MREDNet: A Multi-Residual Encoder-Decoder Network for recovering LFM interfered by intra-pulse retransmission interferences",
+        "status": "match"
+      },
+      {
+        "number": 8,
+        "doi": "10.3390/rs16111989",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "An Attention-Guided Complex-Valued Transformer for Intra-Pulse Retransmission Interference Suppression",
+        "status": "match"
+      },
+      {
+        "number": 9,
+        "doi": "10.3390/s25133925",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "End-to-End Interrupted Sampling Repeater Jamming Countermeasure Network Under Low Signal-to-Noise Ratio",
+        "status": "match"
+      },
+      {
+        "number": 10,
+        "doi": "10.1109/LGRS.2024.3448611",
+        "status": "match",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Fine-Grained Recognition and Suppression of ISRJ Based on UNet-A"
+      },
+      {
+        "number": 11,
+        "doi": "10.1049/rsn2.12568",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Interrupted sampling repeater jamming suppression based on multiple extended complex‐valued convolutional auto‐encoders",
+        "status": "match"
+      },
+      {
+        "number": 12,
+        "doi": "10.1109/JPROC.2023.3247480",
+        "status": "match",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Model-Based Deep Learning"
+      },
+      {
+        "number": 13,
+        "doi": "10.1109/CVPR.2018.00196",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "ISTA-Net: Interpretable Optimization-Inspired Deep Network for Image Compressive Sensing",
+        "status": "match"
+      },
+      {
+        "number": 14,
+        "doi": "10.1142/S0129065721500544",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "VPNET: Variable Projection Networks",
+        "status": "match"
+      },
+      {
+        "number": 15,
+        "doi": "10.1137/0710036",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "The Differentiation of Pseudo-Inverses and Nonlinear Least Squares Problems Whose Variables Separate",
+        "status": "match"
+      },
+      {
+        "number": 16,
+        "doi": "10.1088/0266-5611/19/2/201",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Separable nonlinear least squares: the variable projection method and its applications",
+        "status": "match"
+      },
+      {
+        "number": 17,
+        "doi": "10.1007/s10589-012-9492-9",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Variable projection for nonlinear least squares problems",
+        "status": "match"
+      },
+      {
+        "number": 18,
+        "doi": "10.1007/978-3-319-24574-4_28",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+        "status": "match"
+      },
+      {
+        "number": 19,
+        "doi": "10.1109/CVPR.2016.90",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Deep Residual Learning for Image Recognition",
+        "status": "match"
+      },
+      {
+        "number": 20,
+        "doi": "10.1109/TIP.2017.2662206",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising",
+        "status": "match"
+      },
+      {
+        "number": 21,
+        "doi": "10.1109/RadarConf2147009.2021.9455296",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Complex-valued Convolutional Neural Networks for Enhanced Radar Signal Denoising and Interference Mitigation",
+        "status": "match"
+      },
+      {
+        "number": 22,
+        "doi": "10.1109/ACCESS.2021.3128151",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Estimating the Magnitude and Phase of Automotive Radar Signals Under Multiple Interference Sources With Fully Convolutional Networks",
+        "status": "match"
+      },
+      {
+        "number": 23,
+        "doi": "10.1109/TGRS.2022.3211605",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Prior-Guided Deep Interference Mitigation for FMCW Radars",
+        "status": "match"
+      },
+      {
+        "number": 24,
+        "doi": "10.1109/TITS.2023.3306576",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Interference Mitigation for Automotive FMCW Radar Based on Contrastive Learning With Dilated Convolution",
+        "status": "match"
+      },
+      {
+        "number": 25,
+        "doi": "10.1214/aos/1176344552",
+        "registered_doi": true,
+        "title_in_entry": true,
+        "first_author": true,
+        "registered_title": "Bootstrap Methods: Another Look at the Jackknife",
+        "status": "match"
+      }
+    ]
+  },
+  "long_draft_bibliography": {
+    "entries": 56,
+    "matches_previous_v7": true
+  },
+  "publication_figures": {
+    "unique_relative_paths": 16,
+    "both_overviews_match_accepted_v9": true
+  },
+  "local_git_source_links_resolved": 11,
+  "utf8_text_checks": {
+    "ReCoVP_Hybrid_JEST_EN.md": {
+      "sha256": "815fe8819b4fc16bc0ceec2c63c1faa5eba6e2aed02cb3f2a7250ea205288116",
+      "spacing_flags": [
+        {
+          "codepoint": "U+3000",
+          "count": 3,
+          "kind": "space"
+        }
+      ],
+      "other_flagged_characters": 0
+    },
+    "ReCoVP_Hybrid_JEST_ZH.md": {
+      "sha256": "4751588abf93d4744d0ea1355afb640c8f4470a854cb777ae83ccace229f7073",
+      "spacing_flags": [
+        {
+          "codepoint": "U+3000",
+          "count": 10,
+          "kind": "space"
+        }
+      ],
+      "other_flagged_characters": 0
+    },
+    "ReCoVP_Hybrid_完整初稿_v8.md": {
+      "sha256": "232004d7a6908d644fd9e688ba4c9de642e1c9223d794aa47c63753089ce1963",
+      "spacing_flags": [
+        {
+          "codepoint": "U+3000",
+          "count": 21,
+          "kind": "space"
+        }
+      ],
+      "other_flagged_characters": 0
+    },
+    "Supplement.md": {
+      "sha256": "4e43174027c5c7890d2d8e1a668454527c078f66d0faf8bd6dfd6266c49fb5d3",
+      "spacing_flags": [
+        {
+          "codepoint": "U+3000",
+          "count": 4,
+          "kind": "space"
+        }
+      ],
+      "other_flagged_characters": 0
+    },
+    "修订说明.md": {
+      "sha256": "fa68b5cb21ee23cb14d23c7dd752b305cc3dc3d57d942b8930ac3d56cc531273",
+      "spacing_flags": [],
+      "other_flagged_characters": 0
+    }
+  },
+  "evidence_cutoff": {
+    "progress_snapshot_utc": "2026-11-29T03:48:41Z",
+    "path": "reports/Original_paper_replication_256/CURRENT_PROGRESS_COMPARISON_20261128.md",
+    "commit": "3c3dfa3a6c9f4ffb38dfca632ee517a8abf737ff",
+    "sha256": "6c10e957783df351c2b6d3eb8f4dc55c04e1f6bef5323386437ccf7d8e167992",
+    "interpretation": "Work-in-progress counts appear in the revision note only; scientific comparisons in the manuscripts use their own frozen evaluation cohorts."
+  }
+}
