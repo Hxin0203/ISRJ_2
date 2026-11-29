@@ -1,89 +1,45 @@
 {
-  "queried_utc": "2026-11-29T00:32:46Z",
-  "controller_pid": 40808,
-  "heartbeat_utc": "2026-11-29T00:31:57Z",
+  "queried_utc": "2026-11-29T00:41:41Z",
+  "controller_pid": 14556,
+  "heartbeat_utc": "2026-11-29T00:40:44Z",
   "controller_alive": true,
   "queue_state": "RUNNING",
   "detection": {
-    "state": "WAITING_FROZEN_GPU",
-    "pid": 28720,
+    "state": "RUNNING",
+    "pid": 29924,
     "seed": 67,
     "gpu_admission": {
       "physical_gpu_index": 0,
       "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
       "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-      "utilization_percent": 0.0,
-      "memory_used_mib": 1757.0,
+      "utilization_percent": 72.0,
+      "memory_used_mib": 10021.0,
       "memory_total_mib": 16311.0,
       "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
       "host_memory": {
         "total_bytes": 137107394560,
-        "available_bytes": 54758420480,
+        "available_bytes": 89746567168,
         "source": "GlobalMemoryStatusEx",
-        "used_bytes": 82348974080,
-        "utilization_percent": 60.06165775687832
+        "used_bytes": 47360827392,
+        "utilization_percent": 34.542868781066566
       }
     },
-    "started_utc": "2026-11-28T19:17:57Z",
-    "total_cells": 310,
+    "started_utc": "2026-11-29T00:34:39Z",
+    "total_cells": 150,
     "completed_cells": 86,
-    "completed_parent_chunks": 2753,
-    "last_update_utc": "2026-11-28T21:41:07Z",
+    "completed_parent_chunks": 2756,
+    "last_update_utc": "2026-11-29T00:41:38Z",
     "snr_db": -22,
     "jsr_db": 20,
-    "last_parent_stop": 16,
-    "processes": [],
-    "priority_target_cells": 150,
-    "resource_snapshot": {
-      "gpus": [
-        {
-          "physical_gpu_index": 0,
-          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
-          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-          "utilization_percent": 98.0,
-          "memory_used_mib": 10021.0,
-          "memory_total_mib": 16311.0
-        },
-        {
-          "physical_gpu_index": 1,
-          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
-          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-          "utilization_percent": 88.0,
-          "memory_used_mib": 7919.0,
-          "memory_total_mib": 16311.0
-        }
-      ],
-      "memory": {
-        "total_bytes": 137107394560,
-        "available_bytes": 89189474304,
-        "source": "GlobalMemoryStatusEx",
-        "used_bytes": 47917920256,
-        "utilization_percent": 34.94918739414196
-      },
-      "queried_utc": "2026-11-29T00:30:57.030567+00:00"
-    },
-    "gpu": {
-      "physical_gpu_index": 0,
-      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
-      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-      "utilization_percent": 83.0,
-      "memory_used_mib": 10021.0,
-      "memory_total_mib": 16311.0,
-      "host_memory": {
-        "total_bytes": 137107394560,
-        "available_bytes": 93993721856,
-        "source": "GlobalMemoryStatusEx",
-        "used_bytes": 43113672704,
-        "utilization_percent": 31.445184150978005
-      }
-    },
-    "last_worker_observed_utc": "2026-11-28T21:41:00Z"
+    "last_parent_stop": 64
   },
+  "detection_saved_cells": 86,
+  "detection_saved_chunks": 2756,
   "counts": {
-    "main/CVEDNet": 45,
+    "main/CVEDNet": 47,
     "main/GMM-OMP": 0,
-    "main/Hybrid67": 41,
-    "main/Max-TF": 4,
+    "main/Hybrid67": 46,
+    "main/Max-TF": 9,
     "main/UNet17": 145,
     "main/UNetTail17": 145,
     "topics/CVEDNet": 4,
@@ -91,11 +47,11 @@
     "topics/Hybrid67": 4,
     "topics/Max-TF": 4,
     "comparison_widths/CVEDNet": 338,
-    "comparison_widths/GMM-OMP": 4,
-    "comparison_widths/Hybrid67": 221,
-    "comparison_widths/Max-TF": 61,
-    "comparison_widths/UNet17": 545,
-    "comparison_widths/UNetTail17": 397,
+    "comparison_widths/GMM-OMP": 12,
+    "comparison_widths/Hybrid67": 259,
+    "comparison_widths/Max-TF": 136,
+    "comparison_widths/UNet17": 605,
+    "comparison_widths/UNetTail17": 427,
     "ablation_reference/Hybrid17": 145
   },
   "training": {
@@ -116,16 +72,16 @@
       "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad"
     },
     "no_pc": {
-      "saved_epoch": 30,
-      "checkpoint_sha256": "67b141f101d777af8bd8aa466f7f0e7aa397ed68e520382339d7b85714c03374"
+      "saved_epoch": 32,
+      "checkpoint_sha256": "862a9870b6f89d91c0c59944cbf90216df3badd319338a62083dc38c0f5eed4a"
     },
     "no_tail": {
-      "saved_epoch": 5,
-      "checkpoint_sha256": "d54fe3dea77fd36c0aa761e0b1bd13c3073a16808026054feafb9d515a9b4c91"
+      "saved_epoch": 6,
+      "checkpoint_sha256": "cf5d252ad8d9d02a82bd5a6ff257ca1e04a64485670312d5df8282141323efc6"
     },
     "refiner_only": {
-      "saved_epoch": 81,
-      "checkpoint_sha256": "61afe9b11a86dd4f26453545af64b3e63e83d4119e49dc7a8d273e8b2ca71fc3"
+      "saved_epoch": 84,
+      "checkpoint_sha256": "2c55823fa4bad2851390a6c9258b4ca8d562e1f77f72798b638df1065bd14aa2"
     },
     "stage1_only": {
       "saved_epoch": 40,
@@ -139,31 +95,32 @@
         "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
         "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
         "utilization_percent": 99.0,
-        "memory_used_mib": 10021.0,
+        "memory_used_mib": 13521.0,
         "memory_total_mib": 16311.0
       },
       {
         "physical_gpu_index": 1,
         "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
         "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-        "utilization_percent": 96.0,
+        "utilization_percent": 100.0,
         "memory_used_mib": 7919.0,
         "memory_total_mib": 16311.0
       }
     ],
     "memory": {
       "total_bytes": 137107394560,
-      "available_bytes": 89888694272,
+      "available_bytes": 86887821312,
       "source": "GlobalMemoryStatusEx",
-      "used_bytes": 47218700288,
-      "utilization_percent": 34.43920762956113
+      "used_bytes": 50219573248,
+      "utilization_percent": 36.62791012050284
     },
-    "queried_utc": "2026-11-29T00:32:46.247234+00:00"
+    "queried_utc": "2026-11-29T00:41:41.464059+00:00"
   },
   "postprocessing_summary": null,
   "postprocessing_error": null,
+  "source_sha_verified": 8,
   "selected_tasks": {
-    "train_stage1_only": "STARTING",
+    "train_stage1_only": "WAITING_RESOURCES",
     "train_refiner_only": "RUNNING",
     "train_alpha_one": "WAITING_RESOURCES",
     "train_no_damage": "STARTING",

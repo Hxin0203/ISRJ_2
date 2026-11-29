@@ -45,6 +45,8 @@ SNR分组继续采用`[-30,-20)`极端组、`[-20,0]`普通组，正SNR补充点
 
 ## 证据入口
 
+00时41分UTC收尾快照确认，R5已从2753个分块增加至2756个，保存86个完整格后继续计算下一格。Hybrid67/CVED-Net主表分别46/145、47/145格，修正后的Max-TF主表9/145格，GMM-OMP切片12格。refiner_only保存至84轮、no_pc至32轮、no_tail至6轮。控制器PID为14556，双卡利用率99%/100%，物理内存使用率36.63%。汇总器正在从完成分块重建首轮快照，完整汇总收据仍待产出。
+
 - `evidence/outputs/Original_paper_replication_256/HEARTBEAT_STATUS_20261129.json`保存资源、进度与恢复点SHA。
 - `evidence/outputs/Original_paper_replication_256/HEARTBEAT_REPAIR_VALIDATION_20261129.json`保存公式差分和实际恢复一致性检查。
 - `evidence/outputs/Original_paper_replication_256/HEARTBEAT_R5_SCOPE_BRIDGE_20261129.json`保存检测网格的精确兼容来源。

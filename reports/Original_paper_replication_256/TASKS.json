@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-29T00:30:00Z",
+  "updated_utc": "2026-11-29T00:41:41Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -123,7 +123,7 @@
         "P2"
       ],
       "status": "RUNNING_CORRECTED_CLASSICAL_RECOMPUTATION",
-      "completed_units": 82,
+      "completed_units": 102,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -227,9 +227,9 @@
         67
       ],
       "current_core_main_cells": {
-        "Hybrid67": 38,
-        "CVEDNet": 44,
-        "Max-TF": 0,
+        "Hybrid67": 46,
+        "CVEDNet": 47,
+        "Max-TF": 9,
         "GMM-OMP": 0
       }
     },
@@ -288,7 +288,7 @@
       "depends_on": [
         "P2"
       ],
-      "status": "RECOVERED_REGISTRATION_WAITING_RESOURCE_DISPATCH",
+      "status": "RUNNING_RESUMED_NEW_CHUNKS_VERIFIED",
       "completed_units": 86,
       "evidence": [
         "tools/original_replication_detection.py",
@@ -302,13 +302,13 @@
       "priority_cells": 150,
       "server_status": "outputs/original_paper_replication_256_v1/R5_detection/QUEUE_STATUS.json",
       "hybrid_progress": {
-        "captured_utc": "2026-11-29T00:26:17Z",
+        "captured_utc": "2026-11-29T00:41:41Z",
         "seed_progress": [
           {
             "seed": 67,
             "completed_cells": 86,
-            "completed_parent_chunks": 2753,
-            "state": "WAITING_FROZEN_GPU"
+            "completed_parent_chunks": 2756,
+            "state": "RUNNING"
           }
         ]
       },
@@ -361,9 +361,9 @@
         "leave_ISCRJ": 22,
         "leave_ISDRJ": 30,
         "no_damage": 34,
-        "no_pc": 29,
-        "no_tail": 4,
-        "refiner_only": 79,
+        "no_pc": 32,
+        "no_tail": 6,
+        "refiner_only": 84,
         "stage1_only": 40
       }
     },
@@ -1552,27 +1552,27 @@
   "scope_update": "reports/Original_paper_replication_256/SCOPE_UPDATE_20261128_v2.md",
   "scope_version": "v1.7-sparse-comparators-restorer-recovery",
   "latest_heartbeat": {
-    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_STATUS_20261129.json",
+    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_STATUS_FINAL_20261129.json",
     "report": "reports/Original_paper_replication_256/HEARTBEAT_REPAIR_20261129.md",
-    "captured_utc": "2026-11-29T00:26:17Z",
+    "captured_utc": "2026-11-29T00:41:41Z",
     "classical_results": "ARCHIVED_AND_RECOMPUTING_WITH_CORRECTED_RESTORER",
     "counts": {
-      "main/CVEDNet": 44,
+      "main/CVEDNet": 47,
       "main/GMM-OMP": 0,
-      "main/Hybrid67": 38,
-      "main/Max-TF": 0,
+      "main/Hybrid67": 46,
+      "main/Max-TF": 9,
       "main/UNet17": 145,
       "main/UNetTail17": 145,
       "topics/CVEDNet": 4,
-      "topics/GMM-OMP": 0,
+      "topics/GMM-OMP": 4,
       "topics/Hybrid67": 4,
       "topics/Max-TF": 4,
       "comparison_widths/CVEDNet": 338,
-      "comparison_widths/GMM-OMP": 0,
-      "comparison_widths/Hybrid67": 194,
-      "comparison_widths/Max-TF": 12,
-      "comparison_widths/UNet17": 502,
-      "comparison_widths/UNetTail17": 375,
+      "comparison_widths/GMM-OMP": 12,
+      "comparison_widths/Hybrid67": 259,
+      "comparison_widths/Max-TF": 136,
+      "comparison_widths/UNet17": 605,
+      "comparison_widths/UNetTail17": 427,
       "ablation_reference/Hybrid17": 145
     },
     "training": {
@@ -1593,16 +1593,16 @@
         "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad"
       },
       "no_pc": {
-        "saved_epoch": 29,
-        "checkpoint_sha256": "2b8c331dc8cf50ce1d1b3c4cfd7cc4c6149eb452a1c3b8c1ce80fb11ee14d3e3"
+        "saved_epoch": 32,
+        "checkpoint_sha256": "862a9870b6f89d91c0c59944cbf90216df3badd319338a62083dc38c0f5eed4a"
       },
       "no_tail": {
-        "saved_epoch": 4,
-        "checkpoint_sha256": "e265c1ce8727002167b0eea2f3a93935ea5a807959b1bf7fde182e53e3473924"
+        "saved_epoch": 6,
+        "checkpoint_sha256": "cf5d252ad8d9d02a82bd5a6ff257ca1e04a64485670312d5df8282141323efc6"
       },
       "refiner_only": {
-        "saved_epoch": 79,
-        "checkpoint_sha256": "fdc693b14be0020dafdec72cd40fc3f07392f6d843c03d707965945de57756a6"
+        "saved_epoch": 84,
+        "checkpoint_sha256": "2c55823fa4bad2851390a6c9258b4ca8d562e1f77f72798b638df1065bd14aa2"
       },
       "stage1_only": {
         "saved_epoch": 40,

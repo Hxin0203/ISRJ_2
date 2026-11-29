@@ -1,0 +1,8 @@
+{
+  "remote": "paper2",
+  "branch": "codex/submission-critical-pipeline",
+  "repair_commit": "9ca3a157afde589c9c5f5ffc6dc1fcf40248d289",
+  "verified_utc": "2026-11-29T00:39:43.840271+00:00",
+  "verification": "git ls-remote paper2 refs/heads/codex/submission-critical-pipeline",
+  "scope": "repair and affected sparse classical evaluation recomputation, detection registration bridge, study evaluation paths, required reference page"
+}
