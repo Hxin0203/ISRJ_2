@@ -1,0 +1,102 @@
+{
+  "legacy_registration_sha256": "238f9371331ee24080b3066e777677c14660dc574ceccdacf5529e15f807584a",
+  "active_registration": {
+    "version": 1,
+    "primary_model": "ReCoVP-Hybrid",
+    "epoch": 256,
+    "selected_seeds": [
+      67
+    ],
+    "frozen_top_five": [
+      67,
+      97,
+      53,
+      41,
+      109
+    ],
+    "priority_snr_db": [
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -15,
+      -10,
+      -5,
+      0
+    ],
+    "snr_execution_order_db": [
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -15,
+      -10,
+      -5,
+      0
+    ],
+    "jsr_db": [
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "parents": 512,
+    "jammer_types": [
+      "ISDRJ",
+      "ISRRJ",
+      "ISCRJ"
+    ],
+    "source_master_sha256": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+    "source_master_manifest_sha256": "8b1c029177b0b98cc2189d7bbe871b7af489b24502285697b0ffb63813a7eb42",
+    "selection_sha256": "1946c7625ae56b6533659ef7c514dbc5655870ac76565e078efa8fa21cde7cfe",
+    "transform": {
+      "s": "S0",
+      "j": "J0 * float32(10**(JSR/20))",
+      "epsilon": "E0 * float32(10**(-SNR/20))"
+    },
+    "threshold_policy": "nominal cell Pfa 1e-6 and frozen independent 1%, 5%, 10% frame calibration",
+    "source_sha256": {
+      "tools/original_replication_detection.py": "3ffed1f31ea0d61bb78ff80b8af219f06a2fd0dc0deb237ceefc0ca96c114fdd",
+      "tools/server_gpu_admission.py": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+      "tools/paper2_baseline_suite/equal_pfa_suite.py": "eff8fa9266af6d7efdc4fa49b64e9dff0e95214f885ed1ad45e8758128b4981d",
+      "tools/paper2_baseline_suite/wp5b_suite.py": "1af45897537655ca2c5d4d6550b28c4df22e2957328cfc40f43c0cb7dc83ee83",
+      "paper2/evaluation_1103_v4.py": "ac719612cea2feb79c214c984de76378ebe1dc90e0f9040a7d033340f7216655",
+      "paper2/radar_eval.py": "9d4559b498d143b5ee3a780e8a915f099c29e7a35bda0587cafe8e77f6a89bb5"
+    },
+    "physical_parent_resampling": "shared parent IDs across all conditions and mechanisms",
+    "selection_role": "development characterization under the registered master plan",
+    "seed109_preflight_limitation": "original bytes missing; documented recovery bridge retained"
+  },
+  "metric_equivalence_verified": true,
+  "validation": {
+    "at_utc": "2026-11-29T00:24:17Z",
+    "sjrif_finite_differential_trials": 1000,
+    "sjrif_max_abs_error_db": 2.2737367544323206e-13,
+    "classical_algorithm_max_abs_error": {
+      "max_tf_isrj1": 0.0,
+      "gmm_omp": 0.0
+    },
+    "regression_tests": "12 passed; original version produced 8 failed and 4 passed"
+  },
+  "reason": "single-seed priority subset and equivalent stable SJRIF formula; original chunk and binding identities retained"
+}

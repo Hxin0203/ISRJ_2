@@ -1,4 +1,4 @@
-"""Server-B R5 detection grid for the five frozen ReCoVP-Hybrid endpoints."""
+"""Server-B single-seed detection grid for the frozen ReCoVP-Hybrid endpoint."""
 from __future__ import annotations
 
 import argparse
@@ -17,10 +17,11 @@ OUT = ROOT / "outputs/original_paper_replication_256_v1/R5_detection"
 DATA = ROOT / "data/original_paper_replication_256_v1/R5_detection"
 MASTER = ROOT / "data/hybrid_condition_master_20261127"
 SELECTION = ROOT / "reports/Original_paper_replication_256/SELECTED_SEEDS.json"
-SEEDS = (67, 97, 53, 41, 109)
+FROZEN_TOP_FIVE = (67, 97, 53, 41, 109)
+SEEDS = (67,)
 PRIORITY_SNRS = tuple(range(-30, -19)) + (-15, -10, -5, 0)
 JSRS = tuple(range(-10, 36, 5))
-SNRS = PRIORITY_SNRS + tuple(snr for snr in range(-30, 1) if snr not in PRIORITY_SNRS)
+SNRS = PRIORITY_SNRS
 PARENTS = 512
 CHUNK = 16
 MODULE = "tools.original_replication_detection"
@@ -38,11 +39,11 @@ def cell_name(snr, jsr):
     return f"snr_{snr}_jsr_{jsr}"
 
 
-def register():
+def registration_record():
     from tools.server_gpu_admission import require_server_identity
     require_server_identity()
     selected = read(SELECTION)
-    if tuple(selected["selected_seeds"]) != SEEDS or selected["epoch"] != 256:
+    if tuple(selected["selected_seeds"]) != FROZEN_TOP_FIVE or selected["epoch"] != 256:
         raise RuntimeError("frozen five-seed selection changed")
     source_names = ["tools/original_replication_detection.py", "tools/server_gpu_admission.py",
                     "tools/paper2_baseline_suite/equal_pfa_suite.py",
@@ -51,7 +52,8 @@ def register():
     master = read(MASTER / "DATA_MANIFEST.json")
     record = {
         "version": 1, "primary_model": "ReCoVP-Hybrid", "epoch": 256,
-        "selected_seeds": list(SEEDS), "priority_snr_db": list(PRIORITY_SNRS),
+        "selected_seeds": list(SEEDS), "frozen_top_five": list(FROZEN_TOP_FIVE),
+        "priority_snr_db": list(PRIORITY_SNRS),
         "snr_execution_order_db": list(SNRS), "jsr_db": list(JSRS),
         "parents": PARENTS, "jammer_types": ["ISDRJ", "ISRRJ", "ISCRJ"],
         "source_master_sha256": master["component_sha256"],
@@ -65,10 +67,30 @@ def register():
         "selection_role": "development characterization under the registered master plan",
         "seed109_preflight_limitation": "original bytes missing; documented recovery bridge retained",
     }
+    return record
+
+
+def register():
+    record = registration_record()
     path = DATA / "REGISTRATION.json"
     if path.exists():
-        if read(path) != record:
-            raise RuntimeError("R5 registration identity changed")
+        existing = read(path)
+        if existing != record:
+            bridge_path = DATA / "ACTIVE_SCOPE_BRIDGE.json"
+            if not bridge_path.exists():
+                raise RuntimeError("R5 registration identity changed")
+            bridge = read(bridge_path)
+            if (bridge.get("legacy_registration_sha256") != stable_sha256(path)
+                    or bridge.get("active_registration") != record
+                    or not bridge.get("metric_equivalence_verified")):
+                raise RuntimeError("R5 approved source and scope bridge differs")
+            fixed = set(existing) - {"selected_seeds", "snr_execution_order_db", "source_sha256"}
+            if any(existing[key] != record.get(key) for key in fixed):
+                raise RuntimeError("R5 immutable registration field changed")
+            if (not set(SEEDS).issubset(existing["selected_seeds"])
+                    or list(SNRS) != existing["priority_snr_db"]):
+                raise RuntimeError("R5 execution scope exceeds the approved subset")
+            return existing
     else:
         atomic_json(path, record)
     return record
@@ -85,6 +107,8 @@ def validate_chunk(path, parent_ids, binding_sha):
 
 
 def worker(seed):
+    if seed not in SEEDS:
+        raise RuntimeError("R5 seed is deferred by the current submission scope")
     from tools.server_gpu_admission import require_visible_gpu
     admission = require_visible_gpu()
     import numpy as np

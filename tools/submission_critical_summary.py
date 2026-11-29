@@ -15,7 +15,7 @@ from tools.stable_hash import sha
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'outputs/submission_critical_20261128/sparse_v2'
 OLD=ROOT/'outputs/original_paper_replication_256_v1'
-GRID=OLD/'R5_detection_sparse_scope_20261128'
+GRID=OLD/'R5_detection'
 METRICS=('pd','pd_no_jammer','Hits','FA_cells','cell_pfa_jammer','cell_pfa_noise','frame_pfa_jammer',
          'frame_pfa_noise','sjrif_db','E_U','D_S','e_S','E_0','amplitude','phase_deg',
          'pd_eq_0.01','pd_eq_0.05','pd_eq_0.1','fa_eq_0.05','noise_nmse','h0_nmse',
@@ -29,7 +29,7 @@ def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 
 def sources():
     rows=[]
-    for stage in ('main','comparison','ablation_reference','comparison_widths','grid','widths','topics','ablations'):
+    for stage in ('main','comparison','ablation_reference','comparison_widths','reference_widths','grid','widths','topics','ablations'):
         for folder in (BASE/stage).glob('*'):
             if not folder.is_dir():continue
             if stage in ('main','comparison') and folder.name not in ('Hybrid67','CVEDNet','Max-TF','GMM-OMP','UNet17','UNetTail17'):continue
@@ -73,17 +73,19 @@ def collect():
                 if snr is None:snr=int(next(t.removeprefix('snr') for t in tokens if t.startswith('snr')))
                 if jsr is None:jsr=int(next(t.removeprefix('jsr') for t in tokens if t.startswith('jsr')))
                 mechanism_names=('ISRRJ',) if merged['pd'].shape[1]==1 else VARIANTS
+                done_sha=sha(done_path)
                 record=[]
                 for index,mechanism in enumerate(mechanism_names):
                     for metric,value in merged.items():
                         per_parent=value[:,index]
                         record.append({'stage':stage,'method':method,'cell':cell.name,'mechanism':mechanism,
-                                       'snr_db':snr,'jsr_db':jsr,'snr_group':'extreme' if snr<-20 else 'ordinary',
+                                       'snr_db':snr,'jsr_db':jsr,
+                                       'snr_group':'extreme' if snr<-20 else ('ordinary' if snr<=0 else 'positive'),
                                        'M':description.get('M'),'width_samples':description.get('width'),
                                        'jsr_definition':description.get('definition','support'),
                                        'metric':metric,'mean':float(per_parent.mean()),
                                        'physical_parents':len(parents),'sum':float(per_parent.sum()),
-                                       'cell_fa_denominator':len(parents)*9032,'source_done_sha256':sha(done_path)})
+                                       'cell_fa_denominator':len(parents)*9032,'source_done_sha256':done_sha})
                 _CACHE[key]=(stamp,record)
             rows.extend(record);count+=1
         coverage[f'{stage}/{method}']=count
@@ -234,12 +236,12 @@ def draw_detection_and_widths(rows):
             atomic_json(prefix.with_suffix('.complete.json'),{'method':method,'mechanism':mechanism,
                         'physical_parents':512,'cell_probability_range':[0,1],'source':'CORE_METRICS.csv',
                         'state':'RENDERED_AWAITING_FINAL_VISUAL_QA'})
-    width_records=[r for r in rows if r['stage'] in ('widths','comparison_widths')]
+    width_records=[r for r in rows if r['stage'] in ('widths','comparison_widths','reference_widths')]
     groups=sorted({(r['stage'],r['method'],r['M'],r['jsr_db'],r['jsr_definition']) for r in width_records})
     for stage,method,repeats,jsr,definition in groups:
         selected=[r for r in width_records if (r['stage'],r['method'],r['M'],r['jsr_db'],r['jsr_definition'])
                   ==(stage,method,repeats,jsr,definition)]
-        expected=55 if stage=='widths' else 145
+        expected=55 if stage in ('widths','reference_widths') else 145
         if len({r['cell'] for r in selected})!=expected:continue
         prefix=BASE/'figures/widths'/f'{stage}_{method}_M{repeats}_{definition}_JSR{jsr}'
         if prefix.with_suffix('.complete.json').exists():continue

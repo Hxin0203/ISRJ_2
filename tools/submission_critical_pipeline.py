@@ -68,6 +68,11 @@ def jobs():
                   'gpu':True,'deps':[],
                   'receipt':'outputs/submission_critical_20261128/sparse_v2/ablation_reference/Hybrid17/DONE_0.json'})
 
+    tasks.append({'id':'reference_widths_Hybrid67',
+                  'command':['tools.submission_critical_eval','--stage','reference_widths','--method','Hybrid67'],
+                  'gpu':True,'deps':['prepare_widths'],
+                  'receipt':'outputs/submission_critical_20261128/sparse_v2/reference_widths/Hybrid67/DONE_0.json'})
+
     # Comparison width/JSR metrics use the sparse SNR set.  They are separate
     # from Hybrid's original-paper-style width figure and remain resumable.
     for method in ('Hybrid67','CVEDNet','Max-TF','GMM-OMP','UNet17','UNetTail17'):
@@ -86,7 +91,7 @@ def jobs():
                       'receipt':f'outputs/submission_critical_20261128/training/{variant}/seed_17/TRAINING_COMPLETE.json'})
         tasks.append({'id':f'eval_{variant}','command':['tools.submission_hybrid_evaluate','--variant',variant],
                       'gpu':True,'deps':[f'train_{variant}','ablation_reference_Hybrid17'],
-                      'receipt':f'outputs/submission_critical_20261128/ablations/{variant}/DONE.json'})
+                      'receipt':f'outputs/submission_critical_20261128/sparse_v2/ablations/{variant}/DONE.json'})
 
     def priority(task):
         name=task['id']
@@ -95,6 +100,7 @@ def jobs():
         if name.startswith('sparse_topics_'): return (2,tasks.index(task))
         if name.startswith('sparse_main_'): return (3,tasks.index(task))
         if name=='ablation_reference_Hybrid17': return (4,0)
+        if name=='reference_widths_Hybrid67': return (4,0)
         if name=='train_stage1_only': return (4,0)
         if name=='train_refiner_only': return (4,1)
         if name.startswith('sparse_widths_'): return (6,tasks.index(task))
@@ -180,7 +186,7 @@ def resource_wait_record(task):
     if command[0]=='tools.submission_hybrid_train':
         path=BASE/'training'/command[-1]/'LAST_ERROR.json'
     elif command[0]=='tools.submission_hybrid_evaluate':
-        path=BASE/'ablations'/command[-1]/'LAST_ERROR.json'
+        path=EVAL_BASE/'ablations'/command[-1]/'LAST_ERROR.json'
     elif '--method' in command:
         stage=command[command.index('--stage')+1]
         method=command[command.index('--method')+1]
@@ -189,7 +195,8 @@ def resource_wait_record(task):
     else:return None
     if path.exists():
         error = read(path).get('error','')
-        recoverable_memory = 'ArrayMemoryError' in error or 'Unable to allocate' in error
+        recoverable_memory = any(message in error for message in (
+            'ArrayMemoryError', 'Unable to allocate', 'DefaultCPUAllocator: not enough memory'))
         if 'NoGpuAvailable' not in error and not recoverable_memory:
             return None
         target=BASE/'history'/f"{task['id']}_resource_wait_{time.time_ns()}.json"
@@ -228,7 +235,7 @@ def main():
                 code=proc.poll()
                 if code is None:continue
                 children.pop(key);record=state['tasks'][key]
-                record.update(exit_code=code,retry_after_unix=time.time()+60)
+                record.update(state='RETRY_PENDING',exit_code=code,retry_after_unix=time.time()+60)
                 if code==75:record['attempts']=max(0,record.get('attempts',1)-1)
             keep_single_detection(state)
             for task in tasks:
@@ -265,8 +272,13 @@ def main():
                         if task['command'][0]=='tools.submission_hybrid_train':
                             variant=task['command'][-1];ready=BASE/'training'/variant/'seed_17/CUDA_READY.json'
                             if ready.exists() and read(ready).get('pid') in [row['pid'] for row in matches(task['command'])]:break
-                        else:
-                            if any((BASE/task['command'][2]/task['command'][4]).glob('STATUS_*.json')):break
+                        elif '--stage' in task['command']:
+                            stage=task['command'][task['command'].index('--stage')+1]
+                            method=task['command'][task['command'].index('--method')+1]
+                            if any((EVAL_BASE/stage/method).glob('STATUS_*.json')):break
+                        elif task['command'][0]=='tools.submission_hybrid_evaluate':
+                            ready=EVAL_BASE/'ablations'/task['command'][-1]/'STATUS.json'
+                            if ready.exists():break
                         time.sleep(2)
             state.update(heartbeat_utc=now(),state='RUNNING')
             if (all(state['tasks'][task['id']]['state']=='COMPLETED_VERIFIED' for task in tasks if not task.get('daemon'))

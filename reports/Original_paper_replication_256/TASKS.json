@@ -1,6 +1,6 @@
 {
-  "plan_version": "1.3",
-  "updated_utc": "2026-11-28T13:34:22.046901+00:00",
+  "plan_version": "1.7",
+  "updated_utc": "2026-11-29T00:30:00Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -83,11 +83,11 @@
       "depends_on": [
         "P2"
       ],
-      "status": "QUEUED_PRELIMINARY_FULL_PROTOCOL_PENDING",
+      "status": "RUNNING_CORE_EXAMPLES",
       "completed_units": 0,
       "evidence": [
-        "tools/original_replication_r1.py",
-        "tools/start_original_replication_postpriority.ps1"
+        "tools/submission_critical_eval.py",
+        "tools/submission_critical_summary.py"
       ],
       "server_status": "outputs/original_paper_replication_256_v1/pipeline/R1_LAUNCH_RECEIPT.json",
       "pending_acceptance": [
@@ -99,24 +99,31 @@
     },
     {
       "id": "R2",
-      "title": "M2/M4两口径切片宽度扫描",
+      "title": "M2/M4切片宽度扫描与稀疏对照指标",
       "depends_on": [
         "P2"
       ],
-      "status": "PENDING",
+      "status": "RUNNING_PREPARATION",
       "completed_units": 0,
-      "evidence": [],
-      "total_units": 1100,
-      "unit": "condition cell with all planned model instances"
+      "evidence": [
+        "tools/submission_critical_prepare.py",
+        "tools/submission_critical_eval.py"
+      ],
+      "total_units": 605,
+      "unit": "condition cell with all planned model instances",
+      "current_priority_units": 605,
+      "deferred_units": 495,
+      "scope": "Hybrid own width protocol plus sparse comparator width metrics",
+      "classical_completion_reset_receipt": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLASSICAL_ARCHIVE_20261129.json"
     },
     {
       "id": "R3",
-      "title": "四方法35格三机制主表和原稿式比较图",
+      "title": "四方法29×5稀疏条件主表和比较图",
       "depends_on": [
         "P2"
       ],
-      "status": "RUNNING_MECHANISM_RECOVERY",
-      "completed_units": 0,
+      "status": "RUNNING_CORRECTED_CLASSICAL_RECOMPUTATION",
+      "completed_units": 82,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -125,8 +132,8 @@
         "tools/original_replication_classical_by_mechanism.py",
         "tools/original_replication_mechanism_summary.py"
       ],
-      "total_units": 105,
-      "unit": "requested main condition cell with all planned model instances",
+      "total_units": 580,
+      "unit": "method SNR/JSR cell, each with three mechanisms and 256 parents",
       "original_grid_cells": 168,
       "main_and_original_union_cells": 189,
       "server_status": "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -214,8 +221,17 @@
           }
         }
       },
-      "formal_cved256_status": "SUPPLEMENTARY",
-      "cvednet_evaluation": "REUSE_SEALED_E320_PER_MECHANISM_PENDING"
+      "formal_cved256_status": "WAITING_EXPLICIT_USER_MESSAGE",
+      "cvednet_evaluation": "SEALED_E320_REUSED_NESTED_CALIBRATION_ADAPTER",
+      "active_hybrid_seeds": [
+        67
+      ],
+      "current_core_main_cells": {
+        "Hybrid67": 38,
+        "CVEDNet": 44,
+        "Max-TF": 0,
+        "GMM-OMP": 0
+      }
     },
     {
       "id": "R4a",
@@ -223,9 +239,11 @@
       "depends_on": [
         "P2"
       ],
-      "status": "PENDING",
+      "status": "RUNNING_CORE_PAIRED_EVIDENCE",
       "completed_units": 0,
-      "evidence": []
+      "evidence": [
+        "tools/submission_critical_eval.py"
+      ]
     },
     {
       "id": "R4b",
@@ -233,9 +251,11 @@
       "depends_on": [
         "P2"
       ],
-      "status": "PENDING",
+      "status": "RUNNING_CORE_PAIRED_EVIDENCE",
       "completed_units": 0,
-      "evidence": []
+      "evidence": [
+        "tools/submission_critical_eval.py"
+      ]
     },
     {
       "id": "R4c",
@@ -243,9 +263,11 @@
       "depends_on": [
         "P2"
       ],
-      "status": "PENDING",
+      "status": "RUNNING_CORE_PAIRED_EVIDENCE",
       "completed_units": 0,
-      "evidence": [],
+      "evidence": [
+        "tools/submission_critical_eval.py"
+      ],
       "cvednet_policy": "reuse sealed e320 noise-free-target model; same-data retraining supplementary"
     },
     {
@@ -254,118 +276,52 @@
       "depends_on": [
         "P2"
       ],
-      "status": "PENDING",
+      "status": "RUNNING_CORE_PAIRED_EVIDENCE",
       "completed_units": 0,
-      "evidence": []
+      "evidence": [
+        "tools/submission_critical_eval.py"
+      ]
     },
     {
       "id": "R5",
-      "title": "150格主图与310格完整检测网格",
+      "title": "Hybrid67高密度检测图与对照稀疏检测曲线",
       "depends_on": [
         "P2"
       ],
-      "status": "RUNNING_HYBRID",
-      "completed_units": 0,
+      "status": "RECOVERED_REGISTRATION_WAITING_RESOURCE_DISPATCH",
+      "completed_units": 86,
       "evidence": [
         "tools/original_replication_detection.py",
         "tools/start_original_replication_detection.ps1",
         "evidence/outputs/Original_paper_replication_256/GPU0_PARALLEL_R5_20261128.json",
-        "evidence/outputs/Original_paper_replication_256/DUAL_GPU_MECHANISM_RECOVERY_20261128.json"
+        "evidence/outputs/Original_paper_replication_256/DUAL_GPU_MECHANISM_RECOVERY_20261128.json",
+        "evidence/outputs/Original_paper_replication_256/HEARTBEAT_R5_SCOPE_BRIDGE_20261129.json"
       ],
-      "total_units": 930,
-      "unit": "mechanism-condition cell with all planned model instances",
-      "priority_cells": 450,
+      "total_units": 150,
+      "unit": "Hybrid67 SNR/JSR cell, each with three mechanisms and 512 parents",
+      "priority_cells": 150,
       "server_status": "outputs/original_paper_replication_256_v1/R5_detection/QUEUE_STATUS.json",
       "hybrid_progress": {
-        "captured_utc": "2026-11-28T13:04:28.184208+00:00",
-        "physical_gpu_index": 0,
+        "captured_utc": "2026-11-29T00:26:17Z",
         "seed_progress": [
           {
             "seed": 67,
-            "state": "RUNNING",
-            "pid": 35968,
-            "completed_cells": 2,
-            "completed_parent_chunks": 85,
-            "completed_chunks": null,
-            "snr_db": -30,
-            "jsr_db": 0,
-            "last_update_utc": "2026-11-28T13:04:16Z",
-            "updated_utc": null,
-            "saved_chunks": 85,
-            "verified_chunks": 85,
-            "done_cells": 2,
-            "last_error": null
-          },
-          {
-            "seed": 97,
-            "state": "RUNNING",
-            "pid": 15672,
-            "completed_cells": 2,
-            "completed_parent_chunks": 86,
-            "completed_chunks": null,
-            "snr_db": -30,
-            "jsr_db": 0,
-            "last_update_utc": "2026-11-28T13:04:13Z",
-            "updated_utc": null,
-            "saved_chunks": 86,
-            "verified_chunks": 86,
-            "done_cells": 2,
-            "last_error": null
-          },
-          {
-            "seed": 53,
-            "state": "RUNNING",
-            "pid": 34972,
-            "completed_cells": 2,
-            "completed_parent_chunks": 77,
-            "completed_chunks": null,
-            "snr_db": -30,
-            "jsr_db": 0,
-            "last_update_utc": "2026-11-28T13:04:14Z",
-            "updated_utc": null,
-            "saved_chunks": 77,
-            "verified_chunks": 77,
-            "done_cells": 2,
-            "last_error": null
-          },
-          {
-            "seed": 41,
-            "state": "RUNNING",
-            "pid": 36500,
-            "completed_cells": 1,
-            "completed_parent_chunks": 57,
-            "completed_chunks": null,
-            "snr_db": -30,
-            "jsr_db": -5,
-            "last_update_utc": "2026-11-28T13:04:13Z",
-            "updated_utc": null,
-            "saved_chunks": 57,
-            "verified_chunks": 57,
-            "done_cells": 1,
-            "last_error": null
-          },
-          {
-            "seed": 109,
-            "state": "RUNNING",
-            "pid": 34580,
-            "completed_cells": 1,
-            "completed_parent_chunks": 50,
-            "completed_chunks": null,
-            "snr_db": -30,
-            "jsr_db": -5,
-            "last_update_utc": "2026-11-28T13:04:28Z",
-            "updated_utc": null,
-            "saved_chunks": 50,
-            "verified_chunks": 50,
-            "done_cells": 1,
-            "last_error": null
+            "completed_cells": 86,
+            "completed_parent_chunks": 2753,
+            "state": "WAITING_FROZEN_GPU"
           }
-        ],
-        "parents_per_chunk": 16,
-        "mechanisms_per_chunk": 3,
-        "full_condition_cells_per_seed": 310,
-        "total_seed_condition_cells": 1550
-      }
+        ]
+      },
+      "active_hybrid_seeds": [
+        67
+      ],
+      "current_priority": "150 SNR/JSR cells per mechanism and four methods",
+      "deferred_seeds": [
+        97,
+        53,
+        41,
+        109
+      ]
     },
     {
       "id": "R6",
@@ -373,12 +329,43 @@
       "depends_on": [
         "P1"
       ],
-      "status": "PENDING",
+      "status": "QUEUED_TARGETED_HYBRID_TRAINING",
       "completed_units": 0,
-      "evidence": [],
+      "evidence": [
+        "tools/submission_hybrid_models.py",
+        "tools/submission_hybrid_train.py",
+        "tools/submission_hybrid_evaluate.py"
+      ],
       "total_units": 13,
       "unit": "ablation variant with three paired seeds",
-      "maximum_initial_training_instances": 39
+      "maximum_initial_training_instances": 39,
+      "current_training_variants": [
+        "stage1_only",
+        "refiner_only",
+        "alpha_one",
+        "no_damage",
+        "no_pc",
+        "no_tail",
+        "no_aux"
+      ],
+      "leave_one_mechanism_variants": [
+        "leave_ISDRJ",
+        "leave_ISRRJ",
+        "leave_ISCRJ"
+      ],
+      "current_new_instances": 10,
+      "current_new_epochs": 2560,
+      "paired_seed": 17,
+      "saved_epochs_at_heartbeat": {
+        "alpha_one": 35,
+        "leave_ISCRJ": 22,
+        "leave_ISDRJ": 30,
+        "no_damage": 34,
+        "no_pc": 29,
+        "no_tail": 4,
+        "refiner_only": 79,
+        "stage1_only": 40
+      }
     },
     {
       "id": "P5",
@@ -410,12 +397,16 @@
     }
   ],
   "condition_counts": {
-    "main_per_scheme": 35,
-    "main_all_schemes": 105,
+    "main_per_scheme": 145,
+    "main_all_schemes": 435,
     "slice_per_ratio_policy": 550,
     "slice_both_policies": 1100,
     "detection_priority_per_scheme": 150,
-    "detection_complete_per_scheme": 310
+    "detection_complete_per_scheme": 310,
+    "comparison_snr_points": 29,
+    "comparison_jsr_points": 5,
+    "comparison_cells_per_scheme": 145,
+    "comparison_cells_all_schemes": 435
   },
   "grids": {
     "main_snr": [
@@ -519,7 +510,47 @@
     "repeat_count": [
       2,
       4
-    ]
+    ],
+    "comparison_snr_sparse": [
+      -30,
+      -28,
+      -26,
+      -24,
+      -22,
+      -20,
+      -18,
+      -16,
+      -15,
+      -14,
+      -12,
+      -10,
+      -8,
+      -6,
+      -5,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "comparison_jsr_sparse": [
+      0,
+      10,
+      20,
+      30,
+      35
+    ],
+    "comparison_snr_count": 29,
+    "comparison_cell_count_per_scheme": 145
   },
   "review_interval_hours": 2,
   "selection_policy": {
@@ -536,7 +567,7 @@
     "predeclared_before_uniform_evaluation": true
   },
   "model_instances": {
-    "Hybrid": 5,
+    "Hybrid": 1,
     "Max-TF": 1,
     "GMM-OMP": 1,
     "CVED-Net": 1
@@ -547,13 +578,13 @@
     "role": "reused sealed comparator for the current paired evaluation; training differences disclosed"
   },
   "execution_snapshot": {
-    "captured_utc": "2026-11-28T13:34:22.046901+00:00",
-    "controller": "tools/original_replication_pipeline.py (revised persistent supervisor)",
-    "launcher": "tools/start_original_replication_pipeline.ps1",
+    "captured_utc": "2026-11-28T16:13:32Z",
+    "controller": "tools/submission_critical_pipeline.py",
+    "launcher": "tools/start_submission_critical_pipeline.ps1",
     "server": "rsdr-b",
     "server_root": "D:/code/Xin/ISRJ_222",
     "resource_policy": "dispatch when selected GPU utilization <85% and host physical memory utilization <90%; concurrent jobs allowed",
-    "active_priority": "GPU0 R5 Hybrid; GPU1 legacy R3; CPU R3 mechanism recovery",
+    "active_priority": "submission-critical seed67 dense Hybrid detection plus sparse comparator metrics and approved Hybrid ablation/leave-one studies",
     "selected_seeds": [
       67,
       97,
@@ -566,13 +597,13 @@
     ],
     "r5_controller": "tools/original_replication_detection.py",
     "postprocessing": "tools/original_replication_mechanism_summary.py",
-    "full_queue_implementation": "R3/R5 controllers and reconciliation active; R1 preliminary queued; remaining work packages require implementation",
+    "full_queue_implementation": "current controller excludes Hybrid17 from cross-model main/comparison tables; Hybrid17 is isolated to ablation_reference; comparator metrics stay on sparse grid; seed67 dense detection is supervised separately",
     "controller_pid": 21528,
-    "state": "RUNNING_WITH_IMPLEMENTATION_GAPS",
+    "state": "SCOPE_ENFORCED_CONTROLLER_RESTART_PENDING",
     "health_evidence": "evidence/outputs/Original_paper_replication_256/PIPELINE_HEALTH_ETA_20261128.json"
   },
   "supplementary_cvednet_training": {
-    "status": "SUPPLEMENTARY",
+    "status": "WAITING_EXPLICIT_USER_MESSAGE",
     "seeds": [
       17,
       29,
@@ -584,19 +615,1026 @@
     "reason": "additional same-data and same-budget control introduced in the prior plan"
   },
   "eta": {
-    "report": "reports/Original_paper_replication_256/ETA_AND_PIPELINE_20261128.md",
-    "r5_hybrid_priority_remaining_hours": [
-      20,
-      30
+    "status": "old five-seed whole-scope estimate superseded; recalibrate from single-seed and current training epoch times",
+    "previous_report": "reports/Original_paper_replication_256/ETA_AND_PIPELINE_20261128.md"
+  },
+  "active_plan": "reports/Original_paper_replication_256/SUBMISSION_CRITICAL_PLAN_20261128.md",
+  "active_detection_seed": 67,
+  "paired_ablation_training_seed": 17,
+  "deferred_until_user_message": [
+    "512-epoch continuation",
+    "CVED-Net retraining",
+    "Hybrid seed97/53/41/109 duplicate grids and extensions",
+    "Hybrid seeds97/53/41/109 duplicate grids and extensions",
+    "comparison conditions outside the 29x5 sparse set"
+  ],
+  "deferred_after_core": [
+    "Hybrid dense grid supplement beyond seed67 priority cells",
+    "Hybrid17 historical comparison registration",
+    "additional seed replication and broad sensitivity",
+    "any comparison condition outside the 29x5 sparse set"
+  ],
+  "current_pipeline": {
+    "controller": "tools/submission_critical_pipeline.py",
+    "launcher": "tools/start_submission_critical_pipeline.ps1",
+    "status": "outputs/submission_critical_20261128/QUEUE_STATUS.json",
+    "scope_version": "v1.7-sparse-comparators-restorer-recovery",
+    "comparison_grid": {
+      "snr_points": 29,
+      "snr_definition": "union(range(-30,21,2), range(-20,11,5))",
+      "jsr_points": [
+        0,
+        10,
+        20,
+        30,
+        35
+      ],
+      "cells_per_method": 145
+    },
+    "jobs": [
+      {
+        "id": "prepare_widths",
+        "command": [
+          "tools.submission_critical_prepare"
+        ],
+        "gpu": false,
+        "deps": [],
+        "receipt": "data/submission_critical_20261128/PREPARED.json"
+      },
+      {
+        "id": "sparse_main_GMM-OMP",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "GMM-OMP"
+        ],
+        "gpu": false,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/main/GMM-OMP/DONE_0.json"
+      },
+      {
+        "id": "sparse_main_Max-TF",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "Max-TF"
+        ],
+        "gpu": false,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/main/Max-TF/DONE_0.json"
+      },
+      {
+        "id": "sparse_postprocessing",
+        "command": [
+          "tools.submission_critical_summary",
+          "--watch"
+        ],
+        "gpu": false,
+        "deps": [],
+        "daemon": true,
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/FINAL_REVIEW_COMPLETE.json"
+      },
+      {
+        "id": "sparse_topics_GMM-OMP",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "topics",
+          "--method",
+          "GMM-OMP"
+        ],
+        "gpu": false,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/topics/GMM-OMP/DONE_0.json"
+      },
+      {
+        "id": "sparse_topics_Max-TF",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "topics",
+          "--method",
+          "Max-TF"
+        ],
+        "gpu": false,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/topics/Max-TF/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_GMM-OMP_0",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "GMM-OMP",
+          "--shard",
+          "0",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/GMM-OMP/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_GMM-OMP_1",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "GMM-OMP",
+          "--shard",
+          "1",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/GMM-OMP/DONE_1.json"
+      },
+      {
+        "id": "sparse_widths_GMM-OMP_2",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "GMM-OMP",
+          "--shard",
+          "2",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/GMM-OMP/DONE_2.json"
+      },
+      {
+        "id": "sparse_widths_GMM-OMP_3",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "GMM-OMP",
+          "--shard",
+          "3",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/GMM-OMP/DONE_3.json"
+      },
+      {
+        "id": "sparse_widths_Max-TF_0",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Max-TF",
+          "--shard",
+          "0",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Max-TF/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_Max-TF_1",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Max-TF",
+          "--shard",
+          "1",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Max-TF/DONE_1.json"
+      },
+      {
+        "id": "sparse_widths_Max-TF_2",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Max-TF",
+          "--shard",
+          "2",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Max-TF/DONE_2.json"
+      },
+      {
+        "id": "sparse_widths_Max-TF_3",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Max-TF",
+          "--shard",
+          "3",
+          "--shards",
+          "4"
+        ],
+        "gpu": false,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Max-TF/DONE_3.json"
+      },
+      {
+        "id": "sparse_main_Hybrid67",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "Hybrid67"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/main/Hybrid67/DONE_0.json"
+      },
+      {
+        "id": "sparse_topics_Hybrid67",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "topics",
+          "--method",
+          "Hybrid67"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/topics/Hybrid67/DONE_0.json"
+      },
+      {
+        "id": "sparse_topics_CVEDNet",
+        "command": [
+          "tools.submission_cved_eval",
+          "--stage",
+          "topics",
+          "--method",
+          "CVEDNet"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/topics/CVEDNet/DONE_0.json"
+      },
+      {
+        "id": "sparse_main_CVEDNet",
+        "command": [
+          "tools.submission_cved_eval",
+          "--stage",
+          "main",
+          "--method",
+          "CVEDNet"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/main/CVEDNet/DONE_0.json"
+      },
+      {
+        "id": "sparse_main_UNet17",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "UNet17"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/main/UNet17/DONE_0.json"
+      },
+      {
+        "id": "sparse_main_UNetTail17",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "UNetTail17"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/main/UNetTail17/DONE_0.json"
+      },
+      {
+        "id": "ablation_reference_Hybrid17",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "ablation_reference",
+          "--method",
+          "Hybrid17"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablation_reference/Hybrid17/DONE_0.json"
+      },
+      {
+        "id": "reference_widths_Hybrid67",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "reference_widths",
+          "--method",
+          "Hybrid67"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/reference_widths/Hybrid67/DONE_0.json"
+      },
+      {
+        "id": "train_stage1_only",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "stage1_only"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/stage1_only/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_refiner_only",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "refiner_only"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/refiner_only/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "sparse_widths_Hybrid67_0",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Hybrid67",
+          "--shard",
+          "0",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Hybrid67/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_Hybrid67_1",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Hybrid67",
+          "--shard",
+          "1",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Hybrid67/DONE_1.json"
+      },
+      {
+        "id": "sparse_widths_Hybrid67_2",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Hybrid67",
+          "--shard",
+          "2",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Hybrid67/DONE_2.json"
+      },
+      {
+        "id": "sparse_widths_Hybrid67_3",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "Hybrid67",
+          "--shard",
+          "3",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/Hybrid67/DONE_3.json"
+      },
+      {
+        "id": "sparse_widths_CVEDNet_0",
+        "command": [
+          "tools.submission_cved_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "CVEDNet",
+          "--shard",
+          "0",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/CVEDNet/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_CVEDNet_1",
+        "command": [
+          "tools.submission_cved_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "CVEDNet",
+          "--shard",
+          "1",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/CVEDNet/DONE_1.json"
+      },
+      {
+        "id": "sparse_widths_CVEDNet_2",
+        "command": [
+          "tools.submission_cved_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "CVEDNet",
+          "--shard",
+          "2",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/CVEDNet/DONE_2.json"
+      },
+      {
+        "id": "sparse_widths_CVEDNet_3",
+        "command": [
+          "tools.submission_cved_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "CVEDNet",
+          "--shard",
+          "3",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/CVEDNet/DONE_3.json"
+      },
+      {
+        "id": "sparse_widths_UNet17_0",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNet17",
+          "--shard",
+          "0",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNet17/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_UNet17_1",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNet17",
+          "--shard",
+          "1",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNet17/DONE_1.json"
+      },
+      {
+        "id": "sparse_widths_UNet17_2",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNet17",
+          "--shard",
+          "2",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNet17/DONE_2.json"
+      },
+      {
+        "id": "sparse_widths_UNet17_3",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNet17",
+          "--shard",
+          "3",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNet17/DONE_3.json"
+      },
+      {
+        "id": "sparse_widths_UNetTail17_0",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNetTail17",
+          "--shard",
+          "0",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNetTail17/DONE_0.json"
+      },
+      {
+        "id": "sparse_widths_UNetTail17_1",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNetTail17",
+          "--shard",
+          "1",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNetTail17/DONE_1.json"
+      },
+      {
+        "id": "sparse_widths_UNetTail17_2",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNetTail17",
+          "--shard",
+          "2",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNetTail17/DONE_2.json"
+      },
+      {
+        "id": "sparse_widths_UNetTail17_3",
+        "command": [
+          "tools.submission_critical_eval",
+          "--stage",
+          "comparison_widths",
+          "--method",
+          "UNetTail17",
+          "--shard",
+          "3",
+          "--shards",
+          "4"
+        ],
+        "gpu": true,
+        "deps": [
+          "prepare_widths"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/comparison_widths/UNetTail17/DONE_3.json"
+      },
+      {
+        "id": "eval_stage1_only",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "stage1_only"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_stage1_only",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/stage1_only/DONE.json"
+      },
+      {
+        "id": "eval_refiner_only",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "refiner_only"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_refiner_only",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/refiner_only/DONE.json"
+      },
+      {
+        "id": "eval_alpha_one",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "alpha_one"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_alpha_one",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/alpha_one/DONE.json"
+      },
+      {
+        "id": "eval_no_damage",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "no_damage"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_no_damage",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/no_damage/DONE.json"
+      },
+      {
+        "id": "eval_no_pc",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "no_pc"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_no_pc",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/no_pc/DONE.json"
+      },
+      {
+        "id": "eval_no_tail",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "no_tail"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_no_tail",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/no_tail/DONE.json"
+      },
+      {
+        "id": "eval_no_aux",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "no_aux"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_no_aux",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/no_aux/DONE.json"
+      },
+      {
+        "id": "eval_leave_ISDRJ",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "leave_ISDRJ"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_leave_ISDRJ",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/leave_ISDRJ/DONE.json"
+      },
+      {
+        "id": "eval_leave_ISRRJ",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "leave_ISRRJ"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_leave_ISRRJ",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/leave_ISRRJ/DONE.json"
+      },
+      {
+        "id": "eval_leave_ISCRJ",
+        "command": [
+          "tools.submission_hybrid_evaluate",
+          "--variant",
+          "leave_ISCRJ"
+        ],
+        "gpu": true,
+        "deps": [
+          "train_leave_ISCRJ",
+          "ablation_reference_Hybrid17"
+        ],
+        "receipt": "outputs/submission_critical_20261128/sparse_v2/ablations/leave_ISCRJ/DONE.json"
+      },
+      {
+        "id": "train_alpha_one",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "alpha_one"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/alpha_one/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_no_damage",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "no_damage"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/no_damage/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_no_pc",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "no_pc"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/no_pc/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_no_tail",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "no_tail"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/no_tail/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_no_aux",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "no_aux"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/no_aux/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_leave_ISDRJ",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "leave_ISDRJ"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/leave_ISDRJ/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_leave_ISRRJ",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "leave_ISRRJ"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/leave_ISRRJ/seed_17/TRAINING_COMPLETE.json"
+      },
+      {
+        "id": "train_leave_ISCRJ",
+        "command": [
+          "tools.submission_hybrid_train",
+          "--variant",
+          "leave_ISCRJ"
+        ],
+        "gpu": true,
+        "deps": [],
+        "receipt": "outputs/submission_critical_20261128/training/leave_ISCRJ/seed_17/TRAINING_COMPLETE.json"
+      }
     ],
-    "r5_hybrid_full_remaining_hours": [
-      40,
-      60
+    "archived_task_patterns": [
+      "classical_main",
+      "grid_GMM-OMP_*",
+      "grid_Max-TF_*",
+      "widths_GMM-OMP_*",
+      "widths_Max-TF_*",
+      "*Hybrid17* main/comparison registrations"
     ],
-    "whole_scope_budget_days": [
-      14,
-      28
-    ],
-    "status": "planning budget; remaining implementation and runtime benchmarking required"
+    "archived_scope_receipt": "evidence/outputs/Original_paper_replication_256/SPARSE_COMPARATOR_ARCHIVE_20261128.json",
+    "job_count": 58,
+    "ablation_reference": "outputs/submission_critical_20261128/sparse_v2/ablation_reference/Hybrid17/DONE_0.json"
+  },
+  "scope_update": "reports/Original_paper_replication_256/SCOPE_UPDATE_20261128_v2.md",
+  "scope_version": "v1.7-sparse-comparators-restorer-recovery",
+  "latest_heartbeat": {
+    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_STATUS_20261129.json",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REPAIR_20261129.md",
+    "captured_utc": "2026-11-29T00:26:17Z",
+    "classical_results": "ARCHIVED_AND_RECOMPUTING_WITH_CORRECTED_RESTORER",
+    "counts": {
+      "main/CVEDNet": 44,
+      "main/GMM-OMP": 0,
+      "main/Hybrid67": 38,
+      "main/Max-TF": 0,
+      "main/UNet17": 145,
+      "main/UNetTail17": 145,
+      "topics/CVEDNet": 4,
+      "topics/GMM-OMP": 0,
+      "topics/Hybrid67": 4,
+      "topics/Max-TF": 4,
+      "comparison_widths/CVEDNet": 338,
+      "comparison_widths/GMM-OMP": 0,
+      "comparison_widths/Hybrid67": 194,
+      "comparison_widths/Max-TF": 12,
+      "comparison_widths/UNet17": 502,
+      "comparison_widths/UNetTail17": 375,
+      "ablation_reference/Hybrid17": 145
+    },
+    "training": {
+      "alpha_one": {
+        "saved_epoch": 35,
+        "checkpoint_sha256": "53864846bcef42c72a645fe85c299f00bc4141fcd768842012689130a50edb8d"
+      },
+      "leave_ISCRJ": {
+        "saved_epoch": 22,
+        "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9"
+      },
+      "leave_ISDRJ": {
+        "saved_epoch": 30,
+        "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6"
+      },
+      "no_damage": {
+        "saved_epoch": 34,
+        "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad"
+      },
+      "no_pc": {
+        "saved_epoch": 29,
+        "checkpoint_sha256": "2b8c331dc8cf50ce1d1b3c4cfd7cc4c6149eb452a1c3b8c1ce80fb11ee14d3e3"
+      },
+      "no_tail": {
+        "saved_epoch": 4,
+        "checkpoint_sha256": "e265c1ce8727002167b0eea2f3a93935ea5a807959b1bf7fde182e53e3473924"
+      },
+      "refiner_only": {
+        "saved_epoch": 79,
+        "checkpoint_sha256": "fdc693b14be0020dafdec72cd40fc3f07392f6d843c03d707965945de57756a6"
+      },
+      "stage1_only": {
+        "saved_epoch": 40,
+        "checkpoint_sha256": "5064dd73f83453c5da9cf7a9f43e2a55c0b350552231b4313592c233e4524755"
+      }
+    },
+    "added_reference_page": {
+      "task": "reference_widths_Hybrid67",
+      "cells": 55,
+      "M": 2,
+      "jsr_definition": "energy",
+      "jsr_db": 20,
+      "snr_db": [
+        -20,
+        -18,
+        -16,
+        -14,
+        -12,
+        -10,
+        -8,
+        -6,
+        -4,
+        -2,
+        0
+      ],
+      "width_samples": [
+        6,
+        18,
+        36,
+        54,
+        72
+      ]
+    }
   }
 }

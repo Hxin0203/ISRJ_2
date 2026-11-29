@@ -51,7 +51,7 @@ def restore(method: str, states: np.ndarray, j: np.ndarray) -> np.ndarray:
     flat_j = j.reshape(-1, j.shape[-1])
     for st in range(states.shape[1]):
         flat = states[:, st].reshape(-1, states.shape[-1])
-        restored = out[:, st].reshape(-1, states.shape[-1])
+        restored = np.empty_like(flat, dtype=np.complex64)
         for lo in range(0, len(flat), CLASSICAL_RESTORE_BATCH):
             hi = min(lo + CLASSICAL_RESTORE_BATCH, len(flat))
             if method == "max_tf":
@@ -63,6 +63,7 @@ def restore(method: str, states: np.ndarray, j: np.ndarray) -> np.ndarray:
             else:
                 rec, _ = run_bcs_oracle(flat[lo:hi], flat_j[lo:hi])
                 restored[lo:hi] = rec
+        out[:, st] = restored.reshape(states[:, st].shape)
     return out
 
 

@@ -26,7 +26,7 @@ def paired_ablation_effects():
         if result.exists() or not (folder/'DONE.json').exists():continue
         calibration=json.loads((folder/'CALIBRATION.json').read_text(encoding='utf-8-sig'))
         threshold=calibration['paired_full_Hybrid17_thresholds']['0.05']
-        groups={'extreme':[],'ordinary':[]};reference_ids=None
+        groups={'extreme':[],'ordinary':[],'positive':[]};reference_ids=None
         keys=('pd','frame_pfa_jammer','D_S','E_U','E_0','sjrif_db')
         for done in sorted(folder.glob('*/DONE.json')):
             cell=done.parent
@@ -38,7 +38,9 @@ def paired_ablation_effects():
             differences={key:variant[key]-baseline[key] for key in keys}
             differences['pd_eq_0.05']=variant['pd_eq_0.05']-(baseline['frame_target']>threshold)
             differences['fa_eq_0.05']=variant['fa_eq_0.05']-(baseline['frame_h0']>threshold)
-            snr=int(cell.name.split('_')[1]);groups['extreme' if snr<-20 else 'ordinary'].append(differences)
+            snr=int(cell.name.split('_')[1])
+            group='extreme' if snr<-20 else ('ordinary' if snr<=0 else 'positive')
+            groups[group].append(differences)
         output={}
         rng=np.random.default_rng(2026112817)
         draws=rng.integers(len(reference_ids),size=(2000,len(reference_ids)))

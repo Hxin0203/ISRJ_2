@@ -68,7 +68,8 @@ def restorer(method):
         from tools.paper2_baseline_suite import classical_suite as C
         key = {'Max-TF': 'max_tf_isrj1', 'GMM-OMP': 'gmm_omp'}[method]
         row = ROOT / f'outputs/paper2_baseline_suite_20261126/E6/equal_pfa/{key}/ROW.json'
-        return lambda states, jammer: C.restore(key, states, jammer), {'config': key}, row
+        return lambda states, jammer: C.restore(key, states, jammer), {
+            'config': key, 'restorer_sha256': sha(Path(C.__file__))}, row
     if method in ('UNet17', 'UNetTail17'):
         family = 'UNet' if method == 'UNet17' else 'UNet-Tail'
         model, binding = E.load(family, 17)
@@ -152,6 +153,10 @@ def width_components(base, width, repeats, jsr, definition):
 
 
 def cells(stage, method=None):
+    if stage == 'reference_widths':
+        return [dict(M=2, width=width, jsr=20, definition='energy', snr=snr,
+                     name=f'M2_w{width}_energy_jsr20_snr{snr}')
+                for width in (6, 18, 36, 54, 72) for snr in range(-20, 1, 2)]
     if stage=='main':
         return [dict(name=f'snr_{snr}_jsr_{jsr}',snr=snr,jsr=jsr)
                 for snr in COMPARISON_SNRS for jsr in COMPARISON_JSRS]
@@ -215,7 +220,7 @@ def evaluate(stage, method, shard=0, shards=1):
     completed=0
     for cell in selected:
         name=cell['name'];destination=folder/name
-        if stage in ('widths','comparison_widths'):
+        if stage in ('widths','comparison_widths','reference_widths'):
             count=128;s=base['s'][:count,1:2];e=base['epsilon'][:count,1:2]*np.float32(10**(-cell['snr']/20))
             j=width_components(base,cell['width'],cell['M'],cell['jsr'],cell['definition'])
         else:
@@ -231,7 +236,7 @@ def evaluate(stage, method, shard=0, shards=1):
             j=base['j'][:count]*np.float32(10**(cell['jsr']/20))
         parents=base['parent_id'][:count];doppler=base['doppler_hz'][:count]
         if not (destination/'DONE.json').exists():
-            if stage in ('widths', 'comparison_widths'):
+            if stage in ('widths', 'comparison_widths', 'reference_widths'):
                 chunk_size = WIDTH_CHUNK
             elif stage in ('main', 'comparison', 'ablation_reference') and method in ('Max-TF', 'GMM-OMP'):
                 chunk_size = CLASSICAL_MAIN_CHUNK
@@ -248,7 +253,7 @@ def evaluate(stage, method, shard=0, shards=1):
                 output=restore(states,j[lo:hi])
                 values=metric_values(s[lo:hi],j[lo:hi],e[lo:hi],output,doppler[lo:hi],thresholds)
                 extra={}
-                if stage in ('widths','comparison_widths'):extra['restored_Y11']=output[:,3].astype(np.complex64)
+                if stage in ('widths','comparison_widths','reference_widths'):extra['restored_Y11']=output[:,3].astype(np.complex64)
                 if stage=='topics':
                     from paper2.radar_eval import pulse_compress,doppler_process
                     extra.update(observed=states,restored=output,s=s[lo:hi],j=j[lo:hi],epsilon=e[lo:hi])
@@ -266,7 +271,7 @@ def evaluate(stage, method, shard=0, shards=1):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--stage',choices=('main','grid','comparison','ablation_reference','widths','comparison_widths','topics'),required=True)
+    parser.add_argument('--stage',choices=('main','grid','comparison','ablation_reference','widths','comparison_widths','reference_widths','topics'),required=True)
     parser.add_argument('--method',choices=METHODS,required=True)
     parser.add_argument('--shard',type=int,default=0);parser.add_argument('--shards',type=int,default=1)
     args=parser.parse_args()

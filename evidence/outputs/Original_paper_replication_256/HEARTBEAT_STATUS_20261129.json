@@ -1,0 +1,164 @@
+{
+  "queried_utc": "2026-11-29T00:26:17Z",
+  "controller_pid": 15876,
+  "heartbeat_utc": "2026-11-29T00:26:09Z",
+  "queue_state": "DISPATCHING",
+  "detection": {
+    "state": "WAITING_FROZEN_GPU",
+    "pid": 28720,
+    "seed": 67,
+    "gpu_admission": {
+      "physical_gpu_index": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "utilization_percent": 0.0,
+      "memory_used_mib": 1757.0,
+      "memory_total_mib": 16311.0,
+      "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+      "host_memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 54758420480,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 82348974080,
+        "utilization_percent": 60.06165775687832
+      }
+    },
+    "started_utc": "2026-11-28T19:17:57Z",
+    "total_cells": 310,
+    "completed_cells": 86,
+    "completed_parent_chunks": 2753,
+    "last_update_utc": "2026-11-28T21:41:07Z",
+    "snr_db": -22,
+    "jsr_db": 20,
+    "last_parent_stop": 16,
+    "processes": [],
+    "priority_target_cells": 150,
+    "resource_snapshot": {
+      "gpus": [
+        {
+          "physical_gpu_index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 99.0,
+          "memory_used_mib": 10021.0,
+          "memory_total_mib": 16311.0
+        },
+        {
+          "physical_gpu_index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 92.0,
+          "memory_used_mib": 7919.0,
+          "memory_total_mib": 16311.0
+        }
+      ],
+      "memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 88110112768,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 48997281792,
+        "utilization_percent": 35.73642541253174
+      },
+      "queried_utc": "2026-11-29T00:25:44.853194+00:00"
+    },
+    "gpu": {
+      "physical_gpu_index": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "utilization_percent": 83.0,
+      "memory_used_mib": 10021.0,
+      "memory_total_mib": 16311.0,
+      "host_memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 93993721856,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 43113672704,
+        "utilization_percent": 31.445184150978005
+      }
+    },
+    "last_worker_observed_utc": "2026-11-28T21:41:00Z"
+  },
+  "counts": {
+    "main/CVEDNet": 44,
+    "main/GMM-OMP": 0,
+    "main/Hybrid67": 38,
+    "main/Max-TF": 0,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 0,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "comparison_widths/CVEDNet": 338,
+    "comparison_widths/GMM-OMP": 0,
+    "comparison_widths/Hybrid67": 194,
+    "comparison_widths/Max-TF": 12,
+    "comparison_widths/UNet17": 502,
+    "comparison_widths/UNetTail17": 375,
+    "ablation_reference/Hybrid17": 145
+  },
+  "training": {
+    "alpha_one": {
+      "saved_epoch": 35,
+      "checkpoint_sha256": "53864846bcef42c72a645fe85c299f00bc4141fcd768842012689130a50edb8d"
+    },
+    "leave_ISCRJ": {
+      "saved_epoch": 22,
+      "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9"
+    },
+    "leave_ISDRJ": {
+      "saved_epoch": 30,
+      "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6"
+    },
+    "no_damage": {
+      "saved_epoch": 34,
+      "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad"
+    },
+    "no_pc": {
+      "saved_epoch": 29,
+      "checkpoint_sha256": "2b8c331dc8cf50ce1d1b3c4cfd7cc4c6149eb452a1c3b8c1ce80fb11ee14d3e3"
+    },
+    "no_tail": {
+      "saved_epoch": 4,
+      "checkpoint_sha256": "e265c1ce8727002167b0eea2f3a93935ea5a807959b1bf7fde182e53e3473924"
+    },
+    "refiner_only": {
+      "saved_epoch": 79,
+      "checkpoint_sha256": "fdc693b14be0020dafdec72cd40fc3f07392f6d843c03d707965945de57756a6"
+    },
+    "stage1_only": {
+      "saved_epoch": 40,
+      "checkpoint_sha256": "5064dd73f83453c5da9cf7a9f43e2a55c0b350552231b4313592c233e4524755"
+    }
+  },
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 10021.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 85.0,
+        "memory_used_mib": 7919.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 89045086208,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 48062308352,
+      "utilization_percent": 35.05449761206519
+    },
+    "queried_utc": "2026-11-29T00:26:17.157209+00:00"
+  },
+  "postprocessing_summary": null,
+  "postprocessing_error": null
+}

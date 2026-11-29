@@ -1,0 +1,247 @@
+{
+  "at_utc": "20261129T002241Z",
+  "stopped": [
+    {
+      "pid": 4344,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "2",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 7428,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_summary",
+        "--watch"
+      ]
+    },
+    {
+      "pid": 15788,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_summary",
+        "--watch"
+      ]
+    },
+    {
+      "pid": 17136,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "main",
+        "--method",
+        "Max-TF"
+      ]
+    },
+    {
+      "pid": 18388,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "1",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 18916,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "1",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 21200,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "3",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 21376,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "0",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 29436,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "main",
+        "--method",
+        "Max-TF"
+      ]
+    },
+    {
+      "pid": 35276,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_pipeline"
+      ]
+    },
+    {
+      "pid": 37880,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "main",
+        "--method",
+        "GMM-OMP"
+      ]
+    },
+    {
+      "pid": 38756,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "main",
+        "--method",
+        "GMM-OMP"
+      ]
+    },
+    {
+      "pid": 39352,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "2",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 39612,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_pipeline"
+      ]
+    },
+    {
+      "pid": 39744,
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "3",
+        "--shards",
+        "4"
+      ]
+    },
+    {
+      "pid": 40740,
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_eval",
+        "--stage",
+        "comparison_widths",
+        "--method",
+        "GMM-OMP",
+        "--shard",
+        "0",
+        "--shards",
+        "4"
+      ]
+    }
+  ],
+  "reset_tasks": [
+    "sparse_main_GMM-OMP",
+    "sparse_main_Max-TF",
+    "sparse_topics_GMM-OMP",
+    "sparse_topics_Max-TF",
+    "sparse_widths_GMM-OMP_0",
+    "sparse_widths_GMM-OMP_1",
+    "sparse_widths_GMM-OMP_2",
+    "sparse_widths_GMM-OMP_3",
+    "sparse_widths_Max-TF_0",
+    "sparse_widths_Max-TF_1",
+    "sparse_widths_Max-TF_2",
+    "sparse_widths_Max-TF_3"
+  ],
+  "archive": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\archive\\restore_copy_failure_20261129T002241Z",
+  "reason": "noncontiguous output reshape wrote into copy; affected sparse classical results require recomputation"
+}

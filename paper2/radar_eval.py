@@ -155,9 +155,16 @@ def sjrif(before: np.ndarray, after: np.ndarray, target_range_index: int,
     if not np.any(non_target) or not np.any(outside_mainlobe):
         raise ValueError("no non-target range bins remain")
     floor = np.finfo(np.float64).tiny
+    def db_ratio(numerator, denominator):
+        """Return a power ratio in dB without overflowing before log10."""
+        numerator = max(float(numerator), floor)
+        denominator = max(float(denominator), floor)
+        return 10 * (np.log10(numerator) - np.log10(denominator))
+
     def sjr(power):
-        return 10*np.log10(max(power[target_range_index], floor)/max(power[non_target].max(), floor))
-    false_peak = 10*np.log10(max(pb[outside_mainlobe].max(), floor)/max(pa[outside_mainlobe].max(), floor))
+        return db_ratio(power[target_range_index], power[non_target].max())
+
+    false_peak = db_ratio(pb[outside_mainlobe].max(), pa[outside_mainlobe].max())
     return {"before_db": float(sjr(pb)), "after_db": float(sjr(pa)),
             "sjrif_db": float(sjr(pa)-sjr(pb)),
             "false_peak_suppression_db": float(false_peak)}

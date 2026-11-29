@@ -38,7 +38,7 @@ def restore(model,states):
 def evaluate(variant):
     from tools.paper2_baseline_suite import equal_pfa_suite as E
     admission=require_visible_gpu();configure_precision();torch.set_num_threads(2)
-    training=BASE/'training'/variant/'seed_17'
+    training=BASE.parent/'training'/variant/'seed_17'
     checkpoint=training/'epoch_256.pt';done=read(training/'TRAINING_COMPLETE.json')
     if sha(checkpoint)!=done['checkpoint_sha256']:raise RuntimeError('study endpoint SHA mismatch')
     payload=torch.load(checkpoint,map_location='cpu',weights_only=False)
