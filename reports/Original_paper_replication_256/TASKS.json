@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-29T00:41:41Z",
+  "updated_utc": "2026-11-29T08:59:08Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -114,7 +114,21 @@
       "current_priority_units": 605,
       "deferred_units": 495,
       "scope": "Hybrid own width protocol plus sparse comparator width metrics",
-      "classical_completion_reset_receipt": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLASSICAL_ARCHIVE_20261129.json"
+      "classical_completion_reset_receipt": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLASSICAL_ARCHIVE_20261129.json",
+      "current_comparison_width_progress": {
+        "completed_units": 5025,
+        "total_units": 8700,
+        "unit": "method-width-SNR-JSR cell"
+      },
+      "reference_width_progress": {
+        "completed_units": 55,
+        "total_units": 55
+      },
+      "width_figure_automatic_qa": {
+        "pages": 13,
+        "failed": 0,
+        "png_visually_reviewed_sample_pages": 1
+      }
     },
     {
       "id": "R3",
@@ -123,7 +137,7 @@
         "P2"
       ],
       "status": "RUNNING_CORRECTED_CLASSICAL_RECOMPUTATION",
-      "completed_units": 102,
+      "completed_units": 407,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -136,7 +150,7 @@
       "unit": "method SNR/JSR cell, each with three mechanisms and 256 parents",
       "original_grid_cells": 168,
       "main_and_original_union_cells": 189,
-      "server_status": "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
+      "server_status": "outputs/submission_critical_20261128/QUEUE_STATUS.json",
       "recovery": {
         "controller_failure": "WindowsPath object had no close method during child log cleanup",
         "saved_condition_files": 89,
@@ -227,10 +241,10 @@
         67
       ],
       "current_core_main_cells": {
-        "Hybrid67": 46,
-        "CVEDNet": 47,
-        "Max-TF": 9,
-        "GMM-OMP": 0
+        "Hybrid67": 145,
+        "Max-TF": 145,
+        "CVEDNet": 104,
+        "GMM-OMP": 13
       }
     },
     {
@@ -288,8 +302,8 @@
       "depends_on": [
         "P2"
       ],
-      "status": "RUNNING_RESUMED_NEW_CHUNKS_VERIFIED",
-      "completed_units": 86,
+      "status": "COMPUTE_COMPLETE_FIGURES_QA_PASSED_PNG_VISUALLY_REVIEWED",
+      "completed_units": 150,
       "evidence": [
         "tools/original_replication_detection.py",
         "tools/start_original_replication_detection.ps1",
@@ -300,22 +314,22 @@
       "total_units": 150,
       "unit": "Hybrid67 SNR/JSR cell, each with three mechanisms and 512 parents",
       "priority_cells": 150,
-      "server_status": "outputs/original_paper_replication_256_v1/R5_detection/QUEUE_STATUS.json",
+      "server_status": "outputs/original_paper_replication_256_v1/R5_detection/seed_67/DONE.json",
       "hybrid_progress": {
-        "captured_utc": "2026-11-29T00:41:41Z",
+        "captured_utc": "2026-11-29T08:38:34Z",
         "seed_progress": [
           {
             "seed": 67,
-            "completed_cells": 86,
-            "completed_parent_chunks": 2756,
-            "state": "RUNNING"
+            "completed_cells": 150,
+            "completed_parent_chunks": 4800,
+            "state": "COMPLETED_VERIFIED"
           }
         ]
       },
       "active_hybrid_seeds": [
         67
       ],
-      "current_priority": "150 SNR/JSR cells per mechanism and four methods",
+      "current_priority": "150 Hybrid67 SNR/JSR cells, each with three mechanisms and 512 parents",
       "deferred_seeds": [
         97,
         53,
@@ -329,7 +343,7 @@
       "depends_on": [
         "P1"
       ],
-      "status": "QUEUED_TARGETED_HYBRID_TRAINING",
+      "status": "RUNNING_SINGLE_SEED_TARGETED_HYBRID_TRAINING",
       "completed_units": 0,
       "evidence": [
         "tools/submission_hybrid_models.py",
@@ -357,14 +371,16 @@
       "current_new_epochs": 2560,
       "paired_seed": 17,
       "saved_epochs_at_heartbeat": {
-        "alpha_one": 35,
+        "alpha_one": 65,
         "leave_ISCRJ": 22,
         "leave_ISDRJ": 30,
+        "leave_ISRRJ": 1,
+        "no_aux": null,
         "no_damage": 34,
-        "no_pc": 32,
-        "no_tail": 6,
-        "refiner_only": 84,
-        "stage1_only": 40
+        "no_pc": 76,
+        "no_tail": 40,
+        "refiner_only": 183,
+        "stage1_only": 111
       }
     },
     {
@@ -1636,5 +1652,98 @@
         72
       ]
     }
+  },
+  "latest_periodic_review": {
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261129T0836Z.md",
+    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261129T0836Z.json",
+    "coverage": {
+      "main/CVEDNet": 101,
+      "main/GMM-OMP": 13,
+      "main/Hybrid67": 145,
+      "main/Max-TF": 145,
+      "main/UNet17": 145,
+      "main/UNetTail17": 145,
+      "ablation_reference/Hybrid17": 145,
+      "comparison_widths/CVEDNet": 705,
+      "comparison_widths/GMM-OMP": 331,
+      "comparison_widths/Hybrid67": 726,
+      "comparison_widths/Max-TF": 1450,
+      "comparison_widths/UNet17": 725,
+      "comparison_widths/UNetTail17": 1088,
+      "reference_widths/Hybrid67": 55,
+      "topics/CVEDNet": 4,
+      "topics/GMM-OMP": 4,
+      "topics/Hybrid67": 4,
+      "topics/Max-TF": 4,
+      "grid/Hybrid67": 150
+    },
+    "training": {
+      "alpha_one": {
+        "saved_epoch": 65,
+        "checkpoint_sha256": "f841c65d782530e42b2f963465422f77c7729544f96f8ad60f140f5beacc828f",
+        "queue_state": "RUNNING"
+      },
+      "leave_ISCRJ": {
+        "saved_epoch": 22,
+        "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9",
+        "queue_state": "WAITING_RESOURCES"
+      },
+      "leave_ISDRJ": {
+        "saved_epoch": 30,
+        "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+        "queue_state": "WAITING_RESOURCES"
+      },
+      "leave_ISRRJ": {
+        "saved_epoch": 1,
+        "checkpoint_sha256": "82a4ed726dea628cb6a9cb668393635bf878df7af72e30d2f0a5c6cad6e8346b",
+        "queue_state": "RUNNING"
+      },
+      "no_aux": {
+        "saved_epoch": null,
+        "queue_state": "WAITING_RESOURCES"
+      },
+      "no_damage": {
+        "saved_epoch": 34,
+        "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+        "queue_state": "WAITING_RESOURCES"
+      },
+      "no_pc": {
+        "saved_epoch": 76,
+        "checkpoint_sha256": "2451c0fdbc28d3579e4c98a53f9fc367f8932baca1f3de6d704a6903679ee4fd",
+        "queue_state": "RUNNING"
+      },
+      "no_tail": {
+        "saved_epoch": 40,
+        "checkpoint_sha256": "dc99edf13d81b7b642b8a380061bf43a8b2d82feb259827ea08d456172d63a23",
+        "queue_state": "RUNNING"
+      },
+      "refiner_only": {
+        "saved_epoch": 183,
+        "checkpoint_sha256": "6b85de0bbe6aee7f148530da2477b633a72783883536fc9d80e250eea6151753",
+        "queue_state": "RUNNING"
+      },
+      "stage1_only": {
+        "saved_epoch": 111,
+        "checkpoint_sha256": "c08e39ba3f2243f9136d2b488b6f5fc764ffd92ee19189cd3ece2721c2d51f11",
+        "queue_state": "RUNNING"
+      }
+    },
+    "heartbeat_utc": "2026-11-29T08:41:39Z",
+    "closeout_evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLOSEOUT_20261129T0836Z.json",
+    "postprocessing_status": {
+      "state": "WATCHING_NEW_RESULTS",
+      "at_unix": 1795942748.379222,
+      "skipped_cells": 0,
+      "warnings": []
+    }
+  },
+  "post_core_seed_supplement": {
+    "status": "AUTHORIZED_AFTER_CORE_PLANNING",
+    "candidate_seed": 97,
+    "alternative_for_review": 41,
+    "user_basis": "After all preceding core tasks finish, add another existing 256-epoch seed with no special issues and strong key metrics.",
+    "selection_basis": "Review traceability and DEV Pd, actual FA, E_U, D_S, E_0 and SJRIF before final selection.",
+    "report": "reports/Original_paper_replication_256/CURRENT_PROGRESS_COMPARISON_20261128.md",
+    "execution_started": false
   }
 }

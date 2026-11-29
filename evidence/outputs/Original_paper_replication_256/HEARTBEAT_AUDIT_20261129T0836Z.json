@@ -1,0 +1,252 @@
+{
+  "audit_utc": "2026-11-29T08:38:34Z",
+  "completion_audits": {
+    "Hybrid67_detection": {
+      "cells_verified": 150,
+      "parents_per_cell": 512,
+      "all_chunk_parent_and_binding_checks": 4800,
+      "first_last_chunk_finite_shape_alias_checks": 300,
+      "completion_receipt_sha256": "e056cb8ba849531bc8ccb9bfab707e359ab44f738d499c1e4e634dc0e38ed8ba",
+      "binding_sha256": "ded254de88f4c41977fd5b1abb2a6085e6619574fd8b8ab670e9e572767b2acc"
+    },
+    "Hybrid67_main": {
+      "cells_verified": 145,
+      "parents_per_cell": 256,
+      "all_chunk_parent_and_binding_checks": 2320,
+      "first_last_chunk_finite_shape_alias_checks": 290,
+      "completion_receipt_sha256": "3785195d76c4b4c1057a591c4cacc4081717ccae4cd6c1efa137fb31c3bb057c",
+      "binding_sha256": "320f1b9963c4cc9a1ab88e8ba6c775de54c9539bbc8043405eda7f2040a82964"
+    },
+    "Max-TF_main": {
+      "cells_verified": 145,
+      "parents_per_cell": 256,
+      "all_chunk_parent_and_binding_checks": 9280,
+      "first_last_chunk_finite_shape_alias_checks": 290,
+      "completion_receipt_sha256": "e1f0d796bbb8e6b613558d9a7bde894db7934c2698e4139969a28d3516a9bbd8",
+      "binding_sha256": "c8edfb1674dc6e41c1261b222ecb542402564ca649fb8ae96b66d8ccb9071e5a"
+    }
+  },
+  "queue_heartbeat_utc": "2026-11-29T08:41:39Z",
+  "queue_state": "RUNNING",
+  "coverage": {
+    "main/CVEDNet": 101,
+    "main/GMM-OMP": 13,
+    "main/Hybrid67": 145,
+    "main/Max-TF": 145,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "ablation_reference/Hybrid17": 145,
+    "comparison_widths/CVEDNet": 705,
+    "comparison_widths/GMM-OMP": 331,
+    "comparison_widths/Hybrid67": 726,
+    "comparison_widths/Max-TF": 1450,
+    "comparison_widths/UNet17": 725,
+    "comparison_widths/UNetTail17": 1088,
+    "reference_widths/Hybrid67": 55,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 4,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "grid/Hybrid67": 150
+  },
+  "training": {
+    "alpha_one": {
+      "saved_epoch": 65,
+      "checkpoint_sha256": "f841c65d782530e42b2f963465422f77c7729544f96f8ad60f140f5beacc828f",
+      "queue_state": "RUNNING"
+    },
+    "leave_ISCRJ": {
+      "saved_epoch": 22,
+      "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9",
+      "queue_state": "WAITING_RESOURCES"
+    },
+    "leave_ISDRJ": {
+      "saved_epoch": 30,
+      "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+      "queue_state": "WAITING_RESOURCES"
+    },
+    "leave_ISRRJ": {
+      "saved_epoch": 1,
+      "checkpoint_sha256": "82a4ed726dea628cb6a9cb668393635bf878df7af72e30d2f0a5c6cad6e8346b",
+      "queue_state": "RUNNING"
+    },
+    "no_aux": {
+      "saved_epoch": null,
+      "queue_state": "WAITING_RESOURCES"
+    },
+    "no_damage": {
+      "saved_epoch": 34,
+      "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+      "queue_state": "WAITING_RESOURCES"
+    },
+    "no_pc": {
+      "saved_epoch": 76,
+      "checkpoint_sha256": "2451c0fdbc28d3579e4c98a53f9fc367f8932baca1f3de6d704a6903679ee4fd",
+      "queue_state": "RUNNING"
+    },
+    "no_tail": {
+      "saved_epoch": 40,
+      "checkpoint_sha256": "dc99edf13d81b7b642b8a380061bf43a8b2d82feb259827ea08d456172d63a23",
+      "queue_state": "RUNNING"
+    },
+    "refiner_only": {
+      "saved_epoch": 183,
+      "checkpoint_sha256": "6b85de0bbe6aee7f148530da2477b633a72783883536fc9d80e250eea6151753",
+      "queue_state": "RUNNING"
+    },
+    "stage1_only": {
+      "saved_epoch": 111,
+      "checkpoint_sha256": "c08e39ba3f2243f9136d2b488b6f5fc764ffd92ee19189cd3ece2721c2d51f11",
+      "queue_state": "RUNNING"
+    }
+  },
+  "process_identity": {
+    "sparse_main_GMM-OMP": [
+      {
+        "pid": 13304,
+        "create_time_matches": true,
+        "command": [
+          "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+          "-u",
+          "-m",
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "GMM-OMP"
+        ]
+      },
+      {
+        "pid": 26676,
+        "create_time_matches": true,
+        "command": [
+          "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+          "-u",
+          "-m",
+          "tools.submission_critical_eval",
+          "--stage",
+          "main",
+          "--method",
+          "GMM-OMP"
+        ]
+      }
+    ],
+    "sparse_main_CVEDNet": [
+      {
+        "pid": 8860,
+        "create_time_matches": true,
+        "command": [
+          "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+          "-u",
+          "-m",
+          "tools.submission_cved_eval",
+          "--stage",
+          "main",
+          "--method",
+          "CVEDNet"
+        ]
+      },
+      {
+        "pid": 40580,
+        "create_time_matches": true,
+        "command": [
+          "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+          "-u",
+          "-m",
+          "tools.submission_cved_eval",
+          "--stage",
+          "main",
+          "--method",
+          "CVEDNet"
+        ]
+      }
+    ],
+    "sparse_postprocessing": []
+  },
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "at_unix": 1795941647.6195579
+  },
+  "postprocessing_last_error": {
+    "error": "Traceback (most recent call last):\n  File \"D:\\code\\Xin\\ISRJ_222\\tools\\submission_critical_summary.py\", line 299, in <module>\n    summarize()\n  File \"D:\\code\\Xin\\ISRJ_222\\tools\\submission_critical_summary.py\", line 276, in summarize\n    rows,coverage=collect()\n                  ^^^^^^^^^\n  File \"D:\\code\\Xin\\ISRJ_222\\tools\\submission_critical_summary.py\", line 63, in collect\n    if len(np.unique(parents))!=len(parents):raise RuntimeError('duplicate parent in completed cell')\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: duplicate parent in completed cell\n",
+    "at_unix": 1795922808.2258456
+  },
+  "detection_figures": {
+    "Hybrid67_ISCRJ.qa.json": {
+      "checks": {
+        "pdf_text": {
+          "exit_code": 0,
+          "output": "{\n  \"pdf\": \"D:\\\\code\\\\Xin\\\\ISRJ_222\\\\outputs\\\\submission_critical_20261128\\\\sparse_v2\\\\figures\\\\detection\\\\Hybrid67_ISCRJ.pdf\",\n  \"auditable\": true,\n  \"minimum_required_pt\": 5.0,\n  \"minimum_found_pt\": 7.5,\n  \"text_run_count\": 4,\n  \"below_minimum_count\": 0,\n  \"below_minimum\": [],\n  \"warnings\": []\n}\n",
+          "stderr": ""
+        },
+        "pdf_collisions": {
+          "exit_code": 0,
+          "output": "{\n  \"pdf\": \"D:\\\\code\\\\Xin\\\\ISRJ_222\\\\outputs\\\\submission_critical_20261128\\\\sparse_v2\\\\figures\\\\detection\\\\Hybrid67_ISCRJ.pdf\",\n  \"auditable\": true,\n  \"verdict\": \"PASS\",\n  \"page_count\": 1,\n  \"visible_text_box_count\": 222,\n  \"text_trace_count\": 222,\n  \"stroke_path_count\": 226,\n  \"filled_region_count\": 221,\n  \"image_region_count\": 0,\n  \"summary\": {\n    \"fail\": 0,\n    \"warn\": 0,\n    \"contained_fill_overlays\": 180,\n    \"contained_image_overlays\": 0\n  },\n  \"thresholds\": {\n    \"text_inset_pt\": 0.6,\n    \"min_overlap_ratio\": 0.05,\n    \"clipping_tolerance_pt\": 0.5\n  },\n  \"findings\": []\n}\n",
+          "stderr": ""
+        }
+      },
+      "visual_inspection": "PENDING",
+      "backend": "Python/Matplotlib"
+    },
+    "Hybrid67_ISDRJ.qa.json": {
+      "checks": {
+        "pdf_text": {
+          "exit_code": 0,
+          "output": "{\n  \"pdf\": \"D:\\\\code\\\\Xin\\\\ISRJ_222\\\\outputs\\\\submission_critical_20261128\\\\sparse_v2\\\\figures\\\\detection\\\\Hybrid67_ISDRJ.pdf\",\n  \"auditable\": true,\n  \"minimum_required_pt\": 5.0,\n  \"minimum_found_pt\": 7.5,\n  \"text_run_count\": 4,\n  \"below_minimum_count\": 0,\n  \"below_minimum\": [],\n  \"warnings\": []\n}\n",
+          "stderr": ""
+        },
+        "pdf_collisions": {
+          "exit_code": 0,
+          "output": "{\n  \"pdf\": \"D:\\\\code\\\\Xin\\\\ISRJ_222\\\\outputs\\\\submission_critical_20261128\\\\sparse_v2\\\\figures\\\\detection\\\\Hybrid67_ISDRJ.pdf\",\n  \"auditable\": true,\n  \"verdict\": \"PASS\",\n  \"page_count\": 1,\n  \"visible_text_box_count\": 222,\n  \"text_trace_count\": 222,\n  \"stroke_path_count\": 226,\n  \"filled_region_count\": 221,\n  \"image_region_count\": 0,\n  \"summary\": {\n    \"fail\": 0,\n    \"warn\": 0,\n    \"contained_fill_overlays\": 180,\n    \"contained_image_overlays\": 0\n  },\n  \"thresholds\": {\n    \"text_inset_pt\": 0.6,\n    \"min_overlap_ratio\": 0.05,\n    \"clipping_tolerance_pt\": 0.5\n  },\n  \"findings\": []\n}\n",
+          "stderr": ""
+        }
+      },
+      "visual_inspection": "PENDING",
+      "backend": "Python/Matplotlib"
+    },
+    "Hybrid67_ISRRJ.qa.json": {
+      "checks": {
+        "pdf_text": {
+          "exit_code": 0,
+          "output": "{\n  \"pdf\": \"D:\\\\code\\\\Xin\\\\ISRJ_222\\\\outputs\\\\submission_critical_20261128\\\\sparse_v2\\\\figures\\\\detection\\\\Hybrid67_ISRRJ.pdf\",\n  \"auditable\": true,\n  \"minimum_required_pt\": 5.0,\n  \"minimum_found_pt\": 7.5,\n  \"text_run_count\": 4,\n  \"below_minimum_count\": 0,\n  \"below_minimum\": [],\n  \"warnings\": []\n}\n",
+          "stderr": ""
+        },
+        "pdf_collisions": {
+          "exit_code": 0,
+          "output": "{\n  \"pdf\": \"D:\\\\code\\\\Xin\\\\ISRJ_222\\\\outputs\\\\submission_critical_20261128\\\\sparse_v2\\\\figures\\\\detection\\\\Hybrid67_ISRRJ.pdf\",\n  \"auditable\": true,\n  \"verdict\": \"PASS\",\n  \"page_count\": 1,\n  \"visible_text_box_count\": 222,\n  \"text_trace_count\": 222,\n  \"stroke_path_count\": 226,\n  \"filled_region_count\": 221,\n  \"image_region_count\": 0,\n  \"summary\": {\n    \"fail\": 0,\n    \"warn\": 0,\n    \"contained_fill_overlays\": 180,\n    \"contained_image_overlays\": 0\n  },\n  \"thresholds\": {\n    \"text_inset_pt\": 0.6,\n    \"min_overlap_ratio\": 0.05,\n    \"clipping_tolerance_pt\": 0.5\n  },\n  \"findings\": []\n}\n",
+          "stderr": ""
+        }
+      },
+      "visual_inspection": "PENDING",
+      "backend": "Python/Matplotlib"
+    }
+  },
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 10317.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 7877.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 93438300160,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 43669094400,
+      "utilization_percent": 31.85028388887503
+    },
+    "queried_utc": "2026-11-29T08:42:06.371238+00:00"
+  }
+}

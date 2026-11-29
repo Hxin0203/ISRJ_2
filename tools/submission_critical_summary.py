@@ -22,9 +22,43 @@ METRICS=('pd','pd_no_jammer','Hits','FA_cells','cell_pfa_jammer','cell_pfa_noise
          'nmse_to_S','si_snr_to_S_db','output_energy_ratio')
 VARIANTS=('ISDRJ','ISRRJ','ISCRJ')
 _CACHE={}
+_LAST_WARNINGS=[]
+COLLECT_RETRIES=4
+COLLECT_RETRY_DELAY=0.75
 
 
 def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def _load_cell_chunks(cell):
+    """Read a completed cell while a cleanup worker may be rotating chunks.
+
+    A DONE receipt can briefly coexist with an older, overlapping chunk set
+    while a repair worker archives redundant files.  Retry that transient
+    state, then leave the cell out of this summary pass so a partial merge is
+    never published as a valid result.
+    """
+    last_reason=None
+    for attempt in range(COLLECT_RETRIES):
+        chunks=sorted(cell.glob('parents_*.npz'))
+        if not chunks:
+            last_reason='no parent chunks'
+        else:
+            try:
+                parts=[];ids=[]
+                for path in chunks:
+                    with np.load(path,allow_pickle=False) as z:
+                        parts.append({name:z[name].copy() for name in METRICS if name in z.files})
+                        ids.append(z['parent_id'].copy())
+                parents=np.concatenate(ids)
+                if len(np.unique(parents))==len(parents):
+                    return parts,parents,None
+                last_reason=f'duplicate parent ids across {len(chunks)} chunks'
+            except (FileNotFoundError, OSError, ValueError) as exc:
+                last_reason=f'chunk changed during read: {type(exc).__name__}: {exc}'
+        if attempt+1<COLLECT_RETRIES:
+            time.sleep(COLLECT_RETRY_DELAY)
+    return None,None,last_reason
 
 
 def sources():
@@ -41,7 +75,35 @@ def sources():
     return rows
 
 
+def restore_summary_cache():
+    """Reuse saved aggregates whose completion receipt still has the same SHA."""
+    path=BASE/'CORE_METRICS.csv'
+    if not path.exists():return
+    folders={(stage,method):folder for stage,method,folder in sources()}
+    grouped={}
+    with path.open(encoding='utf-8',newline='') as stream:
+        for row in csv.DictReader(stream):
+            folder=folders.get((row['stage'],row['method']))
+            if folder is None:continue
+            for name in ('snr_db','jsr_db','M','width_samples','physical_parents','cell_fa_denominator'):
+                row[name]=int(row[name]) if row[name] else None
+            for name in ('mean','sum'):
+                row[name]=float(row[name])
+                if not np.isfinite(row[name]):raise RuntimeError('nonfinite saved aggregate')
+            done_path=folder/row['cell']/'DONE.json'
+            grouped.setdefault(done_path,[]).append(row)
+    for done_path,records in grouped.items():
+        if not done_path.exists():continue
+        stamp=done_path.stat().st_mtime_ns
+        digest=sha(done_path)
+        if (all(row['source_done_sha256']==digest for row in records)
+                and done_path.stat().st_mtime_ns==stamp):
+            _CACHE[str(done_path)]=(stamp,records)
+
+
 def collect():
+    global _LAST_WARNINGS
+    _LAST_WARNINGS=[]
     rows=[];coverage={}
     for stage,method,folder in sources():
         count=0
@@ -52,15 +114,11 @@ def collect():
             if key in _CACHE and _CACHE[key][0]==stamp:
                 record=_CACHE[key][1]
             else:
-                chunks=sorted(cell.glob('parents_*.npz'))
-                if not chunks:continue
-                parts=[];ids=[]
-                for path in chunks:
-                    with np.load(path,allow_pickle=False) as z:
-                        parts.append({name:z[name].copy() for name in METRICS if name in z.files})
-                        ids.append(z['parent_id'].copy())
-                parents=np.concatenate(ids)
-                if len(np.unique(parents))!=len(parents):raise RuntimeError('duplicate parent in completed cell')
+                parts,parents,warning=_load_cell_chunks(cell)
+                if warning:
+                    _LAST_WARNINGS.append({'stage':stage,'method':method,'cell':cell.name,
+                                           'reason':warning,'done':str(done_path)})
+                    continue
                 merged={name:np.concatenate([part[name] for part in parts]) for name in parts[0]}
                 if any(not np.isfinite(value).all() for value in merged.values()):raise RuntimeError('nonfinite summary values')
                 description=done.get('cell',{})
@@ -145,9 +203,15 @@ def draw_topics():
         folder=BASE/'topics'/method
         for done in folder.glob('*/DONE.json'):
             output=BASE/'figures/waveforms'/method/done.parent.name
-            if ((output/'MANIFEST.json').exists()
-                    and len(list(output.glob('*.alignment.json')))==6
-                    and len(list(output.glob('*.qa.json')))==6):continue
+            alignment_reports=list(output.glob('*.alignment.json'))
+            qa_reports=list(output.glob('*.qa.json'))
+            if ((output/'MANIFEST.json').exists() and len(alignment_reports)==6 and len(qa_reports)==6):
+                reports=[read(path) for path in qa_reports]
+                checks_passed=all(report['checks']['pdf_text']['exit_code']==0
+                                  and report['checks']['pdf_collisions']['exit_code']==0
+                                  for report in reports)
+                if checks_passed:
+                    continue
             paths=sorted(done.parent.glob('parents_*.npz'))
             if not paths:continue
             with np.load(paths[0],allow_pickle=False) as z:
@@ -167,7 +231,7 @@ def draw_topics():
                 reference=max(float(np.max(np.abs(pc['Target S']))),1e-24)
                 styles={'Input':('#999999',.75),'S + noise':('#66aabb',.8),'Target S':('#aa8844',.9),'Output':('#4477aa',1.0)}
                 fig,axes=plt.subplots(2,3,figsize=(10.8,5.8),layout=None)
-                fig.subplots_adjust(left=.08,right=.985,bottom=.10,top=.96,wspace=.22,hspace=.32)
+                fig.subplots_adjust(left=.08,right=.985,bottom=.10,top=.88,wspace=.35,hspace=.32)
                 for name,wave in waves.items():
                     color,width=styles[name];t=np.arange(1800)/FS_HZ*1e6
                     axes[0,0].plot(t,wave[first].real,color=color,lw=width,label=name)
@@ -177,7 +241,9 @@ def draw_topics():
                     axes[1,1].plot(lags,20*np.log10(np.maximum(np.sqrt(np.mean(np.abs(pc[name])**2,axis=0))/reference,1e-12)),color=color,lw=width)
                     axes[1,2].plot(fd/1e3,20*np.log10(np.maximum(np.abs(rd[name][:,target])/(reference*8),1e-12)),color=color,lw=width)
                 for ax,label in zip(axes[0],('In-phase','Quadrature','Magnitude')):ax.set_xlabel('Fast time (us)');ax.set_ylabel(label)
-                axes[0,0].legend(frameon=False,fontsize=7.5)
+                legend_handles,legend_labels=axes[0,0].get_legend_handles_labels()
+                fig.legend(legend_handles,legend_labels,loc='upper center',
+                           bbox_to_anchor=(.53,.98),ncol=4,frameon=False,fontsize=7.5)
                 axes[1,0].set_xlabel('Range lag (sample)');axes[1,0].set_ylabel('First-pulse PC (dB)')
                 axes[1,1].set_xlabel('Range lag (sample)');axes[1,1].set_ylabel('Mean-pulse PC (dB)')
                 axes[1,2].set_xlabel('Doppler (kHz)');axes[1,2].set_ylabel('Target-range spectrum (dB)')
@@ -186,11 +252,14 @@ def draw_topics():
                 export(fig,output/f'{mechanism}_full_view')
                 plt.close(fig)
                 fig,axes=plt.subplots(1,2,figsize=(7.2,2.6),layout=None)
-                fig.subplots_adjust(left=.10,right=.985,bottom=.18,top=.96,wspace=.28)
+                fig.subplots_adjust(left=.10,right=.94,bottom=.18,top=.77,wspace=.35)
                 for name in waves:
                     color,width=styles[name]
                     axes[0].plot(fd/1e3,20*np.log10(np.maximum(np.abs(rd[name][:,peak])/(reference*8),1e-12)),color=color,lw=width,label=name)
-                axes[0].set_xlabel('Doppler (kHz)');axes[0].set_ylabel('Jammer-range spectrum (dB)');axes[0].legend(frameon=False,fontsize=7.5)
+                axes[0].set_xlabel('Doppler (kHz)');axes[0].set_ylabel('Jammer-range spectrum (dB)')
+                legend_handles,legend_labels=axes[0].get_legend_handles_labels()
+                fig.legend(legend_handles,legend_labels,loc='upper center',
+                           bbox_to_anchor=(.53,.98),ncol=4,frameon=False,fontsize=7.5)
                 axes[1].imshow(20*np.log10(np.maximum(np.abs(rd['Output'])/(reference*8),1e-12)),origin='lower',aspect='auto',extent=(lags[0],lags[-1],fd[0]/1e3,fd[-1]/1e3),vmin=-60,vmax=0,cmap='cividis')
                 axes[1].set_xlabel('Range lag (sample)');axes[1].set_ylabel('Doppler (kHz)')
                 export(fig,output/f'{mechanism}_doppler_RD')
@@ -244,16 +313,24 @@ def draw_detection_and_widths(rows):
         expected=55 if stage in ('widths','reference_widths') else 145
         if len({r['cell'] for r in selected})!=expected:continue
         prefix=BASE/'figures/widths'/f'{stage}_{method}_M{repeats}_{definition}_JSR{jsr}'
-        if prefix.with_suffix('.complete.json').exists():continue
+        qa_path=prefix.with_suffix('.qa.json')
+        if prefix.with_suffix('.complete.json').exists() and qa_path.exists():
+            checks=read(qa_path)['checks']
+            if all(checks[name]['exit_code']==0 for name in ('pdf_text','pdf_collisions')):
+                continue
         prefix.parent.mkdir(parents=True,exist_ok=True)
-        fig,axes=plt.subplots(1,2,figsize=(7.2,2.9),layout='constrained')
+        fig,axes=plt.subplots(1,2,figsize=(7.2,2.9),layout='none')
+        fig.subplots_adjust(left=.10,right=.98,bottom=.18,top=.78,wspace=.35)
         for width,color in zip((6,18,36,54,72),('#4477aa','#66aabb','#cc6677','#aa8844','#8877aa')):
             for ax,metric,ylabel in zip(axes,('pd','sjrif_db'),('Detection probability','SJRIF (dB)')):
                 series=sorted((r for r in selected if r['width_samples']==width and r['metric']==metric),key=lambda r:r['snr_db'])
                 ax.plot([r['snr_db'] for r in series],[r['mean'] for r in series],color=color,
                         marker='o',markersize=2.5,linewidth=1,label=f'{width/60:.1f} us')
                 ax.set_xlabel('SNR (dB)');ax.set_ylabel(ylabel);ax.grid(alpha=.2)
-        axes[0].set_ylim(0,1.02);axes[1].legend(frameon=False,fontsize=7.5)
+        axes[0].set_ylim(0,1.02)
+        handles,labels=axes[1].get_legend_handles_labels()
+        fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.53,.98),
+                   ncol=5,frameon=False,fontsize=7.5)
         export(fig,prefix);plt.close(fig)
         atomic_json(prefix.with_suffix('.complete.json'),{'method':method,'M':repeats,'jsr_db':jsr,
                     'jsr_definition':definition,'physical_parents':128,'source':'CORE_METRICS.csv',
@@ -283,11 +360,20 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--watch',action='store_true')
     args=parser.parse_args()
+    restore_summary_cache()
     while True:
         try:
             summarize()
-            atomic_json(BASE/'POSTPROCESSING_STATUS.json',{'state':'WATCHING_NEW_RESULTS','at_unix':time.time()})
+            atomic_json(BASE/'POSTPROCESSING_STATUS.json',{'state':'WATCHING_NEW_RESULTS','at_unix':time.time(),
+                        'skipped_cells':len(_LAST_WARNINGS),'warnings':_LAST_WARNINGS[:32]})
+            error_path=BASE/'POSTPROCESSING_LAST_ERROR.json'
+            if error_path.exists():
+                history=BASE/'history'
+                history.mkdir(parents=True,exist_ok=True)
+                error_path.replace(history/f'postprocessing_recovered_{time.time_ns()}.json')
         except Exception:
+            import matplotlib.pyplot as plt
+            plt.close('all')
             atomic_json(BASE/'POSTPROCESSING_LAST_ERROR.json',{'error':traceback.format_exc(),'at_unix':time.time()})
             if not args.watch:raise
         if not args.watch:break

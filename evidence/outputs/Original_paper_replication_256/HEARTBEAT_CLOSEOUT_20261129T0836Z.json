@@ -1,0 +1,292 @@
+{
+  "at_utc": "2026-11-29T08:59:08Z",
+  "queue_heartbeat_utc": "2026-11-29T08:58:41Z",
+  "controller_pid": 14556,
+  "postprocessing_task": {
+    "state": "RUNNING",
+    "attempts": 3,
+    "dispatch_resources": {
+      "gpus": [
+        {
+          "physical_gpu_index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 99.0,
+          "memory_used_mib": 10319.0,
+          "memory_total_mib": 16311.0
+        },
+        {
+          "physical_gpu_index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 99.0,
+          "memory_used_mib": 7877.0,
+          "memory_total_mib": 16311.0
+        }
+      ],
+      "memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 94131519488,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 42975875072,
+        "utilization_percent": 31.34468072266751
+      },
+      "queried_utc": "2026-11-29T08:56:20.237816+00:00"
+    },
+    "pid": 3364,
+    "create_time": 1795942580.23868,
+    "started_utc": "2026-11-29T08:56:20Z",
+    "gpu": null,
+    "processes": [
+      {
+        "pid": 3364,
+        "create_time": 1795942580.23868
+      },
+      {
+        "pid": 26540,
+        "create_time": 1795942580.2423365
+      }
+    ],
+    "exit_code": 4294967295,
+    "retry_after_unix": 1795942530.8631017
+  },
+  "postprocessing_status": {
+    "state": "WATCHING_NEW_RESULTS",
+    "at_unix": 1795942748.379222,
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "summary": {
+    "signature": [
+      [
+        "ablation_reference/Hybrid17",
+        145
+      ],
+      [
+        "comparison_widths/CVEDNet",
+        722
+      ],
+      [
+        "comparison_widths/GMM-OMP",
+        352
+      ],
+      [
+        "comparison_widths/Hybrid67",
+        726
+      ],
+      [
+        "comparison_widths/Max-TF",
+        1450
+      ],
+      [
+        "comparison_widths/UNet17",
+        725
+      ],
+      [
+        "comparison_widths/UNetTail17",
+        1088
+      ],
+      [
+        "grid/Hybrid67",
+        150
+      ],
+      [
+        "main/CVEDNet",
+        104
+      ],
+      [
+        "main/GMM-OMP",
+        13
+      ],
+      [
+        "main/Hybrid67",
+        145
+      ],
+      [
+        "main/Max-TF",
+        145
+      ],
+      [
+        "main/UNet17",
+        145
+      ],
+      [
+        "main/UNetTail17",
+        145
+      ],
+      [
+        "reference_widths/Hybrid67",
+        55
+      ],
+      [
+        "topics/CVEDNet",
+        4
+      ],
+      [
+        "topics/GMM-OMP",
+        4
+      ],
+      [
+        "topics/Hybrid67",
+        4
+      ],
+      [
+        "topics/Max-TF",
+        4
+      ]
+    ],
+    "coverage": {
+      "main/CVEDNet": 104,
+      "main/GMM-OMP": 13,
+      "main/Hybrid67": 145,
+      "main/Max-TF": 145,
+      "main/UNet17": 145,
+      "main/UNetTail17": 145,
+      "ablation_reference/Hybrid17": 145,
+      "comparison_widths/CVEDNet": 722,
+      "comparison_widths/GMM-OMP": 352,
+      "comparison_widths/Hybrid67": 726,
+      "comparison_widths/Max-TF": 1450,
+      "comparison_widths/UNet17": 725,
+      "comparison_widths/UNetTail17": 1088,
+      "reference_widths/Hybrid67": 55,
+      "topics/CVEDNet": 4,
+      "topics/GMM-OMP": 4,
+      "topics/Hybrid67": 4,
+      "topics/Max-TF": 4,
+      "grid/Hybrid67": 150
+    },
+    "rows": 194058,
+    "at_unix": 1795942746.5510535,
+    "seed_policy": "Hybrid67 main; Hybrid17 isolated ablation reference; four other grids deferred"
+  },
+  "source_sha256": "30d917b0171378ef7f041a1c00823e853b957a16ce258d40454919ab56610c02",
+  "backup_source_sha256": "179e0bec172a8013c48619d4cfcac7d8df6dcc7a5a25d0dae55c41db0bcd6cbb",
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 10319.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 7877.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 93821198336,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 43286196224,
+      "utilization_percent": 31.571015088509608
+    },
+    "queried_utc": "2026-11-29T08:59:08.583171+00:00"
+  },
+  "detection_png_visual_review": {
+    "Hybrid67_ISCRJ.qa.json": {
+      "png_sha256": "10b49f938a08ede12adb290894bed7f91bad24dcd1c0aaf30312829a1405dd3b",
+      "review": "PNG_REVIEWED_PASS",
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      }
+    },
+    "Hybrid67_ISDRJ.qa.json": {
+      "png_sha256": "22b9cfe24cb700d2d2f5667e9ea4c294ee308a5669aaf3dea0fa3a7042966503",
+      "review": "PNG_REVIEWED_PASS",
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      }
+    },
+    "Hybrid67_ISRRJ.qa.json": {
+      "png_sha256": "f1eeec68e101cf1bc099b3cf9bfcdaab8e0f53a8be79b6382e6250e9d436a1c3",
+      "review": "PNG_REVIEWED_PASS",
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      }
+    }
+  },
+  "width_qa": {
+    "comparison_widths_GMM-OMP_M2_support_JSR0.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR10.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M2_support_JSR0.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M2_support_JSR10.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M2_support_JSR20.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M2_support_JSR30.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M2_support_JSR35.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M4_support_JSR0.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M4_support_JSR10.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M4_support_JSR20.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M4_support_JSR30.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "comparison_widths_Max-TF_M4_support_JSR35.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    },
+    "reference_widths_Hybrid67_M2_energy_JSR20.qa.json": {
+      "pdf_text": 0,
+      "pdf_collisions": 0
+    }
+  },
+  "postprocessing_processes": [
+    {
+      "pid": 3364,
+      "create_time_matches": true
+    },
+    {
+      "pid": 26540,
+      "create_time_matches": true
+    }
+  ],
+  "postprocessing_last_error": null,
+  "main_completed": {
+    "CVEDNet": 104,
+    "GMM-OMP": 13,
+    "Hybrid67": 145,
+    "Max-TF": 145,
+    "UNet17": 145,
+    "UNetTail17": 145
+  }
+}
