@@ -1,0 +1,1982 @@
+{
+  "at_utc": "2026-11-29T16:32:40Z",
+  "queue_heartbeat_utc": "2026-11-29T16:31:46Z",
+  "controller_pid": 14556,
+  "controller_create_time": 1795912644.8157818,
+  "coverage": {
+    "main/CVEDNet": 145,
+    "main/GMM-OMP": 39,
+    "main/Hybrid67": 145,
+    "main/Max-TF": 145,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "ablation_reference/Hybrid17": 145,
+    "comparison_widths/CVEDNet": 930,
+    "comparison_widths/GMM-OMP": 1009,
+    "comparison_widths/Hybrid67": 726,
+    "comparison_widths/Max-TF": 1450,
+    "comparison_widths/UNet17": 725,
+    "comparison_widths/UNetTail17": 1088,
+    "reference_widths/Hybrid67": 55,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 4,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "ablations/refiner_only": 0,
+    "grid/Hybrid67": 150
+  },
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 10354.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 7508.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 92278984704,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 44828409856,
+      "utilization_percent": 32.6958367197201
+    },
+    "queried_utc": "2026-11-29T16:32:40.591550+00:00"
+  },
+  "tasks": {
+    "prepare_widths": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\data\\submission_critical_20261128\\PREPARED.json"
+    },
+    "topics_GMM-OMP": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 40536,
+          "alive": false
+        },
+        {
+          "pid": 40724,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\GMM-OMP\\DONE_0.json"
+    },
+    "topics_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\Max-TF\\DONE_0.json"
+    },
+    "topics_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\Hybrid67\\DONE_0.json"
+    },
+    "topics_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 2,
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\CVEDNet\\DONE_0.json"
+    },
+    "train_stage1_only": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 15632,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "stage1_only"
+          ]
+        },
+        {
+          "pid": 38864,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "stage1_only"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "train_refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 7288,
+          "alive": false
+        },
+        {
+          "pid": 18392,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\refiner_only\\seed_17\\TRAINING_COMPLETE.json"
+    },
+    "eval_stage1_only": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_refiner_only": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_alpha_one": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_no_damage": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_no_pc": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_no_tail": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_no_aux": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_leave_ISDRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_leave_ISRRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "eval_leave_ISCRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "train_alpha_one": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 12912,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "alpha_one"
+          ]
+        },
+        {
+          "pid": 30868,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "alpha_one"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "train_no_damage": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [
+        {
+          "pid": 25916,
+          "alive": false
+        },
+        {
+          "pid": 43880,
+          "alive": false
+        }
+      ],
+      "receipt": null
+    },
+    "train_no_pc": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 3876,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_pc"
+          ]
+        },
+        {
+          "pid": 5072,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_pc"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "train_no_tail": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 23212,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_tail"
+          ]
+        },
+        {
+          "pid": 40308,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_tail"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "train_no_aux": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "train_leave_ISDRJ": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [
+        {
+          "pid": 8952,
+          "alive": false
+        },
+        {
+          "pid": 38680,
+          "alive": false
+        }
+      ],
+      "receipt": null
+    },
+    "train_leave_ISRRJ": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 27588,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISRRJ"
+          ]
+        },
+        {
+          "pid": 35188,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISRRJ"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "train_leave_ISCRJ": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 25612,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISCRJ"
+          ]
+        },
+        {
+          "pid": 25984,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISCRJ"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_main_GMM-OMP": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 13304,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        },
+        {
+          "pid": 26676,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_main_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 33844,
+          "alive": false
+        },
+        {
+          "pid": 33980,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\Max-TF\\DONE_0.json"
+    },
+    "sparse_postprocessing": {
+      "state": "RUNNING",
+      "attempts": 3,
+      "processes": [
+        {
+          "pid": 3364,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        },
+        {
+          "pid": 26540,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_topics_GMM-OMP": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 24472,
+          "alive": false
+        },
+        {
+          "pid": 32796,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\GMM-OMP\\DONE_0.json"
+    },
+    "sparse_topics_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 29540,
+          "alive": false
+        },
+        {
+          "pid": 39264,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\Max-TF\\DONE_0.json"
+    },
+    "sparse_widths_GMM-OMP_0": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 16824,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "0",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 21196,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "0",
+            "--shards",
+            "4"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_widths_GMM-OMP_1": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 19092,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "1",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 34316,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "1",
+            "--shards",
+            "4"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_widths_GMM-OMP_2": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 33168,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "2",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 39076,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "2",
+            "--shards",
+            "4"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_widths_GMM-OMP_3": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 6408,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "3",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 36400,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "3",
+            "--shards",
+            "4"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_widths_Max-TF_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 16244,
+          "alive": false
+        },
+        {
+          "pid": 20916,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_0.json"
+    },
+    "sparse_widths_Max-TF_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 2996,
+          "alive": false
+        },
+        {
+          "pid": 41232,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_1.json"
+    },
+    "sparse_widths_Max-TF_2": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 6064,
+          "alive": false
+        },
+        {
+          "pid": 20724,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_2.json"
+    },
+    "sparse_widths_Max-TF_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 42500,
+          "alive": false
+        },
+        {
+          "pid": 42920,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_3.json"
+    },
+    "sparse_main_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 5484,
+          "alive": false
+        },
+        {
+          "pid": 39736,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\Hybrid67\\DONE_0.json"
+    },
+    "sparse_topics_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\Hybrid67\\DONE_0.json"
+    },
+    "sparse_topics_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\CVEDNet\\DONE_0.json"
+    },
+    "sparse_main_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 8860,
+          "alive": false
+        },
+        {
+          "pid": 40580,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\CVEDNet\\DONE_0.json"
+    },
+    "sparse_main_UNet17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 14252,
+          "alive": false
+        },
+        {
+          "pid": 29400,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\UNet17\\DONE_0.json"
+    },
+    "sparse_main_UNetTail17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 35412,
+          "alive": false
+        },
+        {
+          "pid": 40236,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\UNetTail17\\DONE_0.json"
+    },
+    "ablation_reference_Hybrid17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 13984,
+          "alive": false
+        },
+        {
+          "pid": 16868,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\ablation_reference\\Hybrid17\\DONE_0.json"
+    },
+    "sparse_widths_Hybrid67_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 8120,
+          "alive": false
+        },
+        {
+          "pid": 41128,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Hybrid67\\DONE_0.json"
+    },
+    "sparse_widths_Hybrid67_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 41448,
+          "alive": false
+        },
+        {
+          "pid": 42808,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Hybrid67\\DONE_1.json"
+    },
+    "sparse_widths_Hybrid67_2": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "sparse_widths_Hybrid67_3": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "sparse_widths_CVEDNet_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 34320,
+          "alive": false
+        },
+        {
+          "pid": 41800,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\CVEDNet\\DONE_0.json"
+    },
+    "sparse_widths_CVEDNet_1": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 33240,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_cved_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "CVEDNet",
+            "--shard",
+            "1",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 43916,
+          "alive": true,
+          "create_time_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_cved_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "CVEDNet",
+            "--shard",
+            "1",
+            "--shards",
+            "4"
+          ]
+        }
+      ],
+      "receipt": null
+    },
+    "sparse_widths_CVEDNet_2": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "sparse_widths_CVEDNet_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 7416,
+          "alive": false
+        },
+        {
+          "pid": 41924,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\CVEDNet\\DONE_3.json"
+    },
+    "sparse_widths_UNet17_0": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "sparse_widths_UNet17_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 14608,
+          "alive": false
+        },
+        {
+          "pid": 33300,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNet17\\DONE_1.json"
+    },
+    "sparse_widths_UNet17_2": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "sparse_widths_UNet17_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 5420,
+          "alive": false
+        },
+        {
+          "pid": 24764,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNet17\\DONE_3.json"
+    },
+    "sparse_widths_UNetTail17_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 34724,
+          "alive": false
+        },
+        {
+          "pid": 42220,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_0.json"
+    },
+    "sparse_widths_UNetTail17_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 1788,
+          "alive": false
+        },
+        {
+          "pid": 39440,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_1.json"
+    },
+    "sparse_widths_UNetTail17_2": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": [],
+      "receipt": null
+    },
+    "sparse_widths_UNetTail17_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 9952,
+          "alive": false
+        },
+        {
+          "pid": 43416,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_3.json"
+    },
+    "grid_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 7,
+      "processes": [
+        {
+          "pid": 21412,
+          "alive": false
+        },
+        {
+          "pid": 29924,
+          "alive": false
+        }
+      ],
+      "receipt": null
+    },
+    "reference_widths_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 6032,
+          "alive": false
+        },
+        {
+          "pid": 26988,
+          "alive": false
+        }
+      ],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\reference_widths\\Hybrid67\\DONE_0.json"
+    }
+  },
+  "training": {
+    "alpha_one": {
+      "state": "RUNNING",
+      "saved_epoch": 110,
+      "checkpoint_sha256": "3012e95230086e0a639d122bd87b36ef4254ac24df609cfab0ab6e1797d0b362",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T16:25:56Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 5280,
+      "all_recovery_files_present": 111,
+      "milestones_verified": [
+        0,
+        32,
+        64,
+        96
+      ]
+    },
+    "leave_ISCRJ": {
+      "state": "RUNNING",
+      "saved_epoch": 42,
+      "checkpoint_sha256": "0bd1d169112597d2bd87959352f74ffe5609f82b2d5d24563e14a24b88c24f70",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T16:27:05Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 2016,
+      "all_recovery_files_present": 43,
+      "milestones_verified": [
+        0,
+        32
+      ]
+    },
+    "leave_ISDRJ": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 30,
+      "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-28T18:50:13Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 1440,
+      "all_recovery_files_present": 31,
+      "milestones_verified": [
+        0
+      ]
+    },
+    "leave_ISRRJ": {
+      "state": "RUNNING",
+      "saved_epoch": 45,
+      "checkpoint_sha256": "33fa288965f50c499db2f6c6e38bb9a02b875a1239e8a8ea769791c18705f3f9",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T16:23:00Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 2160,
+      "all_recovery_files_present": 46,
+      "milestones_verified": [
+        0,
+        32
+      ]
+    },
+    "no_aux": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": null
+    },
+    "no_damage": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 34,
+      "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-28T19:13:14Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 1632,
+      "all_recovery_files_present": 35,
+      "milestones_verified": [
+        0,
+        32
+      ]
+    },
+    "no_pc": {
+      "state": "RUNNING",
+      "saved_epoch": 135,
+      "checkpoint_sha256": "5505e54924d28e2bf6cb4381f13135f1aebe46334514e82d6837945ff9fa5dba",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T16:25:52Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 6480,
+      "all_recovery_files_present": 136,
+      "milestones_verified": [
+        0,
+        32,
+        64,
+        96,
+        128
+      ]
+    },
+    "no_tail": {
+      "state": "RUNNING",
+      "saved_epoch": 87,
+      "checkpoint_sha256": "21959a1baebc8d0455464879282cfc75b55057a57178da4d98d3667246d46575",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T16:22:04Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 4176,
+      "all_recovery_files_present": 88,
+      "milestones_verified": [
+        0,
+        32,
+        64
+      ]
+    },
+    "refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T13:43:40Z",
+      "completion": {
+        "identity": {
+          "variant": "refiner_only",
+          "seed": 17,
+          "config_sha256": "9051401db9f81e9b5bcc5f61dbd981720a779711bb51eb486a23ecc4b5c133bc",
+          "source_sha256": {
+            "tools/submission_hybrid_models.py": "7d98ef7ee40e75d6d7325ea555f752d312fca9e92f5797114ecb06a5affaec9a",
+            "tools/submission_hybrid_train.py": "7e800995e3ec5d95274a02f6117aab08c80b1300d9d65599ef4dd19af12cd4e0",
+            "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+            "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+            "paper2/network.py": "121c709ce117e4eb000835c87fe6c16ceeab1142dabdd6d296ead5593ee87b30",
+            "paper2/train_1103.py": "5ed0d495cdaf73170c1a1af482306a23c32963fea9edfad95ea3a5c74ff59fa7",
+            "paper2/train_256_8seed.py": "bb90faa4cf4086c9379a499cd534aa7d805ae0067dde98057f17f01152fa97ab",
+            "tools/unet_tail_loss/objective.py": "69430d6acb597312770e997f1f4cafb39ad7e7bfe96f76eddcb25c29c6079c3d"
+          },
+          "data_sha256": {
+            "train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd",
+            "dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+          }
+        },
+        "epoch": 256,
+        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+        "recovery_sha256": {
+          "0": "d15ae8d2f40e907ef2fe997969bff968dcdb8fb9e5f70f696d869f5a1fe05b38",
+          "1": "60619e3bc1e2ff26874d7683ca202d1eb137bf39c97f0484b214369768ed8313",
+          "2": "4cff86a2fea696e23c0be5fe6e36b40d8eca6ab56393cfdd4bcbb22bcd3a5fdf",
+          "3": "1672f04b94f7cb04c0cdb9a8b05f4428c9ad54e2329a621967b24c07aa9695ed",
+          "4": "c679cc39554490a0f1b18f252f9e511946381ce3cd96177799984cbf2413d011",
+          "5": "0354fcba5138b42817c0acaa7b272d074f6ada25fc45366cbd29f72047030025",
+          "6": "9949dea132cdc71d2f605f985b748752be698089e1bbfcfa8d2ec4f921d120a1",
+          "7": "947569f9c54d2d1d26c3660a4c8e87036d13919599280fe67e5b8f691b4ee237",
+          "8": "b50e82c54d677a131359961bc0ee262da9efa1104ee7b06652b7c7dfd19c8fe2",
+          "9": "d72bc1fa112df405d6673d885de57ed6540790456aa9fecda62616d91c7aacfc",
+          "10": "7101e08ddc87cd4e815807b40f22afaefaba3322583799a50ba4602c2eb29b8f",
+          "11": "10e94f3df678a90f3068e065a110690dea2f6a63cfff6424f0d511770f6907d4",
+          "12": "6aee5d5a1de61fa952e03d5cfe04d1dfa2f9b2b45d977421ddd17200b75528ae",
+          "13": "4015840080781a853b1df10cef79573af50258a14f9d7a00d6dc4a564672eabf",
+          "14": "2e6652224c87ba84131d853da5a8763470ab24e410c433c366427c0bd3859c61",
+          "15": "ec5e171dadcc60b5c83bae78821852dfe5b64c0fe762caebc43512cf93f2ba4c",
+          "16": "a62b016ebca358813d50f374f7aae20acec153356c8df75b4ff1cf29bde49f57",
+          "17": "6c258eef39e6dea4c893aedbc98b64b4fd0ed078b3010a5aed9cc52c6bee5356",
+          "18": "4f872fa50173cf71f3227b41820c2c17d4a3b5564b9f28b649c4b7e27bdae778",
+          "19": "29865414b53e4b999af31f8dfb3401773ebd9e2a33673b4d0f395f983b7e2189",
+          "20": "012df19abb28683e6668366b5920ada804506237e8c1dfc157f27fa0214301be",
+          "21": "c19d6dce2a63f4c74191be28ddc1b2b3fc59f64e8bce2bbf009ca18875719cad",
+          "22": "87d90685f79d89c2aac8f74560b3674bbe1d8071470424d04f392a5342c33961",
+          "23": "fdf66e979b80076fe3457b4d0b2ea1623af16b0db7698a3e71ccc40cda7d2c99",
+          "24": "a36748624b56da00cd7830b6174be41f9bdf7e62632315586ba4937a1376973c",
+          "25": "dfbe211e8cbee22201f779db07a1bfee90794eedf5ed063f3dab11adce3a6357",
+          "26": "f7a7d0a962e949a8a10a5480ad8baae4236cfc5ef2c05d76523eec9b5397c7e5",
+          "27": "88c5e1bc0570f7c4900126c4c96fdea29e33cf4cf177cc75cce132360e6f34cc",
+          "28": "bf8eaaeff760b9f6dba16652e568219131461aa7298712f2361537bf907bb570",
+          "29": "5bc55bbfa7faf3626c9dda162e97e77e473dc168c4fa2134c283e7385ca6109b",
+          "30": "d16fb8dd35726b44424b103afc564a3e49ea9151f1e603daeba709ddb0cd619b",
+          "31": "9d6b6b1ae1cefcc5db5c8406cb8b95199623ce24476945e6163e632b50aacbfb",
+          "32": "40c80ce5539169e834c6fcd1250109058e96a646c2322d4b6d2e74599bb40c1f",
+          "33": "584e394b66585d455aa145975ee6e1c0af86d5406a001c604921b84fb0bcb4ac",
+          "34": "756df42e0d82210cd88d636803631442e7815b38abe312d1fb50c59ef0556716",
+          "35": "3acbfd049c53c35da7b1a712ad37d113d13b9e3e46188b587a6136f4130d8749",
+          "36": "c7aec5e8f77cec9da6a7b974396bc8cf798fa152c88f4ca56fa81d303a0cf495",
+          "37": "b2c72b5132edefbffb4c5d1df3a868d35de46cdc1285b8d965e0fe96db7e8def",
+          "38": "0171418f5b54df04a22ce4f97abca0c83b6a77e0a93db60e7c154b92f404edaf",
+          "39": "3b8a864201887062972176a04b4cf3266742438f501553ab3cd0fb534c9ebd5e",
+          "40": "e49418e6e2ba4e1c67fdffa200f35f09100efbb1dacf3ec9e5ef0084e06aa988",
+          "41": "c6121f69768843a946097942e877de9be74bf198726b1d3bd0329dc322cf0855",
+          "42": "ead8e99e4addb5bd65a1e27430654c8e12d324c8f575079362f451564c0e5f04",
+          "43": "413b2185b124275b60e7b4e1831c29982f947b17b49b8519987526560c147899",
+          "44": "9caed141e3eb67f286cccfc884e4ecfe4dc6f669c20a0dfe32358277b06030c3",
+          "45": "fffe399ec98d127851c1c6c2f3f5ff7c1ab2ccbcb7370b3b373be76a73f038f8",
+          "46": "4967e1e81200100512877cef331f8082ec76727abe1c8d7a6fb9fa3ffbc1a510",
+          "47": "21e5e3bf0e046267c459665b26054445ae1520671fb050c6a13bd6904a692c1f",
+          "48": "0d44a925bb43e74bbed0e2cbb4e26ad5ce00043abcc909c3471cdd1a67d73d94",
+          "49": "d7efb5d166d04fc124139396a80bd9918e3e452eee157183bb1e5feb92ebb14e",
+          "50": "41693c684cd3a1895422f19ee28f8b5f8412b2435524dcb10c462e946735388a",
+          "51": "204dbf57ca3538a34ff98ce78c245233b567274050b9ee6b1a2db38f0a926d5f",
+          "52": "d9a5c58b559707afd12fee4e28cf2ca285ff51c8108dcff130001c6de91314c9",
+          "53": "6f4d33b14e960ebf1b63bff4a8c46c4fdb3b9bf89d678b7b5cc12b538ab1fa95",
+          "54": "96a3d255bb505ef78f4e5588ffc968dd1e300cd6862806280154199ccd2e85cb",
+          "55": "edc23ba045d4c15e93b3d142283cea4950aad71e6eb47d806c5d5a4b8b144955",
+          "56": "0542362dae8468205f03a1db3afd12b76fdddde5dbcb034bbe2aa3ada8fa1765",
+          "57": "aef3a5e90553c7f55ec13e97b44565c7eae94a2f941924f615df61179b62c7a8",
+          "58": "243c86cbd543e6bc33a861ebd5a5e58636d68d6f456f7000e33dd3263d1a9a4a",
+          "59": "467b00572568b6ae12c325eb9313a5a7a591f811e2d47f2693e83381bd8f945e",
+          "60": "9f55db126d7bd07b8c077a5fe63b42508c865a67c2e882bb2d7d89df0906354a",
+          "61": "90468f350374f268547ca7c56f1278e42860f06b2c8717eb1cab4b494f7fc78b",
+          "62": "67a9a22371d867a50214dca9457a23a100f8111298515121f5a9568f33aa9b34",
+          "63": "e81f72fd3a613a94586afcfdb83ce4f2281eb69776722c34ee4a5ae42a432ebb",
+          "64": "f70e9b0f119decb6bf02d56ccee993ffb5bf2e382841e84b985d67c93eeb1afe",
+          "65": "238c5e033d0831b980daab05b232f87c241e29d8f91c398fadb47d6e761644ea",
+          "66": "562b8e4606d2eb685b123d070ed567652c962c2983215cf12a94315c69e28a58",
+          "67": "61ba800931de1ce611999b3759cab679c3c546f8973892f196e5b55d76d6078b",
+          "68": "b98102a0d73eab631bad6d06c354e6356e2f2f2a76abe5e018cc531df276a517",
+          "69": "5e630456096e735c7b833cdc3d8c8239b1975286f5837835fa15b6c235ec9754",
+          "70": "95027c198cd865af1392c6e069177718d639d8b9f92a63486781708ed8155d86",
+          "71": "1690327e22c26d306b9c25246c551532fd44b7c0ab259bea8f979f3e84fedf09",
+          "72": "d60483ef5ba74c5c54e1f362fc88c901e543458c225ef8c299261c4b92535240",
+          "73": "a7cefd37b4bf93650f8f4b86a458007d6765c2c9ef1a7df0ebf7f4569e91199d",
+          "74": "d6f7d4b01609792a9defab124204c3fcc358e0d4e9f28dc656ba68c8ebdffb6e",
+          "75": "d86cc9609f6d8b0916cea3c85f5c2f3a56dbca8833467204b783f32103426197",
+          "76": "d6ad658e12d9f9ee09fa09531d2b74e263ce3e5e517d622106e5b827078439ff",
+          "77": "938d3c964e05f42c07a8c58070ce35bcd4bc312bb47f79509a8e814dd0787fb4",
+          "78": "dcac3401c5c2feddcd89c4a7029178e4ebc351f4a4a6350fc0f0972cc5ac6d8f",
+          "79": "fdc693b14be0020dafdec72cd40fc3f07392f6d843c03d707965945de57756a6",
+          "80": "120ffdea4b45a7f016ed7a9cd688c544a05c4386cb9c5631964d91912357705b",
+          "81": "61afe9b11a86dd4f26453545af64b3e63e83d4119e49dc7a8d273e8b2ca71fc3",
+          "82": "6e29278495e72653064f72567b448d88feb5c5ce72a946a09949443ff2fb3957",
+          "83": "351904b5c8bda400057946fd6f5500e5e89a16c3cd1fa14daf1606954aaa98c5",
+          "84": "2c55823fa4bad2851390a6c9258b4ca8d562e1f77f72798b638df1065bd14aa2",
+          "85": "ffc81003e693ac83de227da322c496bfecf6606415b3e973fd18219092a4dbd2",
+          "86": "a14a58104ee48e72a6fd4fa1a3a65e55c543ac4a3f79f09582eea47807502cbb",
+          "87": "772b1e1e7e9d51cd41ee2cdc82e4efe7c86672c7f615ca858394ca75f7edd796",
+          "88": "2e96acb5e03033ecf3574209ffee00afb3d2cdad810d62531e245881e0a79355",
+          "89": "15fe58b916e65ddfa5e88be75f02cc1054ab90b388fab1733dada6cacc0085f3",
+          "90": "44fdbd8f33e2c52b363409e311e33dea82ed0cf92430bf379291f6f262bc6a8c",
+          "91": "999d6248ce8d3b8cdafc6468136f6a88e5b579129859704573b6ad1d56d7367e",
+          "92": "50db3f9aa4849e0ec73aac0f64e958665a18f7d5cd872a85f96ebb3aa1500d30",
+          "93": "8d54452cbf71fa0be01a7e91885526163dc18cd6c6f81e25722a16a7fe327a76",
+          "94": "c3e12c29a323d2d0dbd515a595a746257270ec484265b160646e62b4e7811856",
+          "95": "1c6781b57847d2b0beb3d1d8b03f06b28b8c41f3c1014271b0bdf79af93e8ab3",
+          "96": "64876ffb0b8fdf78c7fb48e9463c6d757267726141c6c0a6fff305cfcf1e1335",
+          "97": "e2d6acc527720d04a4132be0cc2b6dbe8267df06ce180511e213897abd07e183",
+          "98": "7bc7f48c02c35047da4705ae1d9f6ea23016a1f3ad452680b845a0fa319a433a",
+          "99": "4b2171711498ffbf3a4c406be3ab632c66f57beda7e7c51facdc8e8190ad09cc",
+          "100": "0b6655fc5a01ab175bae3b81d9527cb80feaf39950c265f4f07fa5e93dc45515",
+          "101": "f4de1a286d3429edb6252908fb1d1ea493f27541fc455f73f12b33b5e16d3544",
+          "102": "ad75ce421d11d8514ddccbc534a582c93a81a195cde2b98b6edd55a3c945b03c",
+          "103": "7b544300282d6033c8a66446b2a63f19059471076513906b545203424e132c62",
+          "104": "62a4677a5db2461f3f25edd286f9f3da792e262e4066d85204d3e659f84922c4",
+          "105": "5a1eb4fa3e76354b552292f90c179a5a4344ef34e0872cced1fa38b124d716d1",
+          "106": "4cb41a9ad4adc68de7556d2bc813ae1d1a0332e2b685c126b645588110103480",
+          "107": "2ba020b4886c87647e53781055d3588d4bbd61599249903d24f95d3d04eb03e1",
+          "108": "11ce46ed959a102f7e8a2fc3c63f6a4fc087d2c2f8785900330a141ae843cad2",
+          "109": "43ee577d1605b572a2b6c5f3617413521b5f38ed6d907bf8a6bd6ad41e18ef0a",
+          "110": "1477ef213584cf4866a1830fdd72b6719ad71930874a8c589e860ba77af54d99",
+          "111": "15c8e29ee59baf9adff24e2ddcf1134c1b01fa7d32d7ff7326527543d27319a5",
+          "112": "d946722f4940bff7d088a9148a50da651b4590574e161a21ccf7c45f31c322f1",
+          "113": "7281b9d7976077b6ecbbe534713cd046753accfb6eb5bdce38409c1246d1241b",
+          "114": "12d92cf284018268dd26ce10a481d15fe195b1a926fdb5a3538f553a30aa4aa1",
+          "115": "64f75d6985281f1e083b550a7e52d06a8e03b6f818987e3ef26a9c505f32459e",
+          "116": "e89cea7227d97af6abf622fdf718d2be4640b50ed432b6532fc3b9bc4eef388d",
+          "117": "a98e76a3e3b154fbecb7657221bfa05de1b5d6202e025a3ba1c859b234551e87",
+          "118": "41e18941dd8abe54a8d97462a23d67aed358e0c79d35ea40bdc7b8307bab7fb6",
+          "119": "60f1b9e69dc50d0d21c41b4b4c263c3b9a5b393c95375219e89e1c4dd8a2c343",
+          "120": "1728d2e59557485526226ca031b610de9cc538d218abfd633099d00196b6deb7",
+          "121": "b69c6d668768647eb2f23cce34297c361d2fbe0502b11aafffece1b00ba67080",
+          "122": "5b4b99928a385d310852f4f9a48a1de898f319849201e0bbed3343374a56d329",
+          "123": "6b938d61507aa720e94c4563e4359316e811f7375b9e077ebd59dff79f9eff7f",
+          "124": "7fd97f20ce5467c700b60a358d1fe0928113cfb1400ecc9061f19dc21629c673",
+          "125": "e0e5701c040b65d7c48e33e33bb2e008a96bba6c5fb6047f20d02834648819d0",
+          "126": "ab51be7a433944ea0ddce79a2816f1b056a73acf7e4019b902efb5bbd86b1c34",
+          "127": "b92f884ebc9bf67822f346c837b6a034c148fc6386e437b61b8704a57cc7ad0b",
+          "128": "8f0e2cb13a9a6b643bb578dffae7536593999f0c0be3c7c88c8307a338989d56",
+          "129": "5fbb8da541039e81eee5d00406b24a8ae78fb9b82d424826206eb0583c4bbb7d",
+          "130": "269c730a4bab0975cf0b15287af355e8a024f75a6c95b4c961f4a8609a1593b2",
+          "131": "b0d2733ac4e44e6e21df3aa590c04e16ab0aa78489634a2aeda4cad9e768235e",
+          "132": "292d59ca9dea59394483e7bac5fae1922bc59804da876e50c9c069db8cfc2466",
+          "133": "27011306d8e0284ae9ca45ddb6dd3b91965d187fdc67b17971f3e58411f370d4",
+          "134": "02e89ea1b0acb9db498e22dee417aff145bb021ddcc3e148949ea041a50cbce4",
+          "135": "d5fac4dc0bec07fddc111376e9309e6264cb2fe8dea73be356d88700058d04db",
+          "136": "c1c1592c12e05211a2f0aee9f1bd5b14f455a0138ea525dd76c62194a989db03",
+          "137": "ec51e75e4af97f242b483cd82c2a649aab885e30e1b6c6d33e50acfc6a5a15ce",
+          "138": "9d0dac72c9f760ef2f85b2cc4e1ea640b91415b0bbdb0fe9735bc46e47fe734d",
+          "139": "e598d2e9c9eaf892bd1e4fcee2801b26046e545581f960c85908eab543e68e64",
+          "140": "6dd36f8849b1ea9fdc57275d0996f5a73e9e47581859fe8493996f24e80b3691",
+          "141": "2c3a6e46bb9619f6b4fb3106503e13bd6707fe791e7e598fdb79574f2016b9d5",
+          "142": "60069272bbe6e621fdd2d84cbfdec9be9192b1d54e08b910895073db037c19ec",
+          "143": "f2b847370621fad729fbe9cdd5782fa7cae846a93d72f909ac1b7976240868d1",
+          "144": "5cb20fe7d2396b065e7d1616fc4489cf06d740ae10b2711d2690305ef0229294",
+          "145": "4034b9c38bc152786fac52e2687bbe25bc47244b4aa5baf8534a34353bfdd392",
+          "146": "3f73d605cb6fbdb4a0280e069d2a7fe0e560a00f67fedd03a8ca39876791cd66",
+          "147": "78b90d4d1d355eeb4a3a71b9bca8ceb5c3b53cfbd06b461b9a53893895256818",
+          "148": "f492602e7ed1ba8a9f038f0f903a878a96b3a3301dd3fcbe21f64437dabbcf5f",
+          "149": "0dc0b4411ede5f598fd82f80e867be9f0455a81892f933d7c43d1dbe1a3420d2",
+          "150": "c390cc9dc49d5a7c94b89adb563409ac3f3d4358f2b0b14cb3d75ea5cc1bd9f7",
+          "151": "c004e5c1c6dde12dc881aadd05a0568dcb7f3542a3487209a895ddedf903567c",
+          "152": "4f43eb4a0261cab12743a0ef4d27e5967332aa83cff252d301d35c3a6a801f75",
+          "153": "e92bc9c432137486411c94f544ca58e9ad21dae0d586e815051330325384d8bd",
+          "154": "20d786f6570b3eaf9620ce7078d5196da0961744e390de6d0cbcbbedb6c48f08",
+          "155": "ea73033a0f263f2f1a075d0e86e3a2c94c385fa9dd8c7ba736c998da76883bc7",
+          "156": "0d2095a73b9f74bb602bf0ee7afbfa790d74119563212def86c5235c19487882",
+          "157": "e018a910436d4641bcb4fb6835ba63287d67871f4036bfc17c444844dff85a62",
+          "158": "a436c4c2cfd022c76601c1875cbc52fc2f6b484181b5f17ef79473ec23feb1ca",
+          "159": "ddac1407d6e93b3047714af2c5725da8d3888b30672b810b260b714399011ec2",
+          "160": "c282266f98c952c20f2e50692bda27d16b7030e9f4a056e3ea2f6210a4f286b5",
+          "161": "5dac60877b9e1b51e80cf15b604d5cb3d54d9085732b499464501bce3c58da96",
+          "162": "23e73403434c2b87bdf770d0bd9bee65ef906dec52df05d7d1409148d3dbabea",
+          "163": "8da8d2b87dd694899de09d97b05959079a4c05934572b57def7ef75bed22f6d8",
+          "164": "43417db99127ada9e590eca57d00555ba1a7bb4b4d39a2dc6b3260ab0615eb18",
+          "165": "d25c2bca2622002bdaaefb539eb111772e0ac9393673d4d4cdf7f48cc7e57ede",
+          "166": "8a2b3fb996fdda3ff1339bfa07e95201566f3cb9b9e780623c82e423266252e8",
+          "167": "bda19cd1dc7b7527d0f800af6cc4337a2717c7a92dab009dc63987700d98aa65",
+          "168": "f8c86bcc8e9d11be9bab2a39d65bf966e115d26a6191a6d3d6c44af49dec815a",
+          "169": "1f92dc09ff03f1f35c9fb242dafa4b63a43f0ed51233caea2caf930a8ee20583",
+          "170": "9363ca8249ea82bd031d2a4acc753ff3b5202bcf40c671f5864249665358e755",
+          "171": "936277918d8e3f8700ac396cdca62aec6012e4a2d5d5b117fb98ca36fbe0cc4e",
+          "172": "6ac094163febe3d6d8141d9fc219e0991a2050766e277c640334572c421c66cd",
+          "173": "159b02454358983f9cc4d1a011156e13311be7e6d53b320465a1784f275876a9",
+          "174": "f326c11ecce6df6cb88921cfe1797e22f2cf9f7e278c6143f6e967b022b8eddd",
+          "175": "e804b29b8cfd04877fb614a53bed21d3b0d147d6d6ea78ab66b1b226f35e23cd",
+          "176": "7cd1e376cb837b13f5a35c3bdfb7f7969fafa53f4a6dc88778c6ada94aba7d78",
+          "177": "bf31adbcdaafb82b60d5785ce4a4c0526f2d39bc6cf0b39089a80a8a3bf96d11",
+          "178": "73f370478bba16160f408f4df250b499f7c8276d81660325e167b86e46877c41",
+          "179": "3e5777e3cd9fb091e62006cf725777217afe21cf7060a21509683ab7d82f114f",
+          "180": "2e11addda92110367b1d1e444d2a08880dd0adff1bb89eb341d6fe91e622316e",
+          "181": "0ea221291c99f7f467559f959f912ac86ef424089bb9405a29a35faef31f4fc1",
+          "182": "123a65948215f44d88cc4e990b1d988c9dae2ddbb95167f96917f759af0b6af0",
+          "183": "6b85de0bbe6aee7f148530da2477b633a72783883536fc9d80e250eea6151753",
+          "184": "ee2a1786f7313a49800fa603b8ab8452438660449ab2c9362644acc2fb4010c0",
+          "185": "1ff4976a76a8ff451c8bf78f5f11597883276ed65de32c3fd6333680c18aa0d2",
+          "186": "cae6d9cdf31c3651e415d81bc4415df8bb8e85aee545a9b938037848e82fbe06",
+          "187": "2e62bb1c39daee1d813179a867389aabb275edcdd8bfc4d19befd7db149e218e",
+          "188": "80e40f840c5cd0e7c5f43a196f4a76e06cde0ab2001560d08ed8bad4480ef65a",
+          "189": "c57b43a36e41ceb0161536576f1ce5f82c0fa6bb54cee4d31a47e04dd0d114c4",
+          "190": "a254b5387fab5739bcec0c5e6096ed6c536bb9211a9ffb80958f7713bf22e96c",
+          "191": "8bafecf836f2002438d5604bdced016b25b01e0b877a520e20efeaf86efc225b",
+          "192": "8b9af65a355d3844c9e9b1353a775020c9100c54a74ec02e87236e336ad20535",
+          "193": "54528990988c8de37ccec7ea9af298d8f98f2322bb68b3b68fc4ef093399c7ec",
+          "194": "454bc8aab61075173df7b40d20732fbce593967660c90474b2b27486778c92cc",
+          "195": "81d601ed7c317f909e187fa58e0a63aa46df56d69c05b901f4d1166c36ec0c34",
+          "196": "59fc8aaf06e60cc4b53bd7d726b7f638fcd3f5ce6a66c6838003b56c290ab6f7",
+          "197": "5441bc6bff704eaf2ae7b2a9e4d6e849b5e0b57de3c215f27c53b0010b859066",
+          "198": "4b1ca554025ad333a2f2f01ab5f83f61ff7fe2d5b6cf9b49f2dea52e421057fb",
+          "199": "1256ae8d4fe25af8d7bbe402a3d1485b3f58b56cc8fdc815b6640ba0eafbf3ed",
+          "200": "7488b57ab801c2fc1e44bab98e71ea3b9ccea4389a08f1f38938a1699ea14d7c",
+          "201": "c9b701fd9d4bb64a6c6a2455e0ea8244f6ccd11e49a2b6d7aae83e928af6b435",
+          "202": "36ac99e3afbbb1d30515ef7a271171f25710a64a24fa0c9e2e097fac55e0e06d",
+          "203": "a43e53abc5d298641a1f3c3c71465e6dbb1c897f117bb36309b214ffc73d2718",
+          "204": "999c4015b37ff500fedc58216cd5c5647016b10da191d1fe1e2c65f44f33d79b",
+          "205": "dd5fd68e5f54c7d2b3f028ffb2f900c68d8770d333696a2c8f916572eac64fcc",
+          "206": "ec6ea92a58289473450a91fa393be8e1c1d4ba9c96a5f886d7e98531eda9adfe",
+          "207": "25c5c5a68106dcf151b33b00b41154df0b316eaae79dd95884106c35e88ef2a9",
+          "208": "2eb857dc9d5282127d9f87647d2406a2813185e6be4db40be5bc7e033a1e0c55",
+          "209": "0b291f80347fb4f9b1e5c7e0eaa48084fae50e0fa140859ab58150285ba92b87",
+          "210": "e269ef5b1f8a130feed54d62a7ad2306a3f247cf0d2cf0bb985eb0e3324ccede",
+          "211": "36ed9e226b552fb001a10120a43772e219683647cd1341df08860864ed9be7f4",
+          "212": "0e13045ff8757fe7ddb479e0179a2b070bdd0b63318f19a821808358c4e1c61e",
+          "213": "273682b832dc412e0958cf1ccda37543524662449759ec47042ab055f5339186",
+          "214": "29c44b2fa61c84a0d3bb26c3e61ff3e6f00e3275bf8750c187a6c8e1d19a39b1",
+          "215": "40b71fae71237dd4f45a79fa442b89e747ce86d7d2cdeafc7f429b375bd0c97b",
+          "216": "b6b37f1b25f03c1ac203416f2c70ae6fa8d7c748af8ffefee439a8e0a00d371a",
+          "217": "02767e0ce3007e7b7b2b92d3359d15317cdb33e94280976484394c0e757b6d3a",
+          "218": "6014fd180ab6bb2c1198342262c145b09d4179c497539a9fa7498282a68dc853",
+          "219": "424cb380e842997c884f7c9baadbc7f7a29c820980937bba10fefddb7bc51757",
+          "220": "cfd72059f5d83973f33aa2f1b2941170442d9bd1586ff6dfb39d371ca5bb3a83",
+          "221": "976ce3cd2a8c6dae23cb00ae93c508f84fbac2fff5fcac0e3129c0d34dc8475f",
+          "222": "e6c4580ddb4d1151eeaf235d893915855aa31fed80ff1c636976df8ecfdbbf75",
+          "223": "6b2388c90db385b175a41e0e02b6a1e36a91dae4f80acc9934f0b01b01434702",
+          "224": "85849cdd90c85add6b549009fec6482dcd5eb6094440a5d51292d8c526c97a23",
+          "225": "3231f295624c39a69bad2767df7ad28fa817edacd0c94c434bab79ed00311dd4",
+          "226": "7e9b3c1c20ba5d85005423353f024090612a5f25454c5174f7c90fbb54cafc32",
+          "227": "5e72990b2ca421728431b7785f59aca11604f649835c642ca8a07e87d79a1663",
+          "228": "10dc49a5c91f13b081f84f49c80fc1a11d1079703ac27fcfe0c482822350d541",
+          "229": "65519ad3cb818c300d360d0ccb5122bb292907b29fa251da071259020ad6000c",
+          "230": "8f7a35d1598511011a3db76c25160ab9254d201254dcfb36dcdc6e9c842bb634",
+          "231": "8a4407df7e518aeff361f9eabb722e4097a2b1ba8fc92474332ebc40e9334e41",
+          "232": "d70234129e0908ad3fb16303ea1969399f5b81d06725e4aeb8204abace44f5b8",
+          "233": "e10d67082028ee5f1a143319233e5f57a95c95b9324ae178911ea960ae702282",
+          "234": "682a2bd8ce9910ca99ca3cd395610264b9bc78d747e5eecd64e8e963b29fac9f",
+          "235": "a816391d4510de3cbdbccfa54a083fffa9431a091824a09968950318b8198892",
+          "236": "7087086d4e5629409be200f68315a65bd3c9deeceda3a8a04cafc45e40bae6cc",
+          "237": "d61e067951c24ee2c25a9652ac38eaef31974c85f65d7ffd95e3f7733b5fdb36",
+          "238": "f68e3aa89e1dddee5b796b769aad25a0d6f60bfbcd2ee7749787349a859ef3a5",
+          "239": "148cc9b76306291b836d5d8fa74bfa4f766a3cfc15bf5cd92d91c5b93a86b686",
+          "240": "76deab3f4a24327b0cb978f3451b38fee1c726e4ddeb065cc600da77209f9c89",
+          "241": "f9b213bd1f2768d4637330ca945e51775f7fcac88d09313e0206dabb9871cb87",
+          "242": "d633d54962d7d8a1e030c4a0c4e06e47b496d11884ae15d7d62e7e3471715a95",
+          "243": "0798331ccd83b42fbe73701d7cf7176a05e9e629da834eade174cb67684e928d",
+          "244": "b15bb5db7b430c0c31b35d7739aaf28e63399a36db3fd6f0a6c146c688109349",
+          "245": "5d71639668c8a0c521e5d326f7bde19aa48aa03789ceecd8c329ffa118e27ba8",
+          "246": "711e575b044785f625173f07c249b7060a911520a6d196869bf7c63641149cd3",
+          "247": "d28e4bc3d144a3299c8efaf7600f251df2d8f129d14a79d6fd33de760962c228",
+          "248": "247fa89a5683e1506f3afd9e053659b1bf9f5cfcb737454ac41943862404a5c6",
+          "249": "7f1e916532c9e9a1150150afd7b6ee697cb17e1f69ba6baf4eeb7cb87acbe013",
+          "250": "9a400e86c618000975514dab752bf541a609bb690bac921f636faabf627ec2d8",
+          "251": "3c691756d2e5bc2d334db0424a7abdd6cfc7ca5198feeb219684af2b2dfd3ce0",
+          "252": "10c9cf021b3023c454b40f35e4f55c9e36e64596bade39e873d0e43d4252825e",
+          "253": "26967f4ad4a683556735c27daacedfee305b6c7972a9d5e4e66a9ac0272132ae",
+          "254": "adf1146ef3bb2245519a39e4718a741429a5a62cbf08a04fca2bb9aaf4f818bc",
+          "255": "a52a107fb8ca0f3debfbd69bbb150c200f5d3b6384afe9ca9559eab9d9c9f51e",
+          "256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104"
+        },
+        "at_utc": "2026-11-29T13:43:45Z"
+      },
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 12288,
+      "all_recovery_files_present": 257,
+      "milestones_verified": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192,
+        224,
+        256
+      ]
+    },
+    "stage1_only": {
+      "state": "RUNNING",
+      "saved_epoch": 219,
+      "checkpoint_sha256": "790fa242517995bd426331dc20672df5c06aa230a975b60ec1bafb2355621562",
+      "receipt_identity_matches": true,
+      "latest_mtime_utc": "2026-11-29T16:29:24Z",
+      "source_data_config_verified": true,
+      "optimizer_nonempty": true,
+      "rng_fields": [
+        "python",
+        "numpy",
+        "torch_cpu",
+        "torch_cuda"
+      ],
+      "global_step": 10512,
+      "all_recovery_files_present": 220,
+      "milestones_verified": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192
+      ]
+    }
+  },
+  "source_sha256": {
+    "tools/submission_critical_pipeline.py": "db1abd73da2c21d974586f5fe78118cf277a48870523a48319385f0a50e91cc6",
+    "tools/submission_critical_eval.py": "616283197633566f43388fdcf08dd20ff505c0bac303e1dd8c59884e50f85a73",
+    "tools/submission_critical_summary.py": "30d917b0171378ef7f041a1c00823e853b957a16ce258d40454919ab56610c02",
+    "tools/submission_hybrid_evaluate.py": "846c7e1716757fe3772abd94c312d27d54f60e9b720cd7b26e53b3c7e83929fc",
+    "tools/submission_hybrid_train.py": "7e800995e3ec5d95274a02f6117aab08c80b1300d9d65599ef4dd19af12cd4e0",
+    "tools/paper2_baseline_suite/classical_suite.py": "28d07c58af00d560c05312dd0de92893d63d630afa7c97419d10cd818b6cacec"
+  },
+  "errors": {},
+  "width_figure_qa": {
+    "comparison_widths_GMM-OMP_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "00936d6ddb48c584900153d113df356a06d8022ecb50ca4bc05d9e1f895cbadb"
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "1ca55d28304adde4e57907db1c1171edcf0416e58b9e176640f212f44aebd92d"
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "fa13810a44dfc05308e46206c3b0ae42c97e8a0ff7ee9f172546ca1db008d125"
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "6e597a5fec9ea474c927db459e7455c2525a608b17912ef23236d9756504fc0e"
+    },
+    "comparison_widths_GMM-OMP_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "64d15d8bb1bc54018cf1931410aa92d0694b689aab7180a6c062cfce30f79ade"
+    },
+    "comparison_widths_GMM-OMP_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "d8b6f863c394f3591e55e96b30f191c5be264cc67d75a2c31cd62c95d847f954"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "969937fd4c602aa583b30e713c9f5d2016c93e2e5fd3af4e16e92452e7f501e1"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "4346b7144d6e29bf8e7a29697360a247a53ee66e771c4796a722d7c972c41a2c"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "4e378f217c6c155d02e5e05e9fd3bc16a5ba22b2de51d0d317b56e15080812eb"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "1794bea647d58c2747f3ca75680baa8ce2e75bac4984ba19cc1102192e79bdc3"
+    },
+    "comparison_widths_Max-TF_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "5cc27910b60bc7f668aef4dd062d80e7c21698f002258107b68f788e79610c7b"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "c0a2b90013a8e0a38ad9186814c469fa86783787656f69fbf2734805d124c32f"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "77650b71c1e09ddc48ae799736d5ff246e4700cd91778ef60661568f51c73645"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "3b0513e00574d1fc9b5e5c054b64d9f38588b0367169c1d977ee3109f1792059"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "6a5aae25b98122a77356c354a3674d620de75a51b63e64f16f503b0ac6b0fd20"
+    },
+    "comparison_widths_Max-TF_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "d85c5c01dd11fa0039465e036a623f51d277e76ee92b28e98d02ca95f27e284a"
+    },
+    "reference_widths_Hybrid67_M2_energy_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "alignment_failures": 0,
+      "png_sha256": "66ff529cd770821270ce160542b871a72d21bb16e5da5c350cbde6d95bfcc4f4"
+    }
+  },
+  "detection_figure_qa": {
+    "Hybrid67_ISCRJ.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_PASS",
+      "alignment_failures": 0
+    },
+    "Hybrid67_ISDRJ.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_PASS",
+      "alignment_failures": 0
+    },
+    "Hybrid67_ISRRJ.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "visual_inspection": "PNG_REVIEWED_PASS",
+      "alignment_failures": 0
+    }
+  },
+  "sampled_cells": [
+    {
+      "stage": "main",
+      "method": "CVEDNet",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "GMM-OMP",
+      "cell": "snr_-16_jsr_30",
+      "parents": 256,
+      "chunks_checked": 64,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "Hybrid67",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "Max-TF",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 64,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "UNet17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "UNetTail17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "CVEDNet",
+      "cell": "M4_w54_support_jsr0_snr-20",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "GMM-OMP",
+      "cell": "M4_w72_support_jsr10_snr8",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "Hybrid67",
+      "cell": "M4_w72_support_jsr35_snr20",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "Max-TF",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "UNet17",
+      "cell": "M4_w72_support_jsr35_snr16",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "UNetTail17",
+      "cell": "M4_w72_support_jsr35_snr16",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "CVEDNet",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "GMM-OMP",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "Hybrid67",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "Max-TF",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    },
+    {
+      "stage": "ablation_reference",
+      "method": "Hybrid17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_verified": true,
+      "master_parent_order_verified": true
+    }
+  ],
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "at_unix": 1795969918.7261517,
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "gmm_status": {
+    "state": "RUNNING",
+    "stage": "main",
+    "method": "GMM-OMP",
+    "cell": {
+      "name": "snr_-16_jsr_35",
+      "snr": -16,
+      "jsr": 35
+    },
+    "last_parent_stop": 72,
+    "completed_cells": 39,
+    "total_cells": 145,
+    "pid": 13304,
+    "at_utc": "2026-11-29T16:32:04Z",
+    "gpu": null
+  },
+  "physical_parent_model_assets": {
+    "method": "CVEDNet",
+    "model": {
+      "checkpoint": "D:\\code\\Xin\\RSDR_Net\\cvednet_baseline_20261125_r1\\sealed_e320\\cvednet_e320.pt",
+      "epoch": 320,
+      "val_sisnr_first_paper_dev": -18.78658541452387,
+      "parameters": 11024690,
+      "vendor_sha256": {
+        "cvednet_adapter.py": "5775486a233aa8a4f9aeb1398897c534576a63c362b9807b1e98e22fa035dfea",
+        "CVEDNet_official/models/CVEDNet.py": "f4f6d6da51d0950b3dedbf5032b8972374c985c0ba6ce2b3dc8b9aef8f90dc53",
+        "CVEDNet_official/models/util/complex_util.py": "10acec07dde4175e5012d62cfc28ee26e5b75c6d90653af1dde9f65390ce545f"
+      },
+      "official_commit": "1f1dbf38269ef805d4d6924624776d2306c26fa3",
+      "sealed_checkpoint_sha256": "8cbdad0225b315ba34d0f2b3ed8d456995760eba0d2498b515087f7da923663a",
+      "calibration_checkpoint_verified": true,
+      "calibration_adapter_sha256": "d393037c6bbd4fa57395bcd87eae8b7b8d9c69b90da49a57261bd5bef9db48b5"
+    },
+    "threshold_row_sha256": "70b97a691de5fdefb0d349571e84d6cae8b17015a37218073de6f9cdd474a870",
+    "thresholds": {
+      "0.01": 51.264563478561186,
+      "0.05": 37.85556626524904,
+      "0.1": 20.79116708812049
+    },
+    "runner_sha256": "60398f73555ef93034a2f98defb3e314f6148f3c7616ec0d7d9e02a280ff69d0",
+    "master_sha256": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+    "scope": "submission-critical existing endpoints and paired evaluation"
+  },
+  "closeout_utc": "2026-11-29T16:35:15Z"
+}

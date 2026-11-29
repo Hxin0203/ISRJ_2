@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-29T10:43:51Z",
+  "updated_utc": "2026-11-29T16:35:15Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -1657,19 +1657,19 @@
     }
   },
   "latest_periodic_review": {
-    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261129T1043Z.md",
-    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261129T1043Z.json",
-    "heartbeat_utc": "2026-11-29T10:43:08Z",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261129T1631Z.md",
+    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261129T1631Z.json",
+    "heartbeat_utc": "2026-11-29T16:31:46Z",
     "coverage": {
-      "main/CVEDNet": 121,
-      "main/GMM-OMP": 20,
+      "main/CVEDNet": 145,
+      "main/GMM-OMP": 39,
       "main/Hybrid67": 145,
       "main/Max-TF": 145,
       "main/UNet17": 145,
       "main/UNetTail17": 145,
       "ablation_reference/Hybrid17": 145,
-      "comparison_widths/CVEDNet": 824,
-      "comparison_widths/GMM-OMP": 526,
+      "comparison_widths/CVEDNet": 930,
+      "comparison_widths/GMM-OMP": 1009,
       "comparison_widths/Hybrid67": 726,
       "comparison_widths/Max-TF": 1450,
       "comparison_widths/UNet17": 725,
@@ -1679,32 +1679,37 @@
       "topics/GMM-OMP": 4,
       "topics/Hybrid67": 4,
       "topics/Max-TF": 4,
+      "ablations/refiner_only": 0,
       "grid/Hybrid67": 150
     },
     "training": {
       "alpha_one": {
         "state": "RUNNING",
-        "saved_epoch": 74,
-        "checkpoint_sha256": "e10e653c6182a88c1cf2fa0bbcca1eb74540c3b475493253c804b7ac0abc21d1",
-        "receipt_identity_matches": true
+        "saved_epoch": 110,
+        "checkpoint_sha256": "3012e95230086e0a639d122bd87b36ef4254ac24df609cfab0ab6e1797d0b362",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "leave_ISCRJ": {
-        "state": "WAITING_RESOURCES",
-        "saved_epoch": 22,
-        "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9",
-        "receipt_identity_matches": true
+        "state": "RUNNING",
+        "saved_epoch": 42,
+        "checkpoint_sha256": "0bd1d169112597d2bd87959352f74ffe5609f82b2d5d24563e14a24b88c24f70",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "leave_ISDRJ": {
         "state": "WAITING_RESOURCES",
         "saved_epoch": 30,
         "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
-        "receipt_identity_matches": true
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "leave_ISRRJ": {
         "state": "RUNNING",
-        "saved_epoch": 10,
-        "checkpoint_sha256": "ef09657346ea99d386c7788cd217da58c7095fd6dfb0117e42693540388f0b27",
-        "receipt_identity_matches": true
+        "saved_epoch": 45,
+        "checkpoint_sha256": "33fa288965f50c499db2f6c6e38bb9a02b875a1239e8a8ea769791c18705f3f9",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "no_aux": {
         "state": "WAITING_RESOURCES",
@@ -1714,39 +1719,49 @@
         "state": "WAITING_RESOURCES",
         "saved_epoch": 34,
         "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
-        "receipt_identity_matches": true
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "no_pc": {
         "state": "RUNNING",
-        "saved_epoch": 86,
-        "checkpoint_sha256": "6a4e706513e60c5f74900e26a8b346cda0ae12694b5ff96619061ecdea334922",
-        "receipt_identity_matches": true
+        "saved_epoch": 135,
+        "checkpoint_sha256": "5505e54924d28e2bf6cb4381f13135f1aebe46334514e82d6837945ff9fa5dba",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "no_tail": {
         "state": "RUNNING",
-        "saved_epoch": 50,
-        "checkpoint_sha256": "080a655e2066fdda458e5d11732cea4f7cef86b46c5f83df40a12c9c799808fc",
-        "receipt_identity_matches": true
+        "saved_epoch": 87,
+        "checkpoint_sha256": "21959a1baebc8d0455464879282cfc75b55057a57178da4d98d3667246d46575",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "refiner_only": {
-        "state": "RUNNING",
-        "saved_epoch": 205,
-        "checkpoint_sha256": "dd5fd68e5f54c7d2b3f028ffb2f900c68d8770d333696a2c8f916572eac64fcc",
-        "receipt_identity_matches": true
+        "state": "COMPLETED_VERIFIED",
+        "saved_epoch": 256,
+        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       },
       "stage1_only": {
         "state": "RUNNING",
-        "saved_epoch": 129,
-        "checkpoint_sha256": "8e8efe64fb86befbe62bf97a99686b4cd7c85d3e79191514846bc7f5ba541ae4",
-        "receipt_identity_matches": true
+        "saved_epoch": 219,
+        "checkpoint_sha256": "790fa242517995bd426331dc20672df5c06aa230a975b60ec1bafb2355621562",
+        "receipt_identity_matches": true,
+        "source_data_config_verified": true
       }
     },
     "postprocessing": {
       "state": "WATCHING_NEW_RESULTS",
-      "at_unix": 1795949026.2861836,
+      "at_unix": 1795969918.7261517,
       "skipped_cells": 0,
       "warnings": []
-    }
+    },
+    "width_visual_review": "evidence/outputs/Original_paper_replication_256/WIDTH_VISUAL_REVIEW_20261129T1631Z.json",
+    "width_pages_reviewed": 17,
+    "training_saved_epochs": 958,
+    "training_endpoint_completed_instances": 1,
+    "training_target_instances": 10
   },
   "post_core_seed_supplement": {
     "status": "AUTHORIZED_AFTER_CORE_TASKS",
