@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "PASS",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "comparisons": 1,
+    "exemptions": 1
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 498.8976377952756,
+      "height_pt": 187.08661417322836
+    },
+    "panels": [
+      {
+        "id": "dictionary",
+        "bbox_pt": [
+          273.25984251968504,
+          28.34645669291339,
+          411.3070866141733,
+          156.4724409448819
+        ]
+      },
+      {
+        "id": "evidence",
+        "bbox_pt": [
+          437.6692913385827,
+          28.34645669291339,
+          488.69291338582684,
+          156.4724409448819
+        ]
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "row-1",
+        "panels": [
+          "dictionary",
+          "evidence"
+        ]
+      }
+    ],
+    "column_groups": [],
+    "boundary_groups": [],
+    "exemptions": [
+      {
+        "panels": [
+          "evidence"
+        ],
+        "checks": [
+          "panel-width"
+        ],
+        "reason": "One scalar bar per dictionary row. Only row alignment is shared."
+      }
+    ]
+  },
+  "findings": []
+}
