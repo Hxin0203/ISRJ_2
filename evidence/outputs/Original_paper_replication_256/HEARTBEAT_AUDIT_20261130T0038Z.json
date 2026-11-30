@@ -1,0 +1,2553 @@
+{
+  "at_utc": "2026-11-30T00:40:18Z",
+  "problems": [],
+  "queue_heartbeat_utc": "2026-11-30T00:40:17Z",
+  "controller_pid": 14556,
+  "controller_create_time": 1795912644.8157818,
+  "controller_command": [
+    "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+    "-u",
+    "-m",
+    "tools.submission_critical_pipeline"
+  ],
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 97.0,
+        "memory_used_mib": 11873.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 8089.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 87267274752,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 49840119808,
+      "utilization_percent": 36.351153756473224
+    },
+    "queried_utc": "2026-11-30T00:40:18.124795+00:00"
+  },
+  "coverage": {
+    "main/CVEDNet": 145,
+    "main/GMM-OMP": 53,
+    "main/Hybrid67": 145,
+    "main/Max-TF": 145,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "ablation_reference/Hybrid17": 145,
+    "comparison_widths/CVEDNet": 1360,
+    "comparison_widths/GMM-OMP": 1373,
+    "comparison_widths/Hybrid67": 1450,
+    "comparison_widths/Max-TF": 1450,
+    "comparison_widths/UNet17": 1088,
+    "comparison_widths/UNetTail17": 1450,
+    "reference_widths/Hybrid67": 55,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 4,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "ablations/refiner_only": 145,
+    "ablations/stage1_only": 128,
+    "grid/Hybrid67": 150
+  },
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "at_unix": 1795999214.528004,
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "tasks": {
+    "prepare_widths": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_main_GMM-OMP": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 13304,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        },
+        {
+          "pid": 26676,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        }
+      ]
+    },
+    "sparse_main_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_postprocessing": {
+      "state": "RUNNING",
+      "attempts": 3,
+      "processes": [
+        {
+          "pid": 3364,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        },
+        {
+          "pid": 26540,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        }
+      ]
+    },
+    "sparse_topics_GMM-OMP": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_topics_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_GMM-OMP_0": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 16824,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "0",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 21196,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "0",
+            "--shards",
+            "4"
+          ]
+        }
+      ]
+    },
+    "sparse_widths_GMM-OMP_1": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 19092,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "1",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 34316,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "1",
+            "--shards",
+            "4"
+          ]
+        }
+      ]
+    },
+    "sparse_widths_GMM-OMP_2": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 33168,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "2",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 39076,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "2",
+            "--shards",
+            "4"
+          ]
+        }
+      ]
+    },
+    "sparse_widths_GMM-OMP_3": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 6408,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "3",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 36400,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "GMM-OMP",
+            "--shard",
+            "3",
+            "--shards",
+            "4"
+          ]
+        }
+      ]
+    },
+    "sparse_widths_Max-TF_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Max-TF_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Max-TF_2": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Max-TF_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_main_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_topics_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_topics_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_main_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_main_UNet17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_main_UNetTail17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "ablation_reference_Hybrid17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "reference_widths_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "train_stage1_only": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "train_refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Hybrid67_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Hybrid67_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Hybrid67_2": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_Hybrid67_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_CVEDNet_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_CVEDNet_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_CVEDNet_2": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 10128,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_cved_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "CVEDNet",
+            "--shard",
+            "2",
+            "--shards",
+            "4"
+          ]
+        },
+        {
+          "pid": 31540,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_cved_eval",
+            "--stage",
+            "comparison_widths",
+            "--method",
+            "CVEDNet",
+            "--shard",
+            "2",
+            "--shards",
+            "4"
+          ]
+        }
+      ]
+    },
+    "sparse_widths_CVEDNet_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNet17_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNet17_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNet17_2": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": []
+    },
+    "sparse_widths_UNet17_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNetTail17_0": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNetTail17_1": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNetTail17_2": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "sparse_widths_UNetTail17_3": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "eval_stage1_only": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 33660,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_evaluate",
+            "--variant",
+            "stage1_only"
+          ]
+        },
+        {
+          "pid": 43740,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_evaluate",
+            "--variant",
+            "stage1_only"
+          ]
+        }
+      ]
+    },
+    "eval_refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "processes": []
+    },
+    "eval_alpha_one": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_no_damage": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_no_pc": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_no_tail": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_no_aux": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_leave_ISDRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_leave_ISRRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "eval_leave_ISCRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "attempts": 0,
+      "processes": []
+    },
+    "train_alpha_one": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 12912,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "alpha_one"
+          ]
+        },
+        {
+          "pid": 30868,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "alpha_one"
+          ]
+        }
+      ]
+    },
+    "train_no_damage": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": []
+    },
+    "train_no_pc": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 3876,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_pc"
+          ]
+        },
+        {
+          "pid": 5072,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_pc"
+          ]
+        }
+      ]
+    },
+    "train_no_tail": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 23212,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_tail"
+          ]
+        },
+        {
+          "pid": 40308,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_tail"
+          ]
+        }
+      ]
+    },
+    "train_no_aux": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 31944,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_aux"
+          ]
+        },
+        {
+          "pid": 43164,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_aux"
+          ]
+        }
+      ]
+    },
+    "train_leave_ISDRJ": {
+      "state": "WAITING_RESOURCES",
+      "attempts": 0,
+      "processes": []
+    },
+    "train_leave_ISRRJ": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 27588,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISRRJ"
+          ]
+        },
+        {
+          "pid": 35188,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISRRJ"
+          ]
+        }
+      ]
+    },
+    "train_leave_ISCRJ": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "processes": [
+        {
+          "pid": 25612,
+          "identity_matches": true,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISCRJ"
+          ]
+        },
+        {
+          "pid": 25984,
+          "identity_matches": true,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISCRJ"
+          ]
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "tools/submission_critical_pipeline.py": "db1abd73da2c21d974586f5fe78118cf277a48870523a48319385f0a50e91cc6",
+    "tools/submission_critical_eval.py": "616283197633566f43388fdcf08dd20ff505c0bac303e1dd8c59884e50f85a73",
+    "tools/submission_hybrid_train.py": "7e800995e3ec5d95274a02f6117aab08c80b1300d9d65599ef4dd19af12cd4e0",
+    "tools/submission_hybrid_evaluate.py": "846c7e1716757fe3772abd94c312d27d54f60e9b720cd7b26e53b3c7e83929fc",
+    "tools/submission_critical_summary.py": "30d917b0171378ef7f041a1c00823e853b957a16ce258d40454919ab56610c02",
+    "tools/submission_critical_analysis.py": "ec782c7f89644d6c2a3751997564ca788687462e768684f18f6c8286da22fbfb",
+    "tools/paper2_baseline_suite/classical_suite.py": "28d07c58af00d560c05312dd0de92893d63d630afa7c97419d10cd818b6cacec"
+  },
+  "training": {
+    "stage1_only": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+      "recovery_points": 257,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": true,
+      "recent_epoch_seconds_median": 253.28745389997493,
+      "status": {
+        "state": "EPOCH_SAVED",
+        "epoch": 256,
+        "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+        "variant": "stage1_only",
+        "at_utc": "2026-11-29T18:59:53Z"
+      }
+    },
+    "refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+      "recovery_points": 257,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": true,
+      "recent_epoch_seconds_median": 187.47558359999675,
+      "status": {
+        "state": "EPOCH_SAVED",
+        "epoch": 256,
+        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+        "variant": "refiner_only",
+        "at_utc": "2026-11-29T13:43:40Z"
+      }
+    },
+    "alpha_one": {
+      "state": "RUNNING",
+      "saved_epoch": 154,
+      "checkpoint_sha256": "f071b1b2fd096a9e7a7db65a93aaecba3548cb9f7df8e6ba55aac4970be0583f",
+      "recovery_points": 155,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 580.5795803500805,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 155,
+        "update": 1,
+        "last_saved_epoch": 154,
+        "variant": "alpha_one",
+        "at_utc": "2026-11-30T00:38:56Z",
+        "gradient_norm": 1.8039664030075073
+      }
+    },
+    "no_damage": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 34,
+      "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+      "recovery_points": 35,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 372.6776393499458,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 35,
+        "update": 13,
+        "last_saved_epoch": 34,
+        "variant": "no_damage",
+        "at_utc": "2026-11-28T19:14:31Z",
+        "gradient_norm": 1.8775511980056763
+      }
+    },
+    "no_pc": {
+      "state": "RUNNING",
+      "saved_epoch": 193,
+      "checkpoint_sha256": "1ae2560c42743a0fff43e79757851a5addb3ea6d5abb96d251fb13dd8be69f56",
+      "recovery_points": 194,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 584.7970323000336,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 194,
+        "update": 25,
+        "last_saved_epoch": 193,
+        "variant": "no_pc",
+        "at_utc": "2026-11-30T00:38:49Z",
+        "gradient_norm": 1.284737467765808
+      }
+    },
+    "no_tail": {
+      "state": "RUNNING",
+      "saved_epoch": 134,
+      "checkpoint_sha256": "016a6276af6d6ca62c964ac9f3434fcce41095bdc07bc05a80f70ae146e7182b",
+      "recovery_points": 135,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 549.9602660499513,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 135,
+        "update": 13,
+        "last_saved_epoch": 134,
+        "variant": "no_tail",
+        "at_utc": "2026-11-30T00:39:57Z",
+        "gradient_norm": 0.6874175071716309
+      }
+    },
+    "no_aux": {
+      "state": "RUNNING",
+      "saved_epoch": 36,
+      "checkpoint_sha256": "6949e0a5278b9e821cc1e59b143b68407f0ba0bfdbec89538421bd8100467cf4",
+      "recovery_points": 37,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 549.2360321499873,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 37,
+        "update": 25,
+        "last_saved_epoch": 36,
+        "variant": "no_aux",
+        "at_utc": "2026-11-30T00:38:39Z",
+        "gradient_norm": 0.5232205986976624
+      }
+    },
+    "leave_ISDRJ": {
+      "state": "WAITING_RESOURCES",
+      "saved_epoch": 30,
+      "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+      "recovery_points": 31,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 426.0300634501036,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 31,
+        "update": 25,
+        "last_saved_epoch": 30,
+        "variant": "leave_ISDRJ",
+        "at_utc": "2026-11-28T18:53:55Z",
+        "gradient_norm": 2.270369529724121
+      }
+    },
+    "leave_ISRRJ": {
+      "state": "RUNNING",
+      "saved_epoch": 88,
+      "checkpoint_sha256": "0f48ff9e435fea862aa0366aa08dc867a5a2fc105e8d6222e3ac64193bc22955",
+      "recovery_points": 89,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 592.6966083499137,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 89,
+        "update": 13,
+        "last_saved_epoch": 88,
+        "variant": "leave_ISRRJ",
+        "at_utc": "2026-11-30T00:38:26Z",
+        "gradient_norm": 0.9135315418243408
+      }
+    },
+    "leave_ISCRJ": {
+      "state": "RUNNING",
+      "saved_epoch": 100,
+      "checkpoint_sha256": "49eacbc02a2712e87fc7c4bb4b8332bf1931ea5bb20f32648a0891ea924c5596",
+      "recovery_points": 101,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "completion_receipt_verified": null,
+      "recent_epoch_seconds_median": 585.9010638000909,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 101,
+        "update": 25,
+        "last_saved_epoch": 100,
+        "variant": "leave_ISCRJ",
+        "at_utc": "2026-11-30T00:39:50Z",
+        "gradient_norm": 0.47759145498275757
+      }
+    }
+  },
+  "sampled_cells": [
+    {
+      "stage": "main",
+      "method": "CVEDNet",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "GMM-OMP",
+      "cell": "snr_-12_jsr_20",
+      "parents": 256,
+      "chunks": 64,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "Hybrid67",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "Max-TF",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 64,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "UNet17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "UNetTail17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "CVEDNet",
+      "cell": "M4_w36_support_jsr20_snr0",
+      "parents": 128,
+      "chunks": 32,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "GMM-OMP",
+      "cell": "M4_w36_support_jsr35_snr-10",
+      "parents": 128,
+      "chunks": 32,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "Hybrid67",
+      "cell": "M4_w72_support_jsr35_snr16",
+      "parents": 128,
+      "chunks": 32,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "Max-TF",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks": 32,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "UNet17",
+      "cell": "M4_w72_support_jsr35_snr18",
+      "parents": 128,
+      "chunks": 32,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "UNetTail17",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks": 32,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "CVEDNet",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks": 1,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "GMM-OMP",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks": 1,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "Hybrid67",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks": 1,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "Max-TF",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks": 1,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "ablation_reference",
+      "method": "Hybrid17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "ablations",
+      "method": "refiner_only",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    },
+    {
+      "stage": "ablations",
+      "method": "stage1_only",
+      "cell": "snr_14_jsr_30",
+      "parents": 256,
+      "chunks": 16,
+      "binding_verified": true,
+      "parent_order_verified": true,
+      "edge_chunks_finite_and_aliases_verified": true
+    }
+  ],
+  "ablations": {
+    "refiner_only": {
+      "completion_verified": true,
+      "calibration": {
+        "thresholds": {
+          "0.01": 39.115049541914395,
+          "0.05": 26.283698456472134,
+          "0.1": 19.407723475895278
+        },
+        "paired_full_Hybrid17_thresholds": {
+          "0.01": 33.6543641738524,
+          "0.05": 14.487848257985423,
+          "0.1": 12.282918690680455
+        },
+        "full_calibration_scores_sha256": "1ae952c7ddcd572073d715e045893e0281cc56bfe974c11dc94a8626077d5b01",
+        "allowed_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "physical_parents": 1024,
+        "binding_sha256": "6c758529465ef423096a6c48b6aa22eea5171e012a06da89668892e1702d030c",
+        "held_out_excluded": false
+      },
+      "paired_groups": [
+        "extreme",
+        "ordinary",
+        "positive"
+      ],
+      "completion": {
+        "state": "COMPLETED_VERIFIED",
+        "cells": 145,
+        "binding_sha256": "6c758529465ef423096a6c48b6aa22eea5171e012a06da89668892e1702d030c",
+        "at_unix": 1795993752.053565
+      }
+    }
+  },
+  "figure_qa": {
+    "figures\\detection\\Hybrid67_ISCRJ.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_PASS",
+      "png_sha256": "10b49f938a08ede12adb290894bed7f91bad24dcd1c0aaf30312829a1405dd3b"
+    },
+    "figures\\detection\\Hybrid67_ISDRJ.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_PASS",
+      "png_sha256": "22b9cfe24cb700d2d2f5667e9ea4c294ee308a5669aaf3dea0fa3a7042966503"
+    },
+    "figures\\detection\\Hybrid67_ISRRJ.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_PASS",
+      "png_sha256": "f1eeec68e101cf1bc099b3cf9bfcdaab8e0f53a8be79b6382e6250e9d436a1c3"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M2_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f5c3bf606d7846e8ece5b64499f3ba2965a7df80e35f8f4ebfbbaf92fa348a77"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M2_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "bfde1e6a1e785a31554f8927fcbfc15d2447655bedc0078d91f3dac64c312388"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M2_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "88a5b8fcca9df37fd7dd9978c15f857384bf5f5bd32b76041cd48904afb28f89"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M2_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "1c2ac5bfd79c058a223575c99fe0879dfbfc67959577730637a7d20229fc5cd5"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M2_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "b2cce7fb998f6ff475e665ce2fc4dd7604ce17e0c059ebd697b84f03c9c16660"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M4_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f10cac1095d716c3d181363bf8969680ac2c7bebeae98de5e652c5aca0e32dec"
+    },
+    "figures\\widths\\comparison_widths_CVEDNet_M4_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "76c2c00e1ce85cb264bfa5d7fa324475bbcbc5fa1bdd408ca911ba94081624d6"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M2_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "00936d6ddb48c584900153d113df356a06d8022ecb50ca4bc05d9e1f895cbadb"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M2_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "1ca55d28304adde4e57907db1c1171edcf0416e58b9e176640f212f44aebd92d"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M2_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "fa13810a44dfc05308e46206c3b0ae42c97e8a0ff7ee9f172546ca1db008d125"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M2_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "6e597a5fec9ea474c927db459e7455c2525a608b17912ef23236d9756504fc0e"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M2_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "64d15d8bb1bc54018cf1931410aa92d0694b689aab7180a6c062cfce30f79ade"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M4_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "d8b6f863c394f3591e55e96b30f191c5be264cc67d75a2c31cd62c95d847f954"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M4_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "bcedef312a072a57c2de8ed525d6dc78dd51445782bd5e224b219e7835b8bd22"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M4_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "413a9821e6aed62b64c577b8269943aacec97807424683c19e32d2497992856c"
+    },
+    "figures\\widths\\comparison_widths_GMM-OMP_M4_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "0a57133c0b553c67f04196b4b7f47407444b60e531ce2fc765cf54ce0bd24ff3"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M2_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f8a4e0ecdc8312946bf76b07e1e23f1bf3db4fbb63b82419c7ea937f8c89cdc1"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M2_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "776f6d6f88a2c80e7a90218c4604027e7d23cce1c8262bbc88ee86bc556b465f"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M2_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "2eb5a4f6be16be46c9af91947aae4ce75c11b8d3d9c9a4d39d97beebbad2b8d2"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M2_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "b7c61805306faa4de7667d1fc055c739625ba154c91f62c8e0a1623569f5e817"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M2_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "eb9fa74ae9abe573eec8113d390aca35d0032d7eaee3fe846c479844fdbe519b"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M4_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "3db019a4e6e219f11d2eb4501315b426fdbdee490b8b7db9f3b4d7f635319b40"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M4_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "985f3984c5d510a6571b2d82a0079a8d92d185ee1d2331afb22bea62b34933f7"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M4_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e1e0c9cfe13ab172857f385eed37ef36f92afc8e3476c00100a5e84a175355ee"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M4_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e2a1e5d2fcf95ccfb7b290f776d7be2d9bf3d1172ea47b577d162c2842768151"
+    },
+    "figures\\widths\\comparison_widths_Hybrid67_M4_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "df92b9e4315c918a7315cc0fd56aae57f5dda29327f2ffc89e7208d4a1884331"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M2_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "969937fd4c602aa583b30e713c9f5d2016c93e2e5fd3af4e16e92452e7f501e1"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M2_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "4346b7144d6e29bf8e7a29697360a247a53ee66e771c4796a722d7c972c41a2c"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M2_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "4e378f217c6c155d02e5e05e9fd3bc16a5ba22b2de51d0d317b56e15080812eb"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M2_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "1794bea647d58c2747f3ca75680baa8ce2e75bac4984ba19cc1102192e79bdc3"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M2_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "5cc27910b60bc7f668aef4dd062d80e7c21698f002258107b68f788e79610c7b"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M4_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "c0a2b90013a8e0a38ad9186814c469fa86783787656f69fbf2734805d124c32f"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M4_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "77650b71c1e09ddc48ae799736d5ff246e4700cd91778ef60661568f51c73645"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M4_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "3b0513e00574d1fc9b5e5c054b64d9f38588b0367169c1d977ee3109f1792059"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M4_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "6a5aae25b98122a77356c354a3674d620de75a51b63e64f16f503b0ac6b0fd20"
+    },
+    "figures\\widths\\comparison_widths_Max-TF_M4_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "d85c5c01dd11fa0039465e036a623f51d277e76ee92b28e98d02ca95f27e284a"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M2_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "6e03b3d4bc43139ed469523293d2d44c429ef0cef78274a84c0c7b1365ead25d"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M2_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "553fd28591e7622d379c63bd53ae2cc8eb041a116cfdb7ef3aabc363c3fb517d"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M2_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "25ffbe5424ae7b3906470f54494dbfa2eb5e8c7dea0b697baf446a50468de56a"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M2_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e01f34f0aceff72198be9af15b05b9c10fb18246aaebd4f062c68653215cbeed"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M2_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "2c9635768b507d19a49273ac9570abb5174440b05ff917da705c76bf0f0cffae"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M4_support_JSR0.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "cf3caf87fd5cfdeb571535ba27d7a8384268f7ad1ae59d59c00cde3f65f42110"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M4_support_JSR10.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "416d351e8daf564c7ebd89cc6fc49b536d223c9b913def04669717c5b4e4f8cb"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M4_support_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "95a449538546820786c7132adc401683e4e7a11c901b3654411de14c5b68cee2"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M4_support_JSR30.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e59dcc535fce94f26ac61d408ddcfb167005a4f0881825780736b45b23e49dc9"
+    },
+    "figures\\widths\\comparison_widths_UNetTail17_M4_support_JSR35.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a4edb928dccbca97fabca405de72b1d691018c54a05d1e8f2f02714d5754b450"
+    },
+    "figures\\widths\\reference_widths_Hybrid67_M2_energy_JSR20.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS",
+      "png_sha256": "66ff529cd770821270ce160542b871a72d21bb16e5da5c350cbde6d95bfcc4f4"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "4be3d921d9451081298359dca6ac9c1296f99e07fe37aa398132ab6f91b2511f"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "73e0c6a6ed25932bcdd660070ac2efeadfd42db5839c22b760c7f7a54b0724d9"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "ff098096e50b0be4a2de11bcb1a68439308aab084ab8c7baf087c14f06c44683"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "4a8b3c21d83aa6db05ab0ad4592e3ac0cfb5cbe9adbcdac6b2e8fa7b0b5fce30"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a7006885776e52ac0aff585ccc45875c8c8d6f694e0f89f20eb81e3798bd6b62"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "23e375060203869ad0b8a236ad9124b4060324d0ffbc4d7d3c30ef42ff0d053b"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "007a13eebb048ac9799d943ec38fbf4d9cbbd2eadd618c849df6024f0c98383d"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "468a190fe389f68ba7a01bcc7743dfab45e140d1a355a1d39b970e0e65141ebd"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "9ca5aa0439a7b0d3a619b80b78774defa42307a419b4f6244ecb690f9e9a9561"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e2ec7b1c9595467c9b8d0f6573fe6011995dbd022cc6d2d36f78d8ed1a9cf913"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "6b7fa06219052e42f0d1fac3842003dee3cd83c10e371a3285a2c84059ff17c3"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "84421351303e1d9aaee8dc22eeeefbdcc7ef218e9844aeabfe8dc044a9ce934b"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "0022cee72f5b770c195ea3651506a23b78078bd8779a5e5b4b53dc08cc38c427"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "cfd31ca244abb85ca0418321c11cff946f6ed6637692d6de46bb6b0a5924c883"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "2dbe97e5cf1c85216376a2629d31bf860b41d8a77b05b7cff7dab75bbd0b7ad5"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "3aedc91ba0131c1ae81fda6c460ff8031c08317122baa9b3b397e550b9898429"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "cabc8de765cad0851ebd82d558ea58fbaccb8fdeaa12a00aefb380f240cbcdc0"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a4fd4247d07ea883cba8aea57b0fc10f44400a4397fe5146c3a35381b9a538ab"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "2a88b6e3431fbee735e35328d9dc6e020f5142a7eae4c4298a25704a2e8d1be9"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "512ab32e670ff690735753c32d007d35e5c8c9164151120fc3590ca63568c9a4"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "378e54fa164fc576f5d87ee914649dbc444a438dc67a4037c98f6120a4e0469a"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "34d1609a981794738cdafdc9b9b1cd62c9bfce6bd7bc4df8732f20dab842bc65"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a38dbcdbfe6cd2cbcd9a2895b78635c27df010f6219fd8e19786a85f634abe80"
+    },
+    "figures\\waveforms\\CVEDNet\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "86ea08a878ea81a0affc199c157c8d6e5203ab640327471fcc316f192d61e3c4"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "0733cef384e7020f5e1f4cca4080fc9ed457d78feb0896e1bbf3de353e4b6f29"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "b63cef60a63c57a4fd3ad7c14d1d22d6a60f0b280fd1fdf4b46b76ceb842094b"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "5488b6c85adea26de74b885de835f2d4f970e1d221526b11187f6e6fea0af690"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "caf60048be7e27e09c0cb7906ba564da7104d826e2f6331f03c3625254d5dcb4"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f28ce8c61e4fb860a1bc2121ac410739b10b04d7e7ee0a89747fcc4b441b0607"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "fc656c1623a467c655d368989b61a11b014a4a094f13737ad77627de43e2894b"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "eb874b0b839cad785ef5ad816629965f7a2d3f0567ef67d484603d6dc256e5f2"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "ba17d6672d66fcd3936b007d43e503561b4f461137cf2f83876f65fc6cd4633f"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "80026138a65d64dcb99329ef990331de377b286ec649c71c6e8a7ec160523c70"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "75a46157fab9f5c487e193b7a5c82f066343549deb7d6e897b22382bd6a34419"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "14dc8f14a68cc5b41d1a6e327dd9e255681a6a9440faa15eb8f7f46e319232d7"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "fbf3fcb699c392161bfb3e105441f6c45bc4f549443ef0ffbcf7730db383d21a"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "23f667fef5a2e455655ee70395de54f9264595ae3e70099875dca496c8dc867d"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "513332e35988172fd5144911573b56aeae9c72dd8b90b8826e547ab368b4df8c"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "7f48dcd28fa88402fa586554e47e75bf89e3cbce977e385e3f3e9ccbb0ad6714"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "54635c73dcb16c82cb83d9708ceaba3a1b0a1f7f0eeb98edf34c8ed7e47d8ff4"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "74d30921c967971ddcdd8dabce9db619301f54ff158ffc880d098f712e4548f1"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a19dedf4781e39a3196e7c10818f7b39a9ecd8f3cf657899b9b17ed9b536af36"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "1e1d852ac51e9e33b73867dcd4c6793267d8e09569cd6a027dc4a8dc5e59a2c1"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "c46c8f200448c6da8aa56465cdb8c17e74a800ab13ce9d0fa587517eed856450"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "391015aa2d3c5698f3f98057f778e2bd9f98148ed097e51aa79269e9f9aa34f5"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a12657278f1ef36e36a17a5fd5f48520dd60895fad975ffe6fd09bd0882e29c5"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "5b2444d6e3cb74fff244bba64285d0c576df2936f41104f7311685441fba3bd8"
+    },
+    "figures\\waveforms\\GMM-OMP\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "567654e762ec66e380cf0e0dfc1df8bdf6f665012f90bc3c5dec88e9f75d44ae"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a6fb766a5ed4fd460b7aede61f77794584848cebf479d0ac88d405ee8146852f"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f2915076c0f40db12c35754263c119dd678a3f955ffd3359dbe6a10f8b1ff9cc"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "15d6670383a2e72e8728f0cc2d6feaac60a18b50d1668625c649a42dae9a337a"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "26ae72af32e22ed50b2751d3ad67a1600406ad2b9fbc75a8d0850f7689fadb15"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "2d36c6f27fb7c7171dda3abb185fb71be820a1c2905b4e24de34525990a84fbe"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "91621bf098cddd334344010ced6c87a852856a9034a30a909e7f542d5c28dfd6"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "03d21ec18324dbdcb3b7859639ef7ea922eddf82f89a878096a9f1ddfed2fd4b"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "efb8c1d32fe51e75327ece9bc08ebfe4107a4e89c6c32893d5410967931dc81d"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "507b964faa2dd928306f7a0c390d34c2d5bb68cc3361c073114e5d012a796360"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "8d4429d5788f653548f877abf51e69709d6aaa51935cc420f6b2ac3ae28d5bd7"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "d475d2aeb3d34ad3d644148b42a476c9dbe20b7843d6416ebdcbb9ad8633a90f"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "8373a763020a003358ead644418b268c4c5ed3d2b651b2d57599b9ab6b291b63"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "3f3f330e18cb340b47aa79f2344e97d56bdb2134509bfd861399aaba5bd2050b"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "67a80671ec39e20410dfd6025699cbc381184a52d8bf482ce6b7865749547b90"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f4e40af23b75691585d609a7b537ad320c84b12a92b10599b2888902443678c5"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "3ee88b83a24b9a349ecdd01970f8e79ccac9a434d338ea94db99a7f0907428ca"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "bdeaef519936eb91521312c1a892c87d519ff7a972966b58a788aa2c00821716"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e19430d96018a5edbe45868cd34ccda0e82c361f60fcdc2543120f01fed968fc"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "88573b92a033f3fe27ed296d88f4815383818b300138f0799d29b570d2830db5"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "1502e0b8c625d03b07070044b010a399bc84a63abbe4f58b2040ae7155803f76"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "9d355f9d1d22fb600f4ffd1e85af4c3e4d46de90232765c427ddd399230b93bc"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "852f1b6b3c7f01f5e218447b11b1487d0f11aef2153d4c6de4becc80f93ca97a"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "d8b86f315159cd80518c3f25ca89234ffdc843b09bb6f242133573310372121f"
+    },
+    "figures\\waveforms\\Hybrid67\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "fd4c2d65a61b4ac6c0ad06632020335b9183cae562ed01969f629330b8869ebc"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "e16f23b0ec267679aae3cc182d3c287521ca5a8be5178750016e00f172048294"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "82c5436b67e863cf25532afaad3f73802ff67d65e94230bba8efdd9a33e38f87"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f2a56f86c96b6d59e3230c5c019e598b1e87804eba885c6c76b73df64e9f9666"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "5a90829a6647dfac834b684d8914fdb5514c18714321055549f42f312ae76016"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "c473341a86b0f8ff65577b4ba6c5f447adbfb7ed2e6e988833ea62a79231c0be"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "3caedfde26241d6663958bf6ab7ee9e0bef85bdd1822faed1aebe435d350d4d4"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "19beac46d023e36901061607142edab00e65b1bf74ef953e3b51596fce99e83e"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "a9320370d6ce4e2c5af45a92768b48b33a3d63a6404c2bb55a1b5c5d8b40db55"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "85a9dc2d0338fc9cdd8831142b92bd9e17912dae3c6a62d90c403ede7e8c9042"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "0be4faac5e7735c239e7217dcf9fa0770b4f81c28262ba93ab2372c42469e25f"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "2d9b2f1ac3e007dd04f62aabdb59b5ca89351f70fd3365db2f248c8c9a469d1e"
+    },
+    "figures\\waveforms\\Max-TF\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "db01c53eed649af531caa7169ea95700a2ef3a2f66458a2cbcaf053fd913fdfc"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "bc13e0102f2ca192ab1a7c1b33df898814dda42df564bcba620f67d59ccdb095"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "7f15dcfe6c68f31e547a30efde0faa3d6171fe06ed152653caa2f588fb4cbb8a"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "517ea4aef593d3b9b589d61888edab0378981bf27ec69049309750afba256987"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "403294c00daa2b94e2846187222a9b7bba1f63b15a89ef1ff9add7ae1837ce08"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "bb9f7778d967b3db596acd3f3c3efa6d6401de008a528648edf3b4889583e1f5"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "7311654cc8c88c51563a805f7a5ea85847e574d2cf1f12e79ed422b960250311"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f4b8222bcd37b348052a2ce7a888496c413221dd397f039be7cd6e5c50bbdfd7"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "299653cbb84b242a662bedab480aa1b9152999b5977bda00c9755ebf6fb236e7"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "7898ef174d2b6995b243830f1155d628cd07601da1b9386f0fb2e18d9a03928f"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "982013dc8619862b65bc8b2092be045687ac6d07a9e03308731ea1e7857a2863"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "f2b7dc4be88ddb377b7a411fcf010f06f4bf4cce2df99aa98a5eaf9350f084a6"
+    },
+    "figures\\waveforms\\Max-TF\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "failed_checks": {},
+      "visual_inspection": "PENDING",
+      "png_sha256": "0a0f6c3ba1f6a64173a613d8ef8b6dfceb63dda9d15cce16f11119ef55f0d3ef"
+    }
+  },
+  "errors": [],
+  "gmm_status": {
+    "state": "RUNNING",
+    "stage": "main",
+    "method": "GMM-OMP",
+    "cell": {
+      "name": "snr_-12_jsr_30",
+      "snr": -12,
+      "jsr": 30
+    },
+    "last_parent_stop": 96,
+    "completed_cells": 53,
+    "total_cells": 145,
+    "pid": 13304,
+    "at_utc": "2026-11-30T00:40:51Z",
+    "gpu": null
+  },
+  "training_saved_epochs": 1281,
+  "closeout_utc": "2026-11-30T00:41:10Z",
+  "report_backups": {
+    "STATUS.md": {
+      "sha256_before": "a333c2a896268c183303368a6cb757a08d2a71f164ced9cd4ba30e61bd48d695",
+      "backup": "C:\\Users\\admin\\AppData\\Local\\Temp\\isrj2_visual_review_20261130T0038Z\\report_backups\\STATUS.md"
+    },
+    "TASKS.json": {
+      "sha256_before": "5517dd4f57cc2bc2be5378ea24f0e25aefa7b3ae858e95a523d8057d1db31ced",
+      "backup": "C:\\Users\\admin\\AppData\\Local\\Temp\\isrj2_visual_review_20261130T0038Z\\report_backups\\TASKS.json"
+    }
+  },
+  "text_audit_before": {
+    "path": "G:\\Project Code\\ISRJ_222\\reports\\Original_paper_replication_256\\STATUS.md",
+    "density_tier": "low",
+    "flagged_count": 0,
+    "flagged": [],
+    "stylometry": {
+      "path": "G:\\Project Code\\ISRJ_222\\reports\\Original_paper_replication_256\\STATUS.md",
+      "word_count": 893,
+      "sentence_count": 85,
+      "burstiness_cv": 0.7254,
+      "lexical_diversity": 0.9346,
+      "ai_ngram_density": 0.0,
+      "matched_markers": [],
+      "score": 0.0325,
+      "confidence_level": "CLEAN",
+      "density_tier": "low",
+      "status": "ok",
+      "findings": [],
+      "findings_confidence": [],
+      "notes": []
+    }
+  },
+  "width_visual_review_receipt": "evidence\\outputs\\Original_paper_replication_256\\WIDTH_VISUAL_REVIEW_20261130T0038Z.json",
+  "source_sha_local_server_matches": true,
+  "refiner_only_paired_effects": {
+    "variant": "refiner_only",
+    "baseline": "ablation_reference/Hybrid17, full Hybrid seed17 epoch256",
+    "training_seeds_per_variant": 1,
+    "mechanisms": [
+      "ISDRJ",
+      "ISRRJ",
+      "ISCRJ"
+    ],
+    "paired_calibration_threshold_policy": "same two seen mechanisms for leave-one comparisons",
+    "groups": {
+      "extreme": {
+        "pd": {
+          "difference_by_mechanism": [
+            -0.04593749999999997,
+            -0.017656250000000012,
+            -0.03265625000000002
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.053437499999999936,
+              -0.02312890625000002,
+              -0.03796875
+            ],
+            [
+              -0.03859374999999998,
+              -0.012656250000000008,
+              -0.027500000000000017
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "frame_pfa_jammer": {
+          "difference_by_mechanism": [
+            0.16312499999999985,
+            0.1356249999999999,
+            0.1407812499999999
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.14046874999999986,
+              0.11484374999999993,
+              0.11906249999999996
+            ],
+            [
+              0.18484765624999983,
+              0.15750390624999988,
+              0.1620351562499998
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "D_S": {
+          "difference_by_mechanism": [
+            -0.007728028622881562,
+            -0.007317413139320839,
+            -0.0034349649414272265
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.01367760767782446,
+              -0.011199362218876149,
+              -0.0072569952269505205
+            ],
+            [
+              -0.0032303437238026104,
+              -0.0039728924266802445,
+              -0.00022193085431428691
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "E_U": {
+          "difference_by_mechanism": [
+            0.0468313793814868,
+            0.06207707695153945,
+            0.04612914924015032
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.04298669052352739,
+              0.05635231298408702,
+              0.04195429613070657
+            ],
+            [
+              0.05044686952023469,
+              0.06773275043905956,
+              0.05008694221692966
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "E_0": {
+          "difference_by_mechanism": [
+            0.0018871405646822114,
+            0.0018871405646822114,
+            0.0018871405646822114
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.0018733589157318735,
+              0.0018733589157318735,
+              0.0018733589157318735
+            ],
+            [
+              0.0019014057190841504,
+              0.0019014057190841504,
+              0.0019014057190841504
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "sjrif_db": {
+          "difference_by_mechanism": [
+            -3.439842962606885,
+            -2.098409728734527,
+            -2.444494124157684
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -3.6423357857569068,
+              -2.259056304860836,
+              -2.6247534179982748
+            ],
+            [
+              -3.2293849265635677,
+              -1.9351697393452634,
+              -2.2652470789590695
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "pd_eq_0.05": {
+          "difference_by_mechanism": [
+            -0.2495312500000001,
+            -0.22953125000000008,
+            -0.24328125000000023
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.26594140625000035,
+              -0.24640624999999994,
+              -0.2596875000000001
+            ],
+            [
+              -0.23234375000000013,
+              -0.21312500000000006,
+              -0.22671875000000022
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        },
+        "fa_eq_0.05": {
+          "difference_by_mechanism": [
+            -0.021250000000000005,
+            -0.03296875000000001,
+            -0.04156250000000001
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.036562499999999984,
+              -0.04656640625,
+              -0.057187499999999974
+            ],
+            [
+              -0.007339843750000021,
+              -0.019062500000000003,
+              -0.02702734375000003
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 25
+        }
+      },
+      "ordinary": {
+        "pd": {
+          "difference_by_mechanism": [
+            -0.008894230769230765,
+            -0.0022836538461538463,
+            -0.003004807692307692
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.01117938701923076,
+              -0.003967848557692308,
+              -0.004388521634615385
+            ],
+            [
+              -0.006790865384615383,
+              -0.0007211538461538462,
+              -0.0017427884615384616
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "frame_pfa_jammer": {
+          "difference_by_mechanism": [
+            0.24206730769230778,
+            0.20829326923076916,
+            0.17277644230769215
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.21472205528846175,
+              0.1785396634615384,
+              0.1480754206730768
+            ],
+            [
+              0.2699534254807695,
+              0.23925330528846164,
+              0.19879957932692302
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "D_S": {
+          "difference_by_mechanism": [
+            0.0165766538540013,
+            0.010325131340107619,
+            0.019430515079655625
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.014328544915652674,
+              0.00551217337306142,
+              0.0142814105622142
+            ],
+            [
+              0.018503968588353365,
+              0.014465248305113122,
+              0.023180479571734133
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "E_U": {
+          "difference_by_mechanism": [
+            0.06527023702030012,
+            0.07389101023267332,
+            0.04552419084631038
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.059252402734406726,
+              0.05755041758924827,
+              0.03907813881204284
+            ],
+            [
+              0.07164167551369707,
+              0.09185903224846577,
+              0.052504112420278845
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "E_0": {
+          "difference_by_mechanism": [
+            0.001542748703422118,
+            0.001542748703422118,
+            0.001542748703422118
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.0015312263275007593,
+              0.0015312263275007593,
+              0.0015312263275007593
+            ],
+            [
+              0.0015542917297776554,
+              0.0015542917297776554,
+              0.0015542917297776554
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "sjrif_db": {
+          "difference_by_mechanism": [
+            -1.6405151229245023,
+            -0.8139713966251466,
+            -0.6684921633420511
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -1.8186382791940283,
+              -0.9372441438788846,
+              -0.7716416255982597
+            ],
+            [
+              -1.4697038403337954,
+              -0.6974164732542607,
+              -0.5764443011704867
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "pd_eq_0.05": {
+          "difference_by_mechanism": [
+            -0.04435096153846146,
+            -0.0376802884615384,
+            -0.03305288461538456
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.05060096153846144,
+              -0.04278996394230762,
+              -0.038102463942307624
+            ],
+            [
+              -0.03864182692307687,
+              -0.03245192307692303,
+              -0.02812349759615381
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        },
+        "fa_eq_0.05": {
+          "difference_by_mechanism": [
+            0.04783653846153848,
+            -0.018269230769230763,
+            -0.02019230769230769
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.03209134615384615,
+              -0.03539663461538462,
+              -0.0359405048076923
+            ],
+            [
+              0.06503305288461532,
+              -0.0011388221153846299,
+              -0.0054071514423077
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 65
+        }
+      },
+      "positive": {
+        "pd": {
+          "difference_by_mechanism": [
+            0.0,
+            0.0002130681818181818,
+            0.0
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0005681818181818182,
+              0.0
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "frame_pfa_jammer": {
+          "difference_by_mechanism": [
+            0.2975852272727271,
+            0.20667613636363652,
+            0.15973011363636372
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.2621413352272728,
+              0.1740767045454546,
+              0.1350834517045455
+            ],
+            [
+              0.33367187499999995,
+              0.23977450284090904,
+              0.18629261363636368
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "D_S": {
+          "difference_by_mechanism": [
+            0.13546416125728059,
+            0.10185911099008772,
+            0.1285498797068326
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.1314801786143719,
+              0.09627926624883373,
+              0.12448973989887652
+            ],
+            [
+              0.13913101975470293,
+              0.10738789694328103,
+              0.13225667485715947
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "E_U": {
+          "difference_by_mechanism": [
+            0.1574195471985695,
+            0.1781234739646867,
+            0.17265451861453276
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.15157426479193215,
+              0.11522106773172602,
+              0.14485720020732062
+            ],
+            [
+              0.16279315296685204,
+              0.2401835897393933,
+              0.2022326466008128
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "E_0": {
+          "difference_by_mechanism": [
+            0.0928239744449159,
+            0.0928239744449159,
+            0.0928239744449159
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.08884103739449878,
+              0.08884103739449878,
+              0.08884103739449878
+            ],
+            [
+              0.09656263512595935,
+              0.09656263512595935,
+              0.09656263512595935
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "sjrif_db": {
+          "difference_by_mechanism": [
+            -0.015743492677556346,
+            -0.07752752180550446,
+            -0.05346888521456771
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              -0.023237409478675225,
+              -0.1087056369723774,
+              -0.06897288512933338
+            ],
+            [
+              -0.008600912581044574,
+              -0.05059349461112388,
+              -0.04054143377470418
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "pd_eq_0.05": {
+          "difference_by_mechanism": [
+            0.0,
+            -0.0005681818181818183,
+            0.0
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.0,
+              -0.0023437500000000003,
+              0.0
+            ],
+            [
+              0.0,
+              0.00042613636363636367,
+              0.0
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        },
+        "fa_eq_0.05": {
+          "difference_by_mechanism": [
+            0.042968749999999986,
+            -0.007670454545454547,
+            -0.004048295454545454
+          ],
+          "parent_joint_bootstrap_ci95_by_mechanism": [
+            [
+              0.02073863636363636,
+              -0.02549893465909091,
+              -0.01853693181818182
+            ],
+            [
+              0.06534268465909093,
+              0.0109392755681818,
+              0.011860795454545455
+            ]
+          ],
+          "physical_parents": 256,
+          "conditions_per_parent": 55
+        }
+      }
+    }
+  },
+  "text_audit_after": {
+    "STATUS.md": {
+      "flagged_count": 0,
+      "sha256": "386886fe1dd2a59e4daf571657fb9215134b3082170c5ba28c788b95d29b176f",
+      "density_tier": "low",
+      "scope": "Offline audit only. Formulas, paths, numeric values and inherited prose retained."
+    },
+    "HEARTBEAT_REVIEW_20261130T0038Z.md": {
+      "flagged_count": 0,
+      "sha256": "35c8b764b8446e6c80ef11ae597789f29f909372b55c6cd4abec7a6c8144b467",
+      "density_tier": "low",
+      "scope": "Offline audit only. Formulas, paths, numeric values and inherited prose retained."
+    }
+  },
+  "verification_utc": "2026-11-30T00:51:32.496088+00:00"
+}
