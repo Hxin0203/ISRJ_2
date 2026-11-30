@@ -1,0 +1,4625 @@
+{
+  "at_utc": "2026-11-30T12:57:13Z",
+  "queue_heartbeat_utc": "2026-11-30T12:56:49Z",
+  "controller_pid": 32304,
+  "controller_create_time": 1796036513.5725236,
+  "controller_command": [
+    "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+    "-u",
+    "-m",
+    "tools.submission_critical_pipeline"
+  ],
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 12012.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 1028.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 94669320192,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 42438074368,
+      "utilization_percent": 30.952432948048283
+    },
+    "queried_utc": "2026-11-30T12:57:13.996105+00:00"
+  },
+  "coverage": {
+    "main/CVEDNet": 145,
+    "main/GMM-OMP": 91,
+    "main/Hybrid67": 145,
+    "main/Max-TF": 145,
+    "main/UNet17": 145,
+    "main/UNetTail17": 145,
+    "ablation_reference/Hybrid17": 145,
+    "comparison_widths/CVEDNet": 1450,
+    "comparison_widths/GMM-OMP": 1450,
+    "comparison_widths/Hybrid67": 1450,
+    "comparison_widths/Max-TF": 1450,
+    "comparison_widths/UNet17": 1450,
+    "comparison_widths/UNetTail17": 1450,
+    "reference_widths/Hybrid67": 55,
+    "topics/CVEDNet": 4,
+    "topics/GMM-OMP": 4,
+    "topics/Hybrid67": 4,
+    "topics/Max-TF": 4,
+    "ablations/leave_ISCRJ": 125,
+    "ablations/no_pc": 145,
+    "ablations/refiner_only": 145,
+    "ablations/stage1_only": 145,
+    "grid/Hybrid67": 150
+  },
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "at_unix": 1796043428.8926196,
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "tasks": {
+    "prepare_widths": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\data\\submission_critical_20261128\\PREPARED.json",
+      "gpu": null
+    },
+    "topics_GMM-OMP": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\GMM-OMP\\DONE_0.json",
+      "gpu": null
+    },
+    "topics_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\Max-TF\\DONE_0.json",
+      "gpu": null
+    },
+    "topics_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\Hybrid67\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 3500.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 86699257856,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 50408136704,
+          "utilization_percent": 36.76543986979545
+        }
+      }
+    },
+    "topics_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\topics\\CVEDNet\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 32.0,
+        "memory_used_mib": 8602.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 72122261504,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 64985133056,
+          "utilization_percent": 47.39724889714949
+        }
+      }
+    },
+    "train_stage1_only": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\stage1_only\\seed_17\\TRAINING_COMPLETE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 84.0,
+        "memory_used_mib": 9820.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 78973423616,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 58133970944,
+          "utilization_percent": 42.400317744029344
+        }
+      }
+    },
+    "train_refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\refiner_only\\seed_17\\TRAINING_COMPLETE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 3500.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 109774745600,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 27332648960,
+          "utilization_percent": 19.935211406879205
+        }
+      }
+    },
+    "eval_stage1_only": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\ablations\\stage1_only\\DONE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 69.0,
+        "memory_used_mib": 6439.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 87563182080,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 49544212480,
+          "utilization_percent": 36.135332189044554
+        }
+      }
+    },
+    "eval_refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\ablations\\refiner_only\\DONE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 71.0,
+        "memory_used_mib": 8049.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 87398875136,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 49708519424,
+          "utilization_percent": 36.25517032361584
+        }
+      }
+    },
+    "eval_alpha_one": {
+      "state": "WAITING_DEPENDENCIES",
+      "processes": [],
+      "receipt": null,
+      "gpu": null
+    },
+    "eval_no_damage": {
+      "state": "WAITING_DEPENDENCIES",
+      "processes": [],
+      "receipt": null,
+      "gpu": null
+    },
+    "eval_no_pc": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\ablations\\no_pc\\DONE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 28.0,
+        "memory_used_mib": 2864.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 97536520192,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 39570874368,
+          "utilization_percent": 28.861225534180264
+        }
+      }
+    },
+    "eval_no_tail": {
+      "state": "WAITING_DEPENDENCIES",
+      "processes": [],
+      "receipt": null,
+      "gpu": null
+    },
+    "eval_no_aux": {
+      "state": "WAITING_DEPENDENCIES",
+      "processes": [],
+      "receipt": null,
+      "gpu": null
+    },
+    "eval_leave_ISDRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "processes": [],
+      "receipt": null,
+      "gpu": null
+    },
+    "eval_leave_ISRRJ": {
+      "state": "WAITING_DEPENDENCIES",
+      "processes": [],
+      "receipt": null,
+      "gpu": null
+    },
+    "eval_leave_ISCRJ": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 12040,
+          "create_time": 1796037729.6042292,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_evaluate",
+            "--variant",
+            "leave_ISCRJ"
+          ]
+        },
+        {
+          "pid": 35808,
+          "create_time": 1796037729.6167295,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_evaluate",
+            "--variant",
+            "leave_ISCRJ"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 422.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 98729222144,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 38378172416,
+          "utilization_percent": 27.99132208672028
+        }
+      }
+    },
+    "train_alpha_one": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 12912,
+          "create_time": 1795913555.1531591,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "alpha_one"
+          ]
+        },
+        {
+          "pid": 30868,
+          "create_time": 1795913555.160194,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "alpha_one"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 81.0,
+        "memory_used_mib": 13522.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 87533092864,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 49574301696,
+          "utilization_percent": 36.15727791713351
+        }
+      }
+    },
+    "train_no_damage": {
+      "state": "WAITING_FROZEN_GPU",
+      "processes": [],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 84.0,
+        "memory_used_mib": 9007.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 94069792768,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 43037601792,
+          "utilization_percent": 31.389701430848923
+        }
+      }
+    },
+    "train_no_pc": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\no_pc\\seed_17\\TRAINING_COMPLETE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 76.0,
+        "memory_used_mib": 5056.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 102908178432,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 34199216128,
+          "utilization_percent": 24.94337831869015
+        }
+      }
+    },
+    "train_no_tail": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 23212,
+          "create_time": 1795909632.284914,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_tail"
+          ]
+        },
+        {
+          "pid": 40308,
+          "create_time": 1795909632.2788396,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_tail"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 5257.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 99580665856,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 37526728704,
+          "utilization_percent": 27.370317133098034
+        }
+      }
+    },
+    "train_no_aux": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 31944,
+          "create_time": 1795976580.3584964,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_aux"
+          ]
+        },
+        {
+          "pid": 43164,
+          "create_time": 1795976580.3480532,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "no_aux"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 76.0,
+        "memory_used_mib": 10354.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 89298604032,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 47808790528,
+          "utilization_percent": 34.86959305253098
+        }
+      }
+    },
+    "train_leave_ISDRJ": {
+      "state": "WAITING_FROZEN_GPU",
+      "processes": [],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 79.0,
+        "memory_used_mib": 11873.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 87904948224,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 49202446336,
+          "utilization_percent": 35.886063252750645
+        }
+      }
+    },
+    "train_leave_ISRRJ": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 27588,
+          "create_time": 1795940636.0506258,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISRRJ"
+          ]
+        },
+        {
+          "pid": 35188,
+          "create_time": 1795940636.0617836,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_hybrid_train",
+            "--variant",
+            "leave_ISRRJ"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 64.0,
+        "memory_used_mib": 7454.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 92658057216,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 44449337344,
+          "utilization_percent": 32.41935818753261
+        }
+      }
+    },
+    "train_leave_ISCRJ": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\leave_ISCRJ\\seed_17\\TRAINING_COMPLETE.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 77.0,
+        "memory_used_mib": 4645.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 96859316224,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 40248078336,
+          "utilization_percent": 29.355147813261752
+        }
+      }
+    },
+    "sparse_main_GMM-OMP": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 13304,
+          "create_time": 1795911873.8953247,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        },
+        {
+          "pid": 26676,
+          "create_time": 1795911873.889701,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_eval",
+            "--stage",
+            "main",
+            "--method",
+            "GMM-OMP"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": null
+    },
+    "sparse_main_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\Max-TF\\DONE_0.json",
+      "gpu": null
+    },
+    "sparse_postprocessing": {
+      "state": "RUNNING",
+      "processes": [
+        {
+          "pid": 3364,
+          "create_time": 1795942580.23868,
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        },
+        {
+          "pid": 26540,
+          "create_time": 1795942580.2423365,
+          "command": [
+            "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+            "-u",
+            "-m",
+            "tools.submission_critical_summary",
+            "--watch"
+          ]
+        }
+      ],
+      "receipt": null,
+      "gpu": null
+    },
+    "sparse_topics_GMM-OMP": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\GMM-OMP\\DONE_0.json",
+      "gpu": null
+    },
+    "sparse_topics_Max-TF": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\Max-TF\\DONE_0.json",
+      "gpu": null
+    },
+    "sparse_widths_GMM-OMP_0": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\GMM-OMP\\DONE_0.json",
+      "gpu": null
+    },
+    "sparse_widths_GMM-OMP_1": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\GMM-OMP\\DONE_1.json",
+      "gpu": null
+    },
+    "sparse_widths_GMM-OMP_2": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\GMM-OMP\\DONE_2.json",
+      "gpu": null
+    },
+    "sparse_widths_GMM-OMP_3": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\GMM-OMP\\DONE_3.json",
+      "gpu": null
+    },
+    "sparse_widths_Max-TF_0": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_0.json",
+      "gpu": null
+    },
+    "sparse_widths_Max-TF_1": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_1.json",
+      "gpu": null
+    },
+    "sparse_widths_Max-TF_2": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_2.json",
+      "gpu": null
+    },
+    "sparse_widths_Max-TF_3": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Max-TF\\DONE_3.json",
+      "gpu": null
+    },
+    "sparse_main_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\Hybrid67\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 416.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 121419141120,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 15688253440,
+          "utilization_percent": 11.442310234503518
+        }
+      }
+    },
+    "sparse_topics_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\Hybrid67\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 5727.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 15111684096,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 121995710464,
+          "utilization_percent": 88.97821365179037
+        }
+      }
+    },
+    "sparse_topics_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\topics\\CVEDNet\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 5727.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 38686691328,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 98420703232,
+          "utilization_percent": 71.7836580206692
+        }
+      }
+    },
+    "sparse_main_CVEDNet": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\CVEDNet\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 416.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 121096519680,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 16010874880,
+          "utilization_percent": 11.67761588015111
+        }
+      }
+    },
+    "sparse_main_UNet17": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\UNet17\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 70441222144,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 66666172416,
+          "utilization_percent": 48.62332380390031
+        }
+      }
+    },
+    "sparse_main_UNetTail17": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\main\\UNetTail17\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 69311123456,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 67796271104,
+          "utilization_percent": 49.447567231198065
+        }
+      }
+    },
+    "ablation_reference_Hybrid17": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\ablation_reference\\Hybrid17\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 120643715072,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 16463679488,
+          "utilization_percent": 12.0078713047058
+        }
+      }
+    },
+    "sparse_widths_Hybrid67_0": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Hybrid67\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 77.0,
+        "memory_used_mib": 2313.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 108477464576,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 28629929984,
+          "utilization_percent": 20.881390151040442
+        }
+      }
+    },
+    "sparse_widths_Hybrid67_1": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Hybrid67\\DONE_1.json",
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 63.0,
+        "memory_used_mib": 8120.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 96774221824,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 40333172736,
+          "utilization_percent": 29.41721186186619
+        }
+      }
+    },
+    "sparse_widths_Hybrid67_2": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Hybrid67\\DONE_2.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 84.0,
+        "memory_used_mib": 7508.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 92276187136,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 44831207424,
+          "utilization_percent": 32.697877140668204
+        }
+      }
+    },
+    "sparse_widths_Hybrid67_3": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\Hybrid67\\DONE_3.json",
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 76.0,
+        "memory_used_mib": 11874.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 83289595904,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 53817798656,
+          "utilization_percent": 39.252294764049815
+        }
+      }
+    },
+    "sparse_widths_CVEDNet_0": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\CVEDNet\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 71.0,
+        "memory_used_mib": 6536.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 83874996224,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 53232398336,
+          "utilization_percent": 38.825329958921216
+        }
+      }
+    },
+    "sparse_widths_CVEDNet_1": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\CVEDNet\\DONE_1.json",
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 78.0,
+        "memory_used_mib": 9007.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 93934755840,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 43172638720,
+          "utilization_percent": 31.488191325163783
+        }
+      }
+    },
+    "sparse_widths_CVEDNet_2": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\CVEDNet\\DONE_2.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 80.0,
+        "memory_used_mib": 7881.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 85041369088,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 52066025472,
+          "utilization_percent": 37.97462977039887
+        }
+      }
+    },
+    "sparse_widths_CVEDNet_3": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\CVEDNet\\DONE_3.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 78.0,
+        "memory_used_mib": 7877.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 88617824256,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 48489570304,
+          "utilization_percent": 35.36612336600148
+        }
+      }
+    },
+    "sparse_widths_UNet17_0": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNet17\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 78.0,
+        "memory_used_mib": 7628.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 89034145792,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 48073248768,
+          "utilization_percent": 35.06247706206868
+        }
+      }
+    },
+    "sparse_widths_UNet17_1": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNet17\\DONE_1.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 77.0,
+        "memory_used_mib": 5391.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 107493412864,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 29613981696,
+          "utilization_percent": 21.599113447554085
+        }
+      }
+    },
+    "sparse_widths_UNet17_2": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNet17\\DONE_2.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 70.0,
+        "memory_used_mib": 2864.0,
+        "memory_total_mib": 16311.0,
+        "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 97483247616,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 39624146944,
+          "utilization_percent": 28.90008016792993
+        }
+      }
+    },
+    "sparse_widths_UNet17_3": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNet17\\DONE_3.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 76.0,
+        "memory_used_mib": 4214.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 106132934656,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 30974459904,
+          "utilization_percent": 22.591385390556137
+        }
+      }
+    },
+    "sparse_widths_UNetTail17_0": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 83.0,
+        "memory_used_mib": 4635.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 104119242752,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 32988151808,
+          "utilization_percent": 24.060082181463926
+        }
+      }
+    },
+    "sparse_widths_UNetTail17_1": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_1.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 63.0,
+        "memory_used_mib": 9399.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 80585908224,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 56521486336,
+          "utilization_percent": 41.22424360654411
+        }
+      }
+    },
+    "sparse_widths_UNetTail17_2": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_2.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 76.0,
+        "memory_used_mib": 7460.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 86565437440,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 50541957120,
+          "utilization_percent": 36.863042494679
+        }
+      }
+    },
+    "sparse_widths_UNetTail17_3": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\comparison_widths\\UNetTail17\\DONE_3.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 82.0,
+        "memory_used_mib": 7877.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 91752464384,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 45354930176,
+          "utilization_percent": 33.07985708688533
+        }
+      }
+    },
+    "grid_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": null,
+      "gpu": {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 72.0,
+        "memory_used_mib": 10021.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 89776549888,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 47330844672,
+          "utilization_percent": 34.52100072639583
+        }
+      }
+    },
+    "reference_widths_Hybrid67": {
+      "state": "COMPLETED_VERIFIED",
+      "processes": [],
+      "receipt": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\sparse_v2\\reference_widths\\Hybrid67\\DONE_0.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 83.0,
+        "memory_used_mib": 7498.0,
+        "memory_total_mib": 16311.0,
+        "host_memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 82756919296,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 54350475264,
+          "utilization_percent": 39.64080525227654
+        }
+      }
+    }
+  },
+  "training": {
+    "alpha_one": {
+      "state": "RUNNING",
+      "saved_epoch": 230,
+      "checkpoint_sha256": "58d33e350be0ac2add87c536a04e630d047909c7e302c4324285b7bef0821c1a",
+      "recovery_points": 231,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 578.1013386000413,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 231,
+        "update": 13,
+        "last_saved_epoch": 230,
+        "variant": "alpha_one",
+        "at_utc": "2026-11-30T12:55:38Z",
+        "gradient_norm": 0.6283678412437439
+      }
+    },
+    "leave_ISCRJ": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "d677ef842d089b2118911e2fd3d58b6ecda03a990a5adb344e0d607d785e81d9",
+      "recovery_points": 257,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1
+      ],
+      "recent_epoch_seconds_median": 185.43334939994384,
+      "status": {
+        "state": "EPOCH_SAVED",
+        "epoch": 256,
+        "checkpoint_sha256": "d677ef842d089b2118911e2fd3d58b6ecda03a990a5adb344e0d607d785e81d9",
+        "variant": "leave_ISCRJ",
+        "at_utc": "2026-11-30T11:20:51Z"
+      },
+      "completion_receipt_verified": true
+    },
+    "leave_ISDRJ": {
+      "state": "WAITING_FROZEN_GPU",
+      "saved_epoch": 30,
+      "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+      "recovery_points": 31,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 426.0300634501036,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 31,
+        "update": 25,
+        "last_saved_epoch": 30,
+        "variant": "leave_ISDRJ",
+        "at_utc": "2026-11-28T18:53:55Z",
+        "gradient_norm": 2.270369529724121
+      }
+    },
+    "leave_ISRRJ": {
+      "state": "RUNNING",
+      "saved_epoch": 162,
+      "checkpoint_sha256": "e4cfc18250c256ff20eb71a507ee7eb3682c4b62c946a8d8939135b8634364ef",
+      "recovery_points": 163,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        2
+      ],
+      "recent_epoch_seconds_median": 593.6817983499495,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 163,
+        "update": 37,
+        "last_saved_epoch": 162,
+        "variant": "leave_ISRRJ",
+        "at_utc": "2026-11-30T12:55:25Z",
+        "gradient_norm": 0.3989827036857605
+      }
+    },
+    "no_aux": {
+      "state": "RUNNING",
+      "saved_epoch": 117,
+      "checkpoint_sha256": "158fb0a9f41282a0588e32ca852659310e632317821cf69f18e12899791a1d07",
+      "recovery_points": 118,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 544.3497926000273,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 118,
+        "update": 25,
+        "last_saved_epoch": 117,
+        "variant": "no_aux",
+        "at_utc": "2026-11-30T12:55:59Z",
+        "gradient_norm": 0.35716718435287476
+      }
+    },
+    "no_damage": {
+      "state": "WAITING_FROZEN_GPU",
+      "saved_epoch": 34,
+      "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+      "recovery_points": 35,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 372.6776393499458,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 35,
+        "update": 13,
+        "last_saved_epoch": 34,
+        "variant": "no_damage",
+        "at_utc": "2026-11-28T19:14:31Z",
+        "gradient_norm": 1.8775511980056763
+      }
+    },
+    "no_pc": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "129073ea378654d8b1bad50e03d267078529052d9ee054d78701025354771d79",
+      "recovery_points": 257,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 292.7301393499365,
+      "status": {
+        "state": "EPOCH_SAVED",
+        "epoch": 256,
+        "checkpoint_sha256": "129073ea378654d8b1bad50e03d267078529052d9ee054d78701025354771d79",
+        "variant": "no_pc",
+        "at_utc": "2026-11-30T06:15:25Z"
+      },
+      "completion_receipt_verified": true
+    },
+    "no_tail": {
+      "state": "RUNNING",
+      "saved_epoch": 215,
+      "checkpoint_sha256": "53d4403346f73a060925650a21c1febb7d3ca405eeece4274e1d7e3b8193736e",
+      "recovery_points": 216,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 545.2140660500154,
+      "status": {
+        "state": "TRAINING",
+        "epoch": 216,
+        "update": 1,
+        "last_saved_epoch": 215,
+        "variant": "no_tail",
+        "at_utc": "2026-11-30T12:56:01Z",
+        "gradient_norm": 0.45998555421829224
+      }
+    },
+    "refiner_only": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+      "recovery_points": 257,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 187.47558359999675,
+      "status": {
+        "state": "EPOCH_SAVED",
+        "epoch": 256,
+        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+        "variant": "refiner_only",
+        "at_utc": "2026-11-29T13:43:40Z"
+      },
+      "completion_receipt_verified": true
+    },
+    "stage1_only": {
+      "state": "COMPLETED_VERIFIED",
+      "saved_epoch": 256,
+      "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+      "recovery_points": 257,
+      "receipt_sequence_verified": true,
+      "source_frozen_config_data_verified": true,
+      "latest_payload_adam_rng_verified": true,
+      "milestones_verified": true,
+      "gpu_binding_verified": true,
+      "allowed_training_mechanisms": [
+        0,
+        1,
+        2
+      ],
+      "recent_epoch_seconds_median": 253.28745389997493,
+      "status": {
+        "state": "EPOCH_SAVED",
+        "epoch": 256,
+        "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+        "variant": "stage1_only",
+        "at_utc": "2026-11-29T18:59:53Z"
+      },
+      "completion_receipt_verified": true
+    }
+  },
+  "errors": {},
+  "source_sha256": {
+    "tools/submission_critical_pipeline.py": "160e818a66fc706ec4278c528d272f4cfb7f801eb4583217fd6a67ec39b9d20f",
+    "tools/submission_critical_eval.py": "616283197633566f43388fdcf08dd20ff505c0bac303e1dd8c59884e50f85a73",
+    "tools/submission_critical_summary.py": "30d917b0171378ef7f041a1c00823e853b957a16ce258d40454919ab56610c02",
+    "tools/submission_hybrid_evaluate.py": "846c7e1716757fe3772abd94c312d27d54f60e9b720cd7b26e53b3c7e83929fc",
+    "tools/submission_hybrid_train.py": "7e800995e3ec5d95274a02f6117aab08c80b1300d9d65599ef4dd19af12cd4e0",
+    "tools/submission_critical_analysis.py": "ec782c7f89644d6c2a3751997564ca788687462e768684f18f6c8286da22fbfb",
+    "tools/paper2_baseline_suite/classical_suite.py": "28d07c58af00d560c05312dd0de92893d63d630afa7c97419d10cd818b6cacec"
+  },
+  "sampled_cells": [
+    {
+      "stage": "main",
+      "method": "CVEDNet",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "GMM-OMP",
+      "cell": "snr_2_jsr_0",
+      "parents": 256,
+      "chunks_checked": 64,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "Hybrid67",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "Max-TF",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 64,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "UNet17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "main",
+      "method": "UNetTail17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "CVEDNet",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "GMM-OMP",
+      "cell": "M4_w72_support_jsr35_snr20",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "Hybrid67",
+      "cell": "M4_w72_support_jsr35_snr16",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "Max-TF",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "UNet17",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "comparison_widths",
+      "method": "UNetTail17",
+      "cell": "M4_w72_support_jsr35_snr14",
+      "parents": 128,
+      "chunks_checked": 32,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "CVEDNet",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "GMM-OMP",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "Hybrid67",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "topics",
+      "method": "Max-TF",
+      "cell": "snr_0_jsr_35",
+      "parents": 16,
+      "chunks_checked": 1,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "ablation_reference",
+      "method": "Hybrid17",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "ablations",
+      "method": "leave_ISCRJ",
+      "cell": "snr_12_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "ablations",
+      "method": "no_pc",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "ablations",
+      "method": "refiner_only",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    },
+    {
+      "stage": "ablations",
+      "method": "stage1_only",
+      "cell": "snr_20_jsr_35",
+      "parents": 256,
+      "chunks_checked": 16,
+      "binding_and_parent_order_verified": true
+    }
+  ],
+  "figure_qa": {
+    "detection\\Hybrid67_ISCRJ.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_PASS"
+    },
+    "detection\\Hybrid67_ISDRJ.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_PASS"
+    },
+    "detection\\Hybrid67_ISRRJ.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\CVEDNet\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\GMM-OMP\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Hybrid67\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-20_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-20_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-20_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-20_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-20_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-20_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-30_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-30_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-30_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-30_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-30_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_-30_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_20\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_20\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_20\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_20\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_20\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_20\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_35\\ISCRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_35\\ISCRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_35\\ISDRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_35\\ISDRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_35\\ISRRJ_doppler_RD.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "waveforms\\Max-TF\\snr_0_jsr_35\\ISRRJ_full_view.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_CVEDNet_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_GMM-OMP_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Hybrid67_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_Max-TF_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNet17_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNet17_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PENDING"
+    },
+    "widths\\comparison_widths_UNetTail17_M2_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M2_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M2_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M2_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M2_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M4_support_JSR0.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M4_support_JSR10.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M4_support_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M4_support_JSR30.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\comparison_widths_UNetTail17_M4_support_JSR35.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    },
+    "widths\\reference_widths_Hybrid67_M2_energy_JSR20.qa.json": {
+      "automatic_checks": {
+        "pdf_text": 0,
+        "pdf_collisions": 0
+      },
+      "alignment_failures": 0,
+      "visual_inspection": "PNG_REVIEWED_LAYOUT_PASS"
+    }
+  },
+  "detection": {
+    "state": "COMPLETED_VERIFIED",
+    "pid": 29924,
+    "seed": 67,
+    "gpu_admission": {
+      "physical_gpu_index": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "utilization_percent": 72.0,
+      "memory_used_mib": 10021.0,
+      "memory_total_mib": 16311.0,
+      "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+      "host_memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 89746567168,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 47360827392,
+        "utilization_percent": 34.542868781066566
+      }
+    },
+    "started_utc": "2026-11-29T00:34:39Z",
+    "total_cells": 150,
+    "completed_cells": 150,
+    "completed_parent_chunks": 4800,
+    "last_update_utc": "2026-11-29T08:02:51Z",
+    "snr_db": 0,
+    "jsr_db": 35,
+    "last_parent_stop": 512,
+    "finished_utc": "2026-11-29T08:02:51Z"
+  },
+  "gmm_status": {
+    "state": "RUNNING",
+    "stage": "main",
+    "method": "GMM-OMP",
+    "cell": {
+      "name": "snr_2_jsr_10",
+      "snr": 2,
+      "jsr": 10
+    },
+    "last_parent_stop": 96,
+    "completed_cells": 91,
+    "total_cells": 145,
+    "pid": 13304,
+    "at_utc": "2026-11-30T12:57:13Z",
+    "gpu": null
+  },
+  "ablation_evaluations": {
+    "no_pc": {
+      "done_sha256": "ceb5d57cf558b9d4d95bea77a2cc91219f11de62f9db94b8214f08e022a7ea94",
+      "calibration_sha256": "2778147a7969af6223c366b992e58b1107add2c72f48367de6b646544a6386a6",
+      "paired_effects_sha256": "0a1d53cd3bfdcf5ef43408c72a8913a0e31d3213c6d7c9359ca7d8f9a8abb8f7",
+      "paired_effects": {
+        "variant": "no_pc",
+        "baseline": "ablation_reference/Hybrid17, full Hybrid seed17 epoch256",
+        "training_seeds_per_variant": 1,
+        "mechanisms": [
+          "ISDRJ",
+          "ISRRJ",
+          "ISCRJ"
+        ],
+        "paired_calibration_threshold_policy": "same two seen mechanisms for leave-one comparisons",
+        "groups": {
+          "extreme": {
+            "pd": {
+              "difference_by_mechanism": [
+                -0.0010937499999999999,
+                -0.0006250000000000003,
+                0.00125
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0029687499999999996,
+                  -0.00296875,
+                  -0.000625
+                ],
+                [
+                  0.00078125,
+                  0.0017187500000000004,
+                  0.0031250000000000006
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                0.006093750000000001,
+                -0.006093750000000001,
+                -0.008906250000000003
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0010937499999999999,
+                  -0.013906250000000005,
+                  -0.017187500000000005
+                ],
+                [
+                  0.011093750000000006,
+                  0.0021874999999999993,
+                  -0.001250000000000002
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                -0.0013276483065481,
+                -0.0014570271294614867,
+                -0.0014272233683116093
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0037329877537724365,
+                  -0.0030410782139875395,
+                  -0.0029071332402099887
+                ],
+                [
+                  0.0009698841238600413,
+                  0.00020545607586151606,
+                  8.4169651658251e-05
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.0003782970987935936,
+                0.0017088314249958055,
+                -0.00010475076729345823
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.00025975930309914103,
+                  0.0011120915553452001,
+                  -0.0004708592256585405
+                ],
+                [
+                  0.0009646435946789449,
+                  0.0022428792494371256,
+                  0.00018110143593326282
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                9.146416319407685e-07,
+                9.146416319407685e-07,
+                9.146416319407685e-07
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  8.905048688199407e-07,
+                  8.905048688199407e-07,
+                  8.905048688199407e-07
+                ],
+                [
+                  9.396308676761467e-07,
+                  9.396308676761467e-07,
+                  9.396308676761467e-07
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                -0.10828496653974332,
+                -0.038679537765225064,
+                0.04901238828073587
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.16844801737490211,
+                  -0.11092235558646434,
+                  -0.011014883259060533
+                ],
+                [
+                  -0.04605966227868388,
+                  0.02708028386126514,
+                  0.11551188515453187
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.012812500000000004,
+                -0.016562500000000008,
+                -0.009531250000000005
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.017031250000000008,
+                  -0.020941406250000016,
+                  -0.012812500000000008
+                ],
+                [
+                  -0.008906250000000003,
+                  -0.012656250000000008,
+                  -0.006250000000000002
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                0.00421875,
+                -0.010937500000000003,
+                -0.0125
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.00078125,
+                  -0.01890625000000001,
+                  -0.020937500000000005
+                ],
+                [
+                  0.009375000000000001,
+                  -0.0028125000000000003,
+                  -0.004843750000000001
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            }
+          },
+          "ordinary": {
+            "pd": {
+              "difference_by_mechanism": [
+                6.009615384615385e-05,
+                -0.0006009615384615385,
+                0.0001201923076923077
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  -0.0017427884615384616,
+                  -0.00018028846153846155
+                ],
+                [
+                  0.00018028846153846155,
+                  0.0003019831730769149,
+                  0.0004807692307692308
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                0.0023437500000000003,
+                -0.002223557692307694,
+                0.002644230769230769
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0030649038461538474,
+                  -0.012862079326923077,
+                  -0.006792367788461542
+                ],
+                [
+                  0.007872596153846154,
+                  0.008233173076923075,
+                  0.011899038461538457
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                -0.0023025568685184467,
+                -0.005753085172045791,
+                -0.0009360425312820087
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.003913936549024628,
+                  -0.009414919582877943,
+                  -0.0029833584533704135
+                ],
+                [
+                  -0.0008971299878081,
+                  -0.0029333646089798127,
+                  0.0021509532203668647
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                -0.0014593759598705818,
+                0.009527744263364061,
+                0.0026625162980695644
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0033401960556019,
+                  0.007409092703580252,
+                  0.0010657375412653819
+                ],
+                [
+                  -5.372747578483326e-05,
+                  0.011906187489081574,
+                  0.004464815865798737
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                -2.02112319561563e-06,
+                -2.02112319561563e-06,
+                -2.02112319561563e-06
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -8.368453715012248e-06,
+                  -8.368453715012248e-06,
+                  -8.368453715012248e-06
+                ],
+                [
+                  3.593567801012395e-06,
+                  3.593567801012395e-06,
+                  3.593567801012395e-06
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                0.030846868983316726,
+                -0.053647263944809606,
+                -0.04677110374264664
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.003979649767470641,
+                  -0.11483979451167997,
+                  -0.1141495161678819
+                ],
+                [
+                  0.07172547573438373,
+                  -0.0017070307380376555,
+                  0.009171288449693225
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.0001201923076923077,
+                -0.0010216346153846154,
+                -0.00018028846153846155
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0004807692307692308,
+                  -0.0022836538461538463,
+                  -0.0004807692307692308
+                ],
+                [
+                  0.0001201923076923077,
+                  -6.009615384615385e-05,
+                  0.0001201923076923077
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.0014423076923076922,
+                -0.012079326923076929,
+                -0.0016826923076923076
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.006371694711538463,
+                  -0.022477463942307697,
+                  -0.0109375
+                ],
+                [
+                  0.0034254807692307688,
+                  -0.0018599759615384758,
+                  0.007812500000000002
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            }
+          },
+          "positive": {
+            "pd": {
+              "difference_by_mechanism": [
+                0.0,
+                -0.0003551136363636364,
+                0.0
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  -0.0007812500000000002,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                -0.023863636363636354,
+                -0.00035511363636363594,
+                0.013991477272727272
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.036436434659090904,
+                  -0.013991477272727272,
+                  0.0017045454545454553
+                ],
+                [
+                  -0.0109375,
+                  0.01328302556818181,
+                  0.02762961647727272
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                0.026110842985799455,
+                0.018132564492224463,
+                0.023205914084180757
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.022430155545510626,
+                  0.014372032487637947,
+                  0.019790776306761845
+                ],
+                [
+                  0.029628722833364256,
+                  0.021994545846562026,
+                  0.02678085607622095
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.026690883189543387,
+                0.03389302232433984,
+                0.03133186986223423
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.023625728835973237,
+                  0.022452609920133232,
+                  0.02500188145240911
+                ],
+                [
+                  0.030048364968295712,
+                  0.04519383382080303,
+                  0.03685775736190002
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                0.049043766392050374,
+                0.049043766392050374,
+                0.049043766392050374
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.04472438365629059,
+                  0.04472438365629059,
+                  0.04472438365629059
+                ],
+                [
+                  0.053197232292194516,
+                  0.053197232292194516,
+                  0.053197232292194516
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                0.000621311154427201,
+                -0.008432621478706496,
+                -0.0005042589925192703
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.005118959420650154,
+                  -0.01764822635684582,
+                  -0.006647911197263746
+                ],
+                [
+                  0.005795053587964743,
+                  7.418400120385076e-05,
+                  0.005113406749450297
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                0.0,
+                -0.000497159090909091,
+                0.0
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  -0.0009232954545454547,
+                  0.0
+                ],
+                [
+                  0.0,
+                  -0.00014204545454545454,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.02748579545454546,
+                -0.008664772727272722,
+                0.010085227272727273
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.03856889204545454,
+                  -0.021803977272727263,
+                  -0.0014204545454545453
+                ],
+                [
+                  -0.016120383522727287,
+                  0.004190340909090909,
+                  0.023085937499999976
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            }
+          }
+        }
+      }
+    },
+    "refiner_only": {
+      "done_sha256": "18e9c1aa0be542c3bc3f0bfa26c97ec743fb86f5446924b85769db0993cf7de3",
+      "calibration_sha256": "b10e744442caff60b7adbaec60acab02ccbaaab95a324e1a7fab8d354c6bdddb",
+      "paired_effects_sha256": "6cb0ba4260a89ee9f829611e213f68a584c0ce82bf3ea7f1281c5ecb98ec9700",
+      "paired_effects": {
+        "variant": "refiner_only",
+        "baseline": "ablation_reference/Hybrid17, full Hybrid seed17 epoch256",
+        "training_seeds_per_variant": 1,
+        "mechanisms": [
+          "ISDRJ",
+          "ISRRJ",
+          "ISCRJ"
+        ],
+        "paired_calibration_threshold_policy": "same two seen mechanisms for leave-one comparisons",
+        "groups": {
+          "extreme": {
+            "pd": {
+              "difference_by_mechanism": [
+                -0.04593749999999997,
+                -0.017656250000000012,
+                -0.03265625000000002
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.053437499999999936,
+                  -0.02312890625000002,
+                  -0.03796875
+                ],
+                [
+                  -0.03859374999999998,
+                  -0.012656250000000008,
+                  -0.027500000000000017
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                0.16312499999999985,
+                0.1356249999999999,
+                0.1407812499999999
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.14046874999999986,
+                  0.11484374999999993,
+                  0.11906249999999996
+                ],
+                [
+                  0.18484765624999983,
+                  0.15750390624999988,
+                  0.1620351562499998
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                -0.007728028622881562,
+                -0.007317413139320839,
+                -0.0034349649414272265
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.01367760767782446,
+                  -0.011199362218876149,
+                  -0.0072569952269505205
+                ],
+                [
+                  -0.0032303437238026104,
+                  -0.0039728924266802445,
+                  -0.00022193085431428691
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.0468313793814868,
+                0.06207707695153945,
+                0.04612914924015032
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.04298669052352739,
+                  0.05635231298408702,
+                  0.04195429613070657
+                ],
+                [
+                  0.05044686952023469,
+                  0.06773275043905956,
+                  0.05008694221692966
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                0.0018871405646822114,
+                0.0018871405646822114,
+                0.0018871405646822114
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0018733589157318735,
+                  0.0018733589157318735,
+                  0.0018733589157318735
+                ],
+                [
+                  0.0019014057190841504,
+                  0.0019014057190841504,
+                  0.0019014057190841504
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                -3.439842962606885,
+                -2.098409728734527,
+                -2.444494124157684
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -3.6423357857569068,
+                  -2.259056304860836,
+                  -2.6247534179982748
+                ],
+                [
+                  -3.2293849265635677,
+                  -1.9351697393452634,
+                  -2.2652470789590695
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.2495312500000001,
+                -0.22953125000000008,
+                -0.24328125000000023
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.26594140625000035,
+                  -0.24640624999999994,
+                  -0.2596875000000001
+                ],
+                [
+                  -0.23234375000000013,
+                  -0.21312500000000006,
+                  -0.22671875000000022
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.021250000000000005,
+                -0.03296875000000001,
+                -0.04156250000000001
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.036562499999999984,
+                  -0.04656640625,
+                  -0.057187499999999974
+                ],
+                [
+                  -0.007339843750000021,
+                  -0.019062500000000003,
+                  -0.02702734375000003
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            }
+          },
+          "ordinary": {
+            "pd": {
+              "difference_by_mechanism": [
+                -0.008894230769230765,
+                -0.0022836538461538463,
+                -0.003004807692307692
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.01117938701923076,
+                  -0.003967848557692308,
+                  -0.004388521634615385
+                ],
+                [
+                  -0.006790865384615383,
+                  -0.0007211538461538462,
+                  -0.0017427884615384616
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                0.24206730769230778,
+                0.20829326923076916,
+                0.17277644230769215
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.21472205528846175,
+                  0.1785396634615384,
+                  0.1480754206730768
+                ],
+                [
+                  0.2699534254807695,
+                  0.23925330528846164,
+                  0.19879957932692302
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                0.0165766538540013,
+                0.010325131340107619,
+                0.019430515079655625
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.014328544915652674,
+                  0.00551217337306142,
+                  0.0142814105622142
+                ],
+                [
+                  0.018503968588353365,
+                  0.014465248305113122,
+                  0.023180479571734133
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.06527023702030012,
+                0.07389101023267332,
+                0.04552419084631038
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.059252402734406726,
+                  0.05755041758924827,
+                  0.03907813881204284
+                ],
+                [
+                  0.07164167551369707,
+                  0.09185903224846577,
+                  0.052504112420278845
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                0.001542748703422118,
+                0.001542748703422118,
+                0.001542748703422118
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0015312263275007593,
+                  0.0015312263275007593,
+                  0.0015312263275007593
+                ],
+                [
+                  0.0015542917297776554,
+                  0.0015542917297776554,
+                  0.0015542917297776554
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                -1.6405151229245023,
+                -0.8139713966251466,
+                -0.6684921633420511
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -1.8186382791940283,
+                  -0.9372441438788846,
+                  -0.7716416255982597
+                ],
+                [
+                  -1.4697038403337954,
+                  -0.6974164732542607,
+                  -0.5764443011704867
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.04435096153846146,
+                -0.0376802884615384,
+                -0.03305288461538456
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.05060096153846144,
+                  -0.04278996394230762,
+                  -0.038102463942307624
+                ],
+                [
+                  -0.03864182692307687,
+                  -0.03245192307692303,
+                  -0.02812349759615381
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                0.04783653846153848,
+                -0.018269230769230763,
+                -0.02019230769230769
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.03209134615384615,
+                  -0.03539663461538462,
+                  -0.0359405048076923
+                ],
+                [
+                  0.06503305288461532,
+                  -0.0011388221153846299,
+                  -0.0054071514423077
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            }
+          },
+          "positive": {
+            "pd": {
+              "difference_by_mechanism": [
+                0.0,
+                0.0002130681818181818,
+                0.0
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0005681818181818182,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                0.2975852272727271,
+                0.20667613636363652,
+                0.15973011363636372
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.2621413352272728,
+                  0.1740767045454546,
+                  0.1350834517045455
+                ],
+                [
+                  0.33367187499999995,
+                  0.23977450284090904,
+                  0.18629261363636368
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                0.13546416125728059,
+                0.10185911099008772,
+                0.1285498797068326
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.1314801786143719,
+                  0.09627926624883373,
+                  0.12448973989887652
+                ],
+                [
+                  0.13913101975470293,
+                  0.10738789694328103,
+                  0.13225667485715947
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.1574195471985695,
+                0.1781234739646867,
+                0.17265451861453276
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.15157426479193215,
+                  0.11522106773172602,
+                  0.14485720020732062
+                ],
+                [
+                  0.16279315296685204,
+                  0.2401835897393933,
+                  0.2022326466008128
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                0.0928239744449159,
+                0.0928239744449159,
+                0.0928239744449159
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.08884103739449878,
+                  0.08884103739449878,
+                  0.08884103739449878
+                ],
+                [
+                  0.09656263512595935,
+                  0.09656263512595935,
+                  0.09656263512595935
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                -0.015743492677556346,
+                -0.07752752180550446,
+                -0.05346888521456771
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.023237409478675225,
+                  -0.1087056369723774,
+                  -0.06897288512933338
+                ],
+                [
+                  -0.008600912581044574,
+                  -0.05059349461112388,
+                  -0.04054143377470418
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                0.0,
+                -0.0005681818181818183,
+                0.0
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  -0.0023437500000000003,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.00042613636363636367,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                0.042968749999999986,
+                -0.007670454545454547,
+                -0.004048295454545454
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.02073863636363636,
+                  -0.02549893465909091,
+                  -0.01853693181818182
+                ],
+                [
+                  0.06534268465909093,
+                  0.0109392755681818,
+                  0.011860795454545455
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            }
+          }
+        }
+      }
+    },
+    "stage1_only": {
+      "done_sha256": "04f16419059083e66fcef95ecd164f4d5784504d5614e5c97343892a9de569f4",
+      "calibration_sha256": "ba97686d6a9801b7f61274d1bb6bc5641eee58270f4ae4df6e69621f84572b5e",
+      "paired_effects_sha256": "e04e9e19080a7f104e86e182545cbf17f5cbf78006fd85da0a705aad75f40858",
+      "paired_effects": {
+        "variant": "stage1_only",
+        "baseline": "ablation_reference/Hybrid17, full Hybrid seed17 epoch256",
+        "training_seeds_per_variant": 1,
+        "mechanisms": [
+          "ISDRJ",
+          "ISRRJ",
+          "ISCRJ"
+        ],
+        "paired_calibration_threshold_policy": "same two seen mechanisms for leave-one comparisons",
+        "groups": {
+          "extreme": {
+            "pd": {
+              "difference_by_mechanism": [
+                -0.0004687500000000001,
+                -0.007343750000000003,
+                -0.00203125
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.00296875,
+                  -0.010937500000000006,
+                  -0.0046875000000000016
+                ],
+                [
+                  0.0021874999999999998,
+                  -0.003906250000000001,
+                  0.00046875
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                -0.005312499999999998,
+                -0.009375000000000001,
+                -0.012187500000000002
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.012031250000000002,
+                  -0.016875,
+                  -0.021250000000000005
+                ],
+                [
+                  0.0018750000000000004,
+                  -0.002187500000000001,
+                  -0.003906249999999999
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                0.003836213717391233,
+                0.007211018047053221,
+                0.00011129880506046155
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0002378244101475332,
+                  0.002199910809132766,
+                  -0.0036458541092455696
+                ],
+                [
+                  0.00793676300580637,
+                  0.013395233947081782,
+                  0.0044670938100596315
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                -0.0017274913956982737,
+                0.013922836700775498,
+                0.00479854802436367
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0030215461501146407,
+                  0.01223748356192637,
+                  0.003870437671451977
+                ],
+                [
+                  -0.000587991504242369,
+                  0.015632839677491944,
+                  0.005736794347572912
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                4.713351894583815e-07,
+                4.713351894583815e-07,
+                4.713351894583815e-07
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  3.981341901590805e-07,
+                  3.981341901590805e-07,
+                  3.981341901590805e-07
+                ],
+                [
+                  5.496301561680714e-07,
+                  5.496301561680714e-07,
+                  5.496301561680714e-07
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                0.09985074852225563,
+                -0.12643215132041674,
+                0.08212585166806581
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.009955122899655437,
+                  -0.18755517113202325,
+                  0.00877983639962691
+                ],
+                [
+                  0.1943295475452054,
+                  -0.0649889144760277,
+                  0.16286189407860804
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.0025,
+                -0.007343750000000003,
+                -0.00203125
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.005312500000000001,
+                  -0.010781250000000006,
+                  -0.0046875
+                ],
+                [
+                  0.00031249999999999974,
+                  -0.0042148437500000215,
+                  0.0004687500000000001
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.0053124999999999995,
+                -0.008125000000000002,
+                -0.012968750000000003
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.011718750000000003,
+                  -0.014843750000000006,
+                  -0.02125000000000001
+                ],
+                [
+                  0.00046875000000000004,
+                  -0.0014062500000000006,
+                  -0.00578125
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 25
+            }
+          },
+          "ordinary": {
+            "pd": {
+              "difference_by_mechanism": [
+                6.009615384615385e-05,
+                -0.015805288461538464,
+                -0.00042067307692307695
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.00018028846153846155,
+                  -0.021754807692307695,
+                  -0.0009014423076923077
+                ],
+                [
+                  0.0003605769230769231,
+                  -0.010216346153846152,
+                  0.0001201923076923077
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                -0.0016826923076923076,
+                0.017067307692307698,
+                0.010637019230769228
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.010398137019230771,
+                  0.0031835937499999976,
+                  0.00017878605769230802
+                ],
+                [
+                  0.008112980769230768,
+                  0.030709134615384628,
+                  0.022297175480769236
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                0.002964230784552198,
+                0.03889320199455844,
+                0.035457121105734485
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0006899829495308936,
+                  0.025072537002949997,
+                  0.008202897288284916
+                ],
+                [
+                  0.005186304975456806,
+                  0.05437639482371485,
+                  0.08215681792930782
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.037014256988360375,
+                1.7251060612735571,
+                0.8045104899276883
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.03292740758460907,
+                  1.5357994612998835,
+                  0.7043798437899228
+                ],
+                [
+                  0.04113316388457317,
+                  1.909091106097575,
+                  0.9049981413907812
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                -7.791189055076253e-06,
+                -7.791189055076253e-06,
+                -7.791189055076253e-06
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -1.4362456003770398e-05,
+                  -1.4362456003770398e-05,
+                  -1.4362456003770398e-05
+                ],
+                [
+                  -1.678224446546459e-06,
+                  -1.678224446546459e-06,
+                  -1.678224446546459e-06
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                0.0789438520260457,
+                -0.6899078199692574,
+                -0.25115762209149334
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.023357529510953906,
+                  -0.794738295685861,
+                  -0.3374437367693453
+                ],
+                [
+                  0.14652383078501574,
+                  -0.5787200773130516,
+                  -0.1734190113078958
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                6.009615384615385e-05,
+                -0.017668269230769227,
+                -0.0004807692307692308
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.00018028846153846155,
+                  -0.023918269230769222,
+                  -0.0009615384615384616
+                ],
+                [
+                  0.00030048076923076925,
+                  -0.011717247596153854,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                -0.002584134615384614,
+                0.014182692307692313,
+                0.007632211538461536
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.00931490384615385,
+                  0.0017427884615384612,
+                  -0.0010817307692307693
+                ],
+                [
+                  0.0038476562499999956,
+                  0.02680438701923078,
+                  0.016706730769230772
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 65
+            }
+          },
+          "positive": {
+            "pd": {
+              "difference_by_mechanism": [
+                0.0,
+                -0.02130681818181819,
+                0.0
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  -0.030397727272727285,
+                  0.0
+                ],
+                [
+                  0.0,
+                  -0.013419744318181845,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "frame_pfa_jammer": {
+              "difference_by_mechanism": [
+                0.016903409090909087,
+                0.05617897727272728,
+                0.038849431818181825
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0023455255681818165,
+                  0.028751775568181835,
+                  0.018391335227272723
+                ],
+                [
+                  0.03792791193181817,
+                  0.08423295454545449,
+                  0.06158558238636358
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "D_S": {
+              "difference_by_mechanism": [
+                0.02460724970704793,
+                0.07408083816566186,
+                0.06920085312726115
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.01901002626068817,
+                  0.04778156393778714,
+                  0.03328091091678259
+                ],
+                [
+                  0.030025294919132754,
+                  0.10259600875021455,
+                  0.1318083584996886
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "E_U": {
+              "difference_by_mechanism": [
+                0.3850854612189765,
+                20.099072083459617,
+                9.253589542354668
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.3403916101612385,
+                  17.892017827915545,
+                  8.111918662602905
+                ],
+                [
+                  0.432241572574961,
+                  22.24424948270129,
+                  10.414640262347943
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "E_0": {
+              "difference_by_mechanism": [
+                -0.011827779699754204,
+                -0.011827779699754204,
+                -0.011827779699754204
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.015670896886904675,
+                  -0.015670896886904675,
+                  -0.015670896886904675
+                ],
+                [
+                  -0.008173257381041465,
+                  -0.008173257381041465,
+                  -0.008173257381041465
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "sjrif_db": {
+              "difference_by_mechanism": [
+                0.012780609487211969,
+                -0.8252725484235336,
+                -0.3055418890624064
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.004530134312179788,
+                  -0.9485377422214133,
+                  -0.388947701125849
+                ],
+                [
+                  0.02036442300269857,
+                  -0.6973062613635904,
+                  -0.22681741590138163
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "pd_eq_0.05": {
+              "difference_by_mechanism": [
+                0.0,
+                -0.024147727272727286,
+                0.0
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  0.0,
+                  -0.033311434659090915,
+                  0.0
+                ],
+                [
+                  0.0,
+                  -0.01598011363636364,
+                  0.0
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            },
+            "fa_eq_0.05": {
+              "difference_by_mechanism": [
+                0.012286931818181822,
+                0.04857954545454548,
+                0.030042613636363638
+              ],
+              "parent_joint_bootstrap_ci95_by_mechanism": [
+                [
+                  -0.0048313210227272675,
+                  0.02364879261363637,
+                  0.012499999999999999
+                ],
+                [
+                  0.03025568181818182,
+                  0.07443892045454541,
+                  0.05007102272727271
+                ]
+              ],
+              "physical_parents": 256,
+              "conditions_per_parent": 55
+            }
+          }
+        }
+      }
+    }
+  },
+  "metrics_csv_snapshot_sha256": "a922722b50ad723473286fa6162f30674d1790a5856be66def0aa9c52d82a76b",
+  "csv_snapshot_main_coverage": {
+    "Hybrid67": 145,
+    "Max-TF": 145,
+    "GMM-OMP": 91,
+    "CVEDNet": 145,
+    "UNet17": 145,
+    "UNetTail17": 145
+  },
+  "mechanism_summary": {
+    "path": "evidence\\outputs\\Original_paper_replication_256\\MECHANISM_MAIN_SUMMARY_20261130T1255Z.csv",
+    "sha256": "91f393756c77682ffec4fa47fe5ce30f1c36602775ba997d5a96ed0254a3c6d4",
+    "rows": 1080,
+    "common_conditions_all_six": 91,
+    "scope": "equal-weight descriptive condition means; repeated physical parents; no new independent samples"
+  },
+  "completed_utc": "2026-11-30T12:57:15Z",
+  "gmm_timing": {
+    "at_utc": "2026-11-30T13:00:37.733008+00:00",
+    "completed_cells": 91,
+    "remaining_cells": 54,
+    "recent_intervals": 8,
+    "recent_cells_per_hour": 3.4201784836517732,
+    "overall_cells_per_hour": 2.486249488162766,
+    "remaining_hours_recent_rate": 15.788649702966213,
+    "remaining_hours_overall_rate": 21.719461484898577,
+    "receipt_times": [
+      {
+        "cell": "snr_-2_jsr_20",
+        "unix": 1796034664.5775635
+      },
+      {
+        "cell": "snr_-2_jsr_30",
+        "unix": 1796036074.753976
+      },
+      {
+        "cell": "snr_-2_jsr_35",
+        "unix": 1796037482.0468433
+      },
+      {
+        "cell": "snr_0_jsr_0",
+        "unix": 1796038969.7791395
+      },
+      {
+        "cell": "snr_0_jsr_10",
+        "unix": 1796039810.0715315
+      },
+      {
+        "cell": "snr_0_jsr_20",
+        "unix": 1796040627.5523627
+      },
+      {
+        "cell": "snr_0_jsr_30",
+        "unix": 1796041404.5421062
+      },
+      {
+        "cell": "snr_0_jsr_35",
+        "unix": 1796042177.5142267
+      },
+      {
+        "cell": "snr_2_jsr_0",
+        "unix": 1796043085.1907384
+      }
+    ],
+    "scope": "GMM-OMP sparse main table only; different future conditions and resource contention can change throughput"
+  }
+}
