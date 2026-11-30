@@ -359,6 +359,36 @@
       ]
     },
     {
+      "id": "R5b",
+      "title": "用户授权的Hybrid seed97补充高密度检测网格",
+      "depends_on": [
+        "R5"
+      ],
+      "status": "RUNNING_USER_AUTHORIZED_SUPPLEMENT",
+      "completed_units": 7,
+      "total_units": 150,
+      "unit": "Hybrid97 SNR/JSR cell, each with three mechanisms and 512 parents",
+      "seed": 97,
+      "epoch": 256,
+      "output_root": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection",
+      "data_root": "data/submission_critical_20261128/seed_supplement_seed97/R5_detection",
+      "server_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/QUEUE_STATUS.json",
+      "worker_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/WORKER_STATUS.json",
+      "cuda_ready": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/CUDA_READY.json",
+      "gpu": {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "checkpoint_sha256": "268b782783e67d3ac1664c0c56c4e2af281a956ee70c1cdf6f781fc5d909091c",
+      "started_utc": "2026-11-30T14:21:07Z",
+      "evidence": [
+        "tools/seed97_dense_detection.py",
+        "tools/start_seed97_dense_supplement.ps1",
+        "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/CUDA_READY.json",
+        "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/WORKER_STATUS.json"
+      ]
+    },
+    {
       "id": "R6",
       "title": "模块损失消融及同量级U-Net/U-Net-tail",
       "depends_on": [
@@ -724,8 +754,7 @@
   "deferred_until_user_message": [
     "512-epoch continuation",
     "CVED-Net retraining",
-    "Hybrid seed97/53/41/109 duplicate grids and extensions",
-    "Hybrid seeds97/53/41/109 duplicate grids and extensions",
+    "Hybrid seeds53/41/109 duplicate grids and extensions",
     "comparison conditions outside the 29x5 sparse set"
   ],
   "deferred_after_core": [
@@ -2294,10 +2323,14 @@
     }
   },
   "post_core_seed_supplement": {
-    "status": "AUTHORIZED_AFTER_CORE_TASKS",
+    "status": "RUNNING_USER_AUTHORIZED_SUPPLEMENT",
     "candidate_seed": 97,
     "alternative_for_review": 41,
-    "execution_started": false,
-    "evaluation_scope": "seed97 existing epoch256 endpoint with the approved sparse main table and seed67 dense grid after all core tasks finish"
+    "execution_started": true,
+    "started_utc": "2026-11-30T14:21:07Z",
+    "evaluation_scope": "seed97 existing epoch256 endpoint with the approved 150-cell dense detection grid, isolated from the seed67 primary scope",
+    "output_root": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection",
+    "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+    "completed_cells_at_update": 7
   }
 }

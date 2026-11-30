@@ -1,5 +1,11 @@
 # ISRJ_2 ReCoVP-Hybrid 256轮原稿参照实验进度
 
+## 2026年11月30日06时30分PST GPU1并行复查
+
+GPU1已接入用户授权的ReCoVP-Hybrid seed97补充检测网格。seed97使用epoch256检查点，独立输出目录为`outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/`，已写入`CUDA_READY.json`，当前完成7/150个检测条件并持续写入父场景分块。绑定GPU UUID为`GPU-bb60dd3a-738e-2398-908f-7f77ac05549b`，检查点SHA为`268b782783e67d3ac1664c0c56c4e2af281a956ee70c1cdf6f781fc5d909091c`。
+
+派发时GPU1利用率为0%、主机物理内存占用28.53%，符合准入条件。随后seed97 worker启动，当前实时采样GPU0/GPU1为98%/89%，主机物理内存约30.84%，因此当前没有新的可准入GPU。GPU1先前显示0%是派发前采样与worker初始化之间的时间差，不代表任务未启动。主流水线PID32304仍运行，seed97独立队列PID11128及worker PID37548正常运行。StarFans进程未处理。
+
 ## 2026年11月30日04时57分PST周期核验
 
 GMM-OMP稀疏主表完成91/145格，剩余54格，按最近和全程速度估计约16至22小时。四方法主表为526/580格。U-Net17宽度分片2完成，六方法宽度比较收齐至8700/8700格。leave_ISCRJ训练完成256轮，独立评价125/145格。消融与留一训练已保存1812/2560轮，完整训练、校准和配对评价仍为3/10项。

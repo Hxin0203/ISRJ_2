@@ -1,0 +1,43 @@
+{
+  "captured_utc": "2026-11-30T14:30:40Z",
+  "scope": "user-authorized ReCoVP-Hybrid seed97 supplemental dense detection grid",
+  "seed": 97,
+  "epoch": 256,
+  "progress": {
+    "completed_cells": 7,
+    "total_cells": 150,
+    "completed_parent_chunks": 242,
+    "last_snr_db": -30,
+    "last_jsr_db": 25,
+    "last_parent_stop": 288
+  },
+  "processes": {
+    "queue_pid": 11128,
+    "controller_pid": 41816,
+    "worker_pid": 37548,
+    "main_pipeline_pid": 32304
+  },
+  "gpu_binding": {
+    "physical_gpu_index": 1,
+    "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+    "checkpoint_sha256": "268b782783e67d3ac1664c0c56c4e2af281a956ee70c1cdf6f781fc5d909091c"
+  },
+  "live_resource_sample": {
+    "gpu0_utilization_percent": 98,
+    "gpu1_utilization_percent": 89,
+    "gpu0_memory_mib": 12013,
+    "gpu1_memory_mib": 3500,
+    "gpu_memory_total_mib": 16311,
+    "host_memory_total_bytes": 137107394560,
+    "host_memory_free_bytes": 94824517632,
+    "host_memory_utilization_percent": 30.83,
+    "admission_sample_gpu1_utilization_percent": 0,
+    "admission_sample_host_memory_utilization_percent": 28.53
+  },
+  "outputs": {
+    "queue_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/QUEUE_STATUS.json",
+    "cuda_ready": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/CUDA_READY.json",
+    "worker_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/WORKER_STATUS.json"
+  },
+  "decision": "No additional task dispatched because both GPUs are currently at or above the 85 percent admission threshold. The seed97 supplement remains active and independent of seed67 primary outputs."
+}
