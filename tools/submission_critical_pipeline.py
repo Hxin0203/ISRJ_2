@@ -260,7 +260,19 @@ def main():
                 if task['gpu']:
                     try:gpu=select_gpu(resources['gpus'],resources['memory'])
                     except NoGpuAvailable:record['state']='WAITING_RESOURCES';continue
-                    if record.get('gpu'):
+                    preserve_gpu=bool(record.get('gpu'))
+                    if (preserve_gpu and task['command'][0]=='tools.submission_critical_eval'
+                            and record.get('exit_code')==75):
+                        command=task['command']
+                        stage=command[command.index('--stage')+1]
+                        method=command[command.index('--method')+1]
+                        shard=command[command.index('--shard')+1] if '--shard' in command else '0'
+                        progress=EVAL_BASE/stage/method/f'STATUS_{shard}.json'
+                        preserve_gpu=progress.exists()
+                        if not preserve_gpu:
+                            record['unadmitted_gpu_retry']={'previous_gpu':record['gpu'],
+                                                           'at_utc':now(),'progress_path':str(progress)}
+                    if preserve_gpu:
                         prior=record['gpu'];candidate=next(row for row in resources['gpus'] if row['gpu_uuid']==prior['gpu_uuid'])
                         if candidate['utilization_percent']>=85:record['state']='WAITING_FROZEN_GPU';continue
                         gpu={**candidate,'host_memory':resources['memory']}

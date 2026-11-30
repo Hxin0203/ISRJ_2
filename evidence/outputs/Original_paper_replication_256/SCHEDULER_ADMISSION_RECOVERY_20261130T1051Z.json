@@ -1,0 +1,229 @@
+{
+  "verified_utc": "2026-11-30T11:03:44Z",
+  "task": "sparse_widths_UNet17_2",
+  "old_controller_pid": 14556,
+  "new_controller_pid": 32304,
+  "new_controller_create_time": 1796036513.5725236,
+  "queue_heartbeat_utc": "2026-11-30T11:03:15Z",
+  "previous_exit_code": 75,
+  "failure_stage": "require_visible_gpu before the first output chunk",
+  "scheduler_sha256": "160e818a66fc706ec4278c528d272f4cfb7f801eb4583217fd6a67ec39b9d20f",
+  "backup": "D:\\code\\Xin\\ISRJ_222\\backups\\submission_scheduler_admission_20261130T1051Z",
+  "new_task_state": "RUNNING",
+  "new_task_pid": 34364,
+  "dispatch_resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 12089.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 70.0,
+        "memory_used_mib": 2864.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 97483247616,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 39624146944,
+      "utilization_percent": 28.90008016792993
+    },
+    "queried_utc": "2026-11-30T11:01:59.409716+00:00"
+  },
+  "selected_gpu": {
+    "physical_gpu_index": 1,
+    "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "utilization_percent": 70.0,
+    "memory_used_mib": 2864.0,
+    "memory_total_mib": 16311.0,
+    "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+    "host_memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 97483247616,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 39624146944,
+      "utilization_percent": 28.90008016792993
+    }
+  },
+  "progress": {
+    "state": "RUNNING",
+    "stage": "comparison_widths",
+    "method": "UNet17",
+    "cell": {
+      "M": 2,
+      "width": 18,
+      "jsr": 0,
+      "definition": "support",
+      "snr": -20,
+      "name": "M2_w18_support_jsr0_snr-20"
+    },
+    "last_parent_stop": 116,
+    "completed_cells": 8,
+    "total_cells": 362,
+    "pid": 30852,
+    "at_utc": "2026-11-30T11:03:44Z",
+    "gpu": {
+      "physical_gpu_index": 1,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "utilization_percent": 73.0,
+      "memory_used_mib": 2864.0,
+      "memory_total_mib": 16311.0,
+      "admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+      "host_memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 97120641024,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 39986753536,
+        "utilization_percent": 29.164549194683495
+      }
+    }
+  },
+  "new_cells_with_output": [
+    {
+      "cell": "M2_w6_support_jsr0_snr-26",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w6_support_jsr0_snr-18",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w6_support_jsr0_snr-12",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w6_support_jsr0_snr-5",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w6_support_jsr0_snr2",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w6_support_jsr0_snr8",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w6_support_jsr0_snr16",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w18_support_jsr0_snr-28",
+      "chunks": 32,
+      "complete": true
+    },
+    {
+      "cell": "M2_w18_support_jsr0_snr-20",
+      "chunks": 30,
+      "complete": false
+    }
+  ],
+  "existing_worker_identities_verified": [
+    {
+      "task": "train_alpha_one",
+      "pid": 12912,
+      "create_time": 1795913555.1531591
+    },
+    {
+      "task": "train_alpha_one",
+      "pid": 30868,
+      "create_time": 1795913555.160194
+    },
+    {
+      "task": "train_no_tail",
+      "pid": 23212,
+      "create_time": 1795909632.284914
+    },
+    {
+      "task": "train_no_tail",
+      "pid": 40308,
+      "create_time": 1795909632.2788396
+    },
+    {
+      "task": "train_no_aux",
+      "pid": 31944,
+      "create_time": 1795976580.3584964
+    },
+    {
+      "task": "train_no_aux",
+      "pid": 43164,
+      "create_time": 1795976580.3480532
+    },
+    {
+      "task": "train_leave_ISRRJ",
+      "pid": 27588,
+      "create_time": 1795940636.0506258
+    },
+    {
+      "task": "train_leave_ISRRJ",
+      "pid": 35188,
+      "create_time": 1795940636.0617836
+    },
+    {
+      "task": "train_leave_ISCRJ",
+      "pid": 25612,
+      "create_time": 1795961292.2364488
+    },
+    {
+      "task": "train_leave_ISCRJ",
+      "pid": 25984,
+      "create_time": 1795961292.2494245
+    },
+    {
+      "task": "sparse_main_GMM-OMP",
+      "pid": 13304,
+      "create_time": 1795911873.8953247
+    },
+    {
+      "task": "sparse_main_GMM-OMP",
+      "pid": 26676,
+      "create_time": 1795911873.889701
+    },
+    {
+      "task": "sparse_postprocessing",
+      "pid": 3364,
+      "create_time": 1795942580.23868
+    },
+    {
+      "task": "sparse_postprocessing",
+      "pid": 26540,
+      "create_time": 1795942580.2423365
+    }
+  ],
+  "regression_checks": {
+    "unadmitted_inference_chooses_eligible_gpu": "PASS",
+    "inference_with_progress_retains_device": "PASS",
+    "registered_training_retains_device": "PASS"
+  },
+  "controller_relaunch": "Initial powershell -File launcher returned exit 1; encoded execution of the existing WMI launcher succeeded",
+  "second_observation": {
+    "at_utc": "2026-11-30T11:05:05Z",
+    "controller_pid": 32304,
+    "queue_heartbeat_utc": "2026-11-30T11:04:28Z",
+    "task_state": "RUNNING",
+    "completed_cells": 16,
+    "worker_last_update_utc": "2026-11-30T11:05:04Z",
+    "controller_error_present": false,
+    "postprocessing_state": "WATCHING_NEW_RESULTS",
+    "skipped_cells": 0,
+    "warnings": []
+  }
+}

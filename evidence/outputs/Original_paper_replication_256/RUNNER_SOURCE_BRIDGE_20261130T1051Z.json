@@ -1,0 +1,11 @@
+{
+  "registered_runner_sha256": "553eca3cae59aaffe02fb17f6b96e3b431b5f1728b67c52363acfc546ecc927d",
+  "current_runner_sha256": "616283197633566f43388fdcf08dd20ff505c0bac303e1dd8c59884e50f85a73",
+  "binding_sha256": "e3464df1e668a1f3cc9097bc53bdefff111a4137795046b2420462c7844facc7",
+  "comparison": "Exact whole-module AST comparison after removing the reference_widths-only extension",
+  "comparison_passed": true,
+  "extension": "reference_widths cell definitions, stage membership and CLI choice",
+  "existing_main_path_ast_unchanged": true,
+  "registered_source_reconstruction": "Git 38f171f runner plus the exact restorer_sha256 binding addition, verified against the registered SHA256",
+  "source_backup": "D:\\code\\Xin\\ISRJ_222\\backups\\submission_runner_bridge_20261130T1051Z"
+}

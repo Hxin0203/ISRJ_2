@@ -87,7 +87,7 @@
     },
     "active_checkpoint_sha_verified": {
       "alpha_one_epoch_205": "5cc100638d37588ce9558c7f865c49ef16d2ffde3ae0ab39db686f0d60485285",
-      "no_tail_epoch_189": "866d43e7c768ba1e552b297a51c7d9d59b07d9b2f124bc41c5c5cd16ab37a8e1",
+      "no_tail_epoch_189": "866d43e7c768ba1e552b297a51c7d9d59b07d9b2f124bc41dc20b85a64429b1d",
       "no_aux_epoch_091": "d9b044d698c0eb60abdc176def1134b8fc84e7f8402a494b4be1a73b1f173a89",
       "leave_ISRRJ_epoch_138": "f2e5dadf0b0d2b5f611f9d5649e48b9c1097e1bf8f8ceb7018ec86fc36df838b",
       "leave_ISCRJ_epoch_210": "8c3e5e47f1155773c5c70eee85a6069ca528b694c1c9c80e380d77155f2b3f19"
@@ -114,5 +114,11 @@
     "warnings": [],
     "controller_stderr_bytes": 0,
     "new_error_or_failure_files_last_24h": 0
+  },
+  "audit_corrections": {
+    "verified_utc": "2026-11-30T10:52:36Z",
+    "field": "ablation_training.active_checkpoint_sha_verified.no_tail_epoch_189",
+    "reason": "Transcription corrected against the server recovery checkpoint SHA256",
+    "verification_evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T1051Z.json"
   }
 }

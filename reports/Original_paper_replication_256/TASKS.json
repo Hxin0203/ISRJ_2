@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-30T06:46:20Z",
+  "updated_utc": "2026-11-30T11:05:05Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -105,10 +105,11 @@
         "P2"
       ],
       "status": "RUNNING_SPARSE_WIDTH_COMPARISON",
-      "completed_units": 8338,
+      "completed_units": 8354,
       "evidence": [
         "tools/submission_critical_prepare.py",
-        "tools/submission_critical_eval.py"
+        "tools/submission_critical_eval.py",
+        "evidence/outputs/Original_paper_replication_256/SCHEDULER_ADMISSION_RECOVERY_20261130T1051Z.json"
       ],
       "total_units": 8700,
       "unit": "method-width-SNR-JSR cell",
@@ -117,7 +118,7 @@
       "scope": "Hybrid own width protocol plus sparse comparator width metrics",
       "classical_completion_reset_receipt": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLASSICAL_ARCHIVE_20261129.json",
       "current_comparison_width_progress": {
-        "completed_units": 8338,
+        "completed_units": 8354,
         "total_units": 8700,
         "unit": "method-width-SNR-JSR cell",
         "automatic_qa_pages": 51,
@@ -128,7 +129,7 @@
           "GMM-OMP": 1450,
           "Hybrid67": 1450,
           "Max-TF": 1450,
-          "UNet17": 1088,
+          "UNet17": 1104,
           "UNetTail17": 1450
         }
       },
@@ -149,7 +150,7 @@
         "P2"
       ],
       "status": "RUNNING_GMM_OMP_SPARSE_MAIN",
-      "completed_units": 514,
+      "completed_units": 518,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -158,7 +159,9 @@
         "tools/original_replication_classical_by_mechanism.py",
         "tools/original_replication_mechanism_summary.py",
         "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0900Z.md",
-        "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0900Z.json"
+        "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0900Z.json",
+        "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T1051Z.md",
+        "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T1051Z.json"
       ],
       "total_units": 580,
       "unit": "method SNR/JSR cell, each with three mechanisms and 256 parents",
@@ -258,7 +261,7 @@
         "Hybrid67": 145,
         "Max-TF": 145,
         "CVEDNet": 145,
-        "GMM-OMP": 79
+        "GMM-OMP": 83
       }
     },
     {
@@ -358,11 +361,13 @@
         "P1"
       ],
       "status": "RUNNING_SINGLE_SEED_TRAINING_AND_PAIRED_EVALUATION",
-      "completed_units": 2,
+      "completed_units": 3,
       "evidence": [
         "tools/submission_hybrid_models.py",
         "tools/submission_hybrid_train.py",
-        "tools/submission_hybrid_evaluate.py"
+        "tools/submission_hybrid_evaluate.py",
+        "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T1051Z.md",
+        "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T1051Z.json"
       ],
       "total_units": 10,
       "unit": "single-seed intervention with completed training, calibration and paired evaluation",
@@ -385,25 +390,25 @@
       "current_new_epochs": 2560,
       "paired_seed": 17,
       "saved_epochs_at_heartbeat": {
-        "alpha_one": 192,
-        "leave_ISCRJ": 171,
+        "alpha_one": 217,
+        "leave_ISCRJ": 246,
         "leave_ISDRJ": 30,
-        "leave_ISRRJ": 125,
-        "no_aux": 76,
+        "leave_ISRRJ": 150,
+        "no_aux": 103,
         "no_damage": 34,
         "no_pc": 256,
-        "no_tail": 174,
+        "no_tail": 201,
         "refiner_only": 256,
         "stage1_only": 256
       },
       "completed_training_instances": 3,
-      "completed_evaluation_instances": 2,
-      "training_saved_epochs": 1570,
+      "completed_evaluation_instances": 3,
+      "training_saved_epochs": 1749,
       "latest_partial_evaluation": {
         "variant": "no_pc",
-        "completed_cells": 20,
+        "completed_cells": 145,
         "total_cells": 145,
-        "state": "RUNNING"
+        "state": "COMPLETED_VERIFIED"
       }
     },
     {
@@ -657,14 +662,52 @@
     "status": "GMM-OMP sparse-main estimate refreshed from actual completion receipt timestamps",
     "previous_report": "reports/Original_paper_replication_256/ETA_AND_PIPELINE_20261128.md",
     "gmm_sparse_main": {
-      "at_utc": "2026-11-30T06:47:06Z",
-      "completed_cells": 74,
-      "remaining_cells": 71,
+      "at_utc": "2026-11-30T10:52:56.021665+00:00",
+      "completed_cells": 83,
+      "remaining_cells": 62,
       "recent_intervals": 8,
-      "recent_cells_per_hour": 3.6708169091414766,
-      "overall_cells_per_hour": 2.436136066252044,
-      "remaining_hours_recent_rate": 19.341743747335343,
-      "remaining_hours_overall_rate": 29.144513306776147,
+      "recent_cells_per_hour": 2.3814253727645025,
+      "overall_cells_per_hour": 2.407677073373491,
+      "remaining_hours_recent_rate": 26.03482801059882,
+      "remaining_hours_overall_rate": 25.7509616574657,
+      "receipt_times": [
+        {
+          "cell": "snr_-5_jsr_35",
+          "unix": 1796022570.980036
+        },
+        {
+          "cell": "snr_-4_jsr_0",
+          "unix": 1796024114.57527
+        },
+        {
+          "cell": "snr_-4_jsr_10",
+          "unix": 1796025707.984137
+        },
+        {
+          "cell": "snr_-4_jsr_20",
+          "unix": 1796027178.8438907
+        },
+        {
+          "cell": "snr_-4_jsr_30",
+          "unix": 1796028618.5282912
+        },
+        {
+          "cell": "snr_-4_jsr_35",
+          "unix": 1796030075.6071358
+        },
+        {
+          "cell": "snr_-2_jsr_0",
+          "unix": 1796031668.9144232
+        },
+        {
+          "cell": "snr_-2_jsr_10",
+          "unix": 1796033234.8758488
+        },
+        {
+          "cell": "snr_-2_jsr_20",
+          "unix": 1796034664.5775635
+        }
+      ],
       "scope": "GMM-OMP sparse main table only; different future conditions and resource contention can change throughput"
     },
     "scope": "GMM-OMP sparse main table only; other training and evaluation work remains"
@@ -1598,18 +1641,24 @@
     ],
     "archived_scope_receipt": "evidence/outputs/Original_paper_replication_256/SPARSE_COMPARATOR_ARCHIVE_20261128.json",
     "job_count": 58,
-    "ablation_reference": "outputs/submission_critical_20261128/sparse_v2/ablation_reference/Hybrid17/DONE_0.json"
+    "ablation_reference": "outputs/submission_critical_20261128/sparse_v2/ablation_reference/Hybrid17/DONE_0.json",
+    "last_recovery": {
+      "verified_utc": "2026-11-30T11:03:44Z",
+      "controller_pid": 32304,
+      "controller_create_time": 1796036513.5725236,
+      "evidence": "evidence/outputs/Original_paper_replication_256/SCHEDULER_ADMISSION_RECOVERY_20261130T1051Z.json"
+    }
   },
   "scope_update": "reports/Original_paper_replication_256/SCOPE_UPDATE_20261128_v2.md",
   "scope_version": "v1.7-sparse-comparators-restorer-recovery",
   "latest_heartbeat": {
-    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0645Z.json",
-    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0645Z.md",
-    "captured_utc": "2026-11-30T06:46:16Z",
+    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T1051Z.json",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T1051Z.md",
+    "captured_utc": "2026-11-30T10:52:20Z",
     "classical_results": "CORRECTED_RESTORER_SPARSE_EVALUATION_ADVANCING",
     "counts": {
       "main/CVEDNet": 145,
-      "main/GMM-OMP": 74,
+      "main/GMM-OMP": 83,
       "main/Hybrid67": 145,
       "main/Max-TF": 145,
       "main/UNet17": 145,
@@ -1626,7 +1675,7 @@
       "topics/GMM-OMP": 4,
       "topics/Hybrid67": 4,
       "topics/Max-TF": 4,
-      "ablations/no_pc": 20,
+      "ablations/no_pc": 145,
       "ablations/refiner_only": 145,
       "ablations/stage1_only": 145,
       "grid/Hybrid67": 150
@@ -1634,9 +1683,9 @@
     "training": {
       "alpha_one": {
         "state": "RUNNING",
-        "saved_epoch": 192,
-        "checkpoint_sha256": "f588becf24dc72f1ae74f75e200b7a83f04f9c308eef0102f73355017aa5f50f",
-        "recovery_points": 193,
+        "saved_epoch": 217,
+        "checkpoint_sha256": "a2ce436f3d96906a0aa81c42f621bdbadcd07554ec4cb6be163ce9c89c600261",
+        "recovery_points": 218,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1647,22 +1696,22 @@
           1,
           2
         ],
-        "recent_epoch_seconds_median": 579.564941199962,
+        "recent_epoch_seconds_median": 579.9764370000921,
         "status": {
           "state": "TRAINING",
-          "epoch": 193,
-          "update": 1,
-          "last_saved_epoch": 192,
+          "epoch": 218,
+          "update": 13,
+          "last_saved_epoch": 217,
           "variant": "alpha_one",
-          "at_utc": "2026-11-30T06:45:52Z",
-          "gradient_norm": 1.3228759765625
+          "at_utc": "2026-11-30T10:50:09Z",
+          "gradient_norm": 0.5935050249099731
         }
       },
       "leave_ISCRJ": {
         "state": "RUNNING",
-        "saved_epoch": 171,
-        "checkpoint_sha256": "7f77ece97a5bc6618dc08682126f307c0cc8db8417b1119a8a15b605c19ffc29",
-        "recovery_points": 172,
+        "saved_epoch": 246,
+        "checkpoint_sha256": "515d55ffb421b5d5da9cca5d64e39b2ec7fe1272a151ddc5dc3ad95ab4f8230a",
+        "recovery_points": 247,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1672,19 +1721,19 @@
           0,
           1
         ],
-        "recent_epoch_seconds_median": 208.89439419994596,
+        "recent_epoch_seconds_median": 177.97760634997394,
         "status": {
           "state": "TRAINING",
-          "epoch": 172,
-          "update": 37,
-          "last_saved_epoch": 171,
+          "epoch": 247,
+          "update": 25,
+          "last_saved_epoch": 246,
           "variant": "leave_ISCRJ",
-          "at_utc": "2026-11-30T06:46:14Z",
-          "gradient_norm": 0.36466139554977417
+          "at_utc": "2026-11-30T10:51:59Z",
+          "gradient_norm": 0.6349328756332397
         }
       },
       "leave_ISDRJ": {
-        "state": "WAITING_RESOURCES",
+        "state": "WAITING_FROZEN_GPU",
         "saved_epoch": 30,
         "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
         "recovery_points": 31,
@@ -1710,9 +1759,9 @@
       },
       "leave_ISRRJ": {
         "state": "RUNNING",
-        "saved_epoch": 125,
-        "checkpoint_sha256": "6a9be4119067d524848e096826eaaac72a3e8c4c5682718c12908331dafc876f",
-        "recovery_points": 126,
+        "saved_epoch": 150,
+        "checkpoint_sha256": "52d4320557f6983cd09af745bbff4fb4c6f0eb562705062b247cb1d128ee249a",
+        "recovery_points": 151,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1722,22 +1771,22 @@
           0,
           2
         ],
-        "recent_epoch_seconds_median": 593.5678173500346,
+        "recent_epoch_seconds_median": 593.2621902000392,
         "status": {
           "state": "TRAINING",
-          "epoch": 126,
+          "epoch": 151,
           "update": 13,
-          "last_saved_epoch": 125,
+          "last_saved_epoch": 150,
           "variant": "leave_ISRRJ",
-          "at_utc": "2026-11-30T06:44:30Z",
-          "gradient_norm": 0.37676626443862915
+          "at_utc": "2026-11-30T10:51:42Z",
+          "gradient_norm": 0.31959035992622375
         }
       },
       "no_aux": {
         "state": "RUNNING",
-        "saved_epoch": 76,
-        "checkpoint_sha256": "2557bd14cce716c6ffd3e2b1b7ad8acfd439835dda746b9c84beebf05a455d1b",
-        "recovery_points": 77,
+        "saved_epoch": 103,
+        "checkpoint_sha256": "f7c3d18bf4465c04434be22d4151c03859ca0ad63fc1b334ad4ee0314310c4cb",
+        "recovery_points": 104,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1748,19 +1797,19 @@
           1,
           2
         ],
-        "recent_epoch_seconds_median": 545.9516727000009,
+        "recent_epoch_seconds_median": 545.3806440500775,
         "status": {
           "state": "TRAINING",
-          "epoch": 77,
+          "epoch": 104,
           "update": 37,
-          "last_saved_epoch": 76,
+          "last_saved_epoch": 103,
           "variant": "no_aux",
-          "at_utc": "2026-11-30T06:45:01Z",
-          "gradient_norm": 0.24425943195819855
+          "at_utc": "2026-11-30T10:50:58Z",
+          "gradient_norm": 0.30572426319122314
         }
       },
       "no_damage": {
-        "state": "WAITING_RESOURCES",
+        "state": "WAITING_FROZEN_GPU",
         "saved_epoch": 34,
         "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
         "recovery_points": 35,
@@ -1812,9 +1861,9 @@
       },
       "no_tail": {
         "state": "RUNNING",
-        "saved_epoch": 174,
-        "checkpoint_sha256": "3921d67856f1dd23d0d2ca0ab1e54405d17e265834cbbcf65b2516d5ed338c30",
-        "recovery_points": 175,
+        "saved_epoch": 201,
+        "checkpoint_sha256": "dd57656a00ef9463de63757f7ae7b55d9613dfe7ccdccaedd1d8917554fafa8f",
+        "recovery_points": 202,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1825,15 +1874,15 @@
           1,
           2
         ],
-        "recent_epoch_seconds_median": 547.0151095001493,
+        "recent_epoch_seconds_median": 546.6833894500742,
         "status": {
           "state": "TRAINING",
-          "epoch": 175,
+          "epoch": 202,
           "update": 13,
-          "last_saved_epoch": 174,
+          "last_saved_epoch": 201,
           "variant": "no_tail",
-          "at_utc": "2026-11-30T06:44:33Z",
-          "gradient_norm": 1.582909345626831
+          "at_utc": "2026-11-30T10:50:50Z",
+          "gradient_norm": 0.37433376908302307
         }
       },
       "refiner_only": {
@@ -1916,12 +1965,12 @@
     }
   },
   "latest_periodic_review": {
-    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0645Z.md",
-    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0645Z.json",
-    "heartbeat_utc": "2026-11-30T06:45:50Z",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T1051Z.md",
+    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T1051Z.json",
+    "heartbeat_utc": "2026-11-30T10:51:53Z",
     "coverage": {
       "main/CVEDNet": 145,
-      "main/GMM-OMP": 74,
+      "main/GMM-OMP": 83,
       "main/Hybrid67": 145,
       "main/Max-TF": 145,
       "main/UNet17": 145,
@@ -1938,7 +1987,7 @@
       "topics/GMM-OMP": 4,
       "topics/Hybrid67": 4,
       "topics/Max-TF": 4,
-      "ablations/no_pc": 20,
+      "ablations/no_pc": 145,
       "ablations/refiner_only": 145,
       "ablations/stage1_only": 145,
       "grid/Hybrid67": 150
@@ -1946,9 +1995,9 @@
     "training": {
       "alpha_one": {
         "state": "RUNNING",
-        "saved_epoch": 192,
-        "checkpoint_sha256": "f588becf24dc72f1ae74f75e200b7a83f04f9c308eef0102f73355017aa5f50f",
-        "recovery_points": 193,
+        "saved_epoch": 217,
+        "checkpoint_sha256": "a2ce436f3d96906a0aa81c42f621bdbadcd07554ec4cb6be163ce9c89c600261",
+        "recovery_points": 218,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1959,22 +2008,22 @@
           1,
           2
         ],
-        "recent_epoch_seconds_median": 579.564941199962,
+        "recent_epoch_seconds_median": 579.9764370000921,
         "status": {
           "state": "TRAINING",
-          "epoch": 193,
-          "update": 1,
-          "last_saved_epoch": 192,
+          "epoch": 218,
+          "update": 13,
+          "last_saved_epoch": 217,
           "variant": "alpha_one",
-          "at_utc": "2026-11-30T06:45:52Z",
-          "gradient_norm": 1.3228759765625
+          "at_utc": "2026-11-30T10:50:09Z",
+          "gradient_norm": 0.5935050249099731
         }
       },
       "leave_ISCRJ": {
         "state": "RUNNING",
-        "saved_epoch": 171,
-        "checkpoint_sha256": "7f77ece97a5bc6618dc08682126f307c0cc8db8417b1119a8a15b605c19ffc29",
-        "recovery_points": 172,
+        "saved_epoch": 246,
+        "checkpoint_sha256": "515d55ffb421b5d5da9cca5d64e39b2ec7fe1272a151ddc5dc3ad95ab4f8230a",
+        "recovery_points": 247,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -1984,19 +2033,19 @@
           0,
           1
         ],
-        "recent_epoch_seconds_median": 208.89439419994596,
+        "recent_epoch_seconds_median": 177.97760634997394,
         "status": {
           "state": "TRAINING",
-          "epoch": 172,
-          "update": 37,
-          "last_saved_epoch": 171,
+          "epoch": 247,
+          "update": 25,
+          "last_saved_epoch": 246,
           "variant": "leave_ISCRJ",
-          "at_utc": "2026-11-30T06:46:14Z",
-          "gradient_norm": 0.36466139554977417
+          "at_utc": "2026-11-30T10:51:59Z",
+          "gradient_norm": 0.6349328756332397
         }
       },
       "leave_ISDRJ": {
-        "state": "WAITING_RESOURCES",
+        "state": "WAITING_FROZEN_GPU",
         "saved_epoch": 30,
         "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
         "recovery_points": 31,
@@ -2022,9 +2071,9 @@
       },
       "leave_ISRRJ": {
         "state": "RUNNING",
-        "saved_epoch": 125,
-        "checkpoint_sha256": "6a9be4119067d524848e096826eaaac72a3e8c4c5682718c12908331dafc876f",
-        "recovery_points": 126,
+        "saved_epoch": 150,
+        "checkpoint_sha256": "52d4320557f6983cd09af745bbff4fb4c6f0eb562705062b247cb1d128ee249a",
+        "recovery_points": 151,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -2034,22 +2083,22 @@
           0,
           2
         ],
-        "recent_epoch_seconds_median": 593.5678173500346,
+        "recent_epoch_seconds_median": 593.2621902000392,
         "status": {
           "state": "TRAINING",
-          "epoch": 126,
+          "epoch": 151,
           "update": 13,
-          "last_saved_epoch": 125,
+          "last_saved_epoch": 150,
           "variant": "leave_ISRRJ",
-          "at_utc": "2026-11-30T06:44:30Z",
-          "gradient_norm": 0.37676626443862915
+          "at_utc": "2026-11-30T10:51:42Z",
+          "gradient_norm": 0.31959035992622375
         }
       },
       "no_aux": {
         "state": "RUNNING",
-        "saved_epoch": 76,
-        "checkpoint_sha256": "2557bd14cce716c6ffd3e2b1b7ad8acfd439835dda746b9c84beebf05a455d1b",
-        "recovery_points": 77,
+        "saved_epoch": 103,
+        "checkpoint_sha256": "f7c3d18bf4465c04434be22d4151c03859ca0ad63fc1b334ad4ee0314310c4cb",
+        "recovery_points": 104,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -2060,19 +2109,19 @@
           1,
           2
         ],
-        "recent_epoch_seconds_median": 545.9516727000009,
+        "recent_epoch_seconds_median": 545.3806440500775,
         "status": {
           "state": "TRAINING",
-          "epoch": 77,
+          "epoch": 104,
           "update": 37,
-          "last_saved_epoch": 76,
+          "last_saved_epoch": 103,
           "variant": "no_aux",
-          "at_utc": "2026-11-30T06:45:01Z",
-          "gradient_norm": 0.24425943195819855
+          "at_utc": "2026-11-30T10:50:58Z",
+          "gradient_norm": 0.30572426319122314
         }
       },
       "no_damage": {
-        "state": "WAITING_RESOURCES",
+        "state": "WAITING_FROZEN_GPU",
         "saved_epoch": 34,
         "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
         "recovery_points": 35,
@@ -2124,9 +2173,9 @@
       },
       "no_tail": {
         "state": "RUNNING",
-        "saved_epoch": 174,
-        "checkpoint_sha256": "3921d67856f1dd23d0d2ca0ab1e54405d17e265834cbbcf65b2516d5ed338c30",
-        "recovery_points": 175,
+        "saved_epoch": 201,
+        "checkpoint_sha256": "dd57656a00ef9463de63757f7ae7b55d9613dfe7ccdccaedd1d8917554fafa8f",
+        "recovery_points": 202,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
@@ -2137,15 +2186,15 @@
           1,
           2
         ],
-        "recent_epoch_seconds_median": 547.0151095001493,
+        "recent_epoch_seconds_median": 546.6833894500742,
         "status": {
           "state": "TRAINING",
-          "epoch": 175,
+          "epoch": 202,
           "update": 13,
-          "last_saved_epoch": 174,
+          "last_saved_epoch": 201,
           "variant": "no_tail",
-          "at_utc": "2026-11-30T06:44:33Z",
-          "gradient_norm": 1.582909345626831
+          "at_utc": "2026-11-30T10:50:50Z",
+          "gradient_norm": 0.37433376908302307
         }
       },
       "refiner_only": {
@@ -2199,13 +2248,13 @@
         "completion_receipt_verified": true
       }
     },
-    "training_saved_epochs": 1570,
+    "training_saved_epochs": 1749,
     "training_endpoint_completed_instances": 3,
     "training_target_instances": 10,
-    "completed_evaluation_instances": 2,
+    "completed_evaluation_instances": 3,
     "postprocessing": {
       "state": "WATCHING_NEW_RESULTS",
-      "at_unix": 1796021154.2912912,
+      "at_unix": 1796035931.4551868,
       "skipped_cells": 0,
       "warnings": []
     },
@@ -2214,22 +2263,67 @@
     "waveform_visual_review": "evidence/outputs/Original_paper_replication_256/WAVEFORM_VISUAL_REVIEW_20261130T0450Z.json",
     "waveform_pages_reviewed": 96,
     "mechanism_summary": {
-      "path": "evidence\\outputs\\Original_paper_replication_256\\MECHANISM_MAIN_SUMMARY_20261130T0645Z.csv",
-      "sha256": "b9a1de850167e731ed45d2be0edd9bef1f90e0c70eb045c7910279371e33673a",
+      "path": "evidence\\outputs\\Original_paper_replication_256\\MECHANISM_MAIN_SUMMARY_20261130T1051Z.csv",
+      "sha256": "d09292c8d886b63c5fa4af30ca77d0b8b9260b3c72c387a318f1febb8cd0e420",
       "rows": 870,
-      "common_conditions_all_six": 74,
+      "common_conditions_all_six": 83,
       "scope": "equal-weight descriptive condition means; repeated physical parents; no new independent samples"
     },
     "gmm_timing": {
-      "at_utc": "2026-11-30T06:47:06Z",
-      "completed_cells": 74,
-      "remaining_cells": 71,
+      "at_utc": "2026-11-30T10:52:56.021665+00:00",
+      "completed_cells": 83,
+      "remaining_cells": 62,
       "recent_intervals": 8,
-      "recent_cells_per_hour": 3.6708169091414766,
-      "overall_cells_per_hour": 2.436136066252044,
-      "remaining_hours_recent_rate": 19.341743747335343,
-      "remaining_hours_overall_rate": 29.144513306776147,
+      "recent_cells_per_hour": 2.3814253727645025,
+      "overall_cells_per_hour": 2.407677073373491,
+      "remaining_hours_recent_rate": 26.03482801059882,
+      "remaining_hours_overall_rate": 25.7509616574657,
+      "receipt_times": [
+        {
+          "cell": "snr_-5_jsr_35",
+          "unix": 1796022570.980036
+        },
+        {
+          "cell": "snr_-4_jsr_0",
+          "unix": 1796024114.57527
+        },
+        {
+          "cell": "snr_-4_jsr_10",
+          "unix": 1796025707.984137
+        },
+        {
+          "cell": "snr_-4_jsr_20",
+          "unix": 1796027178.8438907
+        },
+        {
+          "cell": "snr_-4_jsr_30",
+          "unix": 1796028618.5282912
+        },
+        {
+          "cell": "snr_-4_jsr_35",
+          "unix": 1796030075.6071358
+        },
+        {
+          "cell": "snr_-2_jsr_0",
+          "unix": 1796031668.9144232
+        },
+        {
+          "cell": "snr_-2_jsr_10",
+          "unix": 1796033234.8758488
+        },
+        {
+          "cell": "snr_-2_jsr_20",
+          "unix": 1796034664.5775635
+        }
+      ],
       "scope": "GMM-OMP sparse main table only; different future conditions and resource contention can change throughput"
+    },
+    "runner_source_bridge": "evidence/outputs/Original_paper_replication_256/RUNNER_SOURCE_BRIDGE_20261130T1051Z.json",
+    "scheduler_recovery": {
+      "verified_utc": "2026-11-30T11:03:44Z",
+      "controller_pid": 32304,
+      "controller_create_time": 1796036513.5725236,
+      "evidence": "evidence/outputs/Original_paper_replication_256/SCHEDULER_ADMISSION_RECOVERY_20261130T1051Z.json"
     }
   },
   "post_core_seed_supplement": {
