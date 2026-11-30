@@ -1,0 +1,405 @@
+{
+  "at_utc": "2026-11-30T04:52:34Z",
+  "scope": "All 96 waveform and Doppler pages viewed on 12 contact sheets for full-domain coverage, labels, legends, panel clipping, and visible curves. Final manuscript selection and interpretation remain pending.",
+  "source_manifest_sha256": "47370bd9a2aaf94c06039eff934f2d3ac6babc07c6e9b8f75fc37d52d53ec69b",
+  "contact_sheets": {
+    "wave_contact_01.jpg": "a39c3cc71b0f349d594ebf0a4c62bc56b7c407f4d9e9237e28d80fc6fd3895e2",
+    "wave_contact_02.jpg": "7e1f74fb0f447938b540893c54c7fbc9f33eeb959bc9e3cf82ba638cb8361a38",
+    "wave_contact_03.jpg": "7ca5986f6c0c5127197fe56e2a9d6c11077b809e8cdc681be8712f1ae91166c1",
+    "wave_contact_04.jpg": "eb9b745f1e345367b189deb38a6bde2690122caf841704a8753ce1c92b432552",
+    "wave_contact_05.jpg": "3da7cd75a178aa0128f07b93ef47070f954405bd2cc2a3d157b7e1530e5bc35f",
+    "wave_contact_06.jpg": "2e8c0153f0a853d8ca9c96612acd9b009167475abbb5f593709702767d7e7398",
+    "wave_contact_07.jpg": "7d2d391d0d9f170f6a1fa1080f41c7229b6d16264dc0f5f6a2e2eb1a9bbc6de4",
+    "wave_contact_08.jpg": "90f05cf7da3c2ba760287dc5750ffec30e3a4bfb2ef220cb2dd33938690c509e",
+    "wave_contact_09.jpg": "2f4fe8e70fbb5f4a9c1aa122f8d743fee16067dcc434445ffffaca6605c954ab",
+    "wave_contact_10.jpg": "36ea48d0b91b091af224c431dcc775b2ea57008e7fca10b30534a74652923d64",
+    "wave_contact_11.jpg": "acc7c5fb7ed1519ba43871f0f0dc89745ea66eb23a33f642ec8c8a4c2be087b2",
+    "wave_contact_12.jpg": "6ff834f38589366e7e42a1e4df9f572500faa96330a44c91950940d110dd9ee4"
+  },
+  "pages": {
+    "CVEDNet/snr_-20_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "4be3d921d9451081298359dca6ac9c1296f99e07fe37aa398132ab6f91b2511f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-20_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "73e0c6a6ed25932bcdd660070ac2efeadfd42db5839c22b760c7f7a54b0724d9",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-20_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "ff098096e50b0be4a2de11bcb1a68439308aab084ab8c7baf087c14f06c44683",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-20_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "4a8b3c21d83aa6db05ab0ad4592e3ac0cfb5cbe9adbcdac6b2e8fa7b0b5fce30",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-20_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "a7006885776e52ac0aff585ccc45875c8c8d6f694e0f89f20eb81e3798bd6b62",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-20_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "23e375060203869ad0b8a236ad9124b4060324d0ffbc4d7d3c30ef42ff0d053b",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-30_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "007a13eebb048ac9799d943ec38fbf4d9cbbd2eadd618c849df6024f0c98383d",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-30_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "468a190fe389f68ba7a01bcc7743dfab45e140d1a355a1d39b970e0e65141ebd",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-30_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "9ca5aa0439a7b0d3a619b80b78774defa42307a419b4f6244ecb690f9e9a9561",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-30_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "e2ec7b1c9595467c9b8d0f6573fe6011995dbd022cc6d2d36f78d8ed1a9cf913",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-30_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "6b7fa06219052e42f0d1fac3842003dee3cd83c10e371a3285a2c84059ff17c3",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_-30_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "84421351303e1d9aaee8dc22eeeefbdcc7ef218e9844aeabfe8dc044a9ce934b",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "0022cee72f5b770c195ea3651506a23b78078bd8779a5e5b4b53dc08cc38c427",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "cfd31ca244abb85ca0418321c11cff946f6ed6637692d6de46bb6b0a5924c883",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "2dbe97e5cf1c85216376a2629d31bf860b41d8a77b05b7cff7dab75bbd0b7ad5",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "3aedc91ba0131c1ae81fda6c460ff8031c08317122baa9b3b397e550b9898429",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "cabc8de765cad0851ebd82d558ea58fbaccb8fdeaa12a00aefb380f240cbcdc0",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "a4fd4247d07ea883cba8aea57b0fc10f44400a4397fe5146c3a35381b9a538ab",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "2a88b6e3431fbee735e35328d9dc6e020f5142a7eae4c4298a25704a2e8d1be9",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "512ab32e670ff690735753c32d007d35e5c8c9164151120fc3590ca63568c9a4",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "378e54fa164fc576f5d87ee914649dbc444a438dc67a4037c98f6120a4e0469a",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "34d1609a981794738cdafdc9b9b1cd62c9bfce6bd7bc4df8732f20dab842bc65",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "a38dbcdbfe6cd2cbcd9a2895b78635c27df010f6219fd8e19786a85f634abe80",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "CVEDNet/snr_0_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "86ea08a878ea81a0affc199c157c8d6e5203ab640327471fcc316f192d61e3c4",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-20_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "0733cef384e7020f5e1f4cca4080fc9ed457d78feb0896e1bbf3de353e4b6f29",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-20_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "b63cef60a63c57a4fd3ad7c14d1d22d6a60f0b280fd1fdf4b46b76ceb842094b",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-20_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "5488b6c85adea26de74b885de835f2d4f970e1d221526b11187f6e6fea0af690",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-20_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "caf60048be7e27e09c0cb7906ba564da7104d826e2f6331f03c3625254d5dcb4",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-20_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "f28ce8c61e4fb860a1bc2121ac410739b10b04d7e7ee0a89747fcc4b441b0607",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-20_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "fc656c1623a467c655d368989b61a11b014a4a094f13737ad77627de43e2894b",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-30_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "eb874b0b839cad785ef5ad816629965f7a2d3f0567ef67d484603d6dc256e5f2",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-30_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "ba17d6672d66fcd3936b007d43e503561b4f461137cf2f83876f65fc6cd4633f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-30_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "80026138a65d64dcb99329ef990331de377b286ec649c71c6e8a7ec160523c70",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-30_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "75a46157fab9f5c487e193b7a5c82f066343549deb7d6e897b22382bd6a34419",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-30_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "14dc8f14a68cc5b41d1a6e327dd9e255681a6a9440faa15eb8f7f46e319232d7",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_-30_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "fbf3fcb699c392161bfb3e105441f6c45bc4f549443ef0ffbcf7730db383d21a",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "23f667fef5a2e455655ee70395de54f9264595ae3e70099875dca496c8dc867d",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "513332e35988172fd5144911573b56aeae9c72dd8b90b8826e547ab368b4df8c",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "7f48dcd28fa88402fa586554e47e75bf89e3cbce977e385e3f3e9ccbb0ad6714",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "54635c73dcb16c82cb83d9708ceaba3a1b0a1f7f0eeb98edf34c8ed7e47d8ff4",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "74d30921c967971ddcdd8dabce9db619301f54ff158ffc880d098f712e4548f1",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "a19dedf4781e39a3196e7c10818f7b39a9ecd8f3cf657899b9b17ed9b536af36",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "1e1d852ac51e9e33b73867dcd4c6793267d8e09569cd6a027dc4a8dc5e59a2c1",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "c46c8f200448c6da8aa56465cdb8c17e74a800ab13ce9d0fa587517eed856450",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "391015aa2d3c5698f3f98057f778e2bd9f98148ed097e51aa79269e9f9aa34f5",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "a12657278f1ef36e36a17a5fd5f48520dd60895fad975ffe6fd09bd0882e29c5",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "5b2444d6e3cb74fff244bba64285d0c576df2936f41104f7311685441fba3bd8",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "GMM-OMP/snr_0_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "567654e762ec66e380cf0e0dfc1df8bdf6f665012f90bc3c5dec88e9f75d44ae",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-20_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "a6fb766a5ed4fd460b7aede61f77794584848cebf479d0ac88d405ee8146852f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-20_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "f2915076c0f40db12c35754263c119dd678a3f955ffd3359dbe6a10f8b1ff9cc",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-20_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "15d6670383a2e72e8728f0cc2d6feaac60a18b50d1668625c649a42dae9a337a",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-20_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "26ae72af32e22ed50b2751d3ad67a1600406ad2b9fbc75a8d0850f7689fadb15",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-20_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "2d36c6f27fb7c7171dda3abb185fb71be820a1c2905b4e24de34525990a84fbe",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-20_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "91621bf098cddd334344010ced6c87a852856a9034a30a909e7f542d5c28dfd6",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-30_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "03d21ec18324dbdcb3b7859639ef7ea922eddf82f89a878096a9f1ddfed2fd4b",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-30_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "efb8c1d32fe51e75327ece9bc08ebfe4107a4e89c6c32893d5410967931dc81d",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-30_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "507b964faa2dd928306f7a0c390d34c2d5bb68cc3361c073114e5d012a796360",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-30_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "8d4429d5788f653548f877abf51e69709d6aaa51935cc420f6b2ac3ae28d5bd7",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-30_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "d475d2aeb3d34ad3d644148b42a476c9dbe20b7843d6416ebdcbb9ad8633a90f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_-30_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "8373a763020a003358ead644418b268c4c5ed3d2b651b2d57599b9ab6b291b63",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "3f3f330e18cb340b47aa79f2344e97d56bdb2134509bfd861399aaba5bd2050b",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "67a80671ec39e20410dfd6025699cbc381184a52d8bf482ce6b7865749547b90",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "f4e40af23b75691585d609a7b537ad320c84b12a92b10599b2888902443678c5",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "3ee88b83a24b9a349ecdd01970f8e79ccac9a434d338ea94db99a7f0907428ca",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "bdeaef519936eb91521312c1a892c87d519ff7a972966b58a788aa2c00821716",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "e19430d96018a5edbe45868cd34ccda0e82c361f60fcdc2543120f01fed968fc",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "88573b92a033f3fe27ed296d88f4815383818b300138f0799d29b570d2830db5",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "1502e0b8c625d03b07070044b010a399bc84a63abbe4f58b2040ae7155803f76",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "9d355f9d1d22fb600f4ffd1e85af4c3e4d46de90232765c427ddd399230b93bc",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "852f1b6b3c7f01f5e218447b11b1487d0f11aef2153d4c6de4becc80f93ca97a",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "d8b86f315159cd80518c3f25ca89234ffdc843b09bb6f242133573310372121f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Hybrid67/snr_0_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "fd4c2d65a61b4ac6c0ad06632020335b9183cae562ed01969f629330b8869ebc",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-20_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "e16f23b0ec267679aae3cc182d3c287521ca5a8be5178750016e00f172048294",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-20_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "82c5436b67e863cf25532afaad3f73802ff67d65e94230bba8efdd9a33e38f87",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-20_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "f2a56f86c96b6d59e3230c5c019e598b1e87804eba885c6c76b73df64e9f9666",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-20_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "5a90829a6647dfac834b684d8914fdb5514c18714321055549f42f312ae76016",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-20_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "c473341a86b0f8ff65577b4ba6c5f447adbfb7ed2e6e988833ea62a79231c0be",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-20_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "3caedfde26241d6663958bf6ab7ee9e0bef85bdd1822faed1aebe435d350d4d4",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-30_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "19beac46d023e36901061607142edab00e65b1bf74ef953e3b51596fce99e83e",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-30_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "a9320370d6ce4e2c5af45a92768b48b33a3d63a6404c2bb55a1b5c5d8b40db55",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-30_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "85a9dc2d0338fc9cdd8831142b92bd9e17912dae3c6a62d90c403ede7e8c9042",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-30_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "0be4faac5e7735c239e7217dcf9fa0770b4f81c28262ba93ab2372c42469e25f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-30_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "2d9b2f1ac3e007dd04f62aabdb59b5ca89351f70fd3365db2f248c8c9a469d1e",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_-30_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "db01c53eed649af531caa7169ea95700a2ef3a2f66458a2cbcaf053fd913fdfc",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_20/ISCRJ_doppler_RD.png": {
+      "png_sha256": "bc13e0102f2ca192ab1a7c1b33df898814dda42df564bcba620f67d59ccdb095",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_20/ISCRJ_full_view.png": {
+      "png_sha256": "7f15dcfe6c68f31e547a30efde0faa3d6171fe06ed152653caa2f588fb4cbb8a",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_20/ISDRJ_doppler_RD.png": {
+      "png_sha256": "517ea4aef593d3b9b589d61888edab0378981bf27ec69049309750afba256987",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_20/ISDRJ_full_view.png": {
+      "png_sha256": "403294c00daa2b94e2846187222a9b7bba1f63b15a89ef1ff9add7ae1837ce08",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_20/ISRRJ_doppler_RD.png": {
+      "png_sha256": "bb9f7778d967b3db596acd3f3c3efa6d6401de008a528648edf3b4889583e1f5",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_20/ISRRJ_full_view.png": {
+      "png_sha256": "7311654cc8c88c51563a805f7a5ea85847e574d2cf1f12e79ed422b960250311",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_35/ISCRJ_doppler_RD.png": {
+      "png_sha256": "f4b8222bcd37b348052a2ce7a888496c413221dd397f039be7cd6e5c50bbdfd7",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_35/ISCRJ_full_view.png": {
+      "png_sha256": "299653cbb84b242a662bedab480aa1b9152999b5977bda00c9755ebf6fb236e7",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_35/ISDRJ_doppler_RD.png": {
+      "png_sha256": "7898ef174d2b6995b243830f1155d628cd07601da1b9386f0fb2e18d9a03928f",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_35/ISDRJ_full_view.png": {
+      "png_sha256": "982013dc8619862b65bc8b2092be045687ac6d07a9e03308731ea1e7857a2863",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_35/ISRRJ_doppler_RD.png": {
+      "png_sha256": "f2b7dc4be88ddb377b7a411fcf010f06f4bf4cce2df99aa98a5eaf9350f084a6",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    },
+    "Max-TF/snr_0_jsr_35/ISRRJ_full_view.png": {
+      "png_sha256": "0a0f6c3ba1f6a64173a613d8ef8b6dfceb63dda9d15cce16f11119ef55f0d3ef",
+      "visual_inspection": "CONTACT_SHEET_LAYOUT_PASS"
+    }
+  }
+}

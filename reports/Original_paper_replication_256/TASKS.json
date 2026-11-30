@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-30T00:41:10Z",
+  "updated_utc": "2026-11-30T04:49:03Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -83,17 +83,20 @@
       "depends_on": [
         "P2"
       ],
-      "status": "CORE_ARRAYS_AND_FIGURES_COMPUTED_FINAL_VISUAL_REVIEW_PENDING",
-      "completed_units": 0,
+      "status": "CORE_FIGURES_AUTOMATIC_AND_LAYOUT_QA_PASSED_FINAL_SELECTION_PENDING",
+      "completed_units": 96,
       "evidence": [
         "tools/submission_critical_eval.py",
         "tools/submission_critical_summary.py"
       ],
       "server_status": "outputs/original_paper_replication_256_v1/pipeline/R1_LAUNCH_RECEIPT.json",
       "pending_acceptance": [
-        "per-page visual review of waveform and Doppler figures",
+        "final manuscript figure selection",
         "final scientific interpretation of paired topic diagnostics"
-      ]
+      ],
+      "total_units": 96,
+      "unit": "full-view waveform and Doppler figure page",
+      "visual_review_evidence": "evidence/outputs/Original_paper_replication_256/WAVEFORM_VISUAL_REVIEW_20261130T0450Z.json"
     },
     {
       "id": "R2",
@@ -102,7 +105,7 @@
         "P2"
       ],
       "status": "RUNNING_SPARSE_WIDTH_COMPARISON",
-      "completed_units": 8171,
+      "completed_units": 8338,
       "evidence": [
         "tools/submission_critical_prepare.py",
         "tools/submission_critical_eval.py"
@@ -114,17 +117,17 @@
       "scope": "Hybrid own width protocol plus sparse comparator width metrics",
       "classical_completion_reset_receipt": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_CLASSICAL_ARCHIVE_20261129.json",
       "current_comparison_width_progress": {
-        "completed_units": 8171,
+        "completed_units": 8338,
         "total_units": 8700,
         "unit": "method-width-SNR-JSR cell",
-        "automatic_qa_pages": 46,
+        "automatic_qa_pages": 51,
         "automatic_qa_failures": 0,
-        "visually_reviewed_pages": 46,
+        "visually_reviewed_pages": 51,
         "by_method": {
+          "CVEDNet": 1450,
+          "GMM-OMP": 1450,
           "Hybrid67": 1450,
-          "CVEDNet": 1360,
           "Max-TF": 1450,
-          "GMM-OMP": 1373,
           "UNet17": 1088,
           "UNetTail17": 1450
         }
@@ -134,9 +137,9 @@
         "total_units": 55
       },
       "width_figure_automatic_qa": {
-        "pages": 47,
+        "pages": 51,
         "failed": 0,
-        "png_visually_reviewed_pages": 47
+        "png_visually_reviewed_pages": 51
       }
     },
     {
@@ -146,7 +149,7 @@
         "P2"
       ],
       "status": "RUNNING_GMM_OMP_SPARSE_MAIN",
-      "completed_units": 488,
+      "completed_units": 502,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -251,9 +254,9 @@
       ],
       "current_core_main_cells": {
         "Hybrid67": 145,
-        "CVEDNet": 145,
         "Max-TF": 145,
-        "GMM-OMP": 53
+        "CVEDNet": 145,
+        "GMM-OMP": 67
       }
     },
     {
@@ -353,7 +356,7 @@
         "P1"
       ],
       "status": "RUNNING_SINGLE_SEED_TRAINING_AND_PAIRED_EVALUATION",
-      "completed_units": 1,
+      "completed_units": 2,
       "evidence": [
         "tools/submission_hybrid_models.py",
         "tools/submission_hybrid_train.py",
@@ -380,20 +383,20 @@
       "current_new_epochs": 2560,
       "paired_seed": 17,
       "saved_epochs_at_heartbeat": {
-        "stage1_only": 256,
-        "refiner_only": 256,
-        "alpha_one": 154,
-        "no_damage": 34,
-        "no_pc": 193,
-        "no_tail": 134,
-        "no_aux": 36,
+        "alpha_one": 179,
+        "leave_ISCRJ": 144,
         "leave_ISDRJ": 30,
-        "leave_ISRRJ": 88,
-        "leave_ISCRJ": 100
+        "leave_ISRRJ": 113,
+        "no_aux": 64,
+        "no_damage": 34,
+        "no_pc": 237,
+        "no_tail": 161,
+        "refiner_only": 256,
+        "stage1_only": 256
       },
       "completed_training_instances": 2,
-      "completed_evaluation_instances": 1,
-      "training_saved_epochs": 1281
+      "completed_evaluation_instances": 2,
+      "training_saved_epochs": 1474
     },
     {
       "id": "P5",
@@ -606,7 +609,7 @@
     "role": "reused sealed comparator for the current paired evaluation; training differences disclosed"
   },
   "execution_snapshot": {
-    "captured_utc": "2026-11-28T16:13:32Z",
+    "captured_utc": "2026-11-30T04:48:59Z",
     "controller": "tools/submission_critical_pipeline.py",
     "launcher": "tools/start_submission_critical_pipeline.ps1",
     "server": "rsdr-b",
@@ -624,11 +627,11 @@
       "RSDR-Net"
     ],
     "r5_controller": "tools/original_replication_detection.py",
-    "postprocessing": "tools/original_replication_mechanism_summary.py",
+    "postprocessing": "tools/submission_critical_summary.py",
     "full_queue_implementation": "current controller excludes Hybrid17 from cross-model main/comparison tables; Hybrid17 is isolated to ablation_reference; comparator metrics stay on sparse grid; seed67 dense detection is supervised separately",
-    "controller_pid": 21528,
-    "state": "SCOPE_ENFORCED_CONTROLLER_RESTART_PENDING",
-    "health_evidence": "evidence/outputs/Original_paper_replication_256/PIPELINE_HEALTH_ETA_20261128.json"
+    "controller_pid": 14556,
+    "state": "RUNNING",
+    "health_evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0450Z.json"
   },
   "supplementary_cvednet_training": {
     "status": "WAITING_EXPLICIT_USER_MESSAGE",
@@ -643,8 +646,58 @@
     "reason": "additional same-data and same-budget control introduced in the prior plan"
   },
   "eta": {
-    "status": "old five-seed whole-scope estimate superseded; recalibrate from single-seed and current training epoch times",
-    "previous_report": "reports/Original_paper_replication_256/ETA_AND_PIPELINE_20261128.md"
+    "status": "GMM-OMP sparse-main estimate refreshed from actual completion receipt timestamps",
+    "previous_report": "reports/Original_paper_replication_256/ETA_AND_PIPELINE_20261128.md",
+    "gmm_sparse_main": {
+      "at_utc": "2026-11-30T04:54:43.257206+00:00",
+      "completed_cells": 67,
+      "remaining_cells": 78,
+      "recent_intervals": 8,
+      "recent_cells_per_hour": 4.479115888957428,
+      "overall_cells_per_hour": 2.350642192765714,
+      "remaining_hours_recent_rate": 17.41415090247989,
+      "remaining_hours_overall_rate": 33.182421484669646,
+      "receipt_times": [
+        {
+          "cell": "snr_-10_jsr_30",
+          "unix": 1796007649.4102814
+        },
+        {
+          "cell": "snr_-10_jsr_35",
+          "unix": 1796008404.660036
+        },
+        {
+          "cell": "snr_-8_jsr_0",
+          "unix": 1796009239.3215046
+        },
+        {
+          "cell": "snr_-8_jsr_10",
+          "unix": 1796010066.4270287
+        },
+        {
+          "cell": "snr_-8_jsr_20",
+          "unix": 1796010875.4577043
+        },
+        {
+          "cell": "snr_-8_jsr_30",
+          "unix": 1796011678.11961
+        },
+        {
+          "cell": "snr_-8_jsr_35",
+          "unix": 1796012443.3705664
+        },
+        {
+          "cell": "snr_-6_jsr_0",
+          "unix": 1796013259.800663
+        },
+        {
+          "cell": "snr_-6_jsr_10",
+          "unix": 1796014079.2506146
+        }
+      ],
+      "scope": "GMM-OMP sparse main table only; different future conditions and resource contention can change throughput"
+    },
+    "scope": "GMM-OMP sparse main table only; other training and evaluation work remains"
   },
   "active_plan": "reports/Original_paper_replication_256/SUBMISSION_CRITICAL_PLAN_20261128.md",
   "active_detection_seed": 67,
@@ -1580,61 +1633,286 @@
   "scope_update": "reports/Original_paper_replication_256/SCOPE_UPDATE_20261128_v2.md",
   "scope_version": "v1.7-sparse-comparators-restorer-recovery",
   "latest_heartbeat": {
-    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_STATUS_FINAL_20261129.json",
-    "report": "reports/Original_paper_replication_256/HEARTBEAT_REPAIR_20261129.md",
-    "captured_utc": "2026-11-29T00:41:41Z",
-    "classical_results": "ARCHIVED_AND_RECOMPUTING_WITH_CORRECTED_RESTORER",
+    "snapshot": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0450Z.json",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0450Z.md",
+    "captured_utc": "2026-11-30T04:48:59Z",
+    "classical_results": "CORRECTED_RESTORER_SPARSE_EVALUATION_ADVANCING",
     "counts": {
-      "main/CVEDNet": 47,
-      "main/GMM-OMP": 0,
-      "main/Hybrid67": 46,
-      "main/Max-TF": 9,
+      "main/CVEDNet": 145,
+      "main/GMM-OMP": 67,
+      "main/Hybrid67": 145,
+      "main/Max-TF": 145,
       "main/UNet17": 145,
       "main/UNetTail17": 145,
+      "ablation_reference/Hybrid17": 145,
+      "comparison_widths/CVEDNet": 1450,
+      "comparison_widths/GMM-OMP": 1450,
+      "comparison_widths/Hybrid67": 1450,
+      "comparison_widths/Max-TF": 1450,
+      "comparison_widths/UNet17": 1088,
+      "comparison_widths/UNetTail17": 1450,
+      "reference_widths/Hybrid67": 55,
       "topics/CVEDNet": 4,
       "topics/GMM-OMP": 4,
       "topics/Hybrid67": 4,
       "topics/Max-TF": 4,
-      "comparison_widths/CVEDNet": 338,
-      "comparison_widths/GMM-OMP": 12,
-      "comparison_widths/Hybrid67": 259,
-      "comparison_widths/Max-TF": 136,
-      "comparison_widths/UNet17": 605,
-      "comparison_widths/UNetTail17": 427,
-      "ablation_reference/Hybrid17": 145
+      "ablations/refiner_only": 145,
+      "ablations/stage1_only": 145,
+      "grid/Hybrid67": 150
     },
     "training": {
       "alpha_one": {
-        "saved_epoch": 35,
-        "checkpoint_sha256": "53864846bcef42c72a645fe85c299f00bc4141fcd768842012689130a50edb8d"
+        "state": "RUNNING",
+        "saved_epoch": 179,
+        "checkpoint_sha256": "947e3fb9b81bd059464e926d63eb492915f2b372e4625e6b229067930f7bb69a",
+        "recovery_points": 180,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 577.9378488999791,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 180,
+          "update": 37,
+          "last_saved_epoch": 179,
+          "variant": "alpha_one",
+          "at_utc": "2026-11-30T04:47:36Z",
+          "gradient_norm": 0.5445786118507385
+        }
       },
       "leave_ISCRJ": {
-        "saved_epoch": 22,
-        "checkpoint_sha256": "d5cbae4e8dea5fa39416ec4428dc45b3e6bfea5d98812d3600c24398b82173e9"
+        "state": "RUNNING",
+        "saved_epoch": 144,
+        "checkpoint_sha256": "a096394a05a99ec5688fca17d0a5fbea5b573100a2d159f6a04a8574c87a9f6a",
+        "recovery_points": 145,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1
+        ],
+        "recent_epoch_seconds_median": 276.42618755006697,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 145,
+          "update": 13,
+          "last_saved_epoch": 144,
+          "variant": "leave_ISCRJ",
+          "at_utc": "2026-11-30T04:47:57Z",
+          "gradient_norm": 0.7973886728286743
+        }
       },
       "leave_ISDRJ": {
+        "state": "WAITING_RESOURCES",
         "saved_epoch": 30,
-        "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6"
+        "checkpoint_sha256": "5ccbbfc2c6c931d170283ee29acb1519e3529fb32fe11a4998901e5c861992f6",
+        "recovery_points": 31,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 426.0300634501036,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 31,
+          "update": 25,
+          "last_saved_epoch": 30,
+          "variant": "leave_ISDRJ",
+          "at_utc": "2026-11-28T18:53:55Z",
+          "gradient_norm": 2.270369529724121
+        }
+      },
+      "leave_ISRRJ": {
+        "state": "RUNNING",
+        "saved_epoch": 113,
+        "checkpoint_sha256": "0bc65ec1159b8f6798a9f8d8c5a82eecf48e029096625136ae0eddcd8c1e2472",
+        "recovery_points": 114,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          2
+        ],
+        "recent_epoch_seconds_median": 593.0815976000158,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 114,
+          "update": 25,
+          "last_saved_epoch": 113,
+          "variant": "leave_ISRRJ",
+          "at_utc": "2026-11-30T04:48:12Z",
+          "gradient_norm": 0.5170369148254395
+        }
+      },
+      "no_aux": {
+        "state": "RUNNING",
+        "saved_epoch": 64,
+        "checkpoint_sha256": "193da73b8b1ab8c491be7dfaec13190aae321c4a854c02da41d43331eb855a8b",
+        "recovery_points": 65,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 544.5671212000307,
+        "status": {
+          "state": "EPOCH_SAVED",
+          "epoch": 64,
+          "checkpoint_sha256": "193da73b8b1ab8c491be7dfaec13190aae321c4a854c02da41d43331eb855a8b",
+          "variant": "no_aux",
+          "at_utc": "2026-11-30T04:48:54Z"
+        }
       },
       "no_damage": {
+        "state": "WAITING_RESOURCES",
         "saved_epoch": 34,
-        "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad"
+        "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+        "recovery_points": 35,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 372.6776393499458,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 35,
+          "update": 13,
+          "last_saved_epoch": 34,
+          "variant": "no_damage",
+          "at_utc": "2026-11-28T19:14:31Z",
+          "gradient_norm": 1.8775511980056763
+        }
       },
       "no_pc": {
-        "saved_epoch": 32,
-        "checkpoint_sha256": "862a9870b6f89d91c0c59944cbf90216df3badd319338a62083dc38c0f5eed4a"
+        "state": "RUNNING",
+        "saved_epoch": 237,
+        "checkpoint_sha256": "db37ea16abd7a0b45645bdbf7a923c62f0f650d06a62144d7cbccca6c58fc27f",
+        "recovery_points": 238,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 276.46239115006756,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 238,
+          "update": 25,
+          "last_saved_epoch": 237,
+          "variant": "no_pc",
+          "at_utc": "2026-11-30T04:48:40Z",
+          "gradient_norm": 0.7731525897979736
+        }
       },
       "no_tail": {
-        "saved_epoch": 6,
-        "checkpoint_sha256": "cf5d252ad8d9d02a82bd5a6ff257ca1e04a64485670312d5df8282141323efc6"
+        "state": "RUNNING",
+        "saved_epoch": 161,
+        "checkpoint_sha256": "bb563f3796e0c7cba043e358e5f5286cff43302442455b1647916a31c71b63d8",
+        "recovery_points": 162,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 544.7763874001103,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 162,
+          "update": 25,
+          "last_saved_epoch": 161,
+          "variant": "no_tail",
+          "at_utc": "2026-11-30T04:48:28Z",
+          "gradient_norm": 0.35223668813705444
+        }
       },
       "refiner_only": {
-        "saved_epoch": 84,
-        "checkpoint_sha256": "2c55823fa4bad2851390a6c9258b4ca8d562e1f77f72798b638df1065bd14aa2"
+        "state": "COMPLETED_VERIFIED",
+        "saved_epoch": 256,
+        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+        "recovery_points": 257,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 187.47558359999675,
+        "status": {
+          "state": "EPOCH_SAVED",
+          "epoch": 256,
+          "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+          "variant": "refiner_only",
+          "at_utc": "2026-11-29T13:43:40Z"
+        },
+        "completion_receipt_verified": true
       },
       "stage1_only": {
-        "saved_epoch": 40,
-        "checkpoint_sha256": "5064dd73f83453c5da9cf7a9f43e2a55c0b350552231b4313592c233e4524755"
+        "state": "COMPLETED_VERIFIED",
+        "saved_epoch": 256,
+        "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+        "recovery_points": 257,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 253.28745389997493,
+        "status": {
+          "state": "EPOCH_SAVED",
+          "epoch": 256,
+          "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+          "variant": "stage1_only",
+          "at_utc": "2026-11-29T18:59:53Z"
+        },
+        "completion_receipt_verified": true
       }
     },
     "added_reference_page": {
@@ -1666,19 +1944,19 @@
     }
   },
   "latest_periodic_review": {
-    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0038Z.md",
-    "evidence": "evidence\\outputs\\Original_paper_replication_256\\HEARTBEAT_AUDIT_20261130T0038Z.json",
-    "heartbeat_utc": "2026-11-30T00:40:17Z",
+    "report": "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0450Z.md",
+    "evidence": "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0450Z.json",
+    "heartbeat_utc": "2026-11-30T04:48:55Z",
     "coverage": {
       "main/CVEDNet": 145,
-      "main/GMM-OMP": 53,
+      "main/GMM-OMP": 67,
       "main/Hybrid67": 145,
       "main/Max-TF": 145,
       "main/UNet17": 145,
       "main/UNetTail17": 145,
       "ablation_reference/Hybrid17": 145,
-      "comparison_widths/CVEDNet": 1360,
-      "comparison_widths/GMM-OMP": 1373,
+      "comparison_widths/CVEDNet": 1450,
+      "comparison_widths/GMM-OMP": 1450,
       "comparison_widths/Hybrid67": 1450,
       "comparison_widths/Max-TF": 1450,
       "comparison_widths/UNet17": 1088,
@@ -1689,158 +1967,59 @@
       "topics/Hybrid67": 4,
       "topics/Max-TF": 4,
       "ablations/refiner_only": 145,
-      "ablations/stage1_only": 128,
+      "ablations/stage1_only": 145,
       "grid/Hybrid67": 150
     },
     "training": {
-      "stage1_only": {
-        "state": "COMPLETED_VERIFIED",
-        "saved_epoch": 256,
-        "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
-        "recovery_points": 257,
-        "receipt_sequence_verified": true,
-        "source_frozen_config_data_verified": true,
-        "latest_payload_adam_rng_verified": true,
-        "milestones_verified": true,
-        "gpu_binding_verified": true,
-        "completion_receipt_verified": true,
-        "recent_epoch_seconds_median": 253.28745389997493,
-        "status": {
-          "state": "EPOCH_SAVED",
-          "epoch": 256,
-          "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
-          "variant": "stage1_only",
-          "at_utc": "2026-11-29T18:59:53Z"
-        }
-      },
-      "refiner_only": {
-        "state": "COMPLETED_VERIFIED",
-        "saved_epoch": 256,
-        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
-        "recovery_points": 257,
-        "receipt_sequence_verified": true,
-        "source_frozen_config_data_verified": true,
-        "latest_payload_adam_rng_verified": true,
-        "milestones_verified": true,
-        "gpu_binding_verified": true,
-        "completion_receipt_verified": true,
-        "recent_epoch_seconds_median": 187.47558359999675,
-        "status": {
-          "state": "EPOCH_SAVED",
-          "epoch": 256,
-          "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
-          "variant": "refiner_only",
-          "at_utc": "2026-11-29T13:43:40Z"
-        }
-      },
       "alpha_one": {
         "state": "RUNNING",
-        "saved_epoch": 154,
-        "checkpoint_sha256": "f071b1b2fd096a9e7a7db65a93aaecba3548cb9f7df8e6ba55aac4970be0583f",
-        "recovery_points": 155,
+        "saved_epoch": 179,
+        "checkpoint_sha256": "947e3fb9b81bd059464e926d63eb492915f2b372e4625e6b229067930f7bb69a",
+        "recovery_points": 180,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
         "milestones_verified": true,
         "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 580.5795803500805,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 577.9378488999791,
         "status": {
           "state": "TRAINING",
-          "epoch": 155,
-          "update": 1,
-          "last_saved_epoch": 154,
+          "epoch": 180,
+          "update": 37,
+          "last_saved_epoch": 179,
           "variant": "alpha_one",
-          "at_utc": "2026-11-30T00:38:56Z",
-          "gradient_norm": 1.8039664030075073
+          "at_utc": "2026-11-30T04:47:36Z",
+          "gradient_norm": 0.5445786118507385
         }
       },
-      "no_damage": {
-        "state": "WAITING_RESOURCES",
-        "saved_epoch": 34,
-        "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
-        "recovery_points": 35,
+      "leave_ISCRJ": {
+        "state": "RUNNING",
+        "saved_epoch": 144,
+        "checkpoint_sha256": "a096394a05a99ec5688fca17d0a5fbea5b573100a2d159f6a04a8574c87a9f6a",
+        "recovery_points": 145,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
         "milestones_verified": true,
         "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 372.6776393499458,
+        "allowed_training_mechanisms": [
+          0,
+          1
+        ],
+        "recent_epoch_seconds_median": 276.42618755006697,
         "status": {
           "state": "TRAINING",
-          "epoch": 35,
+          "epoch": 145,
           "update": 13,
-          "last_saved_epoch": 34,
-          "variant": "no_damage",
-          "at_utc": "2026-11-28T19:14:31Z",
-          "gradient_norm": 1.8775511980056763
-        }
-      },
-      "no_pc": {
-        "state": "RUNNING",
-        "saved_epoch": 193,
-        "checkpoint_sha256": "1ae2560c42743a0fff43e79757851a5addb3ea6d5abb96d251fb13dd8be69f56",
-        "recovery_points": 194,
-        "receipt_sequence_verified": true,
-        "source_frozen_config_data_verified": true,
-        "latest_payload_adam_rng_verified": true,
-        "milestones_verified": true,
-        "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 584.7970323000336,
-        "status": {
-          "state": "TRAINING",
-          "epoch": 194,
-          "update": 25,
-          "last_saved_epoch": 193,
-          "variant": "no_pc",
-          "at_utc": "2026-11-30T00:38:49Z",
-          "gradient_norm": 1.284737467765808
-        }
-      },
-      "no_tail": {
-        "state": "RUNNING",
-        "saved_epoch": 134,
-        "checkpoint_sha256": "016a6276af6d6ca62c964ac9f3434fcce41095bdc07bc05a80f70ae146e7182b",
-        "recovery_points": 135,
-        "receipt_sequence_verified": true,
-        "source_frozen_config_data_verified": true,
-        "latest_payload_adam_rng_verified": true,
-        "milestones_verified": true,
-        "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 549.9602660499513,
-        "status": {
-          "state": "TRAINING",
-          "epoch": 135,
-          "update": 13,
-          "last_saved_epoch": 134,
-          "variant": "no_tail",
-          "at_utc": "2026-11-30T00:39:57Z",
-          "gradient_norm": 0.6874175071716309
-        }
-      },
-      "no_aux": {
-        "state": "RUNNING",
-        "saved_epoch": 36,
-        "checkpoint_sha256": "6949e0a5278b9e821cc1e59b143b68407f0ba0bfdbec89538421bd8100467cf4",
-        "recovery_points": 37,
-        "receipt_sequence_verified": true,
-        "source_frozen_config_data_verified": true,
-        "latest_payload_adam_rng_verified": true,
-        "milestones_verified": true,
-        "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 549.2360321499873,
-        "status": {
-          "state": "TRAINING",
-          "epoch": 37,
-          "update": 25,
-          "last_saved_epoch": 36,
-          "variant": "no_aux",
-          "at_utc": "2026-11-30T00:38:39Z",
-          "gradient_norm": 0.5232205986976624
+          "last_saved_epoch": 144,
+          "variant": "leave_ISCRJ",
+          "at_utc": "2026-11-30T04:47:57Z",
+          "gradient_norm": 0.7973886728286743
         }
       },
       "leave_ISDRJ": {
@@ -1853,7 +2032,10 @@
         "latest_payload_adam_rng_verified": true,
         "milestones_verified": true,
         "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
+        "allowed_training_mechanisms": [
+          1,
+          2
+        ],
         "recent_epoch_seconds_median": 426.0300634501036,
         "status": {
           "state": "TRAINING",
@@ -1867,61 +2049,203 @@
       },
       "leave_ISRRJ": {
         "state": "RUNNING",
-        "saved_epoch": 88,
-        "checkpoint_sha256": "0f48ff9e435fea862aa0366aa08dc867a5a2fc105e8d6222e3ac64193bc22955",
-        "recovery_points": 89,
+        "saved_epoch": 113,
+        "checkpoint_sha256": "0bc65ec1159b8f6798a9f8d8c5a82eecf48e029096625136ae0eddcd8c1e2472",
+        "recovery_points": 114,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
         "milestones_verified": true,
         "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 592.6966083499137,
+        "allowed_training_mechanisms": [
+          0,
+          2
+        ],
+        "recent_epoch_seconds_median": 593.0815976000158,
         "status": {
           "state": "TRAINING",
-          "epoch": 89,
-          "update": 13,
-          "last_saved_epoch": 88,
+          "epoch": 114,
+          "update": 25,
+          "last_saved_epoch": 113,
           "variant": "leave_ISRRJ",
-          "at_utc": "2026-11-30T00:38:26Z",
-          "gradient_norm": 0.9135315418243408
+          "at_utc": "2026-11-30T04:48:12Z",
+          "gradient_norm": 0.5170369148254395
         }
       },
-      "leave_ISCRJ": {
+      "no_aux": {
         "state": "RUNNING",
-        "saved_epoch": 100,
-        "checkpoint_sha256": "49eacbc02a2712e87fc7c4bb4b8332bf1931ea5bb20f32648a0891ea924c5596",
-        "recovery_points": 101,
+        "saved_epoch": 64,
+        "checkpoint_sha256": "193da73b8b1ab8c491be7dfaec13190aae321c4a854c02da41d43331eb855a8b",
+        "recovery_points": 65,
         "receipt_sequence_verified": true,
         "source_frozen_config_data_verified": true,
         "latest_payload_adam_rng_verified": true,
         "milestones_verified": true,
         "gpu_binding_verified": true,
-        "completion_receipt_verified": null,
-        "recent_epoch_seconds_median": 585.9010638000909,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 544.5671212000307,
+        "status": {
+          "state": "EPOCH_SAVED",
+          "epoch": 64,
+          "checkpoint_sha256": "193da73b8b1ab8c491be7dfaec13190aae321c4a854c02da41d43331eb855a8b",
+          "variant": "no_aux",
+          "at_utc": "2026-11-30T04:48:54Z"
+        }
+      },
+      "no_damage": {
+        "state": "WAITING_RESOURCES",
+        "saved_epoch": 34,
+        "checkpoint_sha256": "869233a2d8efe0eadd096307117ba507636acf447450420154bfa089920e76ad",
+        "recovery_points": 35,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 372.6776393499458,
         "status": {
           "state": "TRAINING",
-          "epoch": 101,
-          "update": 25,
-          "last_saved_epoch": 100,
-          "variant": "leave_ISCRJ",
-          "at_utc": "2026-11-30T00:39:50Z",
-          "gradient_norm": 0.47759145498275757
+          "epoch": 35,
+          "update": 13,
+          "last_saved_epoch": 34,
+          "variant": "no_damage",
+          "at_utc": "2026-11-28T19:14:31Z",
+          "gradient_norm": 1.8775511980056763
         }
+      },
+      "no_pc": {
+        "state": "RUNNING",
+        "saved_epoch": 237,
+        "checkpoint_sha256": "db37ea16abd7a0b45645bdbf7a923c62f0f650d06a62144d7cbccca6c58fc27f",
+        "recovery_points": 238,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 276.46239115006756,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 238,
+          "update": 25,
+          "last_saved_epoch": 237,
+          "variant": "no_pc",
+          "at_utc": "2026-11-30T04:48:40Z",
+          "gradient_norm": 0.7731525897979736
+        }
+      },
+      "no_tail": {
+        "state": "RUNNING",
+        "saved_epoch": 161,
+        "checkpoint_sha256": "bb563f3796e0c7cba043e358e5f5286cff43302442455b1647916a31c71b63d8",
+        "recovery_points": 162,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 544.7763874001103,
+        "status": {
+          "state": "TRAINING",
+          "epoch": 162,
+          "update": 25,
+          "last_saved_epoch": 161,
+          "variant": "no_tail",
+          "at_utc": "2026-11-30T04:48:28Z",
+          "gradient_norm": 0.35223668813705444
+        }
+      },
+      "refiner_only": {
+        "state": "COMPLETED_VERIFIED",
+        "saved_epoch": 256,
+        "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+        "recovery_points": 257,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 187.47558359999675,
+        "status": {
+          "state": "EPOCH_SAVED",
+          "epoch": 256,
+          "checkpoint_sha256": "82c6441d4b34a2eccc5687fed0e83271956c75fe9f003059ea914d754b34f104",
+          "variant": "refiner_only",
+          "at_utc": "2026-11-29T13:43:40Z"
+        },
+        "completion_receipt_verified": true
+      },
+      "stage1_only": {
+        "state": "COMPLETED_VERIFIED",
+        "saved_epoch": 256,
+        "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+        "recovery_points": 257,
+        "receipt_sequence_verified": true,
+        "source_frozen_config_data_verified": true,
+        "latest_payload_adam_rng_verified": true,
+        "milestones_verified": true,
+        "gpu_binding_verified": true,
+        "allowed_training_mechanisms": [
+          0,
+          1,
+          2
+        ],
+        "recent_epoch_seconds_median": 253.28745389997493,
+        "status": {
+          "state": "EPOCH_SAVED",
+          "epoch": 256,
+          "checkpoint_sha256": "75c3ad3609cda15d9c0a4b4f7dbd1b576c74f5fa191505780e92f1b6600dc140",
+          "variant": "stage1_only",
+          "at_utc": "2026-11-29T18:59:53Z"
+        },
+        "completion_receipt_verified": true
       }
     },
-    "training_saved_epochs": 1281,
+    "training_saved_epochs": 1474,
     "training_endpoint_completed_instances": 2,
     "training_target_instances": 10,
-    "completed_evaluation_instances": 1,
+    "completed_evaluation_instances": 2,
     "postprocessing": {
       "state": "WATCHING_NEW_RESULTS",
-      "at_unix": 1795999214.528004,
+      "at_unix": 1796014117.0290208,
       "skipped_cells": 0,
       "warnings": []
     },
-    "width_visual_review": "evidence\\outputs\\Original_paper_replication_256\\WIDTH_VISUAL_REVIEW_20261130T0038Z.json",
-    "width_pages_reviewed": 47
+    "width_visual_review": "evidence/outputs/Original_paper_replication_256/WIDTH_VISUAL_REVIEW_20261130T0450Z.json",
+    "width_pages_reviewed": 51,
+    "waveform_visual_review": "evidence/outputs/Original_paper_replication_256/WAVEFORM_VISUAL_REVIEW_20261130T0450Z.json",
+    "waveform_pages_reviewed": 96,
+    "mechanism_summary": {
+      "path": "evidence\\outputs\\Original_paper_replication_256\\MECHANISM_MAIN_SUMMARY_20261130T0450Z.csv",
+      "sha256": "41e651ffa73d6f9ab83c5f564abbfecc5ddafb4d252ee2236a68154ad0f4549a",
+      "rows": 870,
+      "common_conditions_all_six": 67,
+      "scope": "equal-weight descriptive condition means; repeated physical parents; no new independent samples"
+    }
   },
   "post_core_seed_supplement": {
     "status": "AUTHORIZED_AFTER_CORE_TASKS",
