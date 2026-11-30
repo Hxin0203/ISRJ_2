@@ -1,0 +1,118 @@
+{
+  "snapshot_utc": "2026-11-30T09:00:26Z",
+  "server": "rsdr-b",
+  "project_root": "D:/code/Xin/ISRJ_222",
+  "queue": {
+    "state": "RUNNING",
+    "heartbeat_utc": "2026-11-30T09:00:26Z",
+    "controller_pid": 14556,
+    "gmm_task": {
+      "id": "sparse_main_GMM-OMP",
+      "state": "RUNNING",
+      "attempts": 1,
+      "wrapper_pid": 26676,
+      "compute_pid": 13304,
+      "started_utc": "2026-11-29T00:24:33Z",
+      "compute_parent_pid": 26676
+    }
+  },
+  "gmm_omp_sparse_main": {
+    "completed_cells": 79,
+    "total_cells": 145,
+    "completed_cells_remaining": 66,
+    "saved_parent_chunks": 5082,
+    "parent_chunks_per_cell": 64,
+    "current_cell": {
+      "snr_db": -4,
+      "jsr_db": 35,
+      "latest_chunk": "snr_-4_jsr_35/parents_0100_0104.npz",
+      "saved_parent_stop": 104,
+      "chunk_sha256": "3b71cb6ddd9fb08701ccc0dc799c9171323f97634fe3460823bb40845c863ffa"
+    },
+    "recent_throughput": {
+      "previous_snapshot_utc": "2026-11-30T06:46:00Z",
+      "previous_completed_cells": 74,
+      "window_hours": 2.2333,
+      "equivalent_cells_per_hour": 2.42,
+      "estimated_remaining_hours": [
+        27,
+        29
+      ]
+    },
+    "other_gmm_work": {
+      "comparison_width_cells": "1450/1450",
+      "topic_conditions": "4/4",
+      "dense_detection_grid": "ARCHIVED_USER_SCOPE"
+    },
+    "binding": {
+      "binding_sha256": "e3464df1e668a1f3cc9097bc53bdefff111a4137795046b2420462c7844facc7",
+      "registered_runner_sha256": "553eca3cae59aaffe02fb17f6b96e3b431b5f1728b67c52363acfc546ecc927d",
+      "current_runner_sha256": "616283197633566f43388fdcf08dd20ff505c0bac303e1dd8c59884e50f85a73",
+      "runner_sha_matches": false,
+      "restorer_sha256_registered": "28d07c58af00d560c05312dd0de92893d63d630afa7c97419d10cd818b6cacec",
+      "restorer_sha256_current": "28d07c58af00d560c05312dd0de92893d63d630afa7c97419d10cd818b6cacec",
+      "threshold_row_sha256_registered": "43c205123bdf8373ce86f76ae3aa1d6911d18ae3eed398f6eb8ee3a57ebf1a55",
+      "threshold_row_sha256_current": "43c205123bdf8373ce86f76ae3aa1d6911d18ae3eed398f6eb8ee3a57ebf1a55",
+      "master_component_sha256_registered": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "master_component_sha256_current": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "resume_policy": "Current evaluator accepts a changed runner SHA only when the remaining binding fields match. The active process was left running under its registered identity."
+    }
+  },
+  "other_core_progress": {
+    "four_method_main_cells": "514/580",
+    "hybrid67_main": "145/145",
+    "max_tf_main": "145/145",
+    "cvednet_main": "145/145",
+    "gmm_omp_main": "79/145",
+    "six_method_width_cells": "8338/8700",
+    "unet17_width_cells": "1088/1450",
+    "no_pc_training_epochs": "256/256",
+    "no_pc_paired_evaluation": "123/145",
+    "completed_ablation_training": {
+      "stage1_only": 256,
+      "refiner_only": 256,
+      "no_pc": 256
+    }
+  },
+  "ablation_training": {
+    "saved_epochs_total": "1665/2560",
+    "latest_saved_epochs": {
+      "alpha_one": 205,
+      "no_tail": 189,
+      "no_aux": 91,
+      "leave_ISRRJ": 138,
+      "leave_ISCRJ": 210,
+      "no_damage": 34,
+      "leave_ISDRJ": 30
+    },
+    "active_checkpoint_sha_verified": {
+      "alpha_one_epoch_205": "5cc100638d37588ce9558c7f865c49ef16d2ffde3ae0ab39db686f0d60485285",
+      "no_tail_epoch_189": "866d43e7c768ba1e552b297a51c7d9d59b07d9b2f124bc41c5c5cd16ab37a8e1",
+      "no_aux_epoch_091": "d9b044d698c0eb60abdc176def1134b8fc84e7f8402a494b4be1a73b1f173a89",
+      "leave_ISRRJ_epoch_138": "f2e5dadf0b0d2b5f611f9d5649e48b9c1097e1bf8f8ceb7018ec86fc36df838b",
+      "leave_ISCRJ_epoch_210": "8c3e5e47f1155773c5c70eee85a6069ca528b694c1c9c80e380d77155f2b3f19"
+    },
+    "waiting_frozen_gpu": {
+      "gpu_index": 0,
+      "tasks": [
+        "train_no_damage",
+        "train_leave_ISDRJ"
+      ]
+    }
+  },
+  "resources": {
+    "snapshot_utc": "2026-11-30T08:58:00Z",
+    "gpu0_utilization_percent": 99,
+    "gpu1_utilization_percent": 80,
+    "gpu0_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+    "gpu1_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+    "physical_memory_utilization_percent": 31.03
+  },
+  "postprocessing": {
+    "state": "WATCHING_NEW_RESULTS",
+    "skipped_cells": 0,
+    "warnings": [],
+    "controller_stderr_bytes": 0,
+    "new_error_or_failure_files_last_24h": 0
+  }
+}

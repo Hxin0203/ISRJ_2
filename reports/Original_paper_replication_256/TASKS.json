@@ -149,14 +149,16 @@
         "P2"
       ],
       "status": "RUNNING_GMM_OMP_SPARSE_MAIN",
-      "completed_units": 509,
+      "completed_units": 514,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
         "tools/original_replication_suite.py",
         "evidence/outputs/Original_paper_replication_256/DUAL_GPU_MECHANISM_RECOVERY_20261128.json",
         "tools/original_replication_classical_by_mechanism.py",
-        "tools/original_replication_mechanism_summary.py"
+        "tools/original_replication_mechanism_summary.py",
+        "reports/Original_paper_replication_256/HEARTBEAT_REVIEW_20261130T0900Z.md",
+        "evidence/outputs/Original_paper_replication_256/HEARTBEAT_AUDIT_20261130T0900Z.json"
       ],
       "total_units": 580,
       "unit": "method SNR/JSR cell, each with three mechanisms and 256 parents",
@@ -256,7 +258,7 @@
         "Hybrid67": 145,
         "Max-TF": 145,
         "CVEDNet": 145,
-        "GMM-OMP": 74
+        "GMM-OMP": 79
       }
     },
     {
