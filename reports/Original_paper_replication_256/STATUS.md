@@ -160,3 +160,10 @@ seed109原preflight字节缺失，配置中记录SHA为 `ff5dda96ca4278eaa4f6e84
 总计划、TASKS.json及本报告保存在本地 `G:/Project Code/ISRJ_222/reports/Original_paper_replication_256/`，并镜像到服务器同名reports目录和用户文档的 `02_回执/Original_paper_replication_256/`。数据与复数组保留服务器专用目录，R2保存全部请求条件的Y11恢复输出，R1保存示例全四状态波形。逐父场景四状态指标、输入组件、变换和模型身份支持其余条件复算。
 
 本轮默认实施选择包括5%等帧FA的DEV排序、双JSR切片口径、完整310格/机制补充、初轮3seed消融及最多4项重点变体补到5seed。完整科学实验仍在执行，后续阶段依TASKS.json核对。
+
+
+## 2026年11月29日22时47分PST周期核验
+
+GMM-OMP稀疏主表完成74/145格，四方法主表合计509/580格。CVED-Net、Hybrid67、Max-TF和U-Net两种模型的稀疏主表均完成145格。六方法宽度对照完成8338/8700格，剩余362格为U-Net17分片。no_pc已完成256轮训练并进入配对评价，当前完成20/145格。10项消融与留一训练累计保存1570/2560轮，alpha_one、leave_ISCRJ、leave_ISRRJ、no_aux、no_tail继续训练。
+
+本轮检查点、恢复收据、源码/数据/配置SHA、Adam/RNG和设备绑定均通过，后处理跳过0格、警告为空、现场错误为空。控制器PID14556心跳为06时42分51秒UTC。GPU0/GPU1利用率为98%/91%，服务器物理内存占用30.52%，当前没有满足新增任务准入的GPU。GMM-OMP剩余71格，按最近速率估算约19.3小时，按全程速率约29.1小时。详见[06时46分UTC周期报告](HEARTBEAT_REVIEW_20261130T0645Z.md)。
