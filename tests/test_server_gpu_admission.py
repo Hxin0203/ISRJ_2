@@ -32,6 +32,11 @@ def test_both_busy_requires_waiting():
         admission.select_gpu(inventory(85, 100))
 
 
+def test_90_percent_physical_memory_is_not_admitted():
+    with pytest.raises(admission.NoGpuAvailable, match="physical-memory"):
+        admission.select_gpu(inventory(0, 0), {"utilization_percent": 90})
+
+
 def test_uuid_mismatch_is_rejected_even_if_idle():
     samples = inventory(0, 0)
     samples[0]["gpu_uuid"] = "GPU-other"
@@ -53,11 +58,20 @@ def test_inventory_parses_nvidia_smi_csv():
 
 def test_visible_gpu_rechecks_requested_device_instead_of_switching_silently(monkeypatch):
     monkeypatch.setattr(admission, "query_gpus", lambda: inventory(0, 85))
+    monkeypatch.setattr(admission, "query_memory", lambda: {"utilization_percent": 40})
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "1")
     with pytest.raises(admission.NoGpuAvailable):
         admission.require_visible_gpu()
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
     assert admission.require_visible_gpu()["physical_gpu_index"] == 0
+
+
+def test_visible_gpu_rejects_memory_at_the_90_percent_boundary(monkeypatch):
+    monkeypatch.setattr(admission, "query_gpus", lambda: inventory(0, 0))
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0")
+    monkeypatch.setattr(admission, "query_memory", lambda: {"utilization_percent": 90})
+    with pytest.raises(admission.NoGpuAvailable, match="physical-memory"):
+        admission.require_visible_gpu()
 
 
 def test_query_is_blocked_on_wrong_host_before_running_a_command(monkeypatch):

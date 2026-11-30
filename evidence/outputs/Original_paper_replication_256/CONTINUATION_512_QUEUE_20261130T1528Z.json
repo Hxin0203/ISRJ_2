@@ -1,0 +1,57 @@
+{
+  "captured_utc": "2026-11-30T15:28:31Z",
+  "captured_client_local": "2026-11-30 07:28 PST",
+  "task_id": "R7",
+  "pipeline": "recovp_hybrid_continue512_after_submission_20261130",
+  "coordinator": {
+    "launcher_pid": 8568,
+    "python_pid": 38428,
+    "state": "WAITING_FOR_CURRENT_GPU_WORK",
+    "heartbeat_utc": "2026-11-30T15:27:57.543048+00:00",
+    "launch_attempts_for_512_controller": 0,
+    "primary_gpu_barrier_ready": false,
+    "primary_gpu_pending_count": 12,
+    "seed97_barrier_ready": false
+  },
+  "current_gpu_experiments": {
+    "primary_pipeline_pid": 32304,
+    "seed97_worker_pid": 37548,
+    "seed97_completed_cells": 53,
+    "seed97_total_cells": 150,
+    "seed97_parent_chunks": 1727,
+    "seed97_last_update_utc": "2026-11-30T15:28:31Z",
+    "512_worker_started": false
+  },
+  "resources": {
+    "gpu0": {
+      "uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "utilization_percent": 99,
+      "memory_used_mib": 12018,
+      "memory_total_mib": 16311
+    },
+    "gpu1": {
+      "uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "utilization_percent": 88,
+      "memory_used_mib": 3500,
+      "memory_total_mib": 16311
+    },
+    "physical_memory_total_bytes": 137107394560,
+    "physical_memory_available_bytes": 101090222080,
+    "physical_memory_used_percent": 26.27
+  },
+  "parent_256_archive_manifests_present": [17, 29, 41, 53, 67, 79, 97, 109],
+  "verified_existing_512_config_sha_unchanged": {
+    "17": "d2c04794e588d03cfbc43781afb377cfe9a11d94807cba436e3e59b7249f19ea",
+    "29": "6e0d33ed0d01621abd4c5f73cf8209eb07db07c5b77043808e8fce0f18ac35da",
+    "41": "23b163fed1c7dae71725b292700ee02bc2bad615b56a0a81502a8063e571826f",
+    "53": "5e06977cccd773f1e41db5c10f37c0fcdd1611866032898aceee281f48d0f9ac",
+    "67": "36e92dba00b19d72c8ca97cbb701abca518f896d6e877717da8e6d998bef176d",
+    "79": "14d11aeb55e7d364e86f0d523632774ce61ca594ec80dcf26a9fde5ee1679dd4",
+    "97": "8d38f175def1b4c8810780a8a186cf00d1c733fa000f4f16202c9eb6328c653b"
+  },
+  "gpu_seed_groups": {
+    "0": [17, 41, 79, 97],
+    "1": [29, 53, 67, 109]
+  },
+  "starfans_terminated": false
+}

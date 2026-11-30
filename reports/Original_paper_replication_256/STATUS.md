@@ -1,5 +1,17 @@
 # ISRJ_2 ReCoVP-Hybrid 256轮原稿参照实验进度
 
+## 2026年11月30日07时29分PST，512 epoch续训已排队
+
+用户已授权8个ReCoVP-Hybrid seed在当前GPU实验完成后从已保存进度续训到epoch512。续训不会覆盖原256 epoch模型，父端点和完整恢复文件保留在`backups/recovp_hybrid_256_before512_20261127/`，续训继续写入独立的`outputs/recovp_hybrid_512_seed{seed}/`目录。
+
+暂停前7个续训检查点的最新epoch为seed17/29/41/53/67/79/97的326/355/325/326/280/280/279，7个最新文件SHA均与对应检查点回执一致。seed109没有已提交的续训epoch，将从已归档的epoch256端点继续。8个256 epoch归档清单均存在。原GPU绑定形成GPU0的seed17/41/79/97四项和GPU1的seed29/53/67三项。seed109原先仅做过恢复校验，没有续训配置，因此流水线在前置任务完成后将其绑定GPU1，形成每卡4项。
+
+服务器协调器PID38428已持久启动，启动器PID8568。协调器等待两项前置条件，投稿主流水线全部44个已登记GPU任务完成并且工作进程退出，seed97补充检测网格完成150/150条件并通过完成回执核验。15时28分UTC现场快照中seed97为53/150、1727个父场景分块，消融训练仍在进行，因此512续训尚未启动。CPU型GMM-OMP任务不属于GPU屏障，会在后续训练期间继续运行。
+
+任务配置保留原Adam及随机数状态、训练源和数据绑定，epoch257至512采用固定学习率`2e-6`，每32轮保存里程碑。续训控制器按既有规则逐次查询GPU和物理内存，满足GPU利用率低于85%、物理内存低于90%后才派发到已绑定设备。15时03分UTC的资源采样为GPU0/GPU1 98%/0%、物理内存30.67%。GPU1的seed97工作进程仍在运行，0%只是瞬时利用率读数。独立协调器状态位于`evidence/outputs/recovp_hybrid_continue512_after_submission_20261130/STATUS.json`，详见[512轮续训流水线计划](CONTINUATION_512_QUEUE_20261130.md)。
+
+续训配置中记录的旧`tools/server_gpu_admission.py`摘要与当前资源准入实现不同。已增加兼容执行器，运行时使用当前源的GPU利用率和物理内存双重检查，同时验证原有7份续训配置重建后的SHA保持不变。每个seed启动后写出旧/新准入源码SHA桥接回执。新版协调器心跳更新正常，512 worker启动次数仍为0。GPU0/GPU1实时采样为99%/88%，服务器物理内存使用率26.27%，因此不会提前派发。seed97和投稿核心实验进程保持运行。
+
 ## 2026年11月30日06时30分PST GPU1并行复查
 
 GPU1已接入用户授权的ReCoVP-Hybrid seed97补充检测网格。seed97使用epoch256检查点，独立输出目录为`outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/`，已写入`CUDA_READY.json`，当前完成7/150个检测条件并持续写入父场景分块。绑定GPU UUID为`GPU-bb60dd3a-738e-2398-908f-7f77ac05549b`，检查点SHA为`268b782783e67d3ac1664c0c56c4e2af281a956ee70c1cdf6f781fc5d909091c`。

@@ -365,7 +365,7 @@
         "R5"
       ],
       "status": "RUNNING_USER_AUTHORIZED_SUPPLEMENT",
-      "completed_units": 7,
+      "completed_units": 53,
       "total_units": 150,
       "unit": "Hybrid97 SNR/JSR cell, each with three mechanisms and 512 parents",
       "seed": 97,
@@ -373,6 +373,7 @@
       "output_root": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection",
       "data_root": "data/submission_critical_20261128/seed_supplement_seed97/R5_detection",
       "server_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/QUEUE_STATUS.json",
+      "completed_parent_chunks_at_update": 1727,
       "worker_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/WORKER_STATUS.json",
       "cuda_ready": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/CUDA_READY.json",
       "gpu": {
@@ -446,6 +447,58 @@
         "total_cells": 145,
         "state": "RUNNING"
       }
+    },
+    {
+      "id": "R7",
+      "title": "8个ReCoVP-Hybrid seed从已保存进度续训至512 epoch",
+      "depends_on": [
+        "R5b",
+        "R6"
+      ],
+      "status": "QUEUED_WAITING_FOR_GPU_BARRIER",
+      "completed_units": 0,
+      "total_units": 8,
+      "unit": "seed continuation from its verified latest checkpoint to epoch 512",
+      "seed_epochs_at_queueing": {
+        "17": 326,
+        "29": 355,
+        "41": 325,
+        "53": 326,
+        "67": 280,
+        "79": 280,
+        "97": 279,
+        "109": 256
+      },
+      "gpu_groups": {
+        "0": [
+          17,
+          41,
+          79,
+          97
+        ],
+        "1": [
+          29,
+          53,
+          67,
+          109
+        ]
+      },
+      "predecessor_barrier": "all registered GPU jobs in the primary submission queue and the seed97 150-cell dense grid must reach verified completion",
+      "parent_archive": "backups/recovp_hybrid_256_before512_20261127",
+      "continuation_output_pattern": "outputs/recovp_hybrid_512_seed{seed}",
+      "server_coordinator": "tools/run_recovp_hybrid_continue512_after_submission.py",
+      "server_launcher": "tools/start_recovp_hybrid_continue512_after_submission.ps1",
+      "server_status": "evidence/outputs/recovp_hybrid_continue512_after_submission_20261130/STATUS.json",
+      "continuation_controller": "tools/run_recovp_hybrid_continue512_memory_aware.py",
+      "continuation_worker": "tools/run_recovp_hybrid_continue512_memory_worker.py",
+      "learning_rate_after_resume": 0.000002,
+      "existing_checkpoint_sha_receipts_verified": true,
+      "seed109_preflight_note": "retain the existing recorded recovery-bridge limitation and disclose it in continuation results",
+      "latest_queue_evidence": "evidence/outputs/Original_paper_replication_256/CONTINUATION_512_QUEUE_20261130T1528Z.json",
+      "coordinator_pid": 38428,
+      "launch_pid": 8568,
+      "dispatch_controller_status": "evidence/outputs/recovp_hybrid_continue512_memory_aware_20261130/STATUS.json",
+      "current_admission_bridge": "Preserve all existing 512 CONFIG/checkpoint identities while applying the current runtime admission source, including the physical-memory threshold. Record the old/new helper hashes per seed."
     },
     {
       "id": "P5",
@@ -752,7 +805,6 @@
   "active_detection_seed": 67,
   "paired_ablation_training_seed": 17,
   "deferred_until_user_message": [
-    "512-epoch continuation",
     "CVED-Net retraining",
     "Hybrid seeds53/41/109 duplicate grids and extensions",
     "comparison conditions outside the 29x5 sparse set"
@@ -2331,6 +2383,37 @@
     "evaluation_scope": "seed97 existing epoch256 endpoint with the approved 150-cell dense detection grid, isolated from the seed67 primary scope",
     "output_root": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection",
     "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
-    "completed_cells_at_update": 7
+    "completed_cells_at_update": 53,
+    "completed_parent_chunks_at_update": 1727
+  },
+  "continuation_512": {
+    "task_id": "R7",
+    "status": "QUEUED_WAITING_FOR_GPU_BARRIER",
+    "authorized_utc": "2026-11-30T14:56:40Z",
+    "gpu_groups": {
+      "0": [
+        17,
+        41,
+        79,
+        97
+      ],
+      "1": [
+        29,
+        53,
+        67,
+        109
+      ]
+    },
+    "predecessors": [
+      "all current registered primary GPU jobs complete and exit",
+      "seed97 dense detection grid reaches verified 150/150 completion"
+    ],
+    "parent_256_archive": "backups/recovp_hybrid_256_before512_20261127",
+    "separate_512_output_pattern": "outputs/recovp_hybrid_512_seed{seed}",
+    "latest_queue_evidence": "evidence/outputs/Original_paper_replication_256/CONTINUATION_512_QUEUE_20261130T1528Z.json",
+    "dispatch_controller": "tools/run_recovp_hybrid_continue512_memory_aware.py",
+    "worker_wrapper": "tools/run_recovp_hybrid_continue512_memory_worker.py",
+    "runtime_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+    "historical_config_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563"
   }
 }
