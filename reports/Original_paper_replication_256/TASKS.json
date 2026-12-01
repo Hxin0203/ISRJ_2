@@ -1,6 +1,6 @@
 {
   "plan_version": "1.7",
-  "updated_utc": "2026-11-30T12:57:15Z",
+  "updated_utc": "2026-12-01T08:56:01Z",
   "plan": "reports/Original_paper_replication_256/MASTER_PLAN.md",
   "priority": "ISRJ_2 ReCoVP-Hybrid epoch256 replication and ablations",
   "primary_model": "ReCoVP-Hybrid",
@@ -151,8 +151,8 @@
       "depends_on": [
         "P2"
       ],
-      "status": "RUNNING_GMM_OMP_SPARSE_MAIN",
-      "completed_units": 526,
+      "status": "CONDITIONS_COMPLETE_MAIN_FIGURES_AUTOMATIC_QA_PASSED",
+      "completed_units": 580,
       "evidence": [
         "outputs/original_paper_replication_256_v1/R3_main/REGISTRATION.json",
         "outputs/original_paper_replication_256_v1/R3_main/QUEUE_STATUS.json",
@@ -265,7 +265,7 @@
         "Hybrid67": 145,
         "Max-TF": 145,
         "CVEDNet": 145,
-        "GMM-OMP": 91
+        "GMM-OMP": 145
       }
     },
     {
@@ -364,8 +364,8 @@
       "depends_on": [
         "R5"
       ],
-      "status": "RUNNING_USER_AUTHORIZED_SUPPLEMENT",
-      "completed_units": 53,
+      "status": "COMPLETED_VERIFIED",
+      "completed_units": 150,
       "total_units": 150,
       "unit": "Hybrid97 SNR/JSR cell, each with three mechanisms and 512 parents",
       "seed": 97,
@@ -373,7 +373,7 @@
       "output_root": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection",
       "data_root": "data/submission_critical_20261128/seed_supplement_seed97/R5_detection",
       "server_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/QUEUE_STATUS.json",
-      "completed_parent_chunks_at_update": 1727,
+      "completed_parent_chunks_at_update": 4800,
       "worker_status": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/WORKER_STATUS.json",
       "cuda_ready": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection/seed_97/CUDA_READY.json",
       "gpu": {
@@ -396,7 +396,7 @@
         "P1"
       ],
       "status": "RUNNING_SINGLE_SEED_TRAINING_AND_PAIRED_EVALUATION",
-      "completed_units": 3,
+      "completed_units": 8,
       "evidence": [
         "tools/submission_hybrid_models.py",
         "tools/submission_hybrid_train.py",
@@ -427,26 +427,21 @@
       "current_new_epochs": 2560,
       "paired_seed": 17,
       "saved_epochs_at_heartbeat": {
-        "alpha_one": 230,
+        "alpha_one": 256,
         "leave_ISCRJ": 256,
-        "leave_ISDRJ": 30,
-        "leave_ISRRJ": 162,
-        "no_aux": 117,
-        "no_damage": 34,
+        "leave_ISDRJ": 85,
+        "leave_ISRRJ": 256,
+        "no_aux": 256,
+        "no_damage": 184,
         "no_pc": 256,
-        "no_tail": 215,
+        "no_tail": 256,
         "refiner_only": 256,
         "stage1_only": 256
       },
-      "completed_training_instances": 4,
-      "completed_evaluation_instances": 3,
-      "training_saved_epochs": 1812,
-      "latest_partial_evaluation": {
-        "variant": "leave_ISCRJ",
-        "completed_cells": 125,
-        "total_cells": 145,
-        "state": "RUNNING"
-      }
+      "completed_training_instances": 8,
+      "completed_evaluation_instances": 8,
+      "training_saved_epochs": 2317,
+      "latest_partial_evaluation": null
     },
     {
       "id": "R7",
@@ -494,7 +489,7 @@
       "learning_rate_after_resume": 0.000002,
       "existing_checkpoint_sha_receipts_verified": true,
       "seed109_preflight_note": "retain the existing recorded recovery-bridge limitation and disclose it in continuation results",
-      "latest_queue_evidence": "evidence/outputs/Original_paper_replication_256/CONTINUATION_512_QUEUE_20261130T1528Z.json",
+      "latest_queue_evidence": "evidence/outputs/Original_paper_replication_256/SERVER_RECONNECT_20261201T0856Z.json",
       "coordinator_pid": 38428,
       "launch_pid": 8568,
       "dispatch_controller_status": "evidence/outputs/recovp_hybrid_continue512_memory_aware_20261130/STATUS.json",
@@ -2375,7 +2370,7 @@
     }
   },
   "post_core_seed_supplement": {
-    "status": "RUNNING_USER_AUTHORIZED_SUPPLEMENT",
+    "status": "COMPLETED_VERIFIED",
     "candidate_seed": 97,
     "alternative_for_review": 41,
     "execution_started": true,
@@ -2383,8 +2378,8 @@
     "evaluation_scope": "seed97 existing epoch256 endpoint with the approved 150-cell dense detection grid, isolated from the seed67 primary scope",
     "output_root": "outputs/submission_critical_20261128/seed_supplement_seed97/R5_detection",
     "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
-    "completed_cells_at_update": 53,
-    "completed_parent_chunks_at_update": 1727
+    "completed_cells_at_update": 150,
+    "completed_parent_chunks_at_update": 4800
   },
   "continuation_512": {
     "task_id": "R7",
@@ -2410,10 +2405,15 @@
     ],
     "parent_256_archive": "backups/recovp_hybrid_256_before512_20261127",
     "separate_512_output_pattern": "outputs/recovp_hybrid_512_seed{seed}",
-    "latest_queue_evidence": "evidence/outputs/Original_paper_replication_256/CONTINUATION_512_QUEUE_20261130T1528Z.json",
+    "latest_queue_evidence": "evidence/outputs/Original_paper_replication_256/SERVER_RECONNECT_20261201T0856Z.json",
     "dispatch_controller": "tools/run_recovp_hybrid_continue512_memory_aware.py",
     "worker_wrapper": "tools/run_recovp_hybrid_continue512_memory_worker.py",
     "runtime_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
     "historical_config_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563"
+  },
+  "latest_server_check": {
+    "sample_utc": "2026-12-01T08:56:01.5635186Z",
+    "report": "reports/Original_paper_replication_256/STATUS.md",
+    "evidence": "evidence/outputs/Original_paper_replication_256/SERVER_RECONNECT_20261201T0856Z.json"
   }
 }

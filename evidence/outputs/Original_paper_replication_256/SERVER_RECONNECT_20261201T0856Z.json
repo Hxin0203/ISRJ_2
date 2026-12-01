@@ -1,0 +1,290 @@
+{
+  "sample_utc": "2026-12-01T08:56:01.5635186Z",
+  "controller_live": true,
+  "controller_pid": 32304,
+  "heartbeat_utc": "2026-12-01T08:55:47Z",
+  "queue_state": "RUNNING",
+  "seed67": 150,
+  "seed97": {
+    "ready": true,
+    "state": "COMPLETED_VERIFIED",
+    "completed_cells": 150,
+    "total_cells": 150,
+    "reason": null
+  },
+  "seed97_receipt": true,
+  "main_conditions": {
+    "Hybrid67": 145,
+    "Max-TF": 145,
+    "GMM-OMP": 145,
+    "CVEDNet": 145,
+    "UNet17": 145,
+    "UNetTail17": 145
+  },
+  "width_conditions_from_summary": {
+    "Hybrid67": 1450,
+    "Max-TF": 1450,
+    "GMM-OMP": 1450,
+    "CVEDNet": 1450,
+    "UNet17": 1450,
+    "UNetTail17": 1450
+  },
+  "training": [
+    {
+      "variant": "alpha_one",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "leave_ISCRJ",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "leave_ISDRJ",
+      "saved_epoch": 85,
+      "last_checkpoint_present": true,
+      "training_receipt": false,
+      "evaluation_receipt": null,
+      "evaluation_cells": null,
+      "training_state": "RUNNING",
+      "evaluation_state": "WAITING_DEPENDENCIES"
+    },
+    {
+      "variant": "leave_ISRRJ",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "no_aux",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "no_damage",
+      "saved_epoch": 184,
+      "last_checkpoint_present": true,
+      "training_receipt": false,
+      "evaluation_receipt": null,
+      "evaluation_cells": null,
+      "training_state": "RUNNING",
+      "evaluation_state": "WAITING_DEPENDENCIES"
+    },
+    {
+      "variant": "no_pc",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "no_tail",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "refiner_only",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    },
+    {
+      "variant": "stage1_only",
+      "saved_epoch": 256,
+      "last_checkpoint_present": true,
+      "training_receipt": true,
+      "evaluation_receipt": "COMPLETED_VERIFIED",
+      "evaluation_cells": 145,
+      "training_state": "COMPLETED_VERIFIED",
+      "evaluation_state": "COMPLETED_VERIFIED"
+    }
+  ],
+  "continuation_state": "WAITING_FOR_CURRENT_GPU_WORK",
+  "continuation_launch_attempts": 0,
+  "blocking_gpu_tasks": {
+    "eval_no_damage": "WAITING_DEPENDENCIES",
+    "eval_leave_ISDRJ": "WAITING_DEPENDENCIES",
+    "train_no_damage": "RUNNING",
+    "train_leave_ISDRJ": "RUNNING"
+  },
+  "plotting_pids": [
+    25788,
+    27740
+  ],
+  "plotting_error_receipt_present": true,
+  "main_figure_manifest_present": true,
+  "seed97_worker": {
+    "state": "COMPLETED_VERIFIED",
+    "finished_utc": "2026-11-30T18:17:31Z",
+    "parent_chunks": 4800
+  },
+  "ssh_reconnected": {
+    "transport": "Tailscale",
+    "observed_before": "NoState; SSH closed before authentication",
+    "recovery": "Reopened the local Tailscale tray client. Backend became Running and the server returned its hostname.",
+    "successive_server_samples_utc": [
+      "2026-12-01T04:26:19.1880230Z",
+      "2026-12-01T08:56:01.5635186Z"
+    ]
+  },
+  "postprocessing_followup": {
+    "checked_utc": "2026-12-01T08:57:34Z",
+    "state": "WATCHING_NEW_RESULTS",
+    "queue_state": "RUNNING",
+    "prior_error_receipt_present": false,
+    "skipped_cells": 0,
+    "warnings": []
+  },
+  "figure_recovery": {
+    "new_watcher_pid": 25788,
+    "replaced_sha": "30D917B0171378EF7F041A1C00823E853B957A16CE258D40454919AB56610C02",
+    "installed_sha": "D7A8F2C0EF6EA08B20845A64C6C5FBCB64B2D5C52AE9A06BC3EDF86E83EE8B1E",
+    "validated_figures": 18,
+    "time_utc": "2026-12-01T08:53:38.0639858Z",
+    "verified_utc": "2026-12-01T08:56:01.4312831Z",
+    "process_tree": [
+      {
+        "ProcessId": 25788,
+        "ParentProcessId": 6604
+      },
+      {
+        "ProcessId": 27740,
+        "ParentProcessId": 25788
+      }
+    ],
+    "queue_pids": [
+      25788,
+      27740
+    ],
+    "alignment_pass": 18,
+    "official_qa": [
+      {
+        "figure": "ISCRJ_D_S.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISCRJ_E_0.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISCRJ_E_U.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISCRJ_frame_pfa_jammer.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISCRJ_pd.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISCRJ_sjrif_db.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISDRJ_D_S.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISDRJ_E_0.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISDRJ_E_U.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISDRJ_frame_pfa_jammer.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISDRJ_pd.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISDRJ_sjrif_db.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISRRJ_D_S.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISRRJ_E_0.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISRRJ_E_U.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISRRJ_frame_pfa_jammer.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISRRJ_pd.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      },
+      {
+        "figure": "ISRRJ_sjrif_db.qa",
+        "pdf_text": 0,
+        "collisions": 0
+      }
+    ],
+    "manifest_sha256": "F9111FEA93521551CFE8B148F510F42A1042F8A1BE262235CA99C0A96DEE6224",
+    "main_manifest": true,
+    "previous_error_utc": "2026-12-01T08:53:30Z",
+    "local_directory": "outputs/submission_critical_20261128/sparse_v2/figures/main",
+    "verification": "Automatic panel alignment, PDF minimum text size, and PDF collisions. Local and server manifest SHA256 match."
+  }
+}

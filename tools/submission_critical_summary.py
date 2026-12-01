@@ -174,7 +174,9 @@ def draw_main(rows):
     for mechanism in VARIANTS:
         for metric,ylabel in (('pd','Detection probability'),('E_U','E_U'),('D_S','D_S (original e_S)'),
                               ('sjrif_db','SJRIF (dB)'),('frame_pfa_jammer','Frame false-alarm rate'),('E_0','E_0')):
-            fig,axes=plt.subplots(1,4,figsize=(10.8,2.6),layout='constrained',sharex=True)
+            fig,axes=plt.subplots(1,4,figsize=(10.8,2.6),layout='none',sharex=True)
+            # Keep the three gutters equal even when the four y tick formats differ.
+            fig.subplots_adjust(left=.08,right=.91,bottom=.19,top=.86,wspace=.38)
             for ax,method in zip(axes,methods):
                 for color,jsr in zip(colors,(0,10,20,30,35)):
                     selected=sorted((r for r in primary if r['method']==method and r['mechanism']==mechanism and r['metric']==metric and r['jsr_db']==jsr),key=lambda r:r['snr_db'])
@@ -182,7 +184,8 @@ def draw_main(rows):
                 ax.set_title(names[method]);ax.set_xlabel('SNR (dB)');ax.grid(alpha=.2)
                 if metric in ('E_U','D_S','E_0'):ax.set_yscale('log')
                 if metric=='pd':ax.set_ylim(0,1.02)
-            axes[0].set_ylabel(ylabel);axes[-1].legend(title='JSR',frameon=False)
+            axes[0].set_ylabel(ylabel)
+            axes[-1].legend(title='JSR',frameon=False,loc='center left',bbox_to_anchor=(1.04,.5))
             name=out/f'{mechanism}_{metric}'
             from tools.submission_figure_export import export
             export(fig,name)
