@@ -21,6 +21,7 @@ from tools.server_gpu_admission import (
 )
 from tools.stable_hash import sha
 from tools.vp_1103_recovp_hybrid_train import configure_precision
+from tools.continuation_priority_policy import process_roots
 
 
 PIPELINE = "recovp_hybrid_continue512_memory_aware_20261130"
@@ -71,10 +72,8 @@ def ensure_legacy_status_binding(status: dict) -> None:
     sources = status.get("sources", {})
     current_admission = sha(ROOT / "tools/server_gpu_admission.py")
     historical_admission = sources.get("tools/server_gpu_admission.py")
-    if historical_admission != LEGACY_ADMISSION_SHA:
+    if historical_admission not in {LEGACY_ADMISSION_SHA, current_admission}:
         raise RuntimeError("paused 512 status has an unexpected admission-source identity")
-    if current_admission == historical_admission:
-        return
     mismatches = {}
     for relative, expected in sources.items():
         actual = sha(ROOT / relative)
@@ -82,6 +81,8 @@ def ensure_legacy_status_binding(status: dict) -> None:
             mismatches[relative] = {"expected": expected, "actual": actual}
     if mismatches:
         raise RuntimeError(f"continuation frozen source mismatches require review: {mismatches}")
+    if current_admission == historical_admission:
+        return
     status["admission_source_binding_update"] = {
         "reason": "User-authorized resume applies the current GPU utilization and physical-memory admission rules.",
         "source": "tools/server_gpu_admission.py",
@@ -117,7 +118,7 @@ def controller_complete(seed: int) -> bool:
 
 def matching_workers(seed: int) -> list[dict]:
     matches = []
-    for process in psutil.process_iter(["pid", "create_time", "cmdline", "name"]):
+    for process in psutil.process_iter(["pid", "ppid", "create_time", "cmdline", "name"]):
         if (process.info.get("name") or "").casefold() not in {"python.exe", "pythonw.exe"}:
             continue
         command = process.info.get("cmdline") or []
@@ -126,11 +127,12 @@ def matching_workers(seed: int) -> list[dict]:
         index = command.index("--seed")
         if index + 1 >= len(command) or command[index + 1] != str(seed):
             continue
-        matches.append({"pid": process.info["pid"], "create_time": process.info["create_time"]})
-    return matches
+        matches.append({"pid": process.info["pid"], "ppid": process.info["ppid"],
+                        "create_time": process.info["create_time"]})
+    return process_roots(matches)
 
 
-def configure_seed109() -> dict:
+def configure_seed109(gpu: int) -> dict:
     parent_base, _, _ = continuation.paths(109)
     parent_config = read(parent_base / "CONFIG.json")
     parent_manifest_path = MAIN_STATE / "PARENT_AUDIT_seed109.json"
@@ -141,13 +143,13 @@ def configure_seed109() -> dict:
         raise RuntimeError("seed109 parent audit differs from its immutable 256-epoch archive")
     continuation.sha = fresh_run_sha
     continuation.freeze_extension = preserve_existing_config_identity
-    continuation.freeze_extension(109, 1, parent_config, parent_manifest, configure_precision())
+    continuation.freeze_extension(109, gpu, parent_config, parent_manifest, configure_precision())
     config_path = continuation.paths(109, True)[0] / "CONFIG.json"
     config = read(config_path)
-    if (config["execution"]["physical_gpu_index"] != 1
-            or config["execution"]["gpu_uuid"] != GPU_UUIDS[1]):
-        raise RuntimeError("seed109 continuation did not freeze to physical GPU1")
-    return {"gpu": 1, "gpu_uuid": GPU_UUIDS[1], "config_sha256": sha(config_path)}
+    if (config["execution"]["physical_gpu_index"] != gpu
+            or config["execution"]["gpu_uuid"] != GPU_UUIDS[gpu]):
+        raise RuntimeError("seed109 continuation GPU binding differs from dispatch")
+    return {"gpu": gpu, "gpu_uuid": GPU_UUIDS[gpu], "config_sha256": sha(config_path)}
 
 
 def seed_entry(status: dict, seed: int) -> dict:
@@ -205,7 +207,8 @@ def verified_gpu_for_seed(seed: int, resources: dict) -> dict | None:
     if not config_path.is_file():
         if seed != 109:
             raise RuntimeError(f"seed {seed} has no frozen continuation config")
-        configure_seed109()
+        selected = select_gpu(resources['gpus'], resources['memory'])
+        configure_seed109(selected['physical_gpu_index'])
     config = read(config_path)
     gpu_index = int(config["execution"]["physical_gpu_index"])
     if config["execution"]["gpu_uuid"] != GPU_UUIDS[gpu_index]:
@@ -228,7 +231,8 @@ def recover_dead_workers(status: dict) -> None:
             continue
         log_path = Path(entry.get("log", ""))
         log_text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.is_file() else ""
-        if "NoGpuAvailable" in log_text or "physical-memory usage is at or above 90 percent" in log_text:
+        if ("NoGpuAvailable" in log_text or "physical-memory usage is at or above 90 percent" in log_text
+                or "utilization is at or above 85 percent" in log_text):
             entry.update({
                 "stage": "RETRY_WAIT",
                 "retry_after_unix": time.time() + RETRY_SECONDS,
@@ -322,6 +326,15 @@ def run() -> dict:
             return status
 
         try:
+            from tools.run_recovp_hybrid_continue512_after_submission import primary_gpu_barrier
+            priority = primary_gpu_barrier()
+            status['submission_priority'] = priority
+            if not priority['ready']:
+                status['stage'] = 'WAITING_SUBMISSION_PRIORITY'
+                status['seed_progress'] = progress_snapshot()
+                write_status(status)
+                time.sleep(POLL_SECONDS)
+                continue
             resources = query_resources()
             status["latest_resources"] = resources
             dispatched = False

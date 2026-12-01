@@ -1,0 +1,531 @@
+﻿{
+    "checked_utc":  "2026-12-01T10:45:07.5579705Z",
+    "seeds":  [
+                  {
+                      "seed":  17,
+                      "saved_epoch":  326,
+                      "checkpoint_sha256":  "d01d5ad586ba1a1a58a840a00d2e33e0a43b5b66ce161937d907b86a4d40b659",
+                      "run_stage":  "VERIFYING_PARENT",
+                      "epoch":  null,
+                      "updated_utc":  "2026-12-01T10:09:42.723527+00:00"
+                  },
+                  {
+                      "seed":  29,
+                      "saved_epoch":  376,
+                      "checkpoint_sha256":  "f7b4ec1f68ed9bbfa16829af49142c345fccd8057c3d0dbb1133df364a2f4b23",
+                      "run_stage":  "TRAINING",
+                      "epoch":  377,
+                      "updated_utc":  "2026-12-01T10:45:03.106759+00:00"
+                  },
+                  {
+                      "seed":  41,
+                      "saved_epoch":  340,
+                      "checkpoint_sha256":  "56238caaec2545450daad0acdc3063d4936c7929180704cbca6a33dc020d3d39",
+                      "run_stage":  "TRAINING",
+                      "epoch":  341,
+                      "updated_utc":  "2026-12-01T10:45:03.160038+00:00"
+                  },
+                  {
+                      "seed":  53,
+                      "saved_epoch":  341,
+                      "checkpoint_sha256":  "5cc2b87f3d4432cc74b4d58dc83cc5ad9ccfe896d886b9e68049545cca816b25",
+                      "run_stage":  "TRAINING",
+                      "epoch":  342,
+                      "updated_utc":  "2026-12-01T10:44:38.226974+00:00"
+                  },
+                  {
+                      "seed":  67,
+                      "saved_epoch":  280,
+                      "checkpoint_sha256":  "8b87cfd453e1d812e41a53ca1b08c7ffe41b47a11a4a97fad4831371ae79b98b",
+                      "run_stage":  "VERIFYING_PARENT",
+                      "epoch":  null,
+                      "updated_utc":  "2026-12-01T10:21:44.700610+00:00"
+                  },
+                  {
+                      "seed":  79,
+                      "saved_epoch":  280,
+                      "checkpoint_sha256":  "e0c024a437d8e233aa5838a09e0207e8f81e337ec5decaee683ef463d3616089",
+                      "run_stage":  "TRAINING",
+                      "epoch":  281,
+                      "updated_utc":  "2026-11-28T07:51:17.915227+00:00"
+                  },
+                  {
+                      "seed":  97,
+                      "saved_epoch":  279,
+                      "checkpoint_sha256":  "fb7e630ce43600621d0a01b835c7ae966f5481529346658df247573c5deda68e",
+                      "run_stage":  "TRAINING",
+                      "epoch":  280,
+                      "updated_utc":  "2026-11-28T07:51:04.122604+00:00"
+                  },
+                  {
+                      "seed":  109,
+                      "saved_epoch":  256,
+                      "checkpoint_sha256":  null,
+                      "run_stage":  "CONTINUATION_RESTORE_VERIFIED",
+                      "epoch":  null,
+                      "updated_utc":  "2026-11-28T02:40:34.739141+00:00"
+                  }
+              ],
+    "controller":  {
+                       "pipeline":  "recovp_hybrid_continue512_memory_aware_20261130",
+                       "stage":  "WAITING_RESOURCES",
+                       "created_utc":  "2026-12-01T09:44:48.092581+00:00",
+                       "seeds":  {
+                                     "17":  {
+                                                "stage":  "RETRY_WAIT",
+                                                "attempts":  [
+                                                                 {
+                                                                     "pid":  16976,
+                                                                     "create_time":  1796118342.6476684,
+                                                                     "gpu":  0,
+                                                                     "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                     "started_utc":  "2026-12-01T09:45:42.650716+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "17",
+                                                                                     "--gpu-index",
+                                                                                     "0"
+                                                                                 ]
+                                                                 },
+                                                                 {
+                                                                     "pid":  15808,
+                                                                     "create_time":  1796119781.3494916,
+                                                                     "gpu":  0,
+                                                                     "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                     "started_utc":  "2026-12-01T10:09:41.351946+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_2.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "17",
+                                                                                     "--gpu-index",
+                                                                                     "0"
+                                                                                 ]
+                                                                 }
+                                                             ],
+                                                "failures":  1,
+                                                "pid":  15808,
+                                                "create_time":  1796119781.3494916,
+                                                "gpu":  0,
+                                                "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                "started_utc":  "2026-12-01T10:09:41.351946+00:00",
+                                                "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_2.log",
+                                                "command":  [
+                                                                "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                "-u",
+                                                                "-m",
+                                                                "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                "--seed",
+                                                                "17",
+                                                                "--gpu-index",
+                                                                "0"
+                                                            ],
+                                                "retry_after_unix":  1796119941.649875,
+                                                "last_exit_check_utc":  "2026-12-01T10:10:21.649874+00:00",
+                                                "resource_wait":  true
+                                            },
+                                     "29":  {
+                                                "stage":  "RUNNING",
+                                                "attempts":  [
+                                                                 {
+                                                                     "pid":  33880,
+                                                                     "create_time":  1796118300.614432,
+                                                                     "gpu":  1,
+                                                                     "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                     "started_utc":  "2026-12-01T09:45:00.615639+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_29_attempt_1.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "29",
+                                                                                     "--gpu-index",
+                                                                                     "1"
+                                                                                 ]
+                                                                 }
+                                                             ],
+                                                "failures":  0,
+                                                "pid":  33880,
+                                                "create_time":  1796118300.614432,
+                                                "gpu":  1,
+                                                "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                "started_utc":  "2026-12-01T09:45:00.615639+00:00",
+                                                "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_29_attempt_1.log",
+                                                "command":  [
+                                                                "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                "-u",
+                                                                "-m",
+                                                                "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                "--seed",
+                                                                "29",
+                                                                "--gpu-index",
+                                                                "1"
+                                                            ],
+                                                "retry_after_unix":  1796118462.5584848,
+                                                "last_exit_check_utc":  "2026-12-01T09:45:42.558484+00:00",
+                                                "reconciliation_note":  {
+                                                                            "at_utc":  "2026-12-01T09:47:11.169666+00:00",
+                                                                            "reason":  "Transient controller process-matching defect repaired; live worker never exited. Prior snapshot preserved.",
+                                                                            "prior_failures":  1
+                                                                        },
+                                                "reattached_utc":  "2026-12-01T09:47:21.394760+00:00"
+                                            },
+                                     "41":  {
+                                                "stage":  "RUNNING",
+                                                "attempts":  [
+                                                                 {
+                                                                     "pid":  38188,
+                                                                     "create_time":  1796118491.7531831,
+                                                                     "gpu":  0,
+                                                                     "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                     "started_utc":  "2026-12-01T09:48:11.753137+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_41_attempt_1.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "41",
+                                                                                     "--gpu-index",
+                                                                                     "0"
+                                                                                 ]
+                                                                 }
+                                                             ],
+                                                "failures":  0,
+                                                "pid":  38188,
+                                                "create_time":  1796118491.7531831,
+                                                "gpu":  0,
+                                                "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                "started_utc":  "2026-12-01T09:48:11.753137+00:00",
+                                                "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_41_attempt_1.log",
+                                                "command":  [
+                                                                "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                "-u",
+                                                                "-m",
+                                                                "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                "--seed",
+                                                                "41",
+                                                                "--gpu-index",
+                                                                "0"
+                                                            ],
+                                                "reattached_utc":  "2026-12-01T09:48:45.839517+00:00"
+                                            },
+                                     "53":  {
+                                                "stage":  "RUNNING",
+                                                "attempts":  [
+                                                                 {
+                                                                     "pid":  37620,
+                                                                     "create_time":  1796118665.0056183,
+                                                                     "gpu":  1,
+                                                                     "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                     "started_utc":  "2026-12-01T09:51:05.003049+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_53_attempt_1.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "53",
+                                                                                     "--gpu-index",
+                                                                                     "1"
+                                                                                 ]
+                                                                 },
+                                                                 {
+                                                                     "pid":  31844,
+                                                                     "create_time":  1796118838.2001703,
+                                                                     "gpu":  1,
+                                                                     "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                     "started_utc":  "2026-12-01T09:53:58.194590+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_53_attempt_2.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "53",
+                                                                                     "--gpu-index",
+                                                                                     "1"
+                                                                                 ]
+                                                                 }
+                                                             ],
+                                                "failures":  0,
+                                                "pid":  31844,
+                                                "create_time":  1796118838.2001703,
+                                                "gpu":  1,
+                                                "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                "started_utc":  "2026-12-01T09:53:58.194590+00:00",
+                                                "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_53_attempt_2.log",
+                                                "command":  [
+                                                                "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                "-u",
+                                                                "-m",
+                                                                "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                "--seed",
+                                                                "53",
+                                                                "--gpu-index",
+                                                                "1"
+                                                            ],
+                                                "retry_after_unix":  1796118827.8670464,
+                                                "resource_wait":  true,
+                                                "last_exit_check_utc":  "2026-12-01T09:51:47.867046+00:00",
+                                                "reattached_utc":  "2026-12-01T09:54:32.901812+00:00"
+                                            },
+                                     "67":  {
+                                                "stage":  "RETRY_WAIT",
+                                                "attempts":  [
+                                                                 {
+                                                                     "pid":  20496,
+                                                                     "create_time":  1796120503.0484264,
+                                                                     "gpu":  1,
+                                                                     "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                     "started_utc":  "2026-12-01T10:21:43.051148+00:00",
+                                                                     "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_67_attempt_1.log",
+                                                                     "command":  [
+                                                                                     "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                                     "-u",
+                                                                                     "-m",
+                                                                                     "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                                     "--seed",
+                                                                                     "67",
+                                                                                     "--gpu-index",
+                                                                                     "1"
+                                                                                 ]
+                                                                 }
+                                                             ],
+                                                "failures":  0,
+                                                "pid":  20496,
+                                                "create_time":  1796120503.0484264,
+                                                "gpu":  1,
+                                                "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                "started_utc":  "2026-12-01T10:21:43.051148+00:00",
+                                                "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_67_attempt_1.log",
+                                                "command":  [
+                                                                "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                "-u",
+                                                                "-m",
+                                                                "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                "--seed",
+                                                                "67",
+                                                                "--gpu-index",
+                                                                "1"
+                                                            ],
+                                                "retry_after_unix":  1796120666.7832818,
+                                                "resource_wait":  true,
+                                                "last_exit_check_utc":  "2026-12-01T10:22:26.783281+00:00"
+                                            },
+                                     "79":  {
+                                                "stage":  "PENDING",
+                                                "attempts":  [
+
+                                                             ],
+                                                "failures":  0
+                                            },
+                                     "97":  {
+                                                "stage":  "PENDING",
+                                                "attempts":  [
+
+                                                             ],
+                                                "failures":  0
+                                            },
+                                     "109":  {
+                                                 "stage":  "PENDING",
+                                                 "attempts":  [
+
+                                                              ],
+                                                 "failures":  0
+                                             }
+                                 },
+                       "gpu_groups":  {
+                                          "0":  [
+                                                    17,
+                                                    41,
+                                                    79,
+                                                    97
+                                                ],
+                                          "1":  [
+                                                    29,
+                                                    53,
+                                                    67,
+                                                    109
+                                                ]
+                                      },
+                       "source_binding_bridge_verified":  true,
+                       "submission_priority":  {
+                                                   "ready":  true,
+                                                   "reason":  null,
+                                                   "queue_state":  "RUNNING",
+                                                   "heartbeat_utc":  "2026-12-01T10:44:47Z",
+                                                   "required_gpu_tasks":  44,
+                                                   "missing_tasks":  [
+
+                                                                     ],
+                                                   "pending_tasks":  {
+                                                                         "eval_no_damage":  "WAITING_DEPENDENCIES",
+                                                                         "eval_leave_ISDRJ":  "WAITING_DEPENDENCIES",
+                                                                         "train_no_damage":  "RUNNING",
+                                                                         "train_leave_ISDRJ":  "RUNNING"
+                                                                     },
+                                                   "active_workers":  {
+
+                                                                      },
+                                                   "heartbeat_fresh":  true,
+                                                   "spare_capacity_resume_authorized":  true
+                                               },
+                       "latest_resources":  {
+                                                "gpus":  [
+                                                             {
+                                                                 "physical_gpu_index":  0,
+                                                                 "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                 "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                 "utilization_percent":  96.0,
+                                                                 "memory_used_mib":  13404.0,
+                                                                 "memory_total_mib":  16311.0
+                                                             },
+                                                             {
+                                                                 "physical_gpu_index":  1,
+                                                                 "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                 "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                 "utilization_percent":  99.0,
+                                                                 "memory_used_mib":  14175.0,
+                                                                 "memory_total_mib":  16311.0
+                                                             }
+                                                         ],
+                                                "memory":  {
+                                                               "total_bytes":  137107394560,
+                                                               "available_bytes":  93442801664,
+                                                               "source":  "GlobalMemoryStatusEx",
+                                                               "used_bytes":  43664592896,
+                                                               "utilization_percent":  31.84700069323526
+                                                           },
+                                                "queried_utc":  "2026-12-01T10:44:56.730850+00:00"
+                                            },
+                       "last_dispatch":  {
+                                             "seed":  67,
+                                             "worker":  {
+                                                            "pid":  20496,
+                                                            "create_time":  1796120503.0484264,
+                                                            "gpu":  1,
+                                                            "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                            "started_utc":  "2026-12-01T10:21:43.051148+00:00",
+                                                            "log":  "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_67_attempt_1.log",
+                                                            "command":  [
+                                                                            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+                                                                            "-u",
+                                                                            "-m",
+                                                                            "tools.run_recovp_hybrid_continue512_memory_worker",
+                                                                            "--seed",
+                                                                            "67",
+                                                                            "--gpu-index",
+                                                                            "1"
+                                                                        ]
+                                                        },
+                                             "resources_before_dispatch":  {
+                                                                               "gpus":  [
+                                                                                            {
+                                                                                                "physical_gpu_index":  0,
+                                                                                                "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                                                "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                                                "utilization_percent":  99.0,
+                                                                                                "memory_used_mib":  13404.0,
+                                                                                                "memory_total_mib":  16311.0
+                                                                                            },
+                                                                                            {
+                                                                                                "physical_gpu_index":  1,
+                                                                                                "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                                                "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                                                "utilization_percent":  84.0,
+                                                                                                "memory_used_mib":  14175.0,
+                                                                                                "memory_total_mib":  16311.0
+                                                                                            }
+                                                                                        ],
+                                                                               "memory":  {
+                                                                                              "total_bytes":  137107394560,
+                                                                                              "available_bytes":  92074721280,
+                                                                                              "source":  "GlobalMemoryStatusEx",
+                                                                                              "used_bytes":  45032673280,
+                                                                                              "utilization_percent":  32.84481732332322
+                                                                                          },
+                                                                               "queried_utc":  "2026-12-01T10:21:43.047148+00:00"
+                                                                           }
+                                         },
+                       "seed_progress":  {
+                                             "17":  {
+                                                        "stage":  "VERIFYING_PARENT",
+                                                        "epoch":  null,
+                                                        "last_committed_epoch":  null,
+                                                        "gpu":  null
+                                                    },
+                                             "29":  {
+                                                        "stage":  "TRAINING",
+                                                        "epoch":  376,
+                                                        "last_committed_epoch":  375,
+                                                        "gpu":  1
+                                                    },
+                                             "41":  {
+                                                        "stage":  "TRAINING",
+                                                        "epoch":  340,
+                                                        "last_committed_epoch":  339,
+                                                        "gpu":  0
+                                                    },
+                                             "53":  {
+                                                        "stage":  "TRAINING",
+                                                        "epoch":  342,
+                                                        "last_committed_epoch":  341,
+                                                        "gpu":  1
+                                                    },
+                                             "67":  {
+                                                        "stage":  "VERIFYING_PARENT",
+                                                        "epoch":  null,
+                                                        "last_committed_epoch":  null,
+                                                        "gpu":  null
+                                                    },
+                                             "79":  {
+                                                        "stage":  "TRAINING",
+                                                        "epoch":  281,
+                                                        "last_committed_epoch":  280,
+                                                        "gpu":  0
+                                                    },
+                                             "97":  {
+                                                        "stage":  "TRAINING",
+                                                        "epoch":  280,
+                                                        "last_committed_epoch":  279,
+                                                        "gpu":  0
+                                                    },
+                                             "109":  {
+                                                         "stage":  "CONTINUATION_RESTORE_VERIFIED",
+                                                         "epoch":  null,
+                                                         "last_committed_epoch":  null,
+                                                         "gpu":  0
+                                                     }
+                                         },
+                       "updated_utc":  "2026-12-01T10:44:56.740417+00:00",
+                       "controller_pid":  35544,
+                       "resource_wait":  "both GPUs are at or above 85 percent utilization: {0: 96.0, 1: 99.0}"
+                   },
+    "core_training":  {
+                          "leave_ISDRJ":  {
+                                              "epoch":  102,
+                                              "checkpoint":  "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\leave_ISDRJ\\seed_17\\recovery\\epoch_102.pt",
+                                              "checkpoint_sha256":  "6bdf505e71d3b2538d0c8ef2d6ce600cb6606c7908ce434d971d703a0b41ef58"
+                                          },
+                          "no_damage":  {
+                                            "epoch":  201,
+                                            "checkpoint":  "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\no_damage\\seed_17\\recovery\\epoch_201.pt",
+                                            "checkpoint_sha256":  "c851307bdc7a7402fe94998179333783f104417d5cde83c545921b45660f8369"
+                                        }
+                      },
+    "primary_heartbeat":  "2026-12-01T10:44:47Z"
+}

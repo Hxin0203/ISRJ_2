@@ -1,3 +1,11 @@
+## 2026-12-01 用户明确要求接续512轮训练
+
+- 用户本次明确要求检查512轮续训并在中断时接续，覆盖下方历史暂停要求。沿用八个既有seed及原检查点、优化器/RNG、学习率2e-6和冻结GPU身份，不扩展训练范围。
+- 使用现有 `tools/run_recovp_hybrid_continue512_after_submission.py` 协调器及 `tools/run_recovp_hybrid_continue512_memory_aware.py`，不得重复启动控制器。授权收据为 `evidence/outputs/recovp_hybrid_continue512_after_submission_20261130/USER_RESUME_20261201.json`（服务器）。
+- 已派发的投稿核心任务继续运行；有依赖已满足但尚未运行的核心GPU任务时，暂缓新增512 worker，优先让主流水线派发。仅等待未完成依赖的评价不再阻塞所有续训。每次新派发仍须GPU利用率<85%、物理内存占用<90%，允许共享，保留已冻结设备。
+- 11月28日暂停前续训已保存326/355/325/326/280/280/279/256轮（seed17/29/41/53/67/79/97/109）；这是历史状态，实际进展以新回执为准。不要将历史训练STATUS中的RUNNING当作存活证据。
+- 本轮记录见 `reports/Hybrid_resume512_20261201.md` 和 `evidence/outputs/resume512_20261201/`。原epoch256及逐轮归档保留；seed109原preflight缺失的历史追溯限制保留。CVED-Net重训等其他范围不因本次授权恢复。
+
 ## 2026-11-28 近期投稿核心实验优先级
 
 - 每次ISRJ_2实验先读 `C:/Users/admin/.codex/memories/extensions/ad_hoc/notes/2026-11-28T13-49-02Z-isrj2-submission-critical-priority.md`。该记录包含用户最新单seed检测网格、CVED-Net重训等待明确通知、Hybrid其他四seed暂缓、传统方法仅核心评价，以及Hybrid必要消融和留一机制实验要求。它优先于下方早期全量扩展安排。

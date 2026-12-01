@@ -1,0 +1,569 @@
+{
+  "checked_utc": "2026-12-01T09:47:40.957613+00:00",
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 6317.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 72.0,
+        "memory_used_mib": 7088.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 99013668864,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 38093725696,
+      "utilization_percent": 27.783859374068758
+    },
+    "queried_utc": "2026-12-01T09:47:41.005216+00:00"
+  },
+  "controller": {
+    "pipeline": "recovp_hybrid_continue512_memory_aware_20261130",
+    "stage": "WAITING_RESOURCES",
+    "created_utc": "2026-12-01T09:44:48.092581+00:00",
+    "seeds": {
+      "17": {
+        "stage": "RETRY_WAIT",
+        "attempts": [
+          {
+            "pid": 16976,
+            "create_time": 1796118342.6476684,
+            "gpu": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "started_utc": "2026-12-01T09:45:42.650716+00:00",
+            "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+            "command": [
+              "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+              "-u",
+              "-m",
+              "tools.run_recovp_hybrid_continue512_memory_worker",
+              "--seed",
+              "17",
+              "--gpu-index",
+              "0"
+            ]
+          }
+        ],
+        "failures": 1,
+        "pid": 16976,
+        "create_time": 1796118342.6476684,
+        "gpu": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "started_utc": "2026-12-01T09:45:42.650716+00:00",
+        "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+        "command": [
+          "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+          "-u",
+          "-m",
+          "tools.run_recovp_hybrid_continue512_memory_worker",
+          "--seed",
+          "17",
+          "--gpu-index",
+          "0"
+        ],
+        "retry_after_unix": 1796118503.4922786,
+        "last_exit_check_utc": "2026-12-01T09:46:23.492278+00:00"
+      },
+      "29": {
+        "stage": "RUNNING",
+        "attempts": [
+          {
+            "pid": 33880,
+            "create_time": 1796118300.614432,
+            "gpu": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "started_utc": "2026-12-01T09:45:00.615639+00:00",
+            "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_29_attempt_1.log",
+            "command": [
+              "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+              "-u",
+              "-m",
+              "tools.run_recovp_hybrid_continue512_memory_worker",
+              "--seed",
+              "29",
+              "--gpu-index",
+              "1"
+            ]
+          }
+        ],
+        "failures": 0,
+        "pid": 33880,
+        "create_time": 1796118300.614432,
+        "gpu": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "started_utc": "2026-12-01T09:45:00.615639+00:00",
+        "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_29_attempt_1.log",
+        "command": [
+          "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+          "-u",
+          "-m",
+          "tools.run_recovp_hybrid_continue512_memory_worker",
+          "--seed",
+          "29",
+          "--gpu-index",
+          "1"
+        ],
+        "retry_after_unix": 1796118462.5584848,
+        "last_exit_check_utc": "2026-12-01T09:45:42.558484+00:00",
+        "reconciliation_note": {
+          "at_utc": "2026-12-01T09:47:11.169666+00:00",
+          "reason": "Transient controller process-matching defect repaired; live worker never exited. Prior snapshot preserved.",
+          "prior_failures": 1
+        },
+        "reattached_utc": "2026-12-01T09:47:21.394760+00:00"
+      },
+      "41": {
+        "stage": "PENDING",
+        "attempts": [],
+        "failures": 0
+      },
+      "53": {
+        "stage": "PENDING",
+        "attempts": [],
+        "failures": 0
+      },
+      "67": {
+        "stage": "PENDING",
+        "attempts": [],
+        "failures": 0
+      },
+      "79": {
+        "stage": "PENDING",
+        "attempts": [],
+        "failures": 0
+      },
+      "97": {
+        "stage": "PENDING",
+        "attempts": [],
+        "failures": 0
+      },
+      "109": {
+        "stage": "PENDING",
+        "attempts": [],
+        "failures": 0
+      }
+    },
+    "gpu_groups": {
+      "0": [
+        17,
+        41,
+        79,
+        97
+      ],
+      "1": [
+        29,
+        53,
+        67,
+        109
+      ]
+    },
+    "source_binding_bridge_verified": true,
+    "submission_priority": {
+      "ready": true,
+      "reason": null,
+      "queue_state": "RUNNING",
+      "heartbeat_utc": "2026-12-01T09:47:06Z",
+      "required_gpu_tasks": 44,
+      "missing_tasks": [],
+      "pending_tasks": {
+        "eval_no_damage": "WAITING_DEPENDENCIES",
+        "eval_leave_ISDRJ": "WAITING_DEPENDENCIES",
+        "train_no_damage": "RUNNING",
+        "train_leave_ISDRJ": "RUNNING"
+      },
+      "active_workers": {},
+      "heartbeat_fresh": true,
+      "spare_capacity_resume_authorized": true
+    },
+    "latest_resources": {
+      "gpus": [
+        {
+          "physical_gpu_index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 94.0,
+          "memory_used_mib": 6317.0,
+          "memory_total_mib": 16311.0
+        },
+        {
+          "physical_gpu_index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 94.0,
+          "memory_used_mib": 7088.0,
+          "memory_total_mib": 16311.0
+        }
+      ],
+      "memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 99339431936,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 37767962624,
+        "utilization_percent": 27.5462623625834
+      },
+      "queried_utc": "2026-12-01T09:47:30.407588+00:00"
+    },
+    "last_dispatch": {
+      "seed": 17,
+      "worker": {
+        "pid": 16976,
+        "create_time": 1796118342.6476684,
+        "gpu": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "started_utc": "2026-12-01T09:45:42.650716+00:00",
+        "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+        "command": [
+          "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+          "-u",
+          "-m",
+          "tools.run_recovp_hybrid_continue512_memory_worker",
+          "--seed",
+          "17",
+          "--gpu-index",
+          "0"
+        ]
+      },
+      "resources_before_dispatch": {
+        "gpus": [
+          {
+            "physical_gpu_index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "utilization_percent": 76.0,
+            "memory_used_mib": 6317.0,
+            "memory_total_mib": 16311.0
+          },
+          {
+            "physical_gpu_index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "utilization_percent": 0.0,
+            "memory_used_mib": 5758.0,
+            "memory_total_mib": 16311.0
+          }
+        ],
+        "memory": {
+          "total_bytes": 137107394560,
+          "available_bytes": 98338017280,
+          "source": "GlobalMemoryStatusEx",
+          "used_bytes": 38769377280,
+          "utilization_percent": 28.276649413707595
+        },
+        "queried_utc": "2026-12-01T09:45:42.646200+00:00"
+      }
+    },
+    "seed_progress": {
+      "17": {
+        "stage": "VERIFYING_PARENT",
+        "epoch": null,
+        "last_committed_epoch": null,
+        "gpu": null
+      },
+      "29": {
+        "stage": "TRAINING",
+        "epoch": 357,
+        "last_committed_epoch": 356,
+        "gpu": 1
+      },
+      "41": {
+        "stage": "TRAINING",
+        "epoch": 326,
+        "last_committed_epoch": 325,
+        "gpu": 0
+      },
+      "53": {
+        "stage": "TRAINING",
+        "epoch": 327,
+        "last_committed_epoch": 326,
+        "gpu": 1
+      },
+      "67": {
+        "stage": "TRAINING",
+        "epoch": 281,
+        "last_committed_epoch": 280,
+        "gpu": 1
+      },
+      "79": {
+        "stage": "TRAINING",
+        "epoch": 281,
+        "last_committed_epoch": 280,
+        "gpu": 0
+      },
+      "97": {
+        "stage": "TRAINING",
+        "epoch": 280,
+        "last_committed_epoch": 279,
+        "gpu": 0
+      },
+      "109": {
+        "stage": "CONTINUATION_RESTORE_VERIFIED",
+        "epoch": null,
+        "last_committed_epoch": null,
+        "gpu": 0
+      }
+    },
+    "updated_utc": "2026-12-01T09:47:30.412588+00:00",
+    "controller_pid": 35544,
+    "resource_wait": "both GPUs are at or above 85 percent utilization: {0: 94.0, 1: 94.0}"
+  },
+  "seeds": [
+    {
+      "seed": 17,
+      "saved_epoch": 326,
+      "checkpoint_sha256": "d01d5ad586ba1a1a58a840a00d2e33e0a43b5b66ce161937d907b86a4d40b659",
+      "status": {
+        "stage": "VERIFYING_PARENT",
+        "seed": 17,
+        "pid": 41880,
+        "updated_utc": "2026-12-01T09:45:43.982332+00:00"
+      },
+      "logical_workers": []
+    },
+    {
+      "seed": 29,
+      "saved_epoch": 356,
+      "checkpoint_sha256": "71ba4f2d13b77e821231b2792925b45cc41e2f10c2776bb31ab53c18ef860530",
+      "status": {
+        "stage": "TRAINING",
+        "seed": 29,
+        "epoch": 357,
+        "epochs": 512,
+        "last_committed_epoch": 356,
+        "update": 1,
+        "metrics": {
+          "total": 0.22269139625132084,
+          "endpoint": 0.16623587859794497,
+          "pc": 0.2301999032497406,
+          "damage": 0.03174541890621185,
+          "tail": 0.03380208628368564,
+          "final_total": 0.0632895459420979,
+          "stage1_total": 0.637607404962182,
+          "final_tail": 0.018706532195210457,
+          "stage1_tail": 0.06038221635390073,
+          "tail_peak_db": 0.5526106059551239,
+          "stage1_tail_peak_db": 3.730773091316223,
+          "gradient_norm": 0.5721858143806458,
+          "lr": 2e-06
+        },
+        "gpu": 1,
+        "pid": 15800,
+        "updated_utc": "2026-12-01T09:47:25.550771+00:00"
+      },
+      "logical_workers": [
+        {
+          "pid": 33880,
+          "ppid": 40480,
+          "create_time": 1796118300.614432
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "saved_epoch": 325,
+      "checkpoint_sha256": "746181539ea800e09f1311d6baa26747b288f21cae22e6e364180489a06b419b",
+      "status": {
+        "stage": "TRAINING",
+        "seed": 41,
+        "epoch": 326,
+        "epochs": 512,
+        "last_committed_epoch": 325,
+        "update": 36,
+        "metrics": {
+          "total": 0.35976357758045197,
+          "endpoint": 0.27737812511622906,
+          "pc": 0.38241929188370705,
+          "damage": 0.04196982178837061,
+          "tail": 0.04347440879791975,
+          "final_total": 0.07071950379759073,
+          "stage1_total": 1.1561763100326061,
+          "final_tail": 0.026845197658985853,
+          "stage1_tail": 0.06651684083044529,
+          "tail_peak_db": -0.47064208984375,
+          "stage1_tail_peak_db": 2.892430752515793,
+          "gradient_norm": 0.6242238283157349,
+          "lr": 2e-06
+        },
+        "gpu": 0,
+        "pid": 28760,
+        "updated_utc": "2026-11-28T06:31:57.868196+00:00"
+      },
+      "logical_workers": []
+    },
+    {
+      "seed": 53,
+      "saved_epoch": 326,
+      "checkpoint_sha256": "96d17a94f7ec42830b4cc020cd25bb1375289436982849222c657828d50cda90",
+      "status": {
+        "stage": "TRAINING",
+        "seed": 53,
+        "epoch": 327,
+        "epochs": 512,
+        "last_committed_epoch": 326,
+        "update": 24,
+        "metrics": {
+          "total": 0.20175869204103947,
+          "endpoint": 0.15497503988444805,
+          "pc": 0.20573490299284458,
+          "damage": 0.02449433831498027,
+          "tail": 0.0343163629877381,
+          "final_total": 0.05343704763799906,
+          "stage1_total": 0.5932865869253874,
+          "final_tail": 0.02695677988231182,
+          "stage1_tail": 0.02943832683376968,
+          "tail_peak_db": -2.974734604358673,
+          "stage1_tail_peak_db": -0.8921550959348679,
+          "gradient_norm": 1.0893094539642334,
+          "lr": 2e-06
+        },
+        "gpu": 1,
+        "pid": 37932,
+        "updated_utc": "2026-11-28T06:32:05.051957+00:00"
+      },
+      "logical_workers": []
+    },
+    {
+      "seed": 67,
+      "saved_epoch": 280,
+      "checkpoint_sha256": "8b87cfd453e1d812e41a53ca1b08c7ffe41b47a11a4a97fad4831371ae79b98b",
+      "status": {
+        "stage": "TRAINING",
+        "seed": 67,
+        "epoch": 281,
+        "epochs": 512,
+        "last_committed_epoch": 280,
+        "update": 36,
+        "metrics": {
+          "total": 0.310004947707057,
+          "endpoint": 0.23167478665709496,
+          "pc": 0.2982480153441429,
+          "damage": 0.044173301197588444,
+          "tail": 0.08664121385663748,
+          "final_total": 0.08721474092453718,
+          "stage1_total": 0.8911608345806599,
+          "final_tail": 0.05662169223069213,
+          "stage1_tail": 0.1200780738145113,
+          "tail_peak_db": 1.0821088403463364,
+          "stage1_tail_peak_db": 3.8728147149086,
+          "gradient_norm": 1.3713290691375732,
+          "lr": 2e-06
+        },
+        "gpu": 1,
+        "pid": 20904,
+        "updated_utc": "2026-11-28T07:50:49.198931+00:00"
+      },
+      "logical_workers": []
+    },
+    {
+      "seed": 79,
+      "saved_epoch": 280,
+      "checkpoint_sha256": "e0c024a437d8e233aa5838a09e0207e8f81e337ec5decaee683ef463d3616089",
+      "status": {
+        "stage": "TRAINING",
+        "seed": 79,
+        "epoch": 281,
+        "epochs": 512,
+        "last_committed_epoch": 280,
+        "update": 24,
+        "metrics": {
+          "total": 0.21243823319673538,
+          "endpoint": 0.16819532494992018,
+          "pc": 0.22365777753293514,
+          "damage": 0.021803582785651088,
+          "tail": 0.0014711040566908196,
+          "final_total": 0.042867660988122225,
+          "stage1_total": 0.6782823223620653,
+          "final_tail": 0.0,
+          "stage1_tail": 0.005884416226763278,
+          "tail_peak_db": -2.0167898535728455,
+          "stage1_tail_peak_db": -0.4200957119464874,
+          "gradient_norm": 0.6046919822692871,
+          "lr": 2e-06
+        },
+        "gpu": 0,
+        "pid": 32240,
+        "updated_utc": "2026-11-28T07:51:17.915227+00:00"
+      },
+      "logical_workers": []
+    },
+    {
+      "seed": 97,
+      "saved_epoch": 279,
+      "checkpoint_sha256": "fb7e630ce43600621d0a01b835c7ae966f5481529346658df247573c5deda68e",
+      "status": {
+        "stage": "TRAINING",
+        "seed": 97,
+        "epoch": 280,
+        "epochs": 512,
+        "last_committed_epoch": 279,
+        "update": 24,
+        "metrics": {
+          "total": 0.34358002431690693,
+          "endpoint": 0.28079703729599714,
+          "pc": 0.39728298876434565,
+          "damage": 0.022921196883544326,
+          "tail": 0.0026696898639784195,
+          "final_total": 0.048847371712327003,
+          "stage1_total": 1.1789306132122874,
+          "final_tail": 0.0,
+          "stage1_tail": 0.010678759455913678,
+          "tail_peak_db": -0.32780152559280396,
+          "stage1_tail_peak_db": 1.781517744064331,
+          "gradient_norm": 0.5477731227874756,
+          "lr": 2e-06
+        },
+        "gpu": 0,
+        "pid": 40912,
+        "updated_utc": "2026-11-28T07:51:04.122604+00:00"
+      },
+      "logical_workers": []
+    },
+    {
+      "seed": 109,
+      "saved_epoch": 256,
+      "checkpoint_sha256": null,
+      "status": {
+        "stage": "CONTINUATION_RESTORE_VERIFIED",
+        "seed": 109,
+        "parent_sha256": "f533891830764e2e06523b114b2bd6dc73f4dd3689591cfa7f1f34cfd160c371",
+        "optimizer_slots": 100,
+        "rng_restored": true,
+        "model_restored": true,
+        "gpu": 0,
+        "updated_utc": "2026-11-28T02:40:34.739141+00:00"
+      },
+      "logical_workers": []
+    }
+  ],
+  "submission": {
+    "heartbeat_utc": "2026-12-01T09:47:52Z",
+    "controller_pid": 32304,
+    "controller_alive": true,
+    "no_damage": {
+      "epoch": 195,
+      "checkpoint": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\no_damage\\seed_17\\recovery\\epoch_195.pt",
+      "checkpoint_sha256": "2513020eb26172d8549be1ff47002b3406e536394f6160c2307bbf048f887b36"
+    },
+    "leave_ISDRJ": {
+      "epoch": 96,
+      "checkpoint": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\leave_ISDRJ\\seed_17\\recovery\\epoch_096.pt",
+      "checkpoint_sha256": "b71ff9e7c59119ccf22a662b4efb6498e2d49de013dfb277ec8056c4873a0633"
+    }
+  },
+  "deployed_sources": {
+    "tools/run_recovp_hybrid_continue512_memory_aware.py": "089cac2c68c33213100a60c60ecca8b956c1ee041df984e69dabe1abc00c9744",
+    "tools/run_recovp_hybrid_continue512_after_submission.py": "5ab3b56bbe35878c2b84332cc8a65328e826a553c91993bf0bb9652bae02f6df",
+    "tools/continuation_priority_policy.py": "b94c6796698ca91da60d2224cfe5f01a20026fef4db66c39ea7f77c0746bfeba",
+    "tools/run_recovp_hybrid_continue512_memory_worker.py": "f21636605be32cff14a60596490d9bd926b444fdd856eb455ecb8e45987ec9ab"
+  }
+}

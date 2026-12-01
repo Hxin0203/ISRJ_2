@@ -1,0 +1,987 @@
+{
+  "checked_utc": "2026-12-01T09:43:54.067809+00:00",
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 98.0,
+        "memory_used_mib": 6317.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 101701120000,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 35406274560,
+      "utilization_percent": 25.823752740415287
+    },
+    "queried_utc": "2026-12-01T09:43:54.132415+00:00"
+  },
+  "seeds": [
+    {
+      "seed": 17,
+      "saved_epoch": 326,
+      "checkpoint_sha256": "d01d5ad586ba1a1a58a840a00d2e33e0a43b5b66ce161937d907b86a4d40b659",
+      "config_sha256": "d2c04794e588d03cfbc43781afb377cfe9a11d94807cba436e3e59b7249f19ea",
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "370cc71f35a718bd39e7fed01ba6f9d1982259fc89576efb6d974db66acecac7",
+      "preflight_observed_sha256": "370cc71f35a718bd39e7fed01ba6f9d1982259fc89576efb6d974db66acecac7",
+      "continuation_recovery_count": 71,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 322,
+          "total": 0.33562286707456224,
+          "final_total": 0.06353272282285616,
+          "damage": 0.03361620857322123,
+          "epoch_elapsed_seconds": 196.38171739992686
+        },
+        {
+          "epoch": 323,
+          "total": 0.33561967727534164,
+          "final_total": 0.06352755440457258,
+          "damage": 0.03363243366159926,
+          "epoch_elapsed_seconds": 196.39517509983853
+        },
+        {
+          "epoch": 324,
+          "total": 0.3355941924965009,
+          "final_total": 0.06351947873675574,
+          "damage": 0.03360019323978728,
+          "epoch_elapsed_seconds": 196.20006679999642
+        },
+        {
+          "epoch": 325,
+          "total": 0.335589665347167,
+          "final_total": 0.06353543911245652,
+          "damage": 0.033600245442357846,
+          "epoch_elapsed_seconds": 196.51734700007364
+        },
+        {
+          "epoch": 326,
+          "total": 0.33559541080224636,
+          "final_total": 0.06353323036940613,
+          "damage": 0.03366025837992007,
+          "epoch_elapsed_seconds": 197.66293420013972
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 29,
+      "saved_epoch": 355,
+      "checkpoint_sha256": "df935ba345954ceb169771c735dd96b4ef043c65a807917a1a01f2657ba5c135",
+      "config_sha256": "6e0d33ed0d01621abd4c5f73cf8209eb07db07c5b77043808e8fce0f18ac35da",
+      "gpu": 1,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "cce84aa7a9103816e3378fa9f30641847e0daef95482e6c1e00b2845a0f29786",
+      "preflight_observed_sha256": "cce84aa7a9103816e3378fa9f30641847e0daef95482e6c1e00b2845a0f29786",
+      "continuation_recovery_count": 100,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 351,
+          "total": 0.3312479112064466,
+          "final_total": 0.06514817746938206,
+          "damage": 0.033789158522267826,
+          "epoch_elapsed_seconds": 190.08515530009754
+        },
+        {
+          "epoch": 352,
+          "total": 0.33123873483661254,
+          "final_total": 0.06515806480698909,
+          "damage": 0.03377317181730177,
+          "epoch_elapsed_seconds": 189.8715653999243
+        },
+        {
+          "epoch": 353,
+          "total": 0.3312242566025816,
+          "final_total": 0.06513853975532886,
+          "damage": 0.03379410421136223,
+          "epoch_elapsed_seconds": 190.58698490005918
+        },
+        {
+          "epoch": 354,
+          "total": 0.33121427946995635,
+          "final_total": 0.06513690590509214,
+          "damage": 0.03378785654300979,
+          "epoch_elapsed_seconds": 189.88019139994867
+        },
+        {
+          "epoch": 355,
+          "total": 0.3312000552129272,
+          "final_total": 0.0651329143535501,
+          "damage": 0.033793866673174,
+          "epoch_elapsed_seconds": 190.22870049998164
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 41,
+      "saved_epoch": 325,
+      "checkpoint_sha256": "746181539ea800e09f1311d6baa26747b288f21cae22e6e364180489a06b419b",
+      "config_sha256": "23b163fed1c7dae71725b292700ee02bc2bad615b56a0a81502a8063e571826f",
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "609e19a08deda4e7b72aa9d6a9042a16ee05ea2c2b867f9a73ad8c96cd1c6672",
+      "preflight_observed_sha256": "609e19a08deda4e7b72aa9d6a9042a16ee05ea2c2b867f9a73ad8c96cd1c6672",
+      "continuation_recovery_count": 70,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 321,
+          "total": 0.3334323469219574,
+          "final_total": 0.05825668694645477,
+          "damage": 0.03165688424390586,
+          "epoch_elapsed_seconds": 196.30695070000365
+        },
+        {
+          "epoch": 322,
+          "total": 0.333416191827079,
+          "final_total": 0.05825761334078076,
+          "damage": 0.031679137944593094,
+          "epoch_elapsed_seconds": 196.32632280001417
+        },
+        {
+          "epoch": 323,
+          "total": 0.3334246459902109,
+          "final_total": 0.05825260698717708,
+          "damage": 0.03165425148472423,
+          "epoch_elapsed_seconds": 196.32730480004102
+        },
+        {
+          "epoch": 324,
+          "total": 0.33339205972636893,
+          "final_total": 0.05825852039076077,
+          "damage": 0.03167901880321248,
+          "epoch_elapsed_seconds": 196.37034200015478
+        },
+        {
+          "epoch": 325,
+          "total": 0.33339560905005783,
+          "final_total": 0.0582454263130785,
+          "damage": 0.03165756453139087,
+          "epoch_elapsed_seconds": 197.05940090003423
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 53,
+      "saved_epoch": 326,
+      "checkpoint_sha256": "96d17a94f7ec42830b4cc020cd25bb1375289436982849222c657828d50cda90",
+      "config_sha256": "5e06977cccd773f1e41db5c10f37c0fcdd1611866032898aceee281f48d0f9ac",
+      "gpu": 1,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "98c29b53ceabf3fbc20999a80d2474c47147817f8011a55fed96f323165ee245",
+      "preflight_observed_sha256": "98c29b53ceabf3fbc20999a80d2474c47147817f8011a55fed96f323165ee245",
+      "continuation_recovery_count": 71,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 322,
+          "total": 0.3369113111887903,
+          "final_total": 0.060497176644275896,
+          "damage": 0.03144072673361128,
+          "epoch_elapsed_seconds": 190.17552669998258
+        },
+        {
+          "epoch": 323,
+          "total": 0.3368986262551819,
+          "final_total": 0.060500752263275594,
+          "damage": 0.03146399172449795,
+          "epoch_elapsed_seconds": 190.26206189999357
+        },
+        {
+          "epoch": 324,
+          "total": 0.336886447010329,
+          "final_total": 0.06049641415302176,
+          "damage": 0.031452218581155954,
+          "epoch_elapsed_seconds": 190.27624769997783
+        },
+        {
+          "epoch": 325,
+          "total": 0.3368981743648571,
+          "final_total": 0.0604942984743199,
+          "damage": 0.03144200938428791,
+          "epoch_elapsed_seconds": 190.47338650003076
+        },
+        {
+          "epoch": 326,
+          "total": 0.33690819576925907,
+          "final_total": 0.060499054792065486,
+          "damage": 0.03143900271243183,
+          "epoch_elapsed_seconds": 190.3409907000605
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 67,
+      "saved_epoch": 280,
+      "checkpoint_sha256": "8b87cfd453e1d812e41a53ca1b08c7ffe41b47a11a4a97fad4831371ae79b98b",
+      "config_sha256": "36e92dba00b19d72c8ca97cbb701abca518f896d6e877717da8e6d998bef176d",
+      "gpu": 1,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "2f36841edc64e6980819849217701e5240fd66b3b8fa059a8c56d9aff72444b2",
+      "preflight_observed_sha256": "2f36841edc64e6980819849217701e5240fd66b3b8fa059a8c56d9aff72444b2",
+      "continuation_recovery_count": 25,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 276,
+          "total": 0.3367489989711127,
+          "final_total": 0.06144692389837777,
+          "damage": 0.03236969712694796,
+          "epoch_elapsed_seconds": 190.1679262998514
+        },
+        {
+          "epoch": 277,
+          "total": 0.3367144517445316,
+          "final_total": 0.061430329961391784,
+          "damage": 0.03233041923279719,
+          "epoch_elapsed_seconds": 190.0680177002214
+        },
+        {
+          "epoch": 278,
+          "total": 0.3367125476846316,
+          "final_total": 0.061450503237817124,
+          "damage": 0.03234464318908673,
+          "epoch_elapsed_seconds": 190.3402911000885
+        },
+        {
+          "epoch": 279,
+          "total": 0.33670916087188135,
+          "final_total": 0.06142841979453806,
+          "damage": 0.03232579614026084,
+          "epoch_elapsed_seconds": 190.12986849993467
+        },
+        {
+          "epoch": 280,
+          "total": 0.33668306889012456,
+          "final_total": 0.06143106550249892,
+          "damage": 0.03233799223138097,
+          "epoch_elapsed_seconds": 189.96959430002607
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 79,
+      "saved_epoch": 280,
+      "checkpoint_sha256": "e0c024a437d8e233aa5838a09e0207e8f81e337ec5decaee683ef463d3616089",
+      "config_sha256": "14d11aeb55e7d364e86f0d523632774ce61ca594ec80dcf26a9fde5ee1679dd4",
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "a3cf3d70a552f6629c9f9f5334a7aeafd80a8c1cf4cd053eafc7cb9a147f66b2",
+      "preflight_observed_sha256": "a3cf3d70a552f6629c9f9f5334a7aeafd80a8c1cf4cd053eafc7cb9a147f66b2",
+      "continuation_recovery_count": 25,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 276,
+          "total": 0.3264120270711525,
+          "final_total": 0.0576978385700689,
+          "damage": 0.03156265537351525,
+          "epoch_elapsed_seconds": 196.29985680012032
+        },
+        {
+          "epoch": 277,
+          "total": 0.32639379606795654,
+          "final_total": 0.057696724237757735,
+          "damage": 0.0315630580104577,
+          "epoch_elapsed_seconds": 196.2522917999886
+        },
+        {
+          "epoch": 278,
+          "total": 0.32638235589062486,
+          "final_total": 0.057692665825015865,
+          "damage": 0.03154167850880185,
+          "epoch_elapsed_seconds": 196.1776441000402
+        },
+        {
+          "epoch": 279,
+          "total": 0.32637789005336043,
+          "final_total": 0.057695592224869564,
+          "damage": 0.03155145310544564,
+          "epoch_elapsed_seconds": 196.00258819991723
+        },
+        {
+          "epoch": 280,
+          "total": 0.32635826407931745,
+          "final_total": 0.057691390175023116,
+          "damage": 0.03154226753880115,
+          "epoch_elapsed_seconds": 196.20075739989989
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 97,
+      "saved_epoch": 279,
+      "checkpoint_sha256": "fb7e630ce43600621d0a01b835c7ae966f5481529346658df247573c5deda68e",
+      "config_sha256": "8d38f175def1b4c8810780a8a186cf00d1c733fa000f4f16202c9eb6328c653b",
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "source_mismatches": {
+        "tools/server_gpu_admission.py": {
+          "expected": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+          "actual": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2"
+        }
+      },
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "5b59bee130922fc9b9a32ad148c0fa75c6290e4d2d4fe7c9e194a88c923e88b9",
+      "preflight_observed_sha256": "5b59bee130922fc9b9a32ad148c0fa75c6290e4d2d4fe7c9e194a88c923e88b9",
+      "continuation_recovery_count": 24,
+      "recent_epoch_training_metrics": [
+        {
+          "epoch": 275,
+          "total": 0.3289585203989797,
+          "final_total": 0.05738310521701351,
+          "damage": 0.03061016088759061,
+          "epoch_elapsed_seconds": 196.27240139991045
+        },
+        {
+          "epoch": 276,
+          "total": 0.32895594609241624,
+          "final_total": 0.05739206590806134,
+          "damage": 0.03061856816445167,
+          "epoch_elapsed_seconds": 196.26598190004006
+        },
+        {
+          "epoch": 277,
+          "total": 0.32893690744337317,
+          "final_total": 0.05738400483096484,
+          "damage": 0.030605314147881774,
+          "epoch_elapsed_seconds": 196.0697631998919
+        },
+        {
+          "epoch": 278,
+          "total": 0.3289181372868673,
+          "final_total": 0.05737798652262427,
+          "damage": 0.030595281285059173,
+          "epoch_elapsed_seconds": 196.09533830010332
+        },
+        {
+          "epoch": 279,
+          "total": 0.32890524130198173,
+          "final_total": 0.057374898761433236,
+          "damage": 0.030610354794286348,
+          "epoch_elapsed_seconds": 196.05131329991855
+        }
+      ],
+      "complete512": false
+    },
+    {
+      "seed": 109,
+      "saved_epoch": 256,
+      "checkpoint_sha256": "f533891830764e2e06523b114b2bd6dc73f4dd3689591cfa7f1f34cfd160c371",
+      "config_sha256": "0818f758a27e883ec1a754de9d4d8f83698376914b13a4101fe77eb7e27b7dc8",
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "source_mismatches": {},
+      "source_data_latest_checkpoint_verified": true,
+      "optimizer_rng_present": true,
+      "preflight_recorded_sha256": "ff5dda96ca4278eaa4f6e8465d99f50cc69351348441c9745c632153849fbaa1",
+      "preflight_observed_sha256": "9e124798345223d591d2401670d98a4090e77c77229af27d15baca5d40be1346",
+      "continuation_recovery_count": 0,
+      "recent_epoch_training_metrics": [],
+      "complete512": false
+    }
+  ],
+  "submission": {
+    "state": "RUNNING",
+    "heartbeat_utc": "2026-12-01T09:43:51Z",
+    "controller_pid": 32304,
+    "tasks": {
+      "classical_main": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 19348
+      },
+      "grid_GMM-OMP_0": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 9532
+      },
+      "grid_GMM-OMP_1": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 14236
+      },
+      "grid_GMM-OMP_2": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 22228
+      },
+      "grid_GMM-OMP_3": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 11516
+      },
+      "grid_GMM-OMP_4": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 10712
+      },
+      "grid_GMM-OMP_5": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 28008
+      },
+      "grid_GMM-OMP_6": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 17112
+      },
+      "grid_GMM-OMP_7": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 42024
+      },
+      "grid_Max-TF_0": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 18784
+      },
+      "grid_Max-TF_1": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 31144
+      },
+      "grid_Max-TF_2": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 38176
+      },
+      "grid_Max-TF_3": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 19608
+      },
+      "grid_Max-TF_4": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 34688
+      },
+      "grid_Max-TF_5": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 22372
+      },
+      "grid_Max-TF_6": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 41632
+      },
+      "grid_Max-TF_7": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 40756
+      },
+      "prepare_widths": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 9700
+      },
+      "topics_GMM-OMP": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 40724
+      },
+      "topics_Max-TF": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 30744
+      },
+      "widths_GMM-OMP_0": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 16164
+      },
+      "widths_GMM-OMP_1": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 2460
+      },
+      "widths_GMM-OMP_2": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 42708
+      },
+      "widths_GMM-OMP_3": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 24020
+      },
+      "widths_Max-TF_0": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 10920
+      },
+      "widths_Max-TF_1": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 43476
+      },
+      "widths_Max-TF_2": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 25132
+      },
+      "widths_Max-TF_3": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 41144
+      },
+      "main_Hybrid67": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 34100
+      },
+      "main_CVEDNet": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 31660
+      },
+      "main_UNet17": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 32428
+      },
+      "main_UNetTail17": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 36432
+      },
+      "main_Hybrid17": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 11640
+      },
+      "topics_Hybrid67": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 6316
+      },
+      "topics_CVEDNet": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 39476
+      },
+      "train_stage1_only": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 15632
+      },
+      "train_refiner_only": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 18392
+      },
+      "widths_Hybrid67": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": null
+      },
+      "widths_CVEDNet": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": null
+      },
+      "grid_CVEDNet": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": null
+      },
+      "eval_stage1_only": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 33660
+      },
+      "eval_refiner_only": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 2532
+      },
+      "eval_alpha_one": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 22720
+      },
+      "eval_no_damage": {
+        "state": "WAITING_DEPENDENCIES",
+        "pid": null
+      },
+      "eval_no_pc": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 35228
+      },
+      "eval_no_tail": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 14300
+      },
+      "eval_no_aux": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 15548
+      },
+      "eval_leave_ISDRJ": {
+        "state": "WAITING_DEPENDENCIES",
+        "pid": null
+      },
+      "eval_leave_ISRRJ": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 26920
+      },
+      "eval_leave_ISCRJ": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 12040
+      },
+      "train_alpha_one": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 12912
+      },
+      "train_no_damage": {
+        "state": "RUNNING",
+        "pid": 17108
+      },
+      "train_no_pc": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 5072
+      },
+      "train_no_tail": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 40308
+      },
+      "train_no_aux": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 43164
+      },
+      "train_leave_ISDRJ": {
+        "state": "RUNNING",
+        "pid": 36292
+      },
+      "train_leave_ISRRJ": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 27588
+      },
+      "train_leave_ISCRJ": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 25612
+      },
+      "postprocessing": {
+        "state": "ARCHIVED_USER_SCOPE",
+        "pid": 30980
+      },
+      "sparse_main_GMM-OMP": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 26676
+      },
+      "sparse_main_Max-TF": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 33980
+      },
+      "sparse_postprocessing": {
+        "state": "RUNNING",
+        "pid": 3364
+      },
+      "sparse_topics_GMM-OMP": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 24472
+      },
+      "sparse_topics_Max-TF": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 29540
+      },
+      "sparse_widths_GMM-OMP_0": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 16824
+      },
+      "sparse_widths_GMM-OMP_1": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 19092
+      },
+      "sparse_widths_GMM-OMP_2": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 39076
+      },
+      "sparse_widths_GMM-OMP_3": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 6408
+      },
+      "sparse_widths_Max-TF_0": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 16244
+      },
+      "sparse_widths_Max-TF_1": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 41232
+      },
+      "sparse_widths_Max-TF_2": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 6064
+      },
+      "sparse_widths_Max-TF_3": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 42500
+      },
+      "sparse_main_Hybrid67": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 5484
+      },
+      "sparse_topics_Hybrid67": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 18908
+      },
+      "sparse_topics_CVEDNet": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 1824
+      },
+      "sparse_main_CVEDNet": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 8860
+      },
+      "sparse_main_UNet17": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 14252
+      },
+      "sparse_main_UNetTail17": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 35412
+      },
+      "ablation_reference_Hybrid17": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 16868
+      },
+      "sparse_widths_Hybrid67_0": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 41128
+      },
+      "sparse_widths_Hybrid67_1": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 42808
+      },
+      "sparse_widths_Hybrid67_2": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 26000
+      },
+      "sparse_widths_Hybrid67_3": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 19800
+      },
+      "sparse_widths_CVEDNet_0": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 41800
+      },
+      "sparse_widths_CVEDNet_1": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 43916
+      },
+      "sparse_widths_CVEDNet_2": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 10128
+      },
+      "sparse_widths_CVEDNet_3": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 7416
+      },
+      "sparse_widths_UNet17_0": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 39768
+      },
+      "sparse_widths_UNet17_1": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 33300
+      },
+      "sparse_widths_UNet17_2": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 34364
+      },
+      "sparse_widths_UNet17_3": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 5420
+      },
+      "sparse_widths_UNetTail17_0": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 42220
+      },
+      "sparse_widths_UNetTail17_1": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 39440
+      },
+      "sparse_widths_UNetTail17_2": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 38884
+      },
+      "sparse_widths_UNetTail17_3": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 43416
+      },
+      "grid_Hybrid67": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 21412
+      },
+      "reference_widths_Hybrid67": {
+        "state": "COMPLETED_VERIFIED",
+        "pid": 6032
+      }
+    }
+  },
+  "unfinished_training": {
+    "no_damage": {
+      "epoch": 194,
+      "checkpoint": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\no_damage\\seed_17\\recovery\\epoch_194.pt",
+      "checkpoint_sha256": "9f758d2df69b1a6ef36968cd9f7c31f48feefc5aec7aca2fc40f9d0aa688a278"
+    },
+    "leave_ISDRJ": {
+      "epoch": 95,
+      "checkpoint": "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\leave_ISDRJ\\seed_17\\recovery\\epoch_095.pt",
+      "checkpoint_sha256": "b7c403f4a4adc04701789861c963e3f27ef0e7f1b1858d96e22b19b54026c3d3"
+    }
+  },
+  "processes": [
+    {
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_pipeline"
+      ],
+      "pid": 9444,
+      "name": "python.exe",
+      "ppid": 1944,
+      "create_time": 1796036513.564273
+    },
+    {
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.run_recovp_hybrid_continue512_after_submission"
+      ],
+      "pid": 9632,
+      "name": "python.exe",
+      "ppid": 8568,
+      "create_time": 1796052417.2958717
+    },
+    {
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_hybrid_train",
+        "--variant",
+        "no_damage"
+      ],
+      "pid": 17108,
+      "name": "python.exe",
+      "ppid": 32304,
+      "create_time": 1796064106.1879776
+    },
+    {
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_summary",
+        "--watch"
+      ],
+      "pid": 25788,
+      "name": "python.exe",
+      "ppid": 6604,
+      "create_time": 1796115218.0578537
+    },
+    {
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_summary",
+        "--watch"
+      ],
+      "pid": 27740,
+      "name": "python.exe",
+      "ppid": 25788,
+      "create_time": 1796115218.074839
+    },
+    {
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_critical_pipeline"
+      ],
+      "pid": 32304,
+      "name": "python.exe",
+      "ppid": 9444,
+      "create_time": 1796036513.5725236
+    },
+    {
+      "cmdline": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_hybrid_train",
+        "--variant",
+        "leave_ISDRJ"
+      ],
+      "pid": 36292,
+      "name": "python.exe",
+      "ppid": 32304,
+      "create_time": 1796099431.6278079
+    },
+    {
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.run_recovp_hybrid_continue512_after_submission"
+      ],
+      "pid": 38428,
+      "name": "python.exe",
+      "ppid": 9632,
+      "create_time": 1796052417.302478
+    },
+    {
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_hybrid_train",
+        "--variant",
+        "no_damage"
+      ],
+      "pid": 38460,
+      "name": "python.exe",
+      "ppid": 17108,
+      "create_time": 1796064106.1985788
+    },
+    {
+      "cmdline": [
+        "C:\\Users\\admin\\AppData\\Local\\uv\\python\\cpython-3.12.15-windows-x86_64-none\\python.exe",
+        "-u",
+        "-m",
+        "tools.submission_hybrid_train",
+        "--variant",
+        "leave_ISDRJ"
+      ],
+      "pid": 40084,
+      "name": "python.exe",
+      "ppid": 36292,
+      "create_time": 1796099431.6338153
+    }
+  ]
+}

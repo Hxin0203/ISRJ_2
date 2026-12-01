@@ -15,6 +15,7 @@ from tools.durable_io import atomic_copy, atomic_json
 from tools.server_gpu_admission import GPU_UUIDS, require_server_identity
 from tools.stable_hash import sha
 from tools.submission_critical_pipeline import jobs as submission_jobs
+from tools.continuation_priority_policy import priority_blockers
 
 
 PIPELINE = "recovp_hybrid_continue512_after_submission_20261130"
@@ -55,6 +56,7 @@ def source_manifest() -> dict[str, str]:
         "tools/stable_hash.py",
         "tools/submission_critical_pipeline.py",
         "tools/seed97_dense_detection.py",
+        "tools/continuation_priority_policy.py",
     )
     return {relative: sha(ROOT / relative) for relative in paths}
 
@@ -135,6 +137,12 @@ def primary_gpu_barrier() -> dict:
             if active:
                 active_workers[task_id] = active
     ready = not missing and not pending and not active_workers
+    authorization = STATE / "USER_RESUME_20261201.json"
+    if authorization.is_file() and read(authorization).get("allow_spare_capacity_resume") is True:
+        # Latest user request permits continuation alongside already dispatched
+        # submission work. Resource admission remains in the child controller.
+        blockers = priority_blockers(submission_jobs(), task_state)
+        ready = not missing and not blockers and fresh
     reason = None
     if missing:
         reason = "registered GPU task status is missing"
@@ -142,6 +150,8 @@ def primary_gpu_barrier() -> dict:
         reason = "registered GPU tasks remain active or pending"
     elif active_workers:
         reason = "a registered GPU worker process is still alive"
+    if ready:
+        reason = None
     return {
         "ready": ready,
         "reason": reason,
@@ -152,6 +162,7 @@ def primary_gpu_barrier() -> dict:
         "pending_tasks": pending,
         "active_workers": active_workers,
         "heartbeat_fresh": fresh,
+        "spare_capacity_resume_authorized": authorization.is_file(),
     }
 
 

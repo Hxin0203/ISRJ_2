@@ -1,0 +1,7 @@
+{
+  "allow_spare_capacity_resume": true,
+  "authorization_date": "2026-12-01",
+  "user_request": "检查512轮续训是否开始、结果如何；如果断了就继续接上",
+  "scope": "Resume existing eight seeds to epoch512 from verified recovery; no new architecture, data, seeds or CVED retraining.",
+  "priority": "Ready submission GPU jobs take precedence. Existing submission workers continue. Check GPU utilization <85% and physical RAM <90% before every new dispatch. Preserve frozen GPU UUID for existing continuations."
+}

@@ -1,0 +1,283 @@
+{
+  "pipeline": "recovp_hybrid_continue512_memory_aware_20261130",
+  "stage": "WAITING_RESOURCES",
+  "created_utc": "2026-12-01T09:44:48.092581+00:00",
+  "seeds": {
+    "17": {
+      "stage": "RETRY_WAIT",
+      "attempts": [
+        {
+          "pid": 16976,
+          "create_time": 1796118342.6476684,
+          "gpu": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "started_utc": "2026-12-01T09:45:42.650716+00:00",
+          "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.run_recovp_hybrid_continue512_memory_worker",
+            "--seed",
+            "17",
+            "--gpu-index",
+            "0"
+          ]
+        }
+      ],
+      "failures": 1,
+      "pid": 16976,
+      "create_time": 1796118342.6476684,
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "started_utc": "2026-12-01T09:45:42.650716+00:00",
+      "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+      "command": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.run_recovp_hybrid_continue512_memory_worker",
+        "--seed",
+        "17",
+        "--gpu-index",
+        "0"
+      ],
+      "retry_after_unix": 1796118503.4922786,
+      "last_exit_check_utc": "2026-12-01T09:46:23.492278+00:00"
+    },
+    "29": {
+      "stage": "RETRY_WAIT",
+      "attempts": [
+        {
+          "pid": 33880,
+          "create_time": 1796118300.614432,
+          "gpu": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "started_utc": "2026-12-01T09:45:00.615639+00:00",
+          "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_29_attempt_1.log",
+          "command": [
+            "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+            "-u",
+            "-m",
+            "tools.run_recovp_hybrid_continue512_memory_worker",
+            "--seed",
+            "29",
+            "--gpu-index",
+            "1"
+          ]
+        }
+      ],
+      "failures": 1,
+      "pid": 33880,
+      "create_time": 1796118300.614432,
+      "gpu": 1,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "started_utc": "2026-12-01T09:45:00.615639+00:00",
+      "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_29_attempt_1.log",
+      "command": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.run_recovp_hybrid_continue512_memory_worker",
+        "--seed",
+        "29",
+        "--gpu-index",
+        "1"
+      ],
+      "retry_after_unix": 1796118462.5584848,
+      "last_exit_check_utc": "2026-12-01T09:45:42.558484+00:00"
+    },
+    "41": {
+      "stage": "PENDING",
+      "attempts": [],
+      "failures": 0
+    },
+    "53": {
+      "stage": "PENDING",
+      "attempts": [],
+      "failures": 0
+    },
+    "67": {
+      "stage": "PENDING",
+      "attempts": [],
+      "failures": 0
+    },
+    "79": {
+      "stage": "PENDING",
+      "attempts": [],
+      "failures": 0
+    },
+    "97": {
+      "stage": "PENDING",
+      "attempts": [],
+      "failures": 0
+    },
+    "109": {
+      "stage": "PENDING",
+      "attempts": [],
+      "failures": 0
+    }
+  },
+  "gpu_groups": {
+    "0": [
+      17,
+      41,
+      79,
+      97
+    ],
+    "1": [
+      29,
+      53,
+      67,
+      109
+    ]
+  },
+  "source_binding_bridge_verified": true,
+  "submission_priority": {
+    "ready": true,
+    "reason": null,
+    "queue_state": "RUNNING",
+    "heartbeat_utc": "2026-12-01T09:46:18Z",
+    "required_gpu_tasks": 44,
+    "missing_tasks": [],
+    "pending_tasks": {
+      "eval_no_damage": "WAITING_DEPENDENCIES",
+      "eval_leave_ISDRJ": "WAITING_DEPENDENCIES",
+      "train_no_damage": "RUNNING",
+      "train_leave_ISDRJ": "RUNNING"
+    },
+    "active_workers": {},
+    "heartbeat_fresh": true,
+    "spare_capacity_resume_authorized": true
+  },
+  "latest_resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 93.0,
+        "memory_used_mib": 6317.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 97.0,
+        "memory_used_mib": 7088.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 98940542976,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 38166851584,
+      "utilization_percent": 27.837194125439883
+    },
+    "queried_utc": "2026-12-01T09:46:23.561916+00:00"
+  },
+  "last_dispatch": {
+    "seed": 17,
+    "worker": {
+      "pid": 16976,
+      "create_time": 1796118342.6476684,
+      "gpu": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "started_utc": "2026-12-01T09:45:42.650716+00:00",
+      "log": "D:\\code\\Xin\\ISRJ_222\\evidence\\outputs\\recovp_hybrid_continue512_memory_aware_20261130\\seed_17_attempt_1.log",
+      "command": [
+        "D:\\code\\Xin\\ISRJ_222\\.venv\\Scripts\\python.exe",
+        "-u",
+        "-m",
+        "tools.run_recovp_hybrid_continue512_memory_worker",
+        "--seed",
+        "17",
+        "--gpu-index",
+        "0"
+      ]
+    },
+    "resources_before_dispatch": {
+      "gpus": [
+        {
+          "physical_gpu_index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 76.0,
+          "memory_used_mib": 6317.0,
+          "memory_total_mib": 16311.0
+        },
+        {
+          "physical_gpu_index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "utilization_percent": 0.0,
+          "memory_used_mib": 5758.0,
+          "memory_total_mib": 16311.0
+        }
+      ],
+      "memory": {
+        "total_bytes": 137107394560,
+        "available_bytes": 98338017280,
+        "source": "GlobalMemoryStatusEx",
+        "used_bytes": 38769377280,
+        "utilization_percent": 28.276649413707595
+      },
+      "queried_utc": "2026-12-01T09:45:42.646200+00:00"
+    }
+  },
+  "seed_progress": {
+    "17": {
+      "stage": "VERIFYING_PARENT",
+      "epoch": null,
+      "last_committed_epoch": null,
+      "gpu": null
+    },
+    "29": {
+      "stage": "TRAINING",
+      "epoch": 356,
+      "last_committed_epoch": 355,
+      "gpu": 1
+    },
+    "41": {
+      "stage": "TRAINING",
+      "epoch": 326,
+      "last_committed_epoch": 325,
+      "gpu": 0
+    },
+    "53": {
+      "stage": "TRAINING",
+      "epoch": 327,
+      "last_committed_epoch": 326,
+      "gpu": 1
+    },
+    "67": {
+      "stage": "TRAINING",
+      "epoch": 281,
+      "last_committed_epoch": 280,
+      "gpu": 1
+    },
+    "79": {
+      "stage": "TRAINING",
+      "epoch": 281,
+      "last_committed_epoch": 280,
+      "gpu": 0
+    },
+    "97": {
+      "stage": "TRAINING",
+      "epoch": 280,
+      "last_committed_epoch": 279,
+      "gpu": 0
+    },
+    "109": {
+      "stage": "CONTINUATION_RESTORE_VERIFIED",
+      "epoch": null,
+      "last_committed_epoch": null,
+      "gpu": 0
+    }
+  },
+  "updated_utc": "2026-12-01T09:46:23.570946+00:00",
+  "controller_pid": 40480,
+  "resource_wait": "both GPUs are at or above 85 percent utilization: {0: 93.0, 1: 97.0}"
+}
