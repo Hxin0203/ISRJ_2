@@ -1,0 +1,93 @@
+{
+  "tasks": {
+    "select": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "calibrate": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "topics_0": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "main_0": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "grid_0": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "grid_1": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "grid_2": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "grid_3": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "reference_widths_0": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "comparison_widths_0": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "comparison_widths_1": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "comparison_widths_2": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "comparison_widths_3": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    },
+    "summarize": {
+      "state": "WAIT_DEPENDENCY",
+      "attempts": 0,
+      "failures": 0
+    }
+  },
+  "missing_predecessors": [
+    "outputs\\recovp_hybrid_512_seed17\\seed_17\\TRAINING_COMPLETE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_17\\DONE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_29\\DONE.json",
+    "outputs\\recovp_hybrid_512_seed41\\seed_41\\TRAINING_COMPLETE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_41\\DONE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_53\\DONE.json",
+    "outputs\\recovp_hybrid_512_seed67\\seed_67\\TRAINING_COMPLETE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_67\\DONE.json",
+    "outputs\\recovp_hybrid_512_seed79\\seed_79\\TRAINING_COMPLETE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_79\\DONE.json",
+    "outputs\\recovp_hybrid_512_seed97\\seed_97\\TRAINING_COMPLETE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_97\\DONE.json",
+    "outputs\\recovp_hybrid_512_seed109\\seed_109\\TRAINING_COMPLETE.json",
+    "outputs\\hybrid_endpoint_dev512_20261202\\seed_109\\DONE.json"
+  ],
+  "state": "WAIT_ALL_EIGHT_512_AND_DEV",
+  "controller_pid": 22052,
+  "updated_utc": "2026-12-02T02:06:39.725617+00:00"
+}

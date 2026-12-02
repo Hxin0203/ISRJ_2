@@ -1,3 +1,9 @@
+## 2026-12-01 512完成后选一个稳健seed复测
+
+- 用户明确授权：八seed完成512轮后选择稳定且相对优秀的一个seed，复跑既有实验。新后继控制器为 `tools/run_hybrid512_selected_suite.py`，启动器为 `tools/start_hybrid512_selected_suite.ps1`，目录 `outputs/hybrid512_selected_suite_20261201/`；不要重复启动。
+- 等全部八seed512及固定DEV评价完成后，按预冻结六指标、六机制/SNR组的综合名次和最差组bootstrap稳健准则选一个seed，固定SELECTION.json。不得依据后续测试改选。规则和范围见 `reports/Hybrid512_selection_and_retest_20261201.md`。
+- 新授权只新增所选512端点的校准、主表、150格检测、专题和宽度复测；复用原对照结果，256配对消融仍单独保留。其他seed重复网格、CVED-Net重训及512消融重训不因此恢复。原投稿核心就绪任务优先，资源与GPU恢复身份规则不变。
+
 ## 2026-12-01 用户明确要求接续512轮训练
 
 - 12月1日17:45 PST复查：seed29/53已完成512轮并核验全部257个续训恢复点及里程碑。已部署独立后继评价队列 `tools/run_hybrid_endpoint_dev512.py`（启动器 `tools/start_hybrid_endpoint_dev512.ps1`），在原八seed的512端点完成后自动配对评价256/512固定DEV256，目录 `outputs/hybrid_endpoint_dev512_20261202/`。复用现有CFAR并报告实际Pfa，不称等实际虚警或独立确认；不扩展重复检测网格。不得重复启动此队列。记录见 `reports/Hybrid_progress_20261201_1745PST.md`。

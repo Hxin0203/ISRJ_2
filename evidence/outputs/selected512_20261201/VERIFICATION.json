@@ -1,0 +1,14 @@
+{
+  "server_unit_tests_passed": 6,
+  "text_flagged_count": 0,
+  "selection_made": false,
+  "inference_started": false,
+  "native_dev_snr_median": -7.347661018371582,
+  "native_low_high_physical_parents": [
+    128,
+    128
+  ],
+  "correction": "Before any selection or inference, archived first protocol and replaced empty extreme DEV stratum with native median split. Extreme SNR evaluated only in subsequent fixed grid.",
+  "queue_state": "WAIT_ALL_EIGHT_512_AND_DEV",
+  "checked_utc": "2026-12-02T02:06:39.725617+00:00"
+}
