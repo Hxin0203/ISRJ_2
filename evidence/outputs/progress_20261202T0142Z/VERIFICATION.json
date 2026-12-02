@@ -1,0 +1,14 @@
+{
+  "regression_tests_passed": 5,
+  "statistics_parent_pair_check_passed": true,
+  "server_endpoint_identities_validated": [
+    "29/256",
+    "29/512",
+    "53/256",
+    "53/512"
+  ],
+  "text_flagged_count": 0,
+  "text_audit": "Offline inspection; no Chinese rewrites based on English stylometry.",
+  "runtime_limit": "Paired inference not yet completed; active queue awaits admission.",
+  "known_controller_fix": "Resource retry missing Path import reproduced by regression test, fixed and verified. Prior protocol/state retained before zero-result re-registration."
+}

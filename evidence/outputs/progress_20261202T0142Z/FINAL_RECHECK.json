@@ -1,0 +1,253 @@
+﻿{
+    "checked_utc":  "2026-12-02T01:44:52.8059834Z",
+    "endpoint_queue":  {
+                           "tasks":  {
+                                         "17":  {
+                                                    "state":  "WAIT_DEPENDENCY",
+                                                    "attempts":  0,
+                                                    "failures":  0
+                                                },
+                                         "29":  {
+                                                    "state":  "WAIT_RESOURCES",
+                                                    "attempts":  0,
+                                                    "failures":  0,
+                                                    "resources":  {
+                                                                      "gpus":  [
+                                                                                   {
+                                                                                       "physical_gpu_index":  0,
+                                                                                       "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                                       "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                                       "utilization_percent":  100.0,
+                                                                                       "memory_used_mib":  15266.0,
+                                                                                       "memory_total_mib":  16311.0
+                                                                                   },
+                                                                                   {
+                                                                                       "physical_gpu_index":  1,
+                                                                                       "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                                       "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                                       "utilization_percent":  99.0,
+                                                                                       "memory_used_mib":  15202.0,
+                                                                                       "memory_total_mib":  16311.0
+                                                                                   }
+                                                                               ],
+                                                                      "memory":  {
+                                                                                     "total_bytes":  137107394560,
+                                                                                     "available_bytes":  66679263232,
+                                                                                     "source":  "GlobalMemoryStatusEx",
+                                                                                     "used_bytes":  70428131328,
+                                                                                     "utilization_percent":  51.3671283405358
+                                                                                 },
+                                                                      "queried_utc":  "2026-12-02T01:44:42.283047+00:00"
+                                                                  }
+                                                },
+                                         "41":  {
+                                                    "state":  "WAIT_DEPENDENCY",
+                                                    "attempts":  0,
+                                                    "failures":  0
+                                                },
+                                         "53":  {
+                                                    "state":  "RETRY_WAIT",
+                                                    "attempts":  1,
+                                                    "failures":  0,
+                                                    "pid":  29376,
+                                                    "create_time":  1796175731.8100896,
+                                                    "gpu":  0,
+                                                    "resources":  {
+                                                                      "gpus":  [
+                                                                                   {
+                                                                                       "physical_gpu_index":  0,
+                                                                                       "gpu_uuid":  "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+                                                                                       "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                                       "utilization_percent":  58.0,
+                                                                                       "memory_used_mib":  15130.0,
+                                                                                       "memory_total_mib":  16311.0
+                                                                                   },
+                                                                                   {
+                                                                                       "physical_gpu_index":  1,
+                                                                                       "gpu_uuid":  "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+                                                                                       "gpu_name":  "NVIDIA GeForce RTX 5060 Ti",
+                                                                                       "utilization_percent":  99.0,
+                                                                                       "memory_used_mib":  15202.0,
+                                                                                       "memory_total_mib":  16311.0
+                                                                                   }
+                                                                               ],
+                                                                      "memory":  {
+                                                                                     "total_bytes":  137107394560,
+                                                                                     "available_bytes":  66562732032,
+                                                                                     "source":  "GlobalMemoryStatusEx",
+                                                                                     "used_bytes":  70544662528,
+                                                                                     "utilization_percent":  51.45212098471372
+                                                                                 },
+                                                                      "queried_utc":  "2026-12-02T01:42:11.808920+00:00"
+                                                                  },
+                                                    "log":  "D:\\code\\Xin\\ISRJ_222\\outputs\\hybrid_endpoint_dev512_20261202\\seed_53\\attempt_1.log",
+                                                    "started_utc":  "2026-12-02T01:42:11.812919+00:00",
+                                                    "retry_after":  1796176005.465425,
+                                                    "resource_wait":  true
+                                                },
+                                         "67":  {
+                                                    "state":  "WAIT_DEPENDENCY",
+                                                    "attempts":  0,
+                                                    "failures":  0
+                                                },
+                                         "79":  {
+                                                    "state":  "WAIT_DEPENDENCY",
+                                                    "attempts":  0,
+                                                    "failures":  0
+                                                },
+                                         "97":  {
+                                                    "state":  "WAIT_DEPENDENCY",
+                                                    "attempts":  0,
+                                                    "failures":  0
+                                                },
+                                         "109":  {
+                                                     "state":  "WAIT_DEPENDENCY",
+                                                     "attempts":  0,
+                                                     "failures":  0
+                                                 }
+                                     },
+                           "priority":  {
+                                            "ready":  true,
+                                            "reason":  null,
+                                            "queue_state":  "RUNNING",
+                                            "heartbeat_utc":  "2026-12-02T01:44:29Z",
+                                            "required_gpu_tasks":  44,
+                                            "missing_tasks":  [
+
+                                                              ],
+                                            "pending_tasks":  {
+                                                                  "eval_no_damage":  "RUNNING",
+                                                                  "eval_leave_ISDRJ":  "WAITING_DEPENDENCIES",
+                                                                  "train_leave_ISDRJ":  "RUNNING"
+                                                              },
+                                            "active_workers":  {
+
+                                                               },
+                                            "heartbeat_fresh":  true,
+                                            "spare_capacity_resume_authorized":  true
+                                        },
+                           "state":  "MONITORING",
+                           "updated_utc":  "2026-12-02T01:44:51.869143+00:00",
+                           "controller_pid":  29300,
+                           "recovered_errors":  [
+                                                    {
+                                                        "utc":  "2026-12-02T01:44:00.696171+00:00",
+                                                        "type":  "NameError",
+                                                        "message":  "name \u0027Path\u0027 is not defined"
+                                                    }
+                                                ]
+                       },
+    "primary_queue":  {
+                          "state":  "RUNNING",
+                          "controller_pid":  32304,
+                          "heartbeat_utc":  "2026-12-02T01:44:29Z"
+                      },
+    "seeds":  [
+                  {
+                      "seed":  17,
+                      "saved":  326,
+                      "stage":  "TRAINING",
+                      "epoch":  327,
+                      "step":  1,
+                      "updated":  "2026-12-02T01:14:34.794906+00:00"
+                  },
+                  {
+                      "seed":  29,
+                      "saved":  512,
+                      "stage":  "TRAINING_COMPLETE",
+                      "epoch":  null,
+                      "step":  null,
+                      "updated":  null
+                  },
+                  {
+                      "seed":  41,
+                      "saved":  509,
+                      "stage":  "TRAINING",
+                      "epoch":  510,
+                      "step":  1,
+                      "updated":  "2026-12-02T01:44:41.172687+00:00"
+                  },
+                  {
+                      "seed":  53,
+                      "saved":  512,
+                      "stage":  "TRAINING_COMPLETE",
+                      "epoch":  null,
+                      "step":  null,
+                      "updated":  null
+                  },
+                  {
+                      "seed":  67,
+                      "saved":  379,
+                      "stage":  "TRAINING",
+                      "epoch":  380,
+                      "step":  24,
+                      "updated":  "2026-12-02T01:44:26.503278+00:00"
+                  },
+                  {
+                      "seed":  79,
+                      "saved":  293,
+                      "stage":  "TRAINING",
+                      "epoch":  294,
+                      "step":  12,
+                      "updated":  "2026-12-02T01:07:36.926687+00:00"
+                  },
+                  {
+                      "seed":  97,
+                      "saved":  279,
+                      "stage":  "VERIFYING_PARENT",
+                      "epoch":  null,
+                      "step":  null,
+                      "updated":  "2026-12-02T01:40:57.654387+00:00"
+                  },
+                  {
+                      "seed":  109,
+                      "saved":  269,
+                      "stage":  "TRAINING",
+                      "epoch":  270,
+                      "step":  12,
+                      "updated":  "2026-12-02T01:44:15.616195+00:00"
+                  }
+              ],
+    "paging":  [
+                   {
+                       "Name":  "pid_23152_luid_0x00000000_0x000130B9_phys_0",
+                       "DedicatedUsage":  5437173760,
+                       "SharedUsage":  2080374784
+                   },
+                   {
+                       "Name":  "pid_23152_luid_0x00000000_0x000144FC_phys_0",
+                       "DedicatedUsage":  270336,
+                       "SharedUsage":  0
+                   },
+                   {
+                       "Name":  "pid_17340_luid_0x00000000_0x000130B9_phys_0",
+                       "DedicatedUsage":  3656757248,
+                       "SharedUsage":  2113929216
+                   },
+                   {
+                       "Name":  "pid_17340_luid_0x00000000_0x000144FC_phys_0",
+                       "DedicatedUsage":  270336,
+                       "SharedUsage":  0
+                   },
+                   {
+                       "Name":  "pid_26060_luid_0x00000000_0x000130B9_phys_0",
+                       "DedicatedUsage":  5827665920,
+                       "SharedUsage":  148897792
+                   },
+                   {
+                       "Name":  "pid_26060_luid_0x00000000_0x000144FC_phys_0",
+                       "DedicatedUsage":  270336,
+                       "SharedUsage":  0
+                   }
+               ],
+    "no_damage":  {
+                      "completed_cells":  93,
+                      "total_cells":  145,
+                      "at_unix":  1796175811.6151028
+                  },
+    "leave_ISDRJ":  {
+                        "epoch":  190,
+                        "checkpoint":  "D:\\code\\Xin\\ISRJ_222\\outputs\\submission_critical_20261128\\training\\leave_ISDRJ\\seed_17\\recovery\\epoch_190.pt",
+                        "checkpoint_sha256":  "a3212f951599258b4db30acc9015e946d65ac83c815faca5b05838b22a7ff1ba"
+                    }
+}

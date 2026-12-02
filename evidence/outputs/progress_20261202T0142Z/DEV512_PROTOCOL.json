@@ -1,0 +1,39 @@
+{
+  "scope": "Eight existing seeds; paired256/512 fixed DEV256 only",
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67,
+    79,
+    97,
+    109
+  ],
+  "epochs": [
+    256,
+    512
+  ],
+  "parents": 256,
+  "no_training": true,
+  "data": "data/paper2_1103/dev.npz",
+  "data_sha256": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1",
+  "sources": {
+    "tools/hybrid_endpoint_dev512.py": "6fa7066e04b056e7d4711293d1c18474e34b925434aa7b6a395321b7b885c7c9",
+    "tools/run_hybrid_endpoint_dev512.py": "56af96d540c1212ad50806ff060e4465f5dbf681e9d2674275cc8bd3e79e5677",
+    "tools/continuation_priority_policy.py": "b94c6796698ca91da60d2224cfe5f01a20026fef4db66c39ea7f77c0746bfeba",
+    "tools/stable_hash.py": "bb6847ed1d4f8e090240a05d3a5742dcda005c344493fd4c9ad0bbe2e76f1015",
+    "tools/durable_io.py": "befa41034a4582c121c0439b992929128df006ab16ec69a3a5ab2f982c1b7208",
+    "tools/server_gpu_admission.py": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+    "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+    "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+    "tools/vp_1103_recovp_hybrid_evaluate.py": "4f274650986b165bb83d393c6f667d7b48af7d0fcbb822dc1ff068d48a27a062",
+    "paper2/evaluation_1103_v4.py": "ac719612cea2feb79c214c984de76378ebe1dc90e0f9040a7d033340f7216655",
+    "paper2/radar_eval.py": "9d4559b498d143b5ee3a780e8a915f099c29e7a35bda0587cafe8e77f6a89bb5",
+    "paper2/io.py": "b25922e00b0482b0b1ca8dc04dfa56d7cf62d9ce6ea0ff4ed65a1fea932b28bd"
+  },
+  "priority": "Ready submission GPU jobs first; existing training preserved; GPU<85%, RAM<90% before each dispatch.",
+  "threshold_policy": "Unchanged radar_eval.ca_cfar nominal CFAR; report actual Pfa. No threshold fitting.",
+  "statistics": "Paired physical-parent resampling, 3 mechanisms grouped; DEV only.",
+  "created_utc": "2026-12-02T01:42:00.032107+00:00"
+}
