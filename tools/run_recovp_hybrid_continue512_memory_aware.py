@@ -22,6 +22,7 @@ from tools.server_gpu_admission import (
 from tools.stable_hash import sha
 from tools.vp_1103_recovp_hybrid_train import configure_precision
 from tools.continuation_priority_policy import process_roots
+from tools.run_recovp_hybrid_continue512_memory_worker import runtime_binding
 
 
 PIPELINE = "recovp_hybrid_continue512_memory_aware_20261130"
@@ -209,10 +210,7 @@ def verified_gpu_for_seed(seed: int, resources: dict) -> dict | None:
             raise RuntimeError(f"seed {seed} has no frozen continuation config")
         selected = select_gpu(resources['gpus'], resources['memory'])
         configure_seed109(selected['physical_gpu_index'])
-    config = read(config_path)
-    gpu_index = int(config["execution"]["physical_gpu_index"])
-    if config["execution"]["gpu_uuid"] != GPU_UUIDS[gpu_index]:
-        raise RuntimeError(f"seed {seed} continuation GPU UUID changed")
+    _, gpu_index, _ = runtime_binding(seed, config_path)
     if resources["memory"]["utilization_percent"] >= 90:
         raise NoGpuAvailable("host physical-memory usage is at or above 90 percent")
     gpu = next(row for row in resources["gpus"] if row["physical_gpu_index"] == gpu_index)
@@ -264,8 +262,7 @@ def recover_live_workers(status: dict) -> None:
         if entry["stage"] == "TRAINING_COMPLETE":
             continue
         config_path = continuation.paths(seed, True)[0] / "CONFIG.json"
-        config = read(config_path) if config_path.is_file() else {}
-        gpu = config.get("execution", {}).get("physical_gpu_index")
+        gpu = runtime_binding(seed, config_path)[1] if config_path.is_file() else None
         entry.update({
             "stage": "RUNNING",
             "pid": matches[0]["pid"],

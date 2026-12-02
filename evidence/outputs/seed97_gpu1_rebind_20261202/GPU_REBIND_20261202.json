@@ -1,0 +1,47 @@
+{
+  "seed": 97,
+  "from_gpu": 0,
+  "from_gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+  "to_gpu": 1,
+  "to_gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+  "last_verified_epoch": 279,
+  "target_epoch": 512,
+  "config_sha256": "8d38f175def1b4c8810780a8a186cf00d1c733fa000f4f16202c9eb6328c653b",
+  "checkpoint_sha256": "fb7e630ce43600621d0a01b835c7ae966f5481529346658df247573c5deda68e",
+  "user_authorized": true,
+  "issued_utc": "2026-12-02T13:00:02.779917+00:00",
+  "global_step": 13392,
+  "resume_epoch": 280,
+  "sources": {
+    "run_recovp_hybrid_continue512_memory_aware.py": "5c0ec533f30f68effd9ba91412f4a1603e7c2805dc88a0b2e940d54c9706f7d5",
+    "run_recovp_hybrid_continue512_memory_worker.py": "01efeef8c109970d18bc5a2e18222f14b634eeccc2f6f9388d78bc10ce883fa2"
+  },
+  "resources_at_verification": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 14787.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 95699300352,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 41408094208,
+      "utilization_percent": 30.201211496203637
+    },
+    "queried_utc": "2026-12-02T13:00:02.779917+00:00"
+  }
+}

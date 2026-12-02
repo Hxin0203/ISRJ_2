@@ -1,3 +1,8 @@
+## 2026-12-02 seed 97 单次改绑
+
+- 用户明确允许仅将待恢复的 seed 97 改绑物理 GPU 1，自已验证的第 279 轮检查点继续至 512 轮。其他运行中的任务沿用各自设备。
+- 原 CONFIG 与检查点身份保留。实际设备以服务器 `outputs/recovp_hybrid_512_seed97/GPU_REBIND_20261202.json` 为准。调度与恢复均校验该回执。部署和恢复证据见 `reports/Hybrid_seed97_gpu1_rebind_20261202.md`。
+
 ## 2026-12-01 512完成后选一个稳健seed复测
 
 - 用户明确授权：八seed完成512轮后选择稳定且相对优秀的一个seed，复跑既有实验。新后继控制器为 `tools/run_hybrid512_selected_suite.py`，启动器为 `tools/start_hybrid512_selected_suite.ps1`，目录 `outputs/hybrid512_selected_suite_20261201/`；不要重复启动。

@@ -1,0 +1,82 @@
+{
+  "verified_utc": "2026-12-02T13:02:11.194587+00:00",
+  "epoch": 280,
+  "update": 24,
+  "last_committed_epoch": 279,
+  "target_epoch": 512,
+  "seed97_cuda_pid": 39276,
+  "seed97_worker_root_pid": 39140,
+  "controller_pid": 15696,
+  "preserved_worker_pids": [
+    36292,
+    40084,
+    18412,
+    17340,
+    24376,
+    23152
+  ],
+  "gpu0_existing_cuda_pids": [
+    40084,
+    17340,
+    23152
+  ],
+  "adam_exact": true,
+  "rng_exact": true,
+  "restore_receipt_sha256": "d9209706fc9cc1d4c079f200c5e7b36e97f63a81060eda6f0a3754a285d896dd",
+  "resources_before_dispatch": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 100.0,
+        "memory_used_mib": 14785.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 97076170752,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 40031223808,
+      "utilization_percent": 29.196983821672585
+    },
+    "queried_utc": "2026-12-02T13:00:44.013114+00:00"
+  },
+  "resources_after_start": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 100.0,
+        "memory_used_mib": 14785.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 100.0,
+        "memory_used_mib": 7088.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 92643467264,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 44463927296,
+      "utilization_percent": 32.429999445830035
+    },
+    "queried_utc": "2026-12-02T13:02:11.256236+00:00"
+  }
+}
