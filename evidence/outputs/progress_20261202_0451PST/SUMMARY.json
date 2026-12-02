@@ -1,0 +1,79 @@
+{
+  "checked_utc": "2026-12-02T04:51:58.553357-08:00",
+  "full_snapshot_sha256": "5e8033d90d553539049ef735a690d494c8562d384590b4b053fe3cfe466b43e0",
+  "local_commit": "0519454e7042d01730f6a54606b5a97f5b6b10d3",
+  "seeds": [
+    {
+      "seed": 17,
+      "epoch": 350,
+      "sha256": "3656a534e0ad07a6baaa587cf7fb9dfefa8a6e829102eb0a4c046f8d792095f6",
+      "train_done": false,
+      "dev_done": false,
+      "dev_result_sha256": null
+    },
+    {
+      "seed": 29,
+      "epoch": 512,
+      "sha256": "7e8562df4402ec8d85e1004af7600c93540d01cba2388a704caffc831f4b0d24",
+      "train_done": true,
+      "dev_done": true,
+      "dev_result_sha256": "8ab0395d2b1c34169ed6dc22cd05f4eb476c8f771c2ee14d328deb4bad18a32b"
+    },
+    {
+      "seed": 41,
+      "epoch": 512,
+      "sha256": "72787b296073eb5ec039ada0f70535c8155de4f0546bd378d6e6558a48588726",
+      "train_done": true,
+      "dev_done": true,
+      "dev_result_sha256": "9be72df5e0778787f7975e58f68af30275cf0f16adc66f19a3d5404e4f678aac"
+    },
+    {
+      "seed": 53,
+      "epoch": 512,
+      "sha256": "346b39aa854ae9c4ac3765d91dd11d938097f50e9ab0eee8a665a6b5b82cb80a",
+      "train_done": true,
+      "dev_done": true,
+      "dev_result_sha256": "162559f381eac8d6119eeea257cc800ab2c7ed54e3c7cf9648500f7ab97b7914"
+    },
+    {
+      "seed": 67,
+      "epoch": 512,
+      "sha256": "98e0b45d8bc4878ab323757c9a096e7847039a813122be2492dc5d145f514324",
+      "train_done": true,
+      "dev_done": true,
+      "dev_result_sha256": "887127b4865478e8389020f7e65d0750c8b36a052849a63f9ee61fc83dcea565"
+    },
+    {
+      "seed": 79,
+      "epoch": 310,
+      "sha256": "a1bf0b9813ae5dbbbeaf5a7a74dfc4133220e032fbf8c362bcce117c7795e468",
+      "train_done": false,
+      "dev_done": false,
+      "dev_result_sha256": null
+    },
+    {
+      "seed": 97,
+      "epoch": 279,
+      "sha256": "fb7e630ce43600621d0a01b835c7ae966f5481529346658df247573c5deda68e",
+      "train_done": false,
+      "dev_done": false,
+      "dev_result_sha256": null
+    },
+    {
+      "seed": 109,
+      "epoch": 512,
+      "sha256": "624156e34f907bcfbc248b0065c18d7cdcde87968ed5a078c391799428a16274",
+      "train_done": true,
+      "dev_done": true,
+      "dev_result_sha256": "fbd40073fcbbef7a1f85f9e78b99d0707c0c60ac173431f0e5c426302f85f92f"
+    }
+  ],
+  "leave_ISDRJ": {
+    "epoch": 231,
+    "train_complete": false,
+    "evaluation_complete": false,
+    "cells": 0
+  },
+  "no_damage_cells": 145,
+  "selection": "WAIT_ALL_EIGHT_512_AND_DEV"
+}
