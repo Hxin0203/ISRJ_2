@@ -1,0 +1,216 @@
+{
+  "utc": "2026-12-02T15:12:18.421609+00:00",
+  "seeds": {
+    "17": {
+      "epoch": 355,
+      "sha": "51f020db265ee44cfb09b90a21062ad9ac56dd2e9f8e77574eef889a8082f922",
+      "train_complete": false,
+      "dev_complete": false,
+      "gpu": 0,
+      "worker": [
+        {
+          "pid": 24376,
+          "ppid": 35544,
+          "create_time": 1796173786.303517
+        }
+      ],
+      "recent_seconds": [
+        1489.6717312335968,
+        1490.1561026573181,
+        1495.987666130066,
+        1495.766399383545,
+        1492.2500069141388,
+        1489.308690071106
+      ]
+    },
+    "29": {
+      "epoch": 512,
+      "sha": "7e8562df4402ec8d85e1004af7600c93540d01cba2388a704caffc831f4b0d24",
+      "train_complete": true,
+      "dev_complete": true,
+      "gpu": null,
+      "worker": [],
+      "recent_seconds": [
+        873.6983368396759,
+        753.5643441677094,
+        874.1722173690796,
+        984.6572997570038,
+        914.8923525810242,
+        787.5197546482086
+      ]
+    },
+    "41": {
+      "epoch": 512,
+      "sha": "72787b296073eb5ec039ada0f70535c8155de4f0546bd378d6e6558a48588726",
+      "train_complete": true,
+      "dev_complete": true,
+      "gpu": null,
+      "worker": [],
+      "recent_seconds": [
+        344.68909215927124,
+        1031.414933681488,
+        992.6478893756866,
+        1594.3825197219849,
+        1721.7538063526154,
+        1746.4348707199097
+      ]
+    },
+    "53": {
+      "epoch": 512,
+      "sha": "346b39aa854ae9c4ac3765d91dd11d938097f50e9ab0eee8a665a6b5b82cb80a",
+      "train_complete": true,
+      "dev_complete": true,
+      "gpu": null,
+      "worker": [],
+      "recent_seconds": [
+        191.4153389930725,
+        191.35316634178162,
+        191.32234287261963,
+        191.3210847377777,
+        191.33265686035156,
+        191.37721514701843
+      ]
+    },
+    "67": {
+      "epoch": 512,
+      "sha": "98e0b45d8bc4878ab323757c9a096e7847039a813122be2492dc5d145f514324",
+      "train_complete": true,
+      "dev_complete": true,
+      "gpu": null,
+      "worker": [],
+      "recent_seconds": [
+        193.26309370994568,
+        193.64271688461304,
+        193.77968668937683,
+        193.03010058403015,
+        210.73159790039062,
+        204.08257174491882
+      ]
+    },
+    "79": {
+      "epoch": 314,
+      "sha": "039a311f07348847b9c98f516c42bb9dbbcab3bc0a06e25abe5180ddc524a8e7",
+      "train_complete": false,
+      "dev_complete": false,
+      "gpu": 0,
+      "worker": [
+        {
+          "pid": 18412,
+          "ppid": 35544,
+          "create_time": 1796144748.0699573
+        }
+      ],
+      "recent_seconds": [
+        2298.981700658798,
+        2291.177081823349,
+        2297.9642536640167,
+        2303.908929824829,
+        2293.254156589508,
+        2296.752566099167
+      ]
+    },
+    "97": {
+      "epoch": 357,
+      "sha": "f86386a107725d43795110fe6f3c10bd517172447dca52fcbf2c5a49358768c0",
+      "train_complete": false,
+      "dev_complete": false,
+      "gpu": 1,
+      "worker": [
+        {
+          "pid": 39140,
+          "ppid": 15696,
+          "create_time": 1796216444.0157266
+        }
+      ],
+      "recent_seconds": [
+        99.26230549812317,
+        99.99373722076416,
+        100.68234729766846,
+        100.78850531578064,
+        99.22040677070618,
+        99.9134271144867
+      ]
+    },
+    "109": {
+      "epoch": 512,
+      "sha": "624156e34f907bcfbc248b0065c18d7cdcde87968ed5a078c391799428a16274",
+      "train_complete": true,
+      "dev_complete": true,
+      "gpu": null,
+      "worker": [],
+      "recent_seconds": [
+        99.34961724281311,
+        99.8575553894043,
+        101.33660316467285,
+        100.53869891166687,
+        99.46174335479736,
+        99.86190676689148
+      ]
+    }
+  },
+  "core": {
+    "no_damage": {
+      "epoch": 256,
+      "latest_sha": "07c9897e7048701b489020612d4a4d136cd1fadf31ac92c20686ee7e6b387d76",
+      "recent_seconds": [],
+      "eval": "COMPLETED_VERIFIED",
+      "effect_sha": "8886399e2d8f7f71ad8a9baa3f30b403334e850928590a02580f6241e6f275e5"
+    },
+    "leave_ISDRJ": {
+      "epoch": 240,
+      "latest_sha": "8b2a4556e91b4963226192ccfd248a84da0da880320c3dac852e9547bde00e76",
+      "recent_seconds": [
+        935.6399302482605,
+        941.3574056625366,
+        949.9735391139984,
+        955.5194873809814,
+        952.9748935699463,
+        951.6103382110596
+      ],
+      "eval": "WAITING_DEPENDENCIES",
+      "effect_sha": null
+    }
+  },
+  "resources": {
+    "gpus": [
+      {
+        "physical_gpu_index": 0,
+        "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 100.0,
+        "memory_used_mib": 14785.0,
+        "memory_total_mib": 16311.0
+      },
+      {
+        "physical_gpu_index": 1,
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "utilization_percent": 99.0,
+        "memory_used_mib": 7088.0,
+        "memory_total_mib": 16311.0
+      }
+    ],
+    "memory": {
+      "total_bytes": 137107394560,
+      "available_bytes": 93965217792,
+      "source": "GlobalMemoryStatusEx",
+      "used_bytes": 43142176768,
+      "utilization_percent": 31.465973740111018
+    },
+    "queried_utc": "2026-12-02T15:12:18.357193+00:00"
+  },
+  "gpu_python_pids": {
+    "0": [
+      40084,
+      17340,
+      23152
+    ],
+    "1": [
+      39276
+    ]
+  },
+  "selection": "WAIT_ALL_EIGHT_512_AND_DEV",
+  "continuation": "RUNNING_CONTINUATION",
+  "submission_heartbeat_utc": "2026-12-02T15:12:03Z",
+  "selection_exists": false
+}
