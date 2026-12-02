@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-12-02T07:21:49.491986+00:00",
+  "seed97": {
+    "epoch": 279,
+    "checkpoint_sha256": "fb7e630ce43600621d0a01b835c7ae966f5481529346658df247573c5deda68e",
+    "config_sha256": "8d38f175def1b4c8810780a8a186cf00d1c733fa000f4f16202c9eb6328c653b",
+    "gpu_index": 0,
+    "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+    "optimizer_step": 13392,
+    "rng_components": [
+      "python",
+      "numpy",
+      "torch_cpu",
+      "torch_cuda"
+    ],
+    "queue_stage": "RETRY_WAIT",
+    "resource_wait": true,
+    "attempts": 4,
+    "actual_failures": 0,
+    "logical_workers": []
+  },
+  "no_damage": {
+    "cells": 145,
+    "physical_parents": 256,
+    "complete_receipt_sha256": "ae704ed00fcf462234bf276db8de55ab6dcb75f221d177aedaf1c5fe528fea8f",
+    "comparison_sha256": "8886399e2d8f7f71ad8a9baa3f30b403334e850928590a02580f6241e6f275e5",
+    "binding_sha256": "3a6846264ae991424470f4eafc25a1d20bc5465edb72923f1a18c8694ce00e3e"
+  }
+}
