@@ -1,0 +1,5731 @@
+{
+  "utc": "2026-12-03T03:23:54.032150+00:00",
+  "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+  "seeds": [
+    {
+      "seed": 17,
+      "result_sha256": "84419fcdfedf8664df7c8c59ea69f6537650ec451c88d8290b93c2dfa0f148a7",
+      "binding": {
+        "seed": 17,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": null,
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "e0b6cb1be9559ed5e75a9ce3c4e178e85aba22f0cec753f52d3f523cbaf05212",
+          "384": {
+            "checkpoint_sha256": "d9a11140dcbf01e637483e17f678895714c475171370011388747e4189a3699c",
+            "config_sha256": "d2c04794e588d03cfbc43781afb377cfe9a11d94807cba436e3e59b7249f19ea",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 17,
+                "created_utc": "2026-12-01T09:45:43.926690+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {}
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.87109375,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.83203125,
+                0.9088541666666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05598958333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.0390625,
+                0.07421875
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.096855583024857,
+              "median": 11.333383596029563,
+              "p95": 21.264182878002934,
+              "parent_bootstrap_ci95": [
+                10.31608950159233,
+                11.873258129834579
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.0596725278316633,
+              "median": 0.04863341467099108,
+              "p95": 0.12409510687639194,
+              "parent_bootstrap_ci95": [
+                0.051893635522002234,
+                0.06838580484125531
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04312281721323611,
+              "median": 0.025196660556827392,
+              "p95": 0.1420468005800204,
+              "parent_bootstrap_ci95": [
+                0.03681107574707239,
+                0.049720295625473046
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 4.568680811295595e-06,
+              "median": 1.1493765887861696e-06,
+              "p95": 8.646498924436772e-06,
+              "parent_bootstrap_ci95": [
+                2.2026322879166944e-06,
+                8.438707641666076e-06
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.87109375,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.83203125,
+                0.9088541666666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05598958333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.0390625,
+                0.07421875
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.10081649816404,
+              "median": 11.337487255338125,
+              "p95": 21.26536703853811,
+              "parent_bootstrap_ci95": [
+                10.319681916044692,
+                11.876990929747418
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.059482744601444704,
+              "median": 0.04854973054297275,
+              "p95": 0.12433466847883932,
+              "parent_bootstrap_ci95": [
+                0.05174791443006407,
+                0.06817957709143209
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04301574169053621,
+              "median": 0.025125424558895527,
+              "p95": 0.14163315703078044,
+              "parent_bootstrap_ci95": [
+                0.036717501435634924,
+                0.049587453144469364
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 5.136225650091133e-06,
+              "median": 1.070113920181913e-06,
+              "p95": 8.876622789452336e-06,
+              "parent_bootstrap_ci95": [
+                2.140894471377133e-06,
+                1.0151459107800359e-05
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.003960915139183509,
+              "median": 0.0009161295275935306,
+              "p95": 0.01389083351899334,
+              "parent_bootstrap_ci95": [
+                0.0015321961860852553,
+                0.006929571134076374
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00018978323021859027,
+              "median": -0.0001494854631544561,
+              "p95": 0.0007262411189852831,
+              "parent_bootstrap_ci95": [
+                -0.00043542200776399906,
+                3.733203893568564e-05
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -0.00010707552269990067,
+              "median": -2.2865378785952025e-05,
+              "p95": 0.00013832364231939815,
+              "parent_bootstrap_ci95": [
+                -0.00017901529325278973,
+                -5.403847487130762e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 5.675448387955375e-07,
+              "median": -8.42139202564701e-08,
+              "p95": 1.473667699645178e-09,
+              "parent_bootstrap_ci95": [
+                -1.0036355601648792e-07,
+                1.7346408215984021e-06
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8641975308641975,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.823045267489712,
+                0.9026063100137174
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05761316872427984,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03978052126200274,
+                0.07681755829903977
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.028977466857574,
+              "median": 11.32278439176571,
+              "p95": 21.104483686157153,
+              "parent_bootstrap_ci95": [
+                10.210170816475804,
+                11.828394778265512
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.05943202157425182,
+              "median": 0.04675048559706138,
+              "p95": 0.1231554030942965,
+              "parent_bootstrap_ci95": [
+                0.05121802689074613,
+                0.06890464331431433
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.04139119835420857,
+              "median": 0.02493469470371609,
+              "p95": 0.13620638687667092,
+              "parent_bootstrap_ci95": [
+                0.035310442104814516,
+                0.047822188152281446
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 2.651654759226659e-06,
+              "median": 1.1372465754888076e-06,
+              "p95": 8.310503295753826e-06,
+              "parent_bootstrap_ci95": [
+                1.9356177971433716e-06,
+                3.620674924406046e-06
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8641975308641975,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.823045267489712,
+                0.9026063100137174
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05761316872427984,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03978052126200274,
+                0.07681755829903977
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.033200281934782,
+              "median": 11.327181089191697,
+              "p95": 21.10871681590819,
+              "parent_bootstrap_ci95": [
+                10.216619311984745,
+                11.83382511750605
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.059170261069821865,
+              "median": 0.0463491397344666,
+              "p95": 0.12353014602733625,
+              "parent_bootstrap_ci95": [
+                0.05105768948313335,
+                0.06848864937050778
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.041277038242859845,
+              "median": 0.02484445845901811,
+              "p95": 0.13563558117317676,
+              "parent_bootstrap_ci95": [
+                0.03524061061676874,
+                0.04769830360584441
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 2.5933777664425354e-06,
+              "median": 1.0548319194670191e-06,
+              "p95": 8.636875088757708e-06,
+              "parent_bootstrap_ci95": [
+                1.8619293524716088e-06,
+                3.594578062350053e-06
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.004222815077208168,
+              "median": 0.0009746107341849589,
+              "p95": 0.014062682538348165,
+              "parent_bootstrap_ci95": [
+                0.001671003592913034,
+                0.007372291344082468
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.0002617605044299593,
+              "median": -0.00015206037442163216,
+              "p95": 0.0006250441896977821,
+              "parent_bootstrap_ci95": [
+                -0.0004994637280497944,
+                -5.559844704199962e-05
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -0.00011416011134872778,
+              "median": -2.172656921511005e-05,
+              "p95": 0.00011875650027242544,
+              "parent_bootstrap_ci95": [
+                -0.0001864124855083889,
+                -6.083486502095564e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -5.827699278412404e-08,
+              "median": -8.424678860413743e-08,
+              "p95": -2.2653647984349467e-08,
+              "parent_bootstrap_ci95": [
+                -1.3133485686187517e-07,
+                4.4610587985886687e-08
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.02564102564102564,
+              "median": 0.0,
+              "p95": 0.13333333333333286,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.07692307692307693
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.36565421599788,
+              "median": 11.753926634217658,
+              "p95": 23.60604732237913,
+              "parent_bootstrap_ci95": [
+                8.911459613302599,
+                16.002748322589447
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.06416814479712388,
+              "median": 0.061657358883443904,
+              "p95": 0.13590133579463345,
+              "parent_bootstrap_ci95": [
+                0.042256832510673734,
+                0.0889002022440738
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07549076973198168,
+              "median": 0.025940707287473035,
+              "p95": 0.2413531116228882,
+              "parent_bootstrap_ci95": [
+                0.03315632547332218,
+                0.12270562387109005
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 4.0402321630738004e-05,
+              "median": 1.8294848726516733e-06,
+              "p95": 0.0002189159831433949,
+              "parent_bootstrap_ci95": [
+                1.6566232548447708e-06,
+                0.00011037577204271975
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.02564102564102564,
+              "median": 0.0,
+              "p95": 0.13333333333333286,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.07692307692307693
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.364719616910909,
+              "median": 11.752304607292183,
+              "p95": 23.607240848077662,
+              "parent_bootstrap_ci95": [
+                8.910764923533007,
+                16.001719843533834
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.06532378292331781,
+              "median": 0.061562725269686,
+              "p95": 0.14023383787828744,
+              "parent_bootstrap_ci95": [
+                0.04259238433648769,
+                0.0916190460978418
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07551612152017909,
+              "median": 0.025973560294102405,
+              "p95": 0.24190378203159818,
+              "parent_bootstrap_ci95": [
+                0.03305715600479093,
+                0.12284332684777172
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 5.266792070598414e-05,
+              "median": 1.7593589527227415e-06,
+              "p95": 0.0002919624164448984,
+              "parent_bootstrap_ci95": [
+                1.561046473289579e-06,
+                0.00014405474869879113
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": -0.000934599086969721,
+              "median": -0.000781575086011325,
+              "p95": 0.0010908926977472536,
+              "parent_bootstrap_ci95": [
+                -0.0017710664436013548,
+                -0.00016500306097739327
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.0011556381261939234,
+              "median": -0.00011967397317016349,
+              "p95": 0.007835271196336577,
+              "parent_bootstrap_ci95": [
+                -0.00024828658381753296,
+                0.0033698445429727474
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 2.5351788197405786e-05,
+              "median": -8.946877641420444e-05,
+              "p95": 0.0008093588649266453,
+              "parent_bootstrap_ci95": [
+                -0.00021017118386331185,
+                0.0003609449088955356
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.2265599075246133e-05,
+              "median": -8.098063270174858e-08,
+              "p95": 7.304643330150349e-05,
+              "parent_bootstrap_ci95": [
+                -1.5509982122828744e-07,
+                3.3638242516445055e-05
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.004056771435943577,
+            "median": 0.0007268369264812335,
+            "p95": 0.010926905043962876,
+            "parent_bootstrap_ci95": [
+              0.0005775892293513864,
+              0.010122812579438646
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00010199534690375395,
+            "median": -8.715109545334092e-05,
+            "p95": 0.0003513281222083959,
+            "parent_bootstrap_ci95": [
+              -0.00032584589707847873,
+              0.00011994566287191128
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -4.112155622293436e-05,
+            "median": -5.044289596285376e-06,
+            "p95": 1.2389058130690168e-05,
+            "parent_bootstrap_ci95": [
+              -5.6236331052437235e-05,
+              -2.7423768602353256e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": 5.675448387955375e-07,
+            "median": -8.42139202564701e-08,
+            "p95": 1.473667699645178e-09,
+            "parent_bootstrap_ci95": [
+              -1.0036355601648792e-07,
+              1.7346408215984021e-06
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0033334390831177944,
+            "median": 0.0010578981313145164,
+            "p95": 0.0209353191257442,
+            "parent_bootstrap_ci95": [
+              0.0001954740488069259,
+              0.008107080831246411
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -3.0323065671876602e-05,
+            "median": -0.00017277207031017594,
+            "p95": 0.0017257951037549998,
+            "parent_bootstrap_ci95": [
+              -0.0003290894600250871,
+              0.00036628854094010796
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00014149262064521226,
+            "median": -5.591090492280764e-06,
+            "p95": 0.0004883569562399992,
+            "parent_bootstrap_ci95": [
+              -0.0003412270774084917,
+              -9.512503793252626e-06
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": 5.675448387955375e-07,
+            "median": -8.42139202564701e-08,
+            "p95": 1.473667699645178e-09,
+            "parent_bootstrap_ci95": [
+              -1.0036355601648792e-07,
+              1.7346408215984021e-06
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0044925348984891575,
+            "median": 0.0008410527087532316,
+            "p95": 0.014383450037924739,
+            "parent_bootstrap_ci95": [
+              0.00081613438930683,
+              0.010627276401116627
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0004370312780801403,
+            "median": -0.00017091072142577483,
+            "p95": 0.00048463126765722203,
+            "parent_bootstrap_ci95": [
+              -0.001000617742049571,
+              -8.392991342163575e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00013861239123155543,
+            "median": -1.0985362697904944e-05,
+            "p95": 6.203087618547251e-05,
+            "parent_bootstrap_ci95": [
+              -0.00022182972084940764,
+              -7.60965351332766e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": 5.675448387955375e-07,
+            "median": -8.42139202564701e-08,
+            "p95": 1.473667699645178e-09,
+            "parent_bootstrap_ci95": [
+              -1.0036355601648792e-07,
+              1.7346408215984021e-06
+            ],
+            "parents": 256
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "result_sha256": "dc732908073e26e8d600f82e12fa187582f28bcafd0f7adb266f3711a6fd0fe7",
+      "binding": {
+        "seed": 29,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": "8ab0395d2b1c34169ed6dc22cd05f4eb476c8f771c2ee14d328deb4bad18a32b",
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "14d7740c45ed8785fc61e27a1c5151ee45e50dfddd4ad182146c4fc6e55beb30",
+          "384": {
+            "checkpoint_sha256": "b7c5b5ad01d13deb11b4a672528072f6eb822dff49295f108b3bb026f0309b0a",
+            "config_sha256": "6e0d33ed0d01621abd4c5f73cf8209eb07db07c5b77043808e8fce0f18ac35da",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 29,
+                "created_utc": "2026-12-01T09:45:01.854450+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {}
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8763020833333334,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8372395833333333,
+                0.9140625
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.06770833333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04947916666666666,
+                0.08723958333333333
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.06581188721013,
+              "median": 11.407701058839272,
+              "p95": 21.156342317752596,
+              "parent_bootstrap_ci95": [
+                10.268656375701651,
+                11.863857375724269
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.0633337028205853,
+              "median": 0.05140953699250374,
+              "p95": 0.1497575910345219,
+              "parent_bootstrap_ci95": [
+                0.05564219723236655,
+                0.07211484550851313
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04587893961725086,
+              "median": 0.02611545503445017,
+              "p95": 0.13685478139342955,
+              "parent_bootstrap_ci95": [
+                0.03896801946059842,
+                0.053382834932112155
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.7899471752353465e-06,
+              "median": 1.536257622882656e-06,
+              "p95": 8.151119598589723e-06,
+              "parent_bootstrap_ci95": [
+                2.4113756206560876e-06,
+                5.635036698535385e-06
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8763020833333334,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8372395833333333,
+                0.9140625
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.06770833333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04947916666666666,
+                0.08723958333333333
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.069638063262577,
+              "median": 11.411738769377626,
+              "p95": 21.156754341178168,
+              "parent_bootstrap_ci95": [
+                10.27202021045872,
+                11.868477430712154
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.06294659792123047,
+              "median": 0.05143719716285198,
+              "p95": 0.15217243271268788,
+              "parent_bootstrap_ci95": [
+                0.05531076650132517,
+                0.0716997378640427
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04578078912722496,
+              "median": 0.02624552486837217,
+              "p95": 0.13640228578865124,
+              "parent_bootstrap_ci95": [
+                0.038894904060436976,
+                0.05325644530517372
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.620132805580212e-06,
+              "median": 1.3865422464981641e-06,
+              "p95": 8.076367829842592e-06,
+              "parent_bootstrap_ci95": [
+                2.2514286593875036e-06,
+                5.451089471166983e-06
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.0038261760524469744,
+              "median": 0.0015673614224424406,
+              "p95": 0.01474993628137004,
+              "parent_bootstrap_ci95": [
+                0.0028123896287642327,
+                0.005030253243863216
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00038710489935482676,
+              "median": -0.00018772291548407497,
+              "p95": 0.0005475330254233962,
+              "parent_bootstrap_ci95": [
+                -0.0005742100166713613,
+                -0.00022181970348924545
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -9.815049002589703e-05,
+              "median": -3.6200677031824265e-05,
+              "p95": 9.710562775822776e-05,
+              "parent_bootstrap_ci95": [
+                -0.00013097764744440167,
+                -6.820716823819586e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.6981436965513412e-07,
+              "median": -1.5268022855821927e-07,
+              "p95": -1.2079119962714255e-07,
+              "parent_bootstrap_ci95": [
+                -1.9352377340694825e-07,
+                -1.5324219100480868e-07
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8696844993141288,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8285322359396434,
+                0.906721536351166
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0672153635116598,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04938271604938271,
+                0.08641975308641975
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 10.99771129885033,
+              "median": 11.385476250924924,
+              "p95": 20.92310332278743,
+              "parent_bootstrap_ci95": [
+                10.200334653551362,
+                11.767777002025971
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.06309600528567179,
+              "median": 0.050190261662569624,
+              "p95": 0.15648926122092893,
+              "parent_bootstrap_ci95": [
+                0.05517958766405347,
+                0.07221502839761873
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.043885784598724005,
+              "median": 0.026491215880245955,
+              "p95": 0.13368159526134515,
+              "parent_bootstrap_ci95": [
+                0.037317651352600366,
+                0.05085356968376543
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 2.981427582629058e-06,
+              "median": 1.5316530574437474e-06,
+              "p95": 6.953840443181537e-06,
+              "parent_bootstrap_ci95": [
+                2.0836898882626325e-06,
+                4.1167476051471285e-06
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8696844993141288,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8285322359396434,
+                0.906721536351166
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0672153635116598,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04938271604938271,
+                0.08641975308641975
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.001717418417552,
+              "median": 11.388916915033567,
+              "p95": 20.92201198772677,
+              "parent_bootstrap_ci95": [
+                10.204277668879167,
+                11.771750517715024
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.06268914049815202,
+              "median": 0.04999104489536982,
+              "p95": 0.15484780594018915,
+              "parent_bootstrap_ci95": [
+                0.05483497144322526,
+                0.07169863670749546
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.04379258105385494,
+              "median": 0.026803739035537674,
+              "p95": 0.13353958250971648,
+              "parent_bootstrap_ci95": [
+                0.03725300520081036,
+                0.050743599105369935
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 2.822037785289148e-06,
+              "median": 1.3798189754085185e-06,
+              "p95": 6.705720795895591e-06,
+              "parent_bootstrap_ci95": [
+                1.9230460365456584e-06,
+                3.9561940667822415e-06
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.004006119567220724,
+              "median": 0.0018681417047291167,
+              "p95": 0.015464319042940305,
+              "parent_bootstrap_ci95": [
+                0.002943440704015237,
+                0.005271119011919847
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.00040686478751975806,
+              "median": -0.00018743708287499833,
+              "p95": 0.0005050005750676299,
+              "parent_bootstrap_ci95": [
+                -0.0006069092445510038,
+                -0.0002416881780501048
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -9.32035448690632e-05,
+              "median": -3.3348827324709994e-05,
+              "p95": 9.572274182741805e-05,
+              "parent_bootstrap_ci95": [
+                -0.00012192116545623849,
+                -6.50072499981809e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.5938979733991014e-07,
+              "median": -1.52555695318147e-07,
+              "p95": -1.2282416481562346e-07,
+              "parent_bootstrap_ci95": [
+                -1.697480833049189e-07,
+                -1.5005397016803302e-07
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.07692307692307693,
+              "median": 0.0,
+              "p95": 0.4666666666666662,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.1794871794871795
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.338769038858695,
+              "median": 11.768947983307477,
+              "p95": 23.493799408727508,
+              "parent_bootstrap_ci95": [
+                8.78131853820902,
+                15.81807310517407
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.06777681828089183,
+              "median": 0.0653680774257942,
+              "p95": 0.13357780951860168,
+              "parent_bootstrap_ci95": [
+                0.04444946961690043,
+                0.09142590267076699
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.08313560650202219,
+              "median": 0.025208642232996403,
+              "p95": 0.2756920394617458,
+              "parent_bootstrap_ci95": [
+                0.035186310683578144,
+                0.1402044998857334
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.890304417549135e-05,
+              "median": 3.881033438396051e-06,
+              "p95": 9.017893733327445e-05,
+              "parent_bootstrap_ci95": [
+                2.9712841317020704e-06,
+                4.5573914038868864e-05
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.07692307692307693,
+              "median": 0.0,
+              "p95": 0.4666666666666662,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.1794871794871795
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.339231655365758,
+              "median": 11.770418605081503,
+              "p95": 23.494785001494755,
+              "parent_bootstrap_ci95": [
+                8.781975480319579,
+                15.818151135780951
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.06775907129108151,
+              "median": 0.068168262660851,
+              "p95": 0.13266112222141013,
+              "parent_bootstrap_ci95": [
+                0.04465937470354139,
+                0.09102253334715636
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.08294498619098777,
+              "median": 0.025212406633102966,
+              "p95": 0.2756293476430518,
+              "parent_bootstrap_ci95": [
+                0.035096453468841556,
+                0.13978920418805088
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.8538370492559342e-05,
+              "median": 3.7210099936906878e-06,
+              "p95": 8.912690534425459e-05,
+              "parent_bootstrap_ci95": [
+                2.790253481041658e-06,
+                4.481259094347078e-05
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 0.00046261650706073216,
+              "median": 0.0005701601168984401,
+              "p95": 0.0019999955958412583,
+              "parent_bootstrap_ci95": [
+                -7.639097166697447e-05,
+                0.0010306753469464369
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": -1.7746989810341592e-05,
+              "median": -0.0003020618893396429,
+              "p95": 0.002296684070854719,
+              "parent_bootstrap_ci95": [
+                -0.000673307756596299,
+                0.001040666509091193
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": -0.00019062031103440642,
+              "median": -0.0001073314242099824,
+              "p95": 0.0003593828344165027,
+              "parent_bootstrap_ci95": [
+                -0.00045581911947932156,
+                7.083024543692626e-05
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -3.6467368293201297e-07,
+              "median": -1.6002344470536295e-07,
+              "p95": -1.0525013135730502e-08,
+              "parent_bootstrap_ci95": [
+                -7.516804832602565e-07,
+                -1.3524377604144974e-07
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.003540458621963609,
+            "median": 0.0016555961209512304,
+            "p95": 0.013877842045979527,
+            "parent_bootstrap_ci95": [
+              0.002633030091278928,
+              0.004596273766324218
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0002046460501013432,
+            "median": -0.00014212175417206794,
+            "p95": 9.973854343337581e-05,
+            "parent_bootstrap_ci95": [
+              -0.00024964882115321334,
+              -0.00016262963119045412
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -5.3068498570394104e-05,
+            "median": -1.0236705817184485e-05,
+            "p95": 6.767436471305738e-07,
+            "parent_bootstrap_ci95": [
+              -6.603007493653186e-05,
+              -4.1341567656452845e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.6981436965513412e-07,
+            "median": -1.5268022855821927e-07,
+            "p95": -1.2079119962714255e-07,
+            "parent_bootstrap_ci95": [
+              -1.9352377340694825e-07,
+              -1.5324219100480868e-07
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.004230592330737214,
+            "median": 0.0015797024329256004,
+            "p95": 0.020709528486591022,
+            "parent_bootstrap_ci95": [
+              0.0019104170060484673,
+              0.007134361968435625
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0006758540009889312,
+            "median": -0.0002171228893117546,
+            "p95": 0.0011679589738465418,
+            "parent_bootstrap_ci95": [
+              -0.0011861130286379075,
+              -0.00025830995466498126
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00012512657116652996,
+            "median": -1.2971554506086848e-05,
+            "p95": 0.0004065040635014179,
+            "parent_bootstrap_ci95": [
+              -0.00021004045895415996,
+              -5.135811888440389e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.6981436965513412e-07,
+            "median": -1.5268022855821927e-07,
+            "p95": -1.2079119962714255e-07,
+            "parent_bootstrap_ci95": [
+              -1.9352377340694825e-07,
+              -1.5324219100480868e-07
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0037074772046401007,
+            "median": 0.001660803041372283,
+            "p95": 0.017702937203936564,
+            "parent_bootstrap_ci95": [
+              0.0023939447536209003,
+              0.005148069880930687
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0002808146469742059,
+            "median": -0.00014173104543786265,
+            "p95": 0.0005686577628270725,
+            "parent_bootstrap_ci95": [
+              -0.0005006441780857114,
+              -8.194363641821007e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00011625640034076707,
+            "median": -1.4569780487233845e-05,
+            "p95": 3.3382451966221596e-05,
+            "parent_bootstrap_ci95": [
+              -0.0001589191793037758,
+              -7.782111529133472e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.6981436965513412e-07,
+            "median": -1.5268022855821927e-07,
+            "p95": -1.2079119962714255e-07,
+            "parent_bootstrap_ci95": [
+              -1.9352377340694825e-07,
+              -1.5324219100480868e-07
+            ],
+            "parents": 256
+          }
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "result_sha256": "106ccc497f7dd31ccae607c5f9c783cd6157172f9e2ece737bc0be225aa86a95",
+      "binding": {
+        "seed": 41,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": "9be72df5e0778787f7975e58f68af30275cf0f16adc66f19a3d5404e4f678aac",
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "07697294408c9b3e4cf2afc25b685c21621f107d195746d14f6916d2f92b37b1",
+          "384": {
+            "checkpoint_sha256": "740b709fcd66b27e3e964279d9c53c40c65b6ffc4e3071c0600b2b9034e32d28",
+            "config_sha256": "23b163fed1c7dae71725b292700ee02bc2bad615b56a0a81502a8063e571826f",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 41,
+                "created_utc": "2026-12-01T09:48:23.263658+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {}
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8736979166666667,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.83203125,
+                0.9114583333333333
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05078125,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03515625,
+                0.06770833333333333
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.158454127093155,
+              "median": 11.44536347755436,
+              "p95": 21.325754297828396,
+              "parent_bootstrap_ci95": [
+                10.384593002539756,
+                11.96347610649234
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05499119665485143,
+              "median": 0.044567268237562116,
+              "p95": 0.11856334194000415,
+              "parent_bootstrap_ci95": [
+                0.048007160987425426,
+                0.06328453308886209
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04077767864544194,
+              "median": 0.02302098643936938,
+              "p95": 0.14016517619399096,
+              "parent_bootstrap_ci95": [
+                0.034739099664268296,
+                0.0467451689583955
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.684251025088945e-06,
+              "median": 5.175407097134995e-07,
+              "p95": 4.265228054138242e-06,
+              "parent_bootstrap_ci95": [
+                9.703027094415632e-07,
+                2.82530845170113e-06
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8736979166666667,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.83203125,
+                0.9114583333333333
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05078125,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03515625,
+                0.06770833333333333
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.161634628734054,
+              "median": 11.446511571559164,
+              "p95": 21.332141458980672,
+              "parent_bootstrap_ci95": [
+                10.38713278804219,
+                11.967850570574093
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05481586718730102,
+              "median": 0.04449047711468258,
+              "p95": 0.11839199321312734,
+              "parent_bootstrap_ci95": [
+                0.04782640754487615,
+                0.06306449827996714
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04069991071994947,
+              "median": 0.02296952184969929,
+              "p95": 0.1401581091369465,
+              "parent_bootstrap_ci95": [
+                0.034677858907340466,
+                0.04665983442201887
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.6675868278066745e-06,
+              "median": 5.096232430773402e-07,
+              "p95": 4.267771953956832e-06,
+              "parent_bootstrap_ci95": [
+                9.575482955311681e-07,
+                2.8049450185770675e-06
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.003180501640901001,
+              "median": 0.0011725667908439874,
+              "p95": 0.01638984460846264,
+              "parent_bootstrap_ci95": [
+                0.0019999865101923532,
+                0.004584779157628113
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00017532946755040036,
+              "median": -0.00011977023224196367,
+              "p95": 0.0002489889889717714,
+              "parent_bootstrap_ci95": [
+                -0.00024627262447930037,
+                -0.00010974500401896698
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -7.776792549247689e-05,
+              "median": -8.440218810257062e-06,
+              "p95": 8.142208243493534e-05,
+              "parent_bootstrap_ci95": [
+                -0.00011196982173473153,
+                -4.8281172360063485e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.6664197282270354e-08,
+              "median": -6.0059741491261385e-09,
+              "p95": 5.8842201156221204e-09,
+              "parent_bootstrap_ci95": [
+                -2.346112929991281e-08,
+                -1.1029459746217406e-08
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8669410150891632,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8257887517146777,
+                0.9053497942386831
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.049382716049382706,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.034293552812071325,
+                0.0672153635116598
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.093176111947209,
+              "median": 11.410203962962498,
+              "p95": 21.160417238607003,
+              "parent_bootstrap_ci95": [
+                10.289767980416533,
+                11.92492263297084
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.054954582486555735,
+              "median": 0.04419228331193933,
+              "p95": 0.12077307896967289,
+              "parent_bootstrap_ci95": [
+                0.047522448001149055,
+                0.06314836272861407
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.03915459951895041,
+              "median": 0.022157219751655372,
+              "p95": 0.13845921097053712,
+              "parent_bootstrap_ci95": [
+                0.03336589355436812,
+                0.04512674095466483
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.578453095066883e-06,
+              "median": 5.136174021167999e-07,
+              "p95": 3.5568120369459575e-06,
+              "parent_bootstrap_ci95": [
+                8.710872637225057e-07,
+                2.8079974734002075e-06
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8669410150891632,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8257887517146777,
+                0.9053497942386831
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.049382716049382706,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.034293552812071325,
+                0.0672153635116598
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.096526360427818,
+              "median": 11.410396366555844,
+              "p95": 21.159840172471267,
+              "parent_bootstrap_ci95": [
+                10.293104262003107,
+                11.928702762713048
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.05477793503194532,
+              "median": 0.044131512215052925,
+              "p95": 0.12074751377288152,
+              "parent_bootstrap_ci95": [
+                0.04735405602600125,
+                0.06294062500072874
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.03907812126354265,
+              "median": 0.022084048362696004,
+              "p95": 0.13811010570487436,
+              "parent_bootstrap_ci95": [
+                0.033301353218016076,
+                0.04502964825505523
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.563720914533637e-06,
+              "median": 5.075109815793195e-07,
+              "p95": 3.4413006384983416e-06,
+              "parent_bootstrap_ci95": [
+                8.583891084124024e-07,
+                2.789589079742839e-06
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.0033502484806120347,
+              "median": 0.0013041300907528826,
+              "p95": 0.016839116934120022,
+              "parent_bootstrap_ci95": [
+                0.0021157456034305443,
+                0.004819099218494061
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.00017664745461041744,
+              "median": -0.00012136840522911894,
+              "p95": 0.00023587365660213263,
+              "parent_bootstrap_ci95": [
+                -0.00025123741721803054,
+                -0.00010902352712660115
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -7.647825540776918e-05,
+              "median": -7.755662306550121e-06,
+              "p95": 8.070910911858342e-05,
+              "parent_bootstrap_ci95": [
+                -0.00011260643436725527,
+                -4.476506093026895e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.4732180533246077e-08,
+              "median": -5.988969439101438e-09,
+              "p95": 5.64687612197591e-09,
+              "parent_bootstrap_ci95": [
+                -2.111356690182062e-08,
+                -9.287032826661905e-09
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.07692307692307693,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.15384615384615383
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.378650871744268,
+              "median": 11.774529586454326,
+              "p95": 23.628094133138468,
+              "parent_bootstrap_ci95": [
+                8.83163419142052,
+                16.08031117854647
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05567559995453231,
+              "median": 0.047637762305153986,
+              "p95": 0.11527803893444065,
+              "parent_bootstrap_ci95": [
+                0.03748675817765904,
+                0.07439859852705867
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07111677308678345,
+              "median": 0.025249163653906583,
+              "p95": 0.22391076953566322,
+              "parent_bootstrap_ci95": [
+                0.030925281935163373,
+                0.11619943794077056
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.6618584862705614e-06,
+              "median": 8.491565350657604e-07,
+              "p95": 1.7824920378887227e-05,
+              "parent_bootstrap_ci95": [
+                8.422951788109352e-07,
+                7.45650760689743e-06
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.07692307692307693,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.15384615384615383
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.378658413227498,
+              "median": 11.77490155188407,
+              "p95": 23.62742670052787,
+              "parent_bootstrap_ci95": [
+                8.832131388095524,
+                16.08019230331047
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05552490670664222,
+              "median": 0.04754614705532117,
+              "p95": 0.11474468413515233,
+              "parent_bootstrap_ci95": [
+                0.037358834043745806,
+                0.07424670126205758
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07101489825124606,
+              "median": 0.025230263017286356,
+              "p95": 0.22371687543830301,
+              "parent_bootstrap_ci95": [
+                0.030891458179284584,
+                0.11604995256500684
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.6090804374488376e-06,
+              "median": 7.969443808319688e-07,
+              "p95": 1.7626495958039916e-05,
+              "parent_bootstrap_ci95": [
+                8.194657220118808e-07,
+                7.37113510718924e-06
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 7.541483225527732e-06,
+              "median": -0.00015566346160393132,
+              "p95": 0.0016961504701941456,
+              "parent_bootstrap_ci95": [
+                -0.0004877977742082599,
+                0.0007002286414532203
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": -0.0001506932478900808,
+              "median": -0.000108755049553131,
+              "p95": 0.00012399049581140033,
+              "parent_bootstrap_ci95": [
+                -0.0002668487684997541,
+                -2.645173160785504e-05
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": -0.0001018748355373978,
+              "median": -2.764719245747433e-05,
+              "p95": 5.236500255632405e-05,
+              "parent_bootstrap_ci95": [
+                -0.0002168642266781677,
+                -1.120080959917692e-05
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -5.277804882172416e-08,
+              "median": -1.7153521698474782e-08,
+              "p95": 7.938824005056604e-09,
+              "parent_bootstrap_ci95": [
+                -1.0681536412233746e-07,
+                -1.506720084379585e-08
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.00217096613109485,
+            "median": 0.000830186552391865,
+            "p95": 0.008862459851266102,
+            "parent_bootstrap_ci95": [
+              0.0012638313604868086,
+              0.003264092731085516
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00011145797637842435,
+            "median": -7.561177528515959e-05,
+            "p95": 0.0001781512746891617,
+            "parent_bootstrap_ci95": [
+              -0.00014928637580971854,
+              -7.382271572154495e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -1.4135962063830998e-05,
+            "median": -1.2034051053490822e-06,
+            "p95": 2.490683596831681e-05,
+            "parent_bootstrap_ci95": [
+              -2.124385119534988e-05,
+              -7.2074126758357294e-06
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.6664197282270354e-08,
+            "median": -6.0059741491261385e-09,
+            "p95": 5.8842201156221204e-09,
+            "parent_bootstrap_ci95": [
+              -2.346112929991281e-08,
+              -1.1029459746217406e-08
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0038997397059497077,
+            "median": 0.0010685061638451288,
+            "p95": 0.017720617894948276,
+            "parent_bootstrap_ci95": [
+              0.0012611744249519886,
+              0.007426411824802438
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00019972193428348118,
+            "median": -0.0001351805454170088,
+            "p95": 0.0005557732025251554,
+            "parent_bootstrap_ci95": [
+              -0.00033397835134158665,
+              -7.166726933921856e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00012442333980253629,
+            "median": -8.983713476200597e-06,
+            "p95": 0.0002557004932700127,
+            "parent_bootstrap_ci95": [
+              -0.00018526994161308197,
+              -6.494523865293672e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.6664197282270354e-08,
+            "median": -6.0059741491261385e-09,
+            "p95": 5.8842201156221204e-09,
+            "parent_bootstrap_ci95": [
+              -2.346112929991281e-08,
+              -1.1029459746217406e-08
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0034707990856584457,
+            "median": 0.0009035034365778571,
+            "p95": 0.010009897958982439,
+            "parent_bootstrap_ci95": [
+              0.0016069546250970805,
+              0.005851925305131472
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00021480849198929548,
+            "median": -0.00011079951592517972,
+            "p95": 0.0003905205374487575,
+            "parent_bootstrap_ci95": [
+              -0.00037342986204789774,
+              -8.858669378693801e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -9.474447461106335e-05,
+            "median": -4.995180868747106e-06,
+            "p95": 7.78605536294226e-05,
+            "parent_bootstrap_ci95": [
+              -0.00016209667732492052,
+              -4.277282864199992e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.6664197282270354e-08,
+            "median": -6.0059741491261385e-09,
+            "p95": 5.8842201156221204e-09,
+            "parent_bootstrap_ci95": [
+              -2.346112929991281e-08,
+              -1.1029459746217406e-08
+            ],
+            "parents": 256
+          }
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "result_sha256": "a336a6111ff5d2f4cbc2ddad9c1c844caaedd0b1a8ab71808fb32d382cd92989",
+      "binding": {
+        "seed": 53,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": "162559f381eac8d6119eeea257cc800ab2c7ed54e3c7cf9648500f7ab97b7914",
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "8fafaabe762d3af1c90204d340bc2ecfea2312d5b11ec073d16f1a152aa3b147",
+          "384": {
+            "checkpoint_sha256": "fd282dcf735134567d379790edcbaf67a3c8f3138d79e3d3c0bbedd562cad2b9",
+            "config_sha256": "5e06977cccd773f1e41db5c10f37c0fcdd1611866032898aceee281f48d0f9ac",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 53,
+                "created_utc": "2026-12-01T09:51:06.445490+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {}
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8763020833333333,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8372395833333333,
+                0.9127604166666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0546875,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.037760416666666664,
+                0.07291666666666666
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.144551661442,
+              "median": 11.426459560559401,
+              "p95": 21.192918336162528,
+              "parent_bootstrap_ci95": [
+                10.387039566330822,
+                11.940421132869918
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05625138356777857,
+              "median": 0.043595929474563394,
+              "p95": 0.13015852511611897,
+              "parent_bootstrap_ci95": [
+                0.04952568418583243,
+                0.06402050328765782
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04157525840922452,
+              "median": 0.023681469313685262,
+              "p95": 0.13822282803672442,
+              "parent_bootstrap_ci95": [
+                0.03543522967816407,
+                0.04818847883983254
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.4221784899847006e-06,
+              "median": 1.3656380163834187e-06,
+              "p95": 9.066734867349927e-06,
+              "parent_bootstrap_ci95": [
+                2.3832332123511236e-06,
+                4.727843329353061e-06
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8763020833333333,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8372395833333333,
+                0.9127604166666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0546875,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.037760416666666664,
+                0.07291666666666666
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.146197598225418,
+              "median": 11.460740855112387,
+              "p95": 21.193762728610654,
+              "parent_bootstrap_ci95": [
+                10.389830798436956,
+                11.942399729657755
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05611545212372311,
+              "median": 0.043497292893518676,
+              "p95": 0.12955544652729156,
+              "parent_bootstrap_ci95": [
+                0.049421301472163635,
+                0.06387358824222933
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04148866117283863,
+              "median": 0.02354059067894197,
+              "p95": 0.13783013338565384,
+              "parent_bootstrap_ci95": [
+                0.0353848957314742,
+                0.04807309471822545
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.194747417440045e-06,
+              "median": 1.2423900281734802e-06,
+              "p95": 8.587097154840072e-06,
+              "parent_bootstrap_ci95": [
+                2.2071994100924532e-06,
+                4.411030253544161e-06
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.0016459367834192097,
+              "median": 0.0011372314885926826,
+              "p95": 0.010608732658758502,
+              "parent_bootstrap_ci95": [
+                -0.0022348239743619023,
+                0.004881367882791753
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00013593144405546384,
+              "median": -0.00010908539556752327,
+              "p95": 0.00043198945335824843,
+              "parent_bootstrap_ci95": [
+                -0.00023152533845734204,
+                -1.9059845570644135e-05
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -8.65972363858898e-05,
+              "median": -2.9001952418202893e-05,
+              "p95": 0.00019531661994925086,
+              "parent_bootstrap_ci95": [
+                -0.00013933243007989074,
+                -3.0632619412080696e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -2.2743107254465562e-07,
+              "median": -1.1748958183541736e-07,
+              "p95": -8.883483705657972e-08,
+              "parent_bootstrap_ci95": [
+                -3.3458740565476e-07,
+                -1.4707404761445517e-07
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8696844993141288,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8285322359396434,
+                0.9080932784636488
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05486968449931413,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03840877914951989,
+                0.0727023319615912
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.084594222031322,
+              "median": 11.446710917540152,
+              "p95": 20.919236230064993,
+              "parent_bootstrap_ci95": [
+                10.287146092877581,
+                11.904305575290474
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.05613728116193041,
+              "median": 0.04344570705624817,
+              "p95": 0.1299794273059479,
+              "parent_bootstrap_ci95": [
+                0.04882854233819432,
+                0.06428230687611527
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.03978639666917547,
+              "median": 0.02198293712227084,
+              "p95": 0.13021435551763372,
+              "parent_bootstrap_ci95": [
+                0.03368683919691054,
+                0.04603909905900391
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 2.9028494546659907e-06,
+              "median": 1.3437744537327345e-06,
+              "p95": 6.006803506378076e-06,
+              "parent_bootstrap_ci95": [
+                2.077273688295092e-06,
+                3.98017503084203e-06
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8696844993141288,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8285322359396434,
+                0.9080932784636488
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05486968449931413,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03840877914951989,
+                0.0727023319615912
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.086349268037859,
+              "median": 11.469745878043716,
+              "p95": 20.922852999570843,
+              "parent_bootstrap_ci95": [
+                10.287659004840316,
+                11.903126896586153
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.056008551499268,
+              "median": 0.043440278502723854,
+              "p95": 0.12933639459000257,
+              "parent_bootstrap_ci95": [
+                0.04870405999555486,
+                0.06418719998465582
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.03969916609333537,
+              "median": 0.021895048891832757,
+              "p95": 0.13249067914615295,
+              "parent_bootstrap_ci95": [
+                0.033609099349870664,
+                0.045922378730587084
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 2.7106034719273744e-06,
+              "median": 1.2300803915425363e-06,
+              "p95": 5.930648133377787e-06,
+              "parent_bootstrap_ci95": [
+                1.9290662606000228e-06,
+                3.7191544496113157e-06
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.0017550460065384205,
+              "median": 0.0013568588065471232,
+              "p95": 0.010945540226572988,
+              "parent_bootstrap_ci95": [
+                -0.0025117866977043077,
+                0.005186054776000415
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.00012872966266241692,
+              "median": -0.00010366777103114806,
+              "p95": 0.0004648335624048135,
+              "parent_bootstrap_ci95": [
+                -0.00022836010979181175,
+                -3.8658220386868e-06
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -8.723057584011043e-05,
+              "median": -2.6986054883996547e-05,
+              "p95": 0.00015805315906400235,
+              "parent_bootstrap_ci95": [
+                -0.00014259295776965697,
+                -2.8380645289886032e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.9224598273861593e-07,
+              "median": -1.167019045624087e-07,
+              "p95": -8.881577300328199e-08,
+              "parent_bootstrap_ci95": [
+                -2.813714373171691e-07,
+                -1.3165029825689433e-07
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05128205128205128,
+              "median": 0.0,
+              "p95": 0.2666666666666657,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.15384615384615385
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.265294567349324,
+              "median": 10.96232388823171,
+              "p95": 23.57744033509106,
+              "parent_bootstrap_ci95": [
+                8.846389942169619,
+                15.793411615951587
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05838422084632504,
+              "median": 0.061727291118975826,
+              "p95": 0.1255515608907309,
+              "parent_bootstrap_ci95": [
+                0.038458939520752425,
+                0.07964058709626506
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07501321247321831,
+              "median": 0.03304091347507629,
+              "p95": 0.23382665338608752,
+              "parent_bootstrap_ci95": [
+                0.03429429935686399,
+                0.12109122851810125
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.3129636611711359e-05,
+              "median": 2.1597611739273077e-06,
+              "p95": 6.383461270746246e-05,
+              "parent_bootstrap_ci95": [
+                2.2847898451328254e-06,
+                2.9876501958873264e-05
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05128205128205128,
+              "median": 0.0,
+              "p95": 0.2666666666666657,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.15384615384615385
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.264901000962134,
+              "median": 10.95492379121986,
+              "p95": 23.57777934416253,
+              "parent_bootstrap_ci95": [
+                8.84535635768229,
+                15.792809299208093
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05811367148853801,
+              "median": 0.06113098702511375,
+              "p95": 0.1250672663313185,
+              "parent_bootstrap_ci95": [
+                0.03826208944564845,
+                0.07930254553763293
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07493845381278438,
+              "median": 0.03293202735365939,
+              "p95": 0.23406898158443257,
+              "parent_bootstrap_ci95": [
+                0.03415022436371814,
+                0.1210025702921698
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 1.2244515014330729e-05,
+              "median": 1.9919594878574564e-06,
+              "p95": 6.0054921469320076e-05,
+              "parent_bootstrap_ci95": [
+                2.050640847163101e-06,
+                2.7595621107296836e-05
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": -0.0003935663871937632,
+              "median": 0.00012051201346174878,
+              "p95": 0.0021891752637917677,
+              "parent_bootstrap_ci95": [
+                -0.002278024884745265,
+                0.0009426613689064314
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": -0.0002705493577870335,
+              "median": -0.00017213492786898507,
+              "p95": -2.0230272528578004e-05,
+              "parent_bootstrap_ci95": [
+                -0.0004053365304893411,
+                -0.00015094856726453784
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": -7.475866043391961e-05,
+              "median": -9.594839633170003e-05,
+              "p95": 0.0003852467606265031,
+              "parent_bootstrap_ci95": [
+                -0.0002085641312140027,
+                7.436147937188332e-05
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -8.851215973806284e-07,
+              "median": -1.678016860698513e-07,
+              "p95": -1.0993966943680446e-07,
+              "parent_bootstrap_ci95": [
+                -2.102049653073619e-06,
+                -1.9962165572897474e-07
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": -0.0028659246922793646,
+            "median": 0.0012339980599875844,
+            "p95": 0.008890597371762343,
+            "parent_bootstrap_ci95": [
+              -0.012351809895408392,
+              0.002124345692984245
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -9.734122074996544e-05,
+            "median": -6.923613288754675e-05,
+            "p95": 0.00027176004484610796,
+            "parent_bootstrap_ci95": [
+              -0.00014928700809978227,
+              -4.284508326921465e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": 1.2304059568955233e-05,
+            "median": -6.737339851528416e-06,
+            "p95": 8.908157706188349e-06,
+            "parent_bootstrap_ci95": [
+              -4.241451451685331e-05,
+              0.00011078854737092415
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -2.2743107254465562e-07,
+            "median": -1.1748958183541736e-07,
+            "p95": -8.883483705657972e-08,
+            "parent_bootstrap_ci95": [
+              -3.3458740565476e-07,
+              -1.4707404761445517e-07
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0038236191964285127,
+            "median": 0.0013492389267444338,
+            "p95": 0.016958331843674124,
+            "parent_bootstrap_ci95": [
+              0.0008079665387247733,
+              0.00786357286981334
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00024665804017882107,
+            "median": -0.0001362391074797584,
+            "p95": 0.0006784802319368191,
+            "parent_bootstrap_ci95": [
+              -0.000384476354779607,
+              -0.0001017718441424809
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.0001333779811305816,
+            "median": -1.841069921017886e-05,
+            "p95": 0.00031533724742075636,
+            "parent_bootstrap_ci95": [
+              -0.00020150354160010012,
+              -7.015838165979744e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -2.2743107254465562e-07,
+            "median": -1.1748958183541736e-07,
+            "p95": -8.883483705657972e-08,
+            "parent_bootstrap_ci95": [
+              -3.3458740565476e-07,
+              -1.4707404761445517e-07
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.003980115846108478,
+            "median": 0.0011041835881844264,
+            "p95": 0.010297452565494858,
+            "parent_bootstrap_ci95": [
+              -0.000420710409881327,
+              0.00974232905934311
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -6.379507123760504e-05,
+            "median": -0.00010765067252683103,
+            "p95": 0.0003074031199345236,
+            "parent_bootstrap_ci95": [
+              -0.0002812338651940034,
+              0.0002443213164668553
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00013871778759604297,
+            "median": -1.3720377932314835e-05,
+            "p95": 3.986749929960065e-05,
+            "parent_bootstrap_ci95": [
+              -0.00025516406613931765,
+              -2.6464397257898326e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -2.2743107254465562e-07,
+            "median": -1.1748958183541736e-07,
+            "p95": -8.883483705657972e-08,
+            "parent_bootstrap_ci95": [
+              -3.3458740565476e-07,
+              -1.4707404761445517e-07
+            ],
+            "parents": 256
+          }
+        }
+      }
+    },
+    {
+      "seed": 67,
+      "result_sha256": "a388509b2c7ffbd3ea98c342f0dfb71cfd423643c25e1ddfdc619d32419eaa11",
+      "binding": {
+        "seed": 67,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": "887127b4865478e8389020f7e65d0750c8b36a052849a63f9ee61fc83dcea565",
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "de7f659217ef597dd4ff6b9da746099ccf5466cffd3489270a15bea0855817b2",
+          "384": {
+            "checkpoint_sha256": "d9f778e81edb4184755d1f90aa5946773d607f8c7cc81d9271bf1373c1281c02",
+            "config_sha256": "36e92dba00b19d72c8ca97cbb701abca518f896d6e877717da8e6d998bef176d",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 67,
+                "created_utc": "2026-12-01T10:21:44.471624+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {}
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8815104166666666,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8424479166666667,
+                0.9166666666666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.053385416666666664,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03645833333333333,
+                0.07161458333333333
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.168124517065802,
+              "median": 11.377480853606151,
+              "p95": 21.26688414840909,
+              "parent_bootstrap_ci95": [
+                10.396076632854728,
+                11.977826240479839
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05604937112663566,
+              "median": 0.04307387064376323,
+              "p95": 0.12057985412379046,
+              "parent_bootstrap_ci95": [
+                0.0486801119949024,
+                0.06425229019558604
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.042885468547416324,
+              "median": 0.02301847488269873,
+              "p95": 0.1394756075851176,
+              "parent_bootstrap_ci95": [
+                0.03628746031234205,
+                0.05010520702094812
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.503292767380501e-05,
+              "median": 7.295136298498627e-05,
+              "p95": 8.32044431096189e-05,
+              "parent_bootstrap_ci95": [
+                7.382443617666854e-05,
+                7.665765139330488e-05
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8815104166666666,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8424479166666667,
+                0.9166666666666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.053385416666666664,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.03645833333333333,
+                0.07161458333333333
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.170407376852092,
+              "median": 11.372948533641267,
+              "p95": 21.269444335038713,
+              "parent_bootstrap_ci95": [
+                10.398267389012688,
+                11.980109670918512
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05587271828953814,
+              "median": 0.042929203693252704,
+              "p95": 0.12024321517678511,
+              "parent_bootstrap_ci95": [
+                0.0485012573480445,
+                0.06408559230326151
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.042781145167894864,
+              "median": 0.022846673914204148,
+              "p95": 0.13899531057424286,
+              "parent_bootstrap_ci95": [
+                0.036196540807525074,
+                0.049988783674184904
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.320955589804939e-05,
+              "median": 7.112452808572819e-05,
+              "p95": 8.157240764401139e-05,
+              "parent_bootstrap_ci95": [
+                7.199944477643912e-05,
+                7.484208321713965e-05
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.0022828597862911077,
+              "median": 0.0015134332530971999,
+              "p95": 0.012513368812683575,
+              "parent_bootstrap_ci95": [
+                0.0011691711461103537,
+                0.0033398047066018695
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00017665283709752266,
+              "median": -0.00013531772496688503,
+              "p95": 0.0005174506707792866,
+              "parent_bootstrap_ci95": [
+                -0.0002733444482067112,
+                -8.608038346996648e-05
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -0.00010432337952146266,
+              "median": -6.17250676760104e-05,
+              "p95": 8.496051778872196e-05,
+              "parent_bootstrap_ci95": [
+                -0.00015041094304149113,
+                -5.863190246479547e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.8233717757556305e-06,
+              "median": -1.8232092250033564e-06,
+              "p95": -1.6195312618658923e-06,
+              "parent_bootstrap_ci95": [
+                -1.8613316665611754e-06,
+                -1.785973690224274e-06
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8751714677640603,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8367626886145404,
+                0.9122085048010975
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.053497942386831275,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.037037037037037035,
+                0.07133058984910837
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.109570667338803,
+              "median": 11.382088086868697,
+              "p95": 21.028677731742853,
+              "parent_bootstrap_ci95": [
+                10.30647281972663,
+                11.902954998051497
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.056037251005793466,
+              "median": 0.042062981460239866,
+              "p95": 0.12194452639161606,
+              "parent_bootstrap_ci95": [
+                0.04838796827115054,
+                0.06522219835616898
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.04107998092276609,
+              "median": 0.02196269466310438,
+              "p95": 0.133045621653131,
+              "parent_bootstrap_ci95": [
+                0.034426077844619506,
+                0.04836459794588396
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.484938449172916e-05,
+              "median": 7.292060075269867e-05,
+              "p95": 8.294820098723459e-05,
+              "parent_bootstrap_ci95": [
+                7.364853077347474e-05,
+                7.656907313730936e-05
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8751714677640603,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8367626886145404,
+                0.9122085048010975
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.053497942386831275,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.037037037037037035,
+                0.07133058984910837
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.11215233780297,
+              "median": 11.38350857254217,
+              "p95": 21.036133730757786,
+              "parent_bootstrap_ci95": [
+                10.308664801650856,
+                11.90605256639992
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.055860563147327714,
+              "median": 0.04195664179244138,
+              "p95": 0.12128286986225256,
+              "parent_bootstrap_ci95": [
+                0.04819159746997961,
+                0.0650337356246639
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.04097689254904238,
+              "median": 0.021930981618356455,
+              "p95": 0.13308333796286057,
+              "parent_bootstrap_ci95": [
+                0.034327901897298056,
+                0.048278796578690546
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.303232519351966e-05,
+              "median": 7.109819549948412e-05,
+              "p95": 8.105867369467132e-05,
+              "parent_bootstrap_ci95": [
+                7.182644002423761e-05,
+                7.475226657430445e-05
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.002581670464168292,
+              "median": 0.0016406614835329236,
+              "p95": 0.012728213208153183,
+              "parent_bootstrap_ci95": [
+                0.0014709263982770507,
+                0.003661099654498487
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.0001766878584657629,
+              "median": -0.00013306762350942885,
+              "p95": 0.0005107887308179184,
+              "parent_bootstrap_ci95": [
+                -0.0002803136396512451,
+                -8.821041150717785e-05
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -0.00010308837372371037,
+              "median": -5.776222997626168e-05,
+              "p95": 7.955141786885125e-05,
+              "parent_bootstrap_ci95": [
+                -0.00015297765609769882,
+                -5.712816387662187e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.8170592982094874e-06,
+              "median": -1.8225061864718991e-06,
+              "p95": -1.627787598656494e-06,
+              "parent_bootstrap_ci95": [
+                -1.8567907102824094e-06,
+                -1.7793706981291959e-06
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05128205128205128,
+              "median": 0.0,
+              "p95": 0.2666666666666657,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.15384615384615385
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.262631092732,
+              "median": 11.216768447681353,
+              "p95": 23.507532421550007,
+              "parent_bootstrap_ci95": [
+                8.843312112033374,
+                16.061110680383553
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05627592415468578,
+              "median": 0.0475167583459089,
+              "p95": 0.11087861401597453,
+              "parent_bootstrap_ci95": [
+                0.0379903802913669,
+                0.07631244361783862
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07663419876203235,
+              "median": 0.031044356345942548,
+              "p95": 0.2643302464708677,
+              "parent_bootstrap_ci95": [
+                0.03285218182473186,
+                0.131780501038259
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.846377330799229e-05,
+              "median": 7.404629833126874e-05,
+              "p95": 0.00010045673161754103,
+              "parent_bootstrap_ci95": [
+                7.372359042794658e-05,
+                8.458708448944067e-05
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05128205128205128,
+              "median": 0.0,
+              "p95": 0.2666666666666657,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.15384615384615385
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.259328491385666,
+              "median": 11.2034039854208,
+              "p95": 23.50579857231393,
+              "parent_bootstrap_ci95": [
+                8.841614934572267,
+                16.06082447394556
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05609992594777923,
+              "median": 0.04781840108421979,
+              "p95": 0.11147616651017393,
+              "parent_bootstrap_ci95": [
+                0.0377725082625604,
+                0.07606765916955534
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07650679027413754,
+              "median": 0.03125163272619969,
+              "p95": 0.26435549799396924,
+              "parent_bootstrap_ci95": [
+                0.032707656852134476,
+                0.1316876560556716
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.652240675964337e-05,
+              "median": 7.242495177337688e-05,
+              "p95": 9.824447125701954e-05,
+              "parent_bootstrap_ci95": [
+                7.185592001663393e-05,
+                8.251198646550181e-05
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": -0.0033026013463362492,
+              "median": -0.00024298039393203888,
+              "p95": 0.0030702487226485836,
+              "parent_bootstrap_ci95": [
+                -0.009229310975638748,
+                0.0006903673010736734
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": -0.0001759982069065701,
+              "median": -0.00031073367707509444,
+              "p95": 0.0007892225828928083,
+              "parent_bootstrap_ci95": [
+                -0.00043049729260248365,
+                0.0001578174988267119
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": -0.00012740848789483255,
+              "median": -0.00010242490705968475,
+              "p95": 0.0006669199677900955,
+              "parent_bootstrap_ci95": [
+                -0.0003779498407414813,
+                0.0001899171635481831
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.94136654834892e-06,
+              "median": -1.930740419448128e-06,
+              "p95": -1.5909552222906279e-06,
+              "parent_bootstrap_ci95": [
+                -2.14312487108716e-06,
+                -1.7923920490586223e-06
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.002639450511579478,
+            "median": 0.0011164256260576266,
+            "p95": 0.010323548853022224,
+            "parent_bootstrap_ci95": [
+              0.0014369332246087815,
+              0.004187902140374157
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0001288659987956653,
+            "median": -0.00010191488719368206,
+            "p95": 9.912874255809919e-05,
+            "parent_bootstrap_ci95": [
+              -0.00016399257995382014,
+              -9.083263536283946e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -5.798996174623124e-05,
+            "median": -1.3974527126892847e-05,
+            "p95": 1.6336110448902127e-06,
+            "parent_bootstrap_ci95": [
+              -7.487494489476608e-05,
+              -4.126773936719829e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.8233717757556305e-06,
+            "median": -1.8232092250033564e-06,
+            "p95": -1.6195312618658923e-06,
+            "parent_bootstrap_ci95": [
+              -1.8613316665611754e-06,
+              -1.785973690224274e-06
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0014650130546258917,
+            "median": 0.0016810934002631228,
+            "p95": 0.021509788312327416,
+            "parent_bootstrap_ci95": [
+              -0.0012552560971134644,
+              0.003744899517499865
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0002373841476611608,
+            "median": -0.00021725675501734192,
+            "p95": 0.0009657317437224006,
+            "parent_bootstrap_ci95": [
+              -0.0004980707435178186,
+              -1.932344513502158e-06
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -5.892560021218632e-05,
+            "median": -2.969105174339395e-05,
+            "p95": 0.00043841188492855024,
+            "parent_bootstrap_ci95": [
+              -0.00015190527429534886,
+              5.3031176698665656e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.8233717757556305e-06,
+            "median": -1.8232092250033564e-06,
+            "p95": -1.6195312618658923e-06,
+            "parent_bootstrap_ci95": [
+              -1.8613316665611754e-06,
+              -1.785973690224274e-06
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.002744115792667954,
+            "median": 0.001128598318078211,
+            "p95": 0.011875653291459898,
+            "parent_bootstrap_ci95": [
+              0.0012185081735418325,
+              0.004360364727313107
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00016370836483574187,
+            "median": -0.00015358384075299727,
+            "p95": 0.00028814122360258394,
+            "parent_bootstrap_ci95": [
+              -0.00025469908149394906,
+              -4.978218568743356e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.0001960545766059704,
+            "median": -2.624627783943739e-05,
+            "p95": 9.29778179748755e-06,
+            "parent_bootstrap_ci95": [
+              -0.00029644860328289087,
+              -0.00011979751523746285
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.8233717757556305e-06,
+            "median": -1.8232092250033564e-06,
+            "p95": -1.6195312618658923e-06,
+            "parent_bootstrap_ci95": [
+              -1.8613316665611754e-06,
+              -1.785973690224274e-06
+            ],
+            "parents": 256
+          }
+        }
+      }
+    },
+    {
+      "seed": 97,
+      "result_sha256": "403cf2710768dec647e296a7b4c2663b60e068f9ba0a60ac62f1187ff13de707",
+      "binding": {
+        "seed": 97,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": "c565fa836f8bc6de64b155ea1dda286f83038a8a3da04f4f0d32da7ac33d4451",
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "268b782783e67d3ac1664c0c56c4e2af281a956ee70c1cdf6f781fc5d909091c",
+          "384": {
+            "checkpoint_sha256": "028ae2842641cd30c75fb20d433f4f6b7c801206f086cdacd01fbf1b5cbbf2d5",
+            "config_sha256": "8d38f175def1b4c8810780a8a186cf00d1c733fa000f4f16202c9eb6328c653b",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 97,
+                "created_utc": "2026-12-02T01:40:57.585707+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {}
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8815104166666667,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8437174479166666,
+                0.9166666666666666
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.06380208333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.046875,
+                0.08203125
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.185251034743029,
+              "median": 11.508031392287524,
+              "p95": 21.304511300273703,
+              "parent_bootstrap_ci95": [
+                10.393535517293584,
+                11.948370301324182
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05142357862055063,
+              "median": 0.041047621379686296,
+              "p95": 0.11435801580247926,
+              "parent_bootstrap_ci95": [
+                0.045442460004611725,
+                0.05826274857126069
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04040365061692859,
+              "median": 0.022359809826027803,
+              "p95": 0.13232180335848448,
+              "parent_bootstrap_ci95": [
+                0.03452342345124977,
+                0.04656591573404289
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 8.023327487509337e-06,
+              "median": 3.2439494279708325e-06,
+              "p95": 9.521979248508629e-06,
+              "parent_bootstrap_ci95": [
+                4.148663548093941e-06,
+                1.5224920475704952e-05
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8828125,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.84501953125,
+                0.91796875
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.06380208333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.046875,
+                0.08203125
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.188311657815163,
+              "median": 11.502507651086852,
+              "p95": 21.30985268215277,
+              "parent_bootstrap_ci95": [
+                10.396139532681811,
+                11.951233154622322
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.05127145645223398,
+              "median": 0.04117466473407011,
+              "p95": 0.11423650774966201,
+              "parent_bootstrap_ci95": [
+                0.04527490165630581,
+                0.0581071059462531
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04028745942419462,
+              "median": 0.022297716587507635,
+              "p95": 0.13175446258138096,
+              "parent_bootstrap_ci95": [
+                0.0344218328815311,
+                0.046438605753131336
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.900963300882698e-06,
+              "median": 2.8154610883558765e-06,
+              "p95": 9.25791493787564e-06,
+              "parent_bootstrap_ci95": [
+                3.7360283648957317e-06,
+                1.5719897707512957e-05
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0013020833333333333,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.00390625
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.003060623072132603,
+              "median": 0.0011982900989000456,
+              "p95": 0.020968914729925313,
+              "parent_bootstrap_ci95": [
+                0.0019709420599805317,
+                0.00426582605502024
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00015212216831664397,
+              "median": -0.00014378752501155068,
+              "p95": 0.00024827189681993407,
+              "parent_bootstrap_ci95": [
+                -0.00024165700978169666,
+                -3.6497553135107e-05
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -0.00011619119273397518,
+              "median": -3.624697466958822e-05,
+              "p95": 0.00013759194538475513,
+              "parent_bootstrap_ci95": [
+                -0.00015418718540301273,
+                -8.220176889123513e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -1.2236418662663972e-07,
+              "median": -3.6214458623141983e-07,
+              "p95": -2.8407858241792667e-07,
+              "parent_bootstrap_ci95": [
+                -4.834755558555602e-07,
+                5.268315851920947e-07
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8751714677640604,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8326474622770921,
+                0.9122085048010975
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.06172839506172839,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04526748971193415,
+                0.08093278463648833
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.125029393541958,
+              "median": 11.459428386407916,
+              "p95": 21.187965666475602,
+              "parent_bootstrap_ci95": [
+                10.30080091652911,
+                11.933925570622216
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.05106221283992766,
+              "median": 0.04081603003561319,
+              "p95": 0.11413811066902421,
+              "parent_bootstrap_ci95": [
+                0.044915213187963016,
+                0.057980184338222523
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.03887636484467136,
+              "median": 0.022101271996468247,
+              "p95": 0.1301939997282325,
+              "parent_bootstrap_ci95": [
+                0.03306749630444051,
+                0.0450355641761757
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 4.489004817919952e-06,
+              "median": 3.1937927961926406e-06,
+              "p95": 8.752546612969543e-06,
+              "parent_bootstrap_ci95": [
+                3.856844284564044e-06,
+                5.232795611302958e-06
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8765432098765432,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8340192043895749,
+                0.9135802469135802
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.06172839506172839,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04526748971193415,
+                0.08093278463648833
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.128226460732924,
+              "median": 11.464301341752028,
+              "p95": 21.18730597675679,
+              "parent_bootstrap_ci95": [
+                10.303991675962514,
+                11.936781190758042
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.05089080553281924,
+              "median": 0.04032443865339881,
+              "p95": 0.11410248289549318,
+              "parent_bootstrap_ci95": [
+                0.044759346969796526,
+                0.057823396303859076
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.038759536466391374,
+              "median": 0.022117973697408935,
+              "p95": 0.12951916570190827,
+              "parent_bootstrap_ci95": [
+                0.03298847415271226,
+                0.04489627793157674
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 4.085904839684658e-06,
+              "median": 2.808690488085688e-06,
+              "p95": 8.529350567230253e-06,
+              "parent_bootstrap_ci95": [
+                3.462545130214551e-06,
+                4.822218768369495e-06
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0013717421124828531,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.00411522633744856
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.0031970671909639287,
+              "median": 0.0012527328365976587,
+              "p95": 0.020473551693270788,
+              "parent_bootstrap_ci95": [
+                0.0020760468549708127,
+                0.0044112366466807894
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.00017140730710840828,
+              "median": -0.00013733495051861341,
+              "p95": 0.00024269598228203083,
+              "parent_bootstrap_ci95": [
+                -0.0002501471841579429,
+                -7.002750829786903e-05
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -0.00011682837827998995,
+              "median": -3.500544401190655e-05,
+              "p95": 9.181432271524775e-05,
+              "parent_bootstrap_ci95": [
+                -0.00015503647283441748,
+                -8.268156397233846e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -4.030999782352953e-07,
+              "median": -3.621833761585243e-07,
+              "p95": -2.8963677290853626e-07,
+              "parent_bootstrap_ci95": [
+                -4.591836175447959e-07,
+                -3.645091848832386e-07
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.10256410256410256,
+              "median": 0.0,
+              "p95": 0.4666666666666662,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.23076923076923078
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.310932481809202,
+              "median": 11.561860037370932,
+              "p95": 23.562769184633595,
+              "parent_bootstrap_ci95": [
+                8.908018105702926,
+                15.7870239960408
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.058178338981426214,
+              "median": 0.04608043595004794,
+              "p95": 0.14208789632510513,
+              "parent_bootstrap_ci95": [
+                0.03498487315720255,
+                0.08754697249372596
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.06895214620604459,
+              "median": 0.028513908871893423,
+              "p95": 0.21348160991313195,
+              "parent_bootstrap_ci95": [
+                0.03270611966751587,
+                0.11002196501234743
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.408797431137245e-05,
+              "median": 4.562590393075065e-06,
+              "p95": 0.0003667297670916292,
+              "parent_bootstrap_ci95": [
+                4.56854428479163e-06,
+                0.00020882939148488854
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.10256410256410256,
+              "median": 0.0,
+              "p95": 0.4666666666666662,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.23076923076923078
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.311442649429335,
+              "median": 11.540713960421677,
+              "p95": 23.561986109830787,
+              "parent_bootstrap_ci95": [
+                8.909069443191772,
+                15.788286549261914
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.05838670056129407,
+              "median": 0.0457551925282124,
+              "p95": 0.14440660161880203,
+              "parent_bootstrap_ci95": [
+                0.034733309770544965,
+                0.0886870731274437
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.06884786548159381,
+              "median": 0.028933565448505297,
+              "p95": 0.21335660360898936,
+              "parent_bootstrap_ci95": [
+                0.03266353706737704,
+                0.10978708292608173
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 7.921320992173836e-05,
+              "median": 3.954288573860755e-06,
+              "p95": 0.00039398594747250184,
+              "parent_bootstrap_ci95": [
+                4.108619572253868e-06,
+                0.00022584798092534542
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 0.00051016762013166,
+              "median": 2.9013233951028877e-05,
+              "p95": 0.013125821534601536,
+              "parent_bootstrap_ci95": [
+                -0.00447379412705891,
+                0.0053329676462736016
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.00020836157986787356,
+              "median": -0.00027553907545891515,
+              "p95": 0.002809838685598676,
+              "parent_bootstrap_ci95": [
+                -0.0004620869518434617,
+                0.0014133728451062619
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": -0.0001042807244507765,
+              "median": -4.435405319221647e-05,
+              "p95": 0.0003918790391164076,
+              "parent_bootstrap_ci95": [
+                -0.000307346183872634,
+                8.574538495086335e-05
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 5.125235610365922e-06,
+              "median": -3.5369290230745176e-07,
+              "p95": 3.111377568312888e-05,
+              "parent_bootstrap_ci95": [
+                -1.8277630685050624e-06,
+                1.768578842511398e-05
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0028549094926096884,
+            "median": 0.0008260065953660245,
+            "p95": 0.010907192240578567,
+            "parent_bootstrap_ci95": [
+              0.0014436315401112707,
+              0.004541499988813329
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00013489376824964334,
+            "median": -0.00011554995363708895,
+            "p95": 0.00011567433856618861,
+            "parent_bootstrap_ci95": [
+              -0.00019077383707525794,
+              -6.064344124796392e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -4.8891018561163474e-05,
+            "median": -4.767759175889068e-06,
+            "p95": 6.711899977312249e-06,
+            "parent_bootstrap_ci95": [
+              -6.648581929313991e-05,
+              -3.213175756189209e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.2236418662663972e-07,
+            "median": -3.6214458623141983e-07,
+            "p95": -2.8407858241792667e-07,
+            "parent_bootstrap_ci95": [
+              -4.834755558555602e-07,
+              5.268315851920947e-07
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.002506963496936066,
+            "median": 0.0010505400527769382,
+            "p95": 0.022587062153120563,
+            "parent_bootstrap_ci95": [
+              0.0002852277169271642,
+              0.004762237503273983
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00020593636416648637,
+            "median": -0.00014404327699634985,
+            "p95": 0.0004977390153087582,
+            "parent_bootstrap_ci95": [
+              -0.0003409990252382183,
+              -4.352882662708172e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.000138977683088533,
+            "median": -1.5031742027445116e-05,
+            "p95": 0.0004903480899914395,
+            "parent_bootstrap_ci95": [
+              -0.00021159119726248167,
+              -7.144885587841145e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.2236418662663972e-07,
+            "median": -3.6214458623141983e-07,
+            "p95": -2.8407858241792667e-07,
+            "parent_bootstrap_ci95": [
+              -4.834755558555602e-07,
+              5.268315851920947e-07
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.00390625,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.01171875
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0038199962268520536,
+            "median": 0.0009074348473214755,
+            "p95": 0.01656578850157242,
+            "parent_bootstrap_ci95": [
+              0.0020709826677161414,
+              0.005987832837113779
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00011553637253380216,
+            "median": -0.00015126595463221815,
+            "p95": 0.0002811699604849359,
+            "parent_bootstrap_ci95": [
+              -0.00028342263557589034,
+              0.00013658594871094625
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00016070487655222911,
+            "median": -1.411620807829049e-05,
+            "p95": 3.226875874475475e-05,
+            "parent_bootstrap_ci95": [
+              -0.0002424580482128312,
+              -9.167913431514063e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -1.2236418662663972e-07,
+            "median": -3.6214458623141983e-07,
+            "p95": -2.8407858241792667e-07,
+            "parent_bootstrap_ci95": [
+              -4.834755558555602e-07,
+              5.268315851920947e-07
+            ],
+            "parents": 256
+          }
+        }
+      }
+    },
+    {
+      "seed": 109,
+      "result_sha256": "f751239833e8d408dc8d74c39e7a4b1dff8f4f60a77ef771eef1d45573ab65c2",
+      "binding": {
+        "seed": 109,
+        "protocol_sha256": "d9f664a918473330abcc80b0fd5c23547a5639267141a32cc749552e53bbd248",
+        "baseline_result_sha256": "fbd40073fcbbef7a1f85f9e78b99d0707c0c60ac173431f0e5c426302f85f92f",
+        "precision": {
+          "dtype": "float32",
+          "vp_solve": "complex128",
+          "matmul_precision": "highest",
+          "matmul_tf32": false,
+          "cudnn_tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true
+        },
+        "endpoints": {
+          "256": "f533891830764e2e06523b114b2bd6dc73f4dd3689591cfa7f1f34cfd160c371",
+          "384": {
+            "checkpoint_sha256": "ffbf472608f96fc25201d6f690d40b6680fb0cba862dea093c9af5830d9cc48f",
+            "config_sha256": "5c8ae047b9becdd1e4132afb602cce3988bbc963e0b01b19eab0f1bc2d2b7709",
+            "source_exceptions": {
+              "tools/server_gpu_admission.py": {
+                "seed": 109,
+                "created_utc": "2026-12-01T17:37:36.764803+00:00",
+                "historical_admission_sha256": "c4bfa33a4440cc15f8f47c89c801875ec7616f8193d991ed888352c39318d563",
+                "current_admission_sha256": "ff53e5e3cb5f6631f9b687d3c957070c56c2c6e8db7c3c62285755a0b19577f2",
+                "runtime_admission_source": "tools/server_gpu_admission.py",
+                "runtime_admission_policy": "concurrent use allowed; selected GPU utilization must be below 85 percent and host physical memory must be below 90 percent",
+                "reason": "Preserve the existing continuation config and checkpoint identity while applying the current GPU and physical-memory admission rules.",
+                "model_training_sources_unchanged": true,
+                "checkpoint_payload_unchanged": true
+              }
+            },
+            "preflight_exceptions": {
+              "preflight": {
+                "recorded": "ff5dda96ca4278eaa4f6e8465d99f50cc69351348441c9745c632153849fbaa1",
+                "available": "9e124798345223d591d2401670d98a4090e77c77229af27d15baca5d40be1346",
+                "limitation": "Original seed109 preflight bytes unavailable; historical bridge retained."
+              }
+            }
+          }
+        },
+        "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+      },
+      "absent_groups": [
+        "extreme_snr"
+      ],
+      "groups": {
+        "all": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8736979166666667,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8333333333333334,
+                0.91015625
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05989583333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04296875,
+                0.07812499999999999
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.099072961795224,
+              "median": 11.1574976993119,
+              "p95": 21.179656903462224,
+              "parent_bootstrap_ci95": [
+                10.323800008856495,
+                11.85911858956459
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.06202288674316905,
+              "median": 0.04826702834114401,
+              "p95": 0.1375559431655196,
+              "parent_bootstrap_ci95": [
+                0.05439748666106519,
+                0.07039030183100607
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.04457887067430133,
+              "median": 0.02516654942286291,
+              "p95": 0.13549693062446433,
+              "parent_bootstrap_ci95": [
+                0.03797195730522874,
+                0.052268406945391796
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.2407834179558786e-06,
+              "median": 7.278912102114431e-07,
+              "p95": 7.036473893563898e-06,
+              "parent_bootstrap_ci95": [
+                1.668906910007548e-06,
+                5.434476726033623e-06
+              ],
+              "parents": 256
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8736979166666667,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8333333333333334,
+                0.91015625
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05989583333333333,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04296875,
+                0.07812499999999999
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 11.100567023230987,
+              "median": 11.155290059374341,
+              "p95": 21.183624824330586,
+              "parent_bootstrap_ci95": [
+                10.324442896212307,
+                11.860594465152285
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": 0.06183214687831627,
+              "median": 0.04822002033749816,
+              "p95": 0.1382159969053265,
+              "parent_bootstrap_ci95": [
+                0.05421487456573701,
+                0.07018845221348333
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": 0.044541936612147205,
+              "median": 0.025160897089257197,
+              "p95": 0.13521268731813577,
+              "parent_bootstrap_ci95": [
+                0.037937427597421504,
+                0.052248446836335574
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.208775184074744e-06,
+              "median": 7.109591729481501e-07,
+              "p95": 6.879143311258512e-06,
+              "parent_bootstrap_ci95": [
+                1.6527024353035716e-06,
+                5.4000299636318005e-06
+              ],
+              "parents": 256
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 256
+            },
+            "sjrif_db": {
+              "mean": 0.0014940614357625364,
+              "median": 0.0008920513309099338,
+              "p95": 0.010736522374960256,
+              "parent_bootstrap_ci95": [
+                0.0007109173440161797,
+                0.002296995179095524
+              ],
+              "parents": 256
+            },
+            "damage": {
+              "mean": -0.00019073986485278554,
+              "median": -0.0001546525401596328,
+              "p95": 0.0004398507899976868,
+              "parent_bootstrap_ci95": [
+                -0.0003268650318749169,
+                -4.512305260266081e-05
+              ],
+              "parents": 256
+            },
+            "u_nmse": {
+              "mean": -3.69340621541226e-05,
+              "median": -1.004250149192875e-05,
+              "p95": 0.00017879228591167462,
+              "parent_bootstrap_ci95": [
+                -8.688193478219784e-05,
+                1.8996769600622575e-05
+              ],
+              "parents": 256
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -3.200823388113531e-08,
+              "median": -1.2070653738925432e-08,
+              "p95": 6.431772431940182e-08,
+              "parent_bootstrap_ci95": [
+                -7.723082140317685e-08,
+                -4.479110140441131e-09
+              ],
+              "parents": 256
+            }
+          },
+          "physical_parents": 256
+        },
+        "ordinary_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 0.8669410150891632,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8271604938271605,
+                0.9039780521262003
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05898491083676268,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04252400548696845,
+                0.07681755829903977
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.032428662044016,
+              "median": 11.096070392975529,
+              "p95": 21.070118645045817,
+              "parent_bootstrap_ci95": [
+                10.243561677390927,
+                11.841178148000248
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.06191294027709254,
+              "median": 0.047079592472833436,
+              "p95": 0.1376770547167118,
+              "parent_bootstrap_ci95": [
+                0.054012700332017015,
+                0.07095334658511684
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.04292525904609283,
+              "median": 0.024908235967919013,
+              "p95": 0.12491576438578708,
+              "parent_bootstrap_ci95": [
+                0.03639399641325919,
+                0.0501783308711363
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.192527275638279e-06,
+              "median": 7.09737468850247e-07,
+              "p95": 5.3792510492665216e-06,
+              "parent_bootstrap_ci95": [
+                1.5495935499489274e-06,
+                5.449437609811893e-06
+              ],
+              "parents": 243
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 0.8669410150891632,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                0.8271604938271605,
+                0.9039780521262003
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.05898491083676268,
+              "median": 0.0,
+              "p95": 0.3333333333333333,
+              "parent_bootstrap_ci95": [
+                0.04252400548696845,
+                0.07681755829903977
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 11.034025133413595,
+              "median": 11.101187024531379,
+              "p95": 21.094706022855814,
+              "parent_bootstrap_ci95": [
+                10.245311141555726,
+                11.842940033355154
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": 0.06174118210656523,
+              "median": 0.04722997059323774,
+              "p95": 0.14103412857991024,
+              "parent_bootstrap_ci95": [
+                0.053856115538312266,
+                0.07078876299882599
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": 0.04288640249040048,
+              "median": 0.024870619901051615,
+              "p95": 0.12486828182401634,
+              "parent_bootstrap_ci95": [
+                0.03636628236876692,
+                0.05015596291736141
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 3.1628487866756263e-06,
+              "median": 6.932496604809979e-07,
+              "p95": 5.36771874070124e-06,
+              "parent_bootstrap_ci95": [
+                1.534385271177495e-06,
+                5.410600457221467e-06
+              ],
+              "parents": 243
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 243
+            },
+            "sjrif_db": {
+              "mean": 0.0015964713695789425,
+              "median": 0.0010862412680309557,
+              "p95": 0.010828318703147781,
+              "parent_bootstrap_ci95": [
+                0.000765022998471833,
+                0.002437713996096034
+              ],
+              "parents": 243
+            },
+            "damage": {
+              "mean": -0.00017175817052731134,
+              "median": -0.0001537401580602981,
+              "p95": 0.0004968156667916711,
+              "parent_bootstrap_ci95": [
+                -0.00031074457054042535,
+                -2.278177672085702e-05
+              ],
+              "parents": 243
+            },
+            "u_nmse": {
+              "mean": -3.885655569235545e-05,
+              "median": -8.853503786338096e-06,
+              "p95": 0.00017241841845414097,
+              "parent_bootstrap_ci95": [
+                -9.001761961952359e-05,
+                1.837274844944175e-05
+              ],
+              "parents": 243
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -2.9678488962653073e-08,
+              "median": -1.2001183607469747e-08,
+              "p95": 4.776596826755678e-08,
+              "parent_bootstrap_ci95": [
+                -7.507943441078274e-08,
+                -1.5219546400366806e-09
+              ],
+              "parents": 243
+            }
+          },
+          "physical_parents": 243
+        },
+        "positive_snr": {
+          "epoch256": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.07692307692307693,
+              "median": 0.0,
+              "p95": 0.4666666666666662,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.20512820512820512
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.344808718683197,
+              "median": 11.759297642733323,
+              "p95": 23.501688577676557,
+              "parent_bootstrap_ci95": [
+                8.87496036891466,
+                15.894258699045205
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.06407803991675307,
+              "median": 0.06895037614088873,
+              "p95": 0.12359160942995127,
+              "parent_bootstrap_ci95": [
+                0.042903776820884115,
+                0.0851441049709769
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.0754886880323524,
+              "median": 0.02542486287780681,
+              "p95": 0.257093580832843,
+              "parent_bootstrap_ci95": [
+                0.03240522948448888,
+                0.12714580230693165
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 4.142802078200234e-06,
+              "median": 1.8044308637707357e-06,
+              "p95": 1.2696431496052222e-05,
+              "parent_bootstrap_ci95": [
+                1.7653509652428426e-06,
+                7.103510353090957e-06
+              ],
+              "parents": 13
+            }
+          },
+          "epoch384": {
+            "pd": {
+              "mean": 1.0,
+              "median": 1.0,
+              "p95": 1.0,
+              "parent_bootstrap_ci95": [
+                1.0,
+                1.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.07692307692307693,
+              "median": 0.0,
+              "p95": 0.4666666666666662,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.20512820512820512
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": 12.344388502125316,
+              "median": 11.76004795674909,
+              "p95": 23.498435087734368,
+              "parent_bootstrap_ci95": [
+                8.875003000613521,
+                15.892629233601651
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": 0.06353248838104718,
+              "median": 0.06826600719235427,
+              "p95": 0.12247781673460936,
+              "parent_bootstrap_ci95": [
+                0.042556963357133375,
+                0.08456633649447425
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": 0.07548768981095139,
+              "median": 0.02545117427746278,
+              "p95": 0.25791233688226917,
+              "parent_bootstrap_ci95": [
+                0.03237789930543347,
+                0.1272457547950503
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": 4.067245535458238e-06,
+              "median": 1.7208028074936928e-06,
+              "p95": 1.2316887613929968e-05,
+              "parent_bootstrap_ci95": [
+                1.7583950538244126e-06,
+                6.947809572604223e-06
+              ],
+              "parents": 13
+            }
+          },
+          "paired_384_minus_256": {
+            "pd": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "frame_pfa_jammer": {
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "parent_bootstrap_ci95": [
+                0.0,
+                0.0
+              ],
+              "parents": 13
+            },
+            "sjrif_db": {
+              "mean": -0.00042021655788259657,
+              "median": -0.0003807000708473396,
+              "p95": 0.0006142205728044319,
+              "parent_bootstrap_ci95": [
+                -0.0013414919270103847,
+                0.00018633038401970605
+              ],
+              "parents": 13
+            },
+            "damage": {
+              "mean": -0.0005455515357058805,
+              "median": -0.00032876668594242095,
+              "p95": 3.929772639254472e-05,
+              "parent_bootstrap_ci95": [
+                -0.0008736691323953939,
+                -0.0002513726554434796
+              ],
+              "parents": 13
+            },
+            "u_nmse": {
+              "mean": -9.982214010005928e-07,
+              "median": -6.11882700637105e-05,
+              "p95": 0.0006408544485599402,
+              "parent_bootstrap_ci95": [
+                -0.0002064286642598825,
+                0.0002724095991263699
+              ],
+              "parents": 13
+            },
+            "no_jammer_pooled_nmse": {
+              "mean": -7.555654274199563e-08,
+              "median": -2.7540288349946136e-08,
+              "p95": 1.4801216319719422e-07,
+              "parent_bootstrap_ci95": [
+                -2.0145576286715436e-07,
+                1.7473240807657265e-08
+              ],
+              "parents": 13
+            }
+          },
+          "physical_parents": 13
+        }
+      },
+      "mechanisms": {
+        "0": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.001047911691054497,
+            "median": 0.0008880629132610451,
+            "p95": 0.008177121555547728,
+            "parent_bootstrap_ci95": [
+              -0.00014941671825537578,
+              0.0022623471278727897
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00016310250854871324,
+            "median": -0.00010382459593323871,
+            "p95": 0.00015361170195723854,
+            "parent_bootstrap_ci95": [
+              -0.0002008371746959297,
+              -0.00012715505665195924
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -2.4105335311940564e-05,
+            "median": -4.449608435693657e-06,
+            "p95": 2.6072546353992027e-05,
+            "parent_bootstrap_ci95": [
+              -3.371396274867051e-05,
+              -1.504874371057627e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -3.200823388113531e-08,
+            "median": -1.2070653738925432e-08,
+            "p95": 6.431772431940182e-08,
+            "parent_bootstrap_ci95": [
+              -7.723082140317685e-08,
+              -4.479110140441131e-09
+            ],
+            "parents": 256
+          }
+        },
+        "1": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.001751403302229216,
+            "median": 0.0011214824006477997,
+            "p95": 0.012691284869112973,
+            "parent_bootstrap_ci95": [
+              0.0003162390704041875,
+              0.003072724364707575
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.0002273500627611394,
+            "median": -0.00023876441453556801,
+            "p95": 0.001248351037042985,
+            "parent_bootstrap_ci95": [
+              -0.0005498821986365825,
+              0.0001578192633154462
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": 2.2445585842684524e-05,
+            "median": -2.792712877935661e-06,
+            "p95": 0.0005319056130787623,
+            "parent_bootstrap_ci95": [
+              -8.071405175059556e-05,
+              0.0001694175883955854
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -3.200823388113531e-08,
+            "median": -1.2070653738925432e-08,
+            "p95": 6.431772431940182e-08,
+            "parent_bootstrap_ci95": [
+              -7.723082140317685e-08,
+              -4.479110140441131e-09
+            ],
+            "parents": 256
+          }
+        },
+        "2": {
+          "pd": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "frame_pfa_jammer": {
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "parent_bootstrap_ci95": [
+              0.0,
+              0.0
+            ],
+            "parents": 256
+          },
+          "sjrif_db": {
+            "mean": 0.0016828693140038958,
+            "median": 0.0005364423993450274,
+            "p95": 0.010653163205971428,
+            "parent_bootstrap_ci95": [
+              0.00029171782096761224,
+              0.003277595262222468
+            ],
+            "parents": 256
+          },
+          "damage": {
+            "mean": -0.00018176702324850398,
+            "median": -0.00016082885926198276,
+            "p95": 0.00048130309101825,
+            "parent_bootstrap_ci95": [
+              -0.0003785512756695859,
+              3.2080075909815866e-05
+            ],
+            "parents": 256
+          },
+          "u_nmse": {
+            "mean": -0.00010914243699311173,
+            "median": -4.602847207957144e-06,
+            "p95": 8.546881275296086e-05,
+            "parent_bootstrap_ci95": [
+              -0.00020121199817875948,
+              -3.871082483166561e-05
+            ],
+            "parents": 256
+          },
+          "no_jammer_pooled_nmse": {
+            "mean": -3.200823388113531e-08,
+            "median": -1.2070653738925432e-08,
+            "p95": 6.431772431940182e-08,
+            "parent_bootstrap_ci95": [
+              -7.723082140317685e-08,
+              -4.479110140441131e-09
+            ],
+            "parents": 256
+          }
+        }
+      }
+    }
+  ],
+  "matched_512_references": [
+    {
+      "seed": 29,
+      "epoch512": {
+        "pd": 0.8776041666666666,
+        "frame_pfa_jammer": 0.06770833333333333,
+        "sjrif_db": 11.072277084962517,
+        "damage": 0.06265029768418175,
+        "u_nmse": 0.04570038814224771,
+        "no_jammer_pooled_nmse": 3.5131107362008127e-06
+      }
+    },
+    {
+      "seed": 41,
+      "epoch512": {
+        "pd": 0.8736979166666667,
+        "frame_pfa_jammer": 0.05078125,
+        "sjrif_db": 11.163360151092235,
+        "damage": 0.054641169090015734,
+        "u_nmse": 0.04064645648477721,
+        "no_jammer_pooled_nmse": 1.6784306417681636e-06
+      }
+    },
+    {
+      "seed": 53,
+      "epoch512": {
+        "pd": 0.8776041666666667,
+        "frame_pfa_jammer": 0.055989583333333336,
+        "sjrif_db": 11.147803128549675,
+        "damage": 0.0559368463356871,
+        "u_nmse": 0.041411941063336496,
+        "no_jammer_pooled_nmse": 3.0489573121276234e-06
+      }
+    },
+    {
+      "seed": 67,
+      "epoch512": {
+        "pd": 0.8815104166666666,
+        "frame_pfa_jammer": 0.0546875,
+        "sjrif_db": 11.169962555035543,
+        "damage": 0.0556040222837523,
+        "u_nmse": 0.042720995221781,
+        "no_jammer_pooled_nmse": 7.154507448897191e-05
+      }
+    },
+    {
+      "seed": 97,
+      "epoch512": {
+        "pd": 0.8828125,
+        "frame_pfa_jammer": 0.06380208333333333,
+        "sjrif_db": 11.190736569690827,
+        "damage": 0.051120076393936266,
+        "u_nmse": 0.04019666509352898,
+        "no_jammer_pooled_nmse": 7.681988733853246e-06
+      }
+    },
+    {
+      "seed": 109,
+      "epoch512": {
+        "pd": 0.8736979166666667,
+        "frame_pfa_jammer": 0.061197916666666664,
+        "sjrif_db": 11.10146275154526,
+        "damage": 0.06155528671783707,
+        "u_nmse": 0.044507080309148336,
+        "no_jammer_pooled_nmse": 3.173038489914577e-06
+      }
+    }
+  ],
+  "queue": {
+    "17": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    },
+    "29": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    },
+    "41": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    },
+    "53": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    },
+    "67": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    },
+    "79": {
+      "state": "WAIT_CHECKPOINT",
+      "attempts": 0,
+      "failures": 0,
+      "gpu_uuid": null
+    },
+    "97": {
+      "state": "COMPLETED_VERIFIED",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    },
+    "109": {
+      "state": "RUNNING",
+      "attempts": 1,
+      "failures": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+    }
+  },
+  "seed79_saved_epoch": 377
+}
