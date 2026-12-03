@@ -1,0 +1,26 @@
+{
+  "research_scope": "completed computation; report only",
+  "server_completion_utc": "2026-12-03T11:03:48.334749+00:00",
+  "eight_seed_pass": true,
+  "numerical_checks": "paired 256/384/512 DEV row identities, selected checkpoint, grid means reconciled to parent-paired differences",
+  "markdown_local_links_ok": true,
+  "html_tables": 10,
+  "offline_text_audit": {
+    "suspicious_unicode": 0,
+    "original_report_new_file": true
+  },
+  "report_sha256": "9d9b0cf269445ba033dba7cf29423a8c87e0fb729379e4cb62f57dcf7c96fac2",
+  "artifacts": {
+    "CALIBRATED_MAIN.csv": "c52041f0499eab97430a5b53823f7dc1e2155c7364a0e68c5198369a08f829bf",
+    "CONDITIONS_512.csv": "20ee7d82756cdcab219d1e4a08b22f55e21f36f8a9c1b5b67fd363855ee56311",
+    "DEV_AGGREGATES.csv": "43d68048e6b53a901de31cb9e01084671c8bba1d7d4b5195cb9dbba5fdbd3ebc",
+    "DEV_ENDPOINTS.csv": "6ac18bd138f534f0a736f2c516ec3aa6a62f6212f2985f05eaa5787bd358ddb5",
+    "DEV_PAIRED.csv": "ff887c50eee5d0cfea88fc09b1952e7f11f0a4a165becf01b63132d7d84b5b19",
+    "MAIN_PAIRED.csv": "25a01c35ce9efd7cef8278e956b8650c8eac4a5168f4c7c6c1b81b880d81ce7c",
+    "REPORT.html": "1248f2eafafa1ca508eabb94ec990f1f5467182db070b497bc29c6de510d37f7",
+    "REPORT.md": "9d9b0cf269445ba033dba7cf29423a8c87e0fb729379e4cb62f57dcf7c96fac2",
+    "STRATIFIED_RESULTS.csv": "793dacbb1ab236180ecb2d05fbb6d05a2ca5f3c83b4f8efec305d778ab91ddbb"
+  },
+  "source_summary_sha256": "ad6f8ff8d26e936f493e21b4186c3ca899dad18a0532c923ebef912f8fd15d3c",
+  "pair_summary_sha256": "8f12a849973510131accadffff5cc1b76c72afcb0ba9772a1b411b5e546ec611"
+}
