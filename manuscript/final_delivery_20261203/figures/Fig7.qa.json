@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "pdf_text": {
+      "exit_code": 0,
+      "output": "{\n  \"pdf\": \"G:\\\\Project Code\\\\ISRJ_222\\\\manuscript\\\\edition256_v12\\\\figures\\\\Fig7.pdf\",\n  \"auditable\": true,\n  \"minimum_required_pt\": 5.0,\n  \"minimum_found_pt\": 6.16,\n  \"text_run_count\": 31,\n  \"below_minimum_count\": 0,\n  \"below_minimum\": [],\n  \"warnings\": []\n}\n",
+      "stderr": ""
+    },
+    "pdf_collisions": {
+      "exit_code": 0,
+      "output": "{\n  \"pdf\": \"G:\\\\Project Code\\\\ISRJ_222\\\\manuscript\\\\edition256_v12\\\\figures\\\\Fig7.pdf\",\n  \"auditable\": true,\n  \"verdict\": \"PASS\",\n  \"page_count\": 1,\n  \"visible_text_box_count\": 44,\n  \"text_trace_count\": 56,\n  \"stroke_path_count\": 1282,\n  \"filled_region_count\": 1212,\n  \"image_region_count\": 0,\n  \"summary\": {\n    \"fail\": 0,\n    \"warn\": 0,\n    \"contained_fill_overlays\": 0,\n    \"contained_image_overlays\": 0\n  },\n  \"thresholds\": {\n    \"text_inset_pt\": 0.6,\n    \"min_overlap_ratio\": 0.05,\n    \"clipping_tolerance_pt\": 0.5\n  },\n  \"findings\": []\n}\n",
+      "stderr": ""
+    }
+  },
+  "visual_inspection": "Reviewed in the final figure set; see quality/EDITORIAL_CHECKS.json",
+  "backend": "Python/Matplotlib"
+}
