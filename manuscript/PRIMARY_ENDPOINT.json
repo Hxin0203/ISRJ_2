@@ -1,0 +1,22 @@
+{
+  "model": "ReCoVP-Hybrid",
+  "seed": 97,
+  "epoch": 512,
+  "checkpoint_path_server": "D:/code/Xin/ISRJ_222/outputs/recovp_hybrid_512_seed97/seed_97/epoch_512.pt",
+  "checkpoint_sha256": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed",
+  "selection_sha256": "ab1e56f317b6916a1d33ccb7bae0c65291a624630fa62f3d8a52e047563b2020",
+  "role": "primary manuscript endpoint selected by user 2026-12-03",
+  "previous_primary": {
+    "seed": 67,
+    "epoch": 256,
+    "role": "historical single-instance comparison"
+  },
+  "matched_retraining_controls": {
+    "seed": 17,
+    "epoch": 256,
+    "role": "historical paired supporting study"
+  },
+  "run_root_server": "D:/code/Xin/ISRJ_222/outputs/mainline_seed97_epoch512_20261203",
+  "frozen_manuscript_256": "manuscript/final_delivery_20261203",
+  "paper_source": "manuscript/mainline97_512/README.md"
+}

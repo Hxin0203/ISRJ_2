@@ -1,5 +1,7 @@
 # ISRJ_2: target-response-constrained restoration
 
+**当前论文主模型（2026-12-03）：[ReCoVP-Hybrid，seed 97，第 512 轮](manuscript/mainline97_512/README.md)。** [实验复跑清单与进度](reports/mainline97_replay_20261203/STATUS.md)。
+
 <!-- HYBRID_5SEED_RESULTS_START -->
 ## 实验结果与文件存放说明（固定入口）
 
