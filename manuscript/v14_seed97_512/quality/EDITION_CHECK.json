@@ -1,0 +1,172 @@
+{
+  "manuscripts_and_proofs": {
+    "ReCoVP_Hybrid_完整原稿_中文版.md": {
+      "equations": 34,
+      "references": 49,
+      "tables": 10,
+      "figures": 11,
+      "sha256": "0072f8c5193ecd842b87fef4a41b60c0bdd14c5555cc15bcfc6ff0869324c0d5"
+    },
+    "ReCoVP_Hybrid_完整原稿_英文版.md": {
+      "equations": 34,
+      "references": 49,
+      "tables": 10,
+      "figures": 11,
+      "sha256": "423e197bf9fd6a98dd8c4986ededefa9a90a703057e8aa7562a5fb0b252c9ab1"
+    },
+    "ReCoVP_Hybrid_投稿精简稿_中文版.md": {
+      "equations": 24,
+      "references": 31,
+      "tables": 5,
+      "figures": 9,
+      "sha256": "e1db9ee2ac7ed1c6a9c267e4f300079138d5322a3a0b3a94795dafbfe323a0b5"
+    },
+    "ReCoVP_Hybrid_投稿精简稿_英文版.md": {
+      "equations": 24,
+      "references": 31,
+      "tables": 5,
+      "figures": 9,
+      "sha256": "c187515ea40d88ef819c37475c10d00f778b6870c5cc3d194a3b63775aa86535"
+    },
+    "ReCoVP_Hybrid_投稿精简稿_中文版.pdf": {
+      "pages": 18,
+      "minimum_page_text_characters": 485,
+      "text_inside_media_box": true,
+      "sha256": "67be431f4e0b97fe98b4cc08f94b476fa2d801b69aeffa977d8a672c56cfec53"
+    },
+    "ReCoVP_Hybrid_投稿精简稿_英文版.pdf": {
+      "pages": 18,
+      "minimum_page_text_characters": 1087,
+      "text_inside_media_box": true,
+      "sha256": "7808cf72179761b970f8dcb23ec5ca440aca113e10257f880658ec1b888d3fee"
+    }
+  },
+  "figures": {
+    "Fig1": {
+      "pdf_sha256": "45ba2cd4a09d1fb55159543c177ed124de4eabef288b9c6cd5011b31f9ec4772"
+    },
+    "Fig2": {
+      "pdf_sha256": "1b2439546591372e1d178c6259a60595c7b9cb9deec385d4cc00fd54c835a566",
+      "upstream_qa_sha256": "d8bc76a2e2341d754f19f6b59358749bec0fc0505a651a20294600daaa7ea414"
+    },
+    "Fig3": {
+      "pdf_sha256": "682970a63bacafb4fd68ad24f490ae6a571106b0e489c8a0e5e9cb97c09cc2c2"
+    },
+    "Fig4": {
+      "pdf_sha256": "3aefcb2b9f1df17348179e045048200c15afff9e361e3d7ee71a9b6fb39380c2"
+    },
+    "Fig5": {
+      "pdf_sha256": "d821b7aa1af616585667ba50a98cf5ec6a66ad45df1dba33a7cd066a325573a1"
+    },
+    "Fig6": {
+      "pdf_sha256": "da3068b25a58bf4ffe596e225b33e224239d690fae2927c941bd9c74b2ebf4e9",
+      "upstream_qa_sha256": "c77ab206ea2737d9294ba85a5550487468a5b388aa10574a986125d247b65608"
+    },
+    "Fig7": {
+      "pdf_sha256": "ea1cbe9582853421a9d02dac029024e257c5f79b777caba39646e94a85ba3958",
+      "upstream_qa_sha256": "c61c77085dea31b0de1ce946c642068348c151ee72657d9505ff384bf7b5dd04"
+    },
+    "Fig8": {
+      "pdf_sha256": "66960932f1b9a37a3a4c851af24c6eb3ab4bde63e67ffd31c603bdd4b6521068"
+    },
+    "Fig9": {
+      "pdf_sha256": "3784d8d674c51204d2bb2ee72bae52277a0272b2f957184b03f0e4f78c9946ac",
+      "upstream_qa_sha256": "ddcf56c4a9f5c1e11da101451f6c56086480f7785f8b2eaa9ce1adb9e25dfa95"
+    },
+    "FigS1": {
+      "pdf_sha256": "c1093c5c6f4f400311120f5d21bd6f54971d430e4fa671531c42f61c4a500486"
+    },
+    "FigS2": {
+      "pdf_sha256": "3ededaed572c6bd5f2bd759b7956f4813068c191b0da8abdbf7a39448cf24580"
+    }
+  },
+  "public_csv_rows": {
+    "CONTROLLED_48.csv": 48,
+    "DENSE_STRATA.csv": 6,
+    "DEV_AGGREGATES.csv": 18,
+    "DEV_ENDPOINTS.csv": 24,
+    "DEV_PAIRED.csv": 18,
+    "FIGURE_FRAME_FA.csv": 1015,
+    "FIGURE_SOURCE_ISRRJ.csv": 870,
+    "FRESH_CONDITIONS_512.csv": 885,
+    "HISTORICAL_ABLATION_CI.csv": 576,
+    "INDEPENDENT_PAIRED_CI.csv": 32,
+    "LATENCY.csv": 14,
+    "MAIN_PAIRED.csv": 144,
+    "MAIN_SIX_METHODS.csv": 2610,
+    "MAIN_STRATA.csv": 28,
+    "OPERATING_POINTS.csv": 24,
+    "TOPIC_COHERENCE.csv": 16,
+    "WIDTH_ENERGY.csv": 55,
+    "WIDTH_SUPPORT.csv": 1450
+  },
+  "links_checked_in": [
+    "AUDIT_AND_SELF_CHECK.md",
+    "NUMBERS_PROVENANCE.md",
+    "Online_Resource_1.md",
+    "README.md",
+    "ReCoVP_Hybrid_完整原稿_中文版.md",
+    "ReCoVP_Hybrid_完整原稿_英文版.md",
+    "ReCoVP_Hybrid_投稿精简稿_中文版.md",
+    "ReCoVP_Hybrid_投稿精简稿_英文版.md"
+  ],
+  "offline_style_diagnostic": {
+    "ReCoVP_Hybrid_完整原稿_中文版.md": {
+      "archived_source": {
+        "sha256": "4007fab1b34a611a67131d22d45c904cddd8677746ebc225bab5c39cdaf38836",
+        "density_tier": "low",
+        "diagnostic_score": 0.0325,
+        "unicode_findings": []
+      },
+      "revised": {
+        "sha256": "0072f8c5193ecd842b87fef4a41b60c0bdd14c5555cc15bcfc6ff0869324c0d5",
+        "density_tier": "low",
+        "diagnostic_score": 0.0325,
+        "unicode_findings": []
+      }
+    },
+    "ReCoVP_Hybrid_完整原稿_英文版.md": {
+      "archived_source": {
+        "sha256": "e377f27a66c4e83e22fbf46fbc70452c665b3d567789a12af8ef7c5e6ee4fe8e",
+        "density_tier": "low",
+        "diagnostic_score": 0.1225,
+        "unicode_findings": []
+      },
+      "revised": {
+        "sha256": "423e197bf9fd6a98dd8c4986ededefa9a90a703057e8aa7562a5fb0b252c9ab1",
+        "density_tier": "low",
+        "diagnostic_score": 0.1225,
+        "unicode_findings": []
+      }
+    },
+    "ReCoVP_Hybrid_投稿精简稿_中文版.md": {
+      "archived_source": {
+        "sha256": "6349887b43d61127eade184c94bbfa61e3baf3b82a291fe6682dadffd87d60fa",
+        "density_tier": "low",
+        "diagnostic_score": 0.0325,
+        "unicode_findings": []
+      },
+      "revised": {
+        "sha256": "e1db9ee2ac7ed1c6a9c267e4f300079138d5322a3a0b3a94795dafbfe323a0b5",
+        "density_tier": "low",
+        "diagnostic_score": 0.0325,
+        "unicode_findings": []
+      }
+    },
+    "ReCoVP_Hybrid_投稿精简稿_英文版.md": {
+      "archived_source": {
+        "sha256": "73dde080232bc8339282479a3c2477edb2c8952673e63cf82609f89aae883c09",
+        "density_tier": "low",
+        "diagnostic_score": 0.1225,
+        "unicode_findings": []
+      },
+      "revised": {
+        "sha256": "c187515ea40d88ef819c37475c10d00f778b6870c5cc3d194a3b63775aa86535",
+        "density_tier": "low",
+        "diagnostic_score": 0.1225,
+        "unicode_findings": []
+      }
+    }
+  },
+  "scope": "Paper and summary consistency; no training, new test set, or external bibliographic audit."
+}
