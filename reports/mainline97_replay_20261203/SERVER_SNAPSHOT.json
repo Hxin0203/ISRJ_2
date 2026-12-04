@@ -1,38 +1,38 @@
 {
-  "checked_utc": "2026-12-03T14:10:48.517655+00:00",
+  "checked_utc": "2026-12-04T03:26:22.841476+00:00",
   "resources": {
     "gpus": [
       {
         "physical_gpu_index": 0,
         "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
         "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-        "utilization_percent": 99.0,
-        "memory_used_mib": 12730.0,
+        "utilization_percent": 0.0,
+        "memory_used_mib": 318.0,
         "memory_total_mib": 16311.0
       },
       {
         "physical_gpu_index": 1,
         "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
         "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
-        "utilization_percent": 60.0,
-        "memory_used_mib": 10448.0,
+        "utilization_percent": 0.0,
+        "memory_used_mib": 0.0,
         "memory_total_mib": 16311.0
       }
     ],
     "memory": {
       "total_bytes": 137107394560,
-      "available_bytes": 94951448576,
+      "available_bytes": 114151030784,
       "source": "GlobalMemoryStatusEx",
-      "used_bytes": 42155945984,
-      "utilization_percent": 30.746661125962834
+      "used_bytes": 22956363776,
+      "utilization_percent": 16.743344769748354
     },
-    "queried_utc": "2026-12-03T14:10:48.598675+00:00"
+    "queried_utc": "2026-12-04T03:26:22.922103+00:00"
   },
   "lanes": {
     "core": {
-      "state": "MONITORING",
+      "state": "COMPLETE",
       "protocol_sha256": "f8a7587a2ba007737697583989200df1d4c7c650121071bdf5a0b49f02480b25",
-      "heartbeat": "2026-12-03T14:09:49.410362+00:00",
+      "heartbeat": "2026-12-03T16:47:32.509575+00:00",
       "tasks": {
         "calibrate": {
           "state": "COMPLETED_VERIFIED",
@@ -45,72 +45,72 @@
           "device": 1
         },
         "main_0": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 1
         },
         "grid_0": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 0
         },
         "grid_1": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 1
         },
         "grid_2": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 0
         },
         "grid_3": {
-          "state": "WAIT_RESOURCES",
-          "attempts": 4,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 11,
           "device": 1
         },
         "reference_widths_0": {
-          "state": "RETRY_WAIT",
-          "attempts": 5,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 7,
           "device": 1
         },
         "comparison_widths_0": {
-          "state": "RUNNING",
-          "attempts": 3,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 5,
           "device": 1
         },
         "comparison_widths_1": {
-          "state": "RUNNING",
-          "attempts": 4,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 10,
           "device": 0
         },
         "comparison_widths_2": {
-          "state": "WAIT_RESOURCES",
-          "attempts": 2,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 7,
           "device": 0
         },
         "comparison_widths_3": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 2,
           "device": 0
         },
         "summarize": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
           "device": null
         },
         "reconcile": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
           "device": null
         }
       },
       "missing": []
     },
     "archive": {
-      "state": "MONITORING",
+      "state": "COMPLETE",
       "protocol_sha256": "d4545e3d9c54b1ff55652030effaa815a3ba7c875d64adee614b0293c8b19380",
-      "heartbeat": "2026-12-03T14:10:34.665385+00:00",
+      "heartbeat": "2026-12-04T03:15:38.513128+00:00",
       "tasks": {
         "equal2048": {
           "state": "COMPLETED_VERIFIED",
@@ -123,23 +123,23 @@
           "device": 0
         },
         "conditions48": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 1
         },
         "sweep32": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 4,
           "device": 0
         },
         "wp5b7": {
-          "state": "RUNNING",
-          "attempts": 2,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 4,
           "device": 0
         },
         "r3_35": {
-          "state": "WAIT_RESOURCES",
-          "attempts": 2,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 7,
           "device": 0
         },
         "fixed_examples": {
@@ -148,81 +148,78 @@
           "device": 0
         },
         "inference_controls": {
-          "state": "RUNNING",
-          "attempts": 1,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 4,
           "device": 1
         },
         "noise2048": {
-          "state": "RUNNING",
-          "attempts": 1,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 2,
           "device": 1
         },
         "four_state_gate": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 1
         },
         "stage_distribution": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
           "device": null
         },
         "residual_tails": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
-          "device": null
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 9,
+          "device": 0
         },
         "tail_attribution": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
-          "device": null
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
+          "device": 0
         },
         "equivariance": {
-          "state": "RUNNING",
+          "state": "COMPLETED_VERIFIED",
           "attempts": 1,
           "device": 0
         },
         "timing": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
-          "device": null
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 4,
+          "device": 1
         },
         "assemble": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
           "device": null
         }
       },
       "missing": []
     },
     "publication": {
-      "state": "WAIT_ALL_EIGHT_512_AND_DEV",
+      "state": "COMPLETE",
       "protocol_sha256": "44b7d0f64759351f58f0e854a9fc3ae9de1b94a13f1cbd2166557472f8109500",
-      "heartbeat": "2026-12-03T14:10:00.356434+00:00",
+      "heartbeat": "2026-12-04T03:22:55.506361+00:00",
       "tasks": {
         "round_robin": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
-          "device": null
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
+          "device": 1
         },
         "package": {
-          "state": "WAIT_DEPENDENCY",
-          "attempts": 0,
+          "state": "COMPLETED_VERIFIED",
+          "attempts": 1,
           "device": null
         }
       },
-      "missing": [
-        "D:\\code\\Xin\\ISRJ_222\\outputs\\mainline_seed97_epoch512_20261203\\archive\\COMPLETE.json",
-        "D:\\code\\Xin\\ISRJ_222\\outputs\\mainline_seed97_epoch512_20261203\\core\\REPLAY_VERIFICATION.json"
-      ]
+      "missing": []
     }
   },
   "verified_core_cells": {
     "topics": 4,
-    "main": 39,
-    "grid": 53,
-    "reference_widths": 0,
-    "comparison_widths": 20
+    "main": 145,
+    "grid": 150,
+    "reference_widths": 55,
+    "comparison_widths": 1450
   },
   "independent_curves": {
     "seed97_e512": {

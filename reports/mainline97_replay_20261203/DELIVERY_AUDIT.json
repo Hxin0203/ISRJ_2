@@ -1,0 +1,83 @@
+{
+  "checkpoint": {
+    "seed": 97,
+    "epoch": 512,
+    "sha256": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed"
+  },
+  "server_publication_receipt": {
+    "state": "COMPLETED_VERIFIED",
+    "checkpoint_sha256": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed",
+    "public_tables_sha256": "5d5924ff28101445f9067c31fc7d1f17a94af3a0df1571a156112607eba7fa88",
+    "completed_utc": "2026-12-04T03:21:56.403615+00:00"
+  },
+  "archive_and_core_receipts_checked": true,
+  "final_queue_snapshot_sha256": "ffc68de41839b161adb692b9ad699c1ecf153a5e0ff9aaa946927e3fe74c0555",
+  "independent_contrasts": 32,
+  "fresh_source_rows": 885,
+  "source_vs_paper_grid_tolerance": 1e-10,
+  "prior_figure_contact_sheet_overview": {
+    "count": 74,
+    "sheets": 7,
+    "purpose": "overview; historical error panels use individual scales"
+  },
+  "new_figures": {
+    "ISRRJ_detection": {
+      "png_sha256": "dfdb2dab04227d79dd6b03ddc5adb9c59081c6fe2ea6681bff78820ed25a32a5",
+      "qa": "passed",
+      "dpi": 600,
+      "visual": "reviewed"
+    },
+    "ISRRJ_restoration": {
+      "png_sha256": "145f0562c826ef88191a8f9ccae3b9981d31463339b0773720f8c3f75b1d65a1",
+      "qa": "passed",
+      "dpi": 600,
+      "visual": "reviewed"
+    },
+    "independent_paired": {
+      "png_sha256": "77096ed93ffa719f3b1995d87a56b0ab5e06eb75c7e5f4aae23bd32232d68f71",
+      "qa": "passed",
+      "dpi": 600,
+      "visual": "reviewed"
+    }
+  },
+  "text_after": {
+    "STATUS.md": {
+      "sha256": "648b69421999dea09208f9e51553a7c5fa7857e9cc292e0758074a65a9e1a210",
+      "suspicious_unicode_count": 0
+    },
+    "CLOSEOUT.md": {
+      "sha256": "4121c162b108a6e3b1faf6eb17a60d87713b6902e37ae83be629f31a97cce161",
+      "suspicious_unicode_count": 0
+    },
+    "manuscript/MAINLINE_RESULTS.md": {
+      "sha256": "b0ed4fddfa78d9fcf7a3476f33bf2655875e659de48b779d0648524a4aabfc91",
+      "suspicious_unicode_count": 0
+    },
+    "manuscript/INDEPENDENT_RESULTS.md": {
+      "sha256": "d9e39f9defdc0b8d9d1c1495918cd33949294ba7099b99aa75ce9bcdad030a88",
+      "suspicious_unicode_count": 0
+    },
+    "manuscript/README.md": {
+      "sha256": "bcc0bdda9cbd2add255e4d57092a0c54b237f7007ee4d112b7de4a267de490d6",
+      "suspicious_unicode_count": 0
+    }
+  },
+  "text_before": {
+    "reports/mainline97_replay_20261203/STATUS.md": {
+      "sha256": "0680578a1c152befb172e8394d566cd6c66cd0db8c50eb721c097e04a799dbe5",
+      "informational_only": true,
+      "tier": "low"
+    },
+    "manuscript/mainline97_512/README.md": {
+      "sha256": "aba7d8d8b854e195e2de1ed96b78e8211a710a586b51d138d7b4ee885171b19e",
+      "informational_only": true,
+      "tier": "low"
+    },
+    "manuscript/mainline97_512/INDEPENDENT_RESULTS.md": {
+      "sha256": "5977522f01d58736fdf5c30a9f0c6d9e00cd03352af01eacb8efabf3e484652b",
+      "informational_only": true,
+      "tier": "low"
+    }
+  },
+  "html_tables": 5
+}

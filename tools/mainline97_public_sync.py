@@ -26,6 +26,23 @@ print(json.dumps(out,allow_nan=False))
 def get(mode):
     p=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','rsdr-b','D:/code/Xin/ISRJ_222/.venv/Scripts/python.exe -'],input=(f'MODE={mode!r}\n'+REMOTE).encode(),capture_output=True,timeout=100,check=True);return json.loads(p.stdout)
 def write(p,t):p.parent.mkdir(exist_ok=True,parents=True);p.write_text(t.rstrip()+'\n',encoding='utf8')
+
+def refresh_delivered_status():
+    """Keep the local progress display consistent with a verified delivery after restart."""
+    path=RUNTIME/'DELIVERED.json'
+    if not path.is_file():return False
+    delivered=json.loads(path.read_text(encoding='utf8'))
+    proof=delivered['receipt']
+    if (proof['state']!='COMPLETED_VERIFIED' or proof['checkpoint_sha256']!=SHA
+            or delivered['source_sha256']!=proof['public_tables_sha256']):
+        raise ValueError('Inconsistent delivery receipt')
+    for name in ('FINAL_512_TABLES.json','FINAL_COMPARISON.md'):
+        if not (PUBLIC/name).is_file():raise FileNotFoundError(PUBLIC/name)
+    if json.loads((PUBLIC/'FINAL_512_TABLES.json').read_text(encoding='utf8'))['primary']['sha256']!=SHA:
+        raise ValueError('Local paper tables name a different checkpoint')
+    write(RUNTIME/'STATUS.json',json.dumps(dict(state='DELIVERED',
+          server_completed_utc=proof['completed_utc'],verified_remote_sha=delivered['verified_remote_sha'])))
+    return True
 def report(tables):
     j=tables;assert j['seed']==97 and j['registered_epoch']==512 and j['primary']['sha256']==SHA
     grid=j['grid_summary']['main'];r=['# Seed 97／512 轮主模型：本次复跑最终结果','完成时间（UTC）：'+j['created_utc']+'。以下数值来自本次新目录。训练端点、场景和门限协议固定，其他方法沿用其原权重。','## 145 格主表','| 方法 | 检测 (%) | 实测受扰帧虚警 (%) | SJRIF (dB) | E_U | D_S | E_0 |','|---|---:|---:|---:|---:|---:|---:|'];
@@ -69,3 +86,4 @@ if __name__=='__main__':
                 write(RUNTIME/'STATUS.json',json.dumps(dict(state='WAIT_SERVER_FINAL',last_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())))
             except Exception as exc:write(RUNTIME/'STATUS.json',json.dumps(dict(state='RETRY',error=str(exc),utc=datetime.datetime.now(datetime.timezone.utc).isoformat())))
             time.sleep(120)
+        refresh_delivered_status()
