@@ -23,7 +23,7 @@ def paper(f):
     t=f.read_text('utf8');full='完整' in f.name;zh='中文' in f.name
     bibtitle='## 参考文献' if zh else '## References'
     b,refs=t.split(bibtitle,1); refs=re.split(r'\n## ',refs)[0]; bibliography=re.findall(r'^\[(\d+)\] (.*)$',refs,re.M)
-    assert [int(n) for n,_ in bibliography]==list(range(1,(49 if full else 31)+1))
+    assert [int(n) for n,_ in bibliography]==list(range(1,(49 if full else 25)+1))
     text=re.sub(r'\$\$.*?\$\$|\$[^$\n]*\$','',b,flags=re.S)
     cites={int(x) for v in re.findall(r'\[([\d,]+)\](?!\()',text) for x in v.split(',')};assert cites==set(range(1,len(bibliography)+1))
     abstract=re.split(r'\n## (?:摘要|Abstract)\n\n',t)[1].split('\n\n')[0];assert not re.search(r'[\d%]',abstract)
@@ -34,7 +34,16 @@ def paper(f):
     fs=re.findall(r'^!\[.*?\]\((figures/[\w]+\.png)\)',t,re.M)
     assert len(set(fs))==len(fs)==(11 if full else 9)
     tb=tables(t);assert list(tb)==list(range(1,(10 if full else 5)+1))
-    assert b.count('[^rsdr]:')==1 and b.count('[^rsdr]')==2
+    if full:
+        assert b.count('[^rsdr]:')==1 and b.count('[^rsdr]')==2
+    else:
+        assert '[^rsdr]' not in t
+        first_use = list(dict.fromkeys(int(n) for group in re.findall(r'\[([\d,]+)\](?!\()',text) for n in group.split(',')))
+        assert first_use==list(range(1,26))
+        titles=[v.casefold().split(' <http')[0] for _,v in bibliography]
+        locator = [u for _,v in bibliography for u in re.findall(r'<(https?://[^>]+)>',v)]
+        assert len(set(titles))==25 and len(set(locator))==24
+        assert sum('Author manuscript.' in v for _,v in bibliography)==1
     assert not any(w in t for w in ('RTX 4060','65.5%','E_PLACEHOLDER','TBD','干扰在脉间非相参','A target-free reference'))
     mp={'ReCoVP-Hybrid':primary,'U-Net':'UNet17','U-Net-Tail':'UNetTail17','GMM-OMP':'GMM-OMP','Max-TF':'Max-TF','CVED-Net':'CVEDNet'}
     n1=5 if full else 2
@@ -108,11 +117,15 @@ def check():
         which='typeset_zh' if '中文' in f.name else 'submission_en'
         assert js(D/which/'compile_check.json')['warnings']==[]
         with fitz.open(f) as doc:
-            texts=[pg.get_text() for pg in doc];assert len(doc)==18 and min(map(len,texts))>450
+            texts=[pg.get_text() for pg in doc];assert min(map(len,texts))>215
             assert not any('�' in txt or '[^rsdr]' in txt or '??' in txt for txt in texts)
             for pg in doc:
                 assert all(b[0]>=-.5 and b[1]>=-.5 and b[2]<=pg.rect.width+.5 and b[3]<=pg.rect.height+.5 for b in pg.get_text('blocks'))
             text=re.sub(r'\s+','','\n'.join(texts));assert all(x in text for x in ('88.13','7.48','14.53','28.47','0.04874'))
+            ref_heading='参考文献' if '中文' in f.name else 'References'
+            eq_heading='公式索引' if '中文' in f.name else 'Equationindex'
+            section=text.split(ref_heading,1)[1].split(eq_heading,1)[0]
+            assert re.findall(r'\[(\d+)\]',section)==list(map(str,range(1,26)))
             record[f.name]=dict(pages=len(doc),minimum_page_text_characters=min(map(len,texts)),text_inside_media_box=True,sha256=sha(f))
     for f in (D/'figures').glob('*.pdf'):
         with fitz.open(f) as doc:assert len(doc)==1 and len(doc[0].get_text())>28

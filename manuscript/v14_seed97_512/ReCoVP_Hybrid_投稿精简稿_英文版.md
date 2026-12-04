@@ -18,17 +18,15 @@ A target echo and an interrupted-sampling repeater signal share local chirp stru
 
 ## 1 Introduction
 
-Pulse compression concentrates energy that matches the transmitted waveform into a few range cells. Both a target and a repeated segment of the transmitted pulse benefit from this operation: a small residual in the time domain can become a prominent peak after compression [2,23,28,29]. Conversely, suppressing every matched component can attenuate an overlapping target. Evaluating a restorer therefore requires a definition of what should be removed and a reference against which to measure what remains.
+Retransmitted pulse segments and a true echo share local structure from the transmitted waveform. Pulse compression concentrates template-matched energy in range and can produce false peaks that obscure the target [1,2]. Removing matched components can also attenuate an overlapping target. Assessing restoration therefore requires a reference that specifies what the output should preserve.
 
-Transmit-side and joint transmit–receive approaches can change the waveform or pulse timing to reduce the coherence of retransmitted segments [8]. With a fixed transmitter, the receiver must distinguish the returns from the observation. Time–frequency filtering and sparse reconstruction exploit local support [1,2,16,20,29], whereas supervised networks learn a mapping from received waveforms to a reference [4,10,22,24,27]. The reference matters: removing thermal noise is appropriate under noise-free supervision, but the same operation changes the background seen by a downstream detector.
+Changes to the transmitted waveform or pulse timing can reduce the coherence of retransmitted signals [3]. With a fixed transmit template, receiver-side alternatives include time–frequency filtering [4,5], sparse reconstruction [6] and waveform-domain adaptive matched filtering [7]. Learned approaches include cascaded multidomain processing [8], residual encoder–decoders [9] and complex attention [10]. The CVEDNet of Dai et al. uses noise-free supervision in both time and pulse-compression domains [11]. That reference makes denoising part of restoration and can change the background seen by a downstream detector.
 
-Prior methods have incorporated component separation, iterative solvers and target-structure constraints [11,14,15,17,25]. Wei et al. separate components in the wideband waveform, while Liu et al. recover structure in high-resolution range profiles. The output domains differ. Performance on a range profile does not by itself establish fidelity of the complex target waveform before compression.
+Model-based approaches differ in their output domains and solvers. Huang and Zhang unfold a complex sparse solver [12]. Wei et al. separate the echo from interference in the wideband waveform [13], and Lei et al. combine temporal classification with sparse reconstruction [14]. Liu et al. operate on high-resolution range profiles [15]. For a method that restores the pre-compression complex waveform, target fidelity also depends on amplitude, phase and waveform shape.
 
-Our earlier RSDR-Net study used the interference-free waveform with the original noise realization as the reference[^rsdr]. Here we retain that reference but constrain the first correction to a local dictionary built from the transmit template. A second stage can then compensate for dictionary mismatch. Relaxing the representation also allows target amplitude and phase to change. The two outputs of the same trained instance permit a direct measurement of that trade-off.
+Our earlier RSDR-Net study used the interference-free waveform with the original noise realization as its reference [16]. We retain that reference and constrain the initial correction to a local dictionary built from the known transmit template. A complex network then refines the preliminary waveform. This design permits a comparison of waveform error and target increments before and after refinement in the same trained instance.
 
-In image restoration, Zhang et al. used residual learning to change what the network predicts, and Zamir et al. examined the role of intermediate representations in progressive restoration [30,31]. In the present task noise belongs to the reference. We combine variable projection [6,7,13,19] with complex residual learning [3,9,18,21,26]. Once the dictionary is fixed, a positive-definite system determines the complex coefficients; the learned components estimate the unknown representation and the residual correction. For target fidelity, we hold the background fixed, add a target and measure errors parallel and orthogonal to that target. Finally, we report detection probability alongside measured frame false alarms on the same scenes, asking whether waveform improvements persist across operating points.
-
-[^rsdr]: Huang X, Xiang H, Zhou B, Zeng X. *Reliability-guided selective waveform restoration against interrupted-sampling repeater jamming*. Author manuscript, 2026.
+Variable projection separates estimation of the representation from the complex coefficient solve [17,18]. To evaluate target fidelity, we hold noise and interference fixed, add a target and decompose the output-increment error into common complex-gain and orthogonal shape errors. We report detection probability alongside measured frame false alarms to examine how waveform fidelity relates to the detector operating point.
 
 ## 2 Signal model and selective restoration
 
@@ -102,7 +100,7 @@ $$
 \mathbf d\triangleq F_\theta(\mathbf y_{11})-F_\theta(\mathbf y_{01}),\qquad \boldsymbol\eta\triangleq\mathbf d-\mathbf s,\qquad g\triangleq\frac{\mathbf s^H\mathbf d}{\|\mathbf s\|_2^2},\qquad \mathbf q\triangleq\mathbf d-g\mathbf s\ (\mathbf s^H\mathbf q=0). \tag{7}
 $$
 
-For nonzero $\mathbf S$, let $\mathbf D=\widehat{\mathbf U}_{11}-\widehat{\mathbf U}_{01}$. With the inner product $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^H\mathbf B)$, a single complex scalar accounts for the part of the increment parallel to the target. The remainder is orthogonal:
+For nonzero $\mathbf S$, let $\mathbf D=\widehat{\mathbf U}_{11}-\widehat{\mathbf U}_{01}$. With the inner product $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^H\mathbf B)$, a single complex scalar accounts for the part of the increment parallel to the target. Define $g=\langle\mathbf S,\mathbf D\rangle/\|\mathbf S\|_F^2$ and $\mathbf Q=\mathbf D-g\mathbf S$. Orthogonality gives
 
 <a id="E008"></a>
 
@@ -126,7 +124,7 @@ $$
 \mathrm{SJRIF}=10\log_{10}\frac{P_{\widehat{\mathbf U}}[k_\star]}{\max_{k\ne k_\star}P_{\widehat{\mathbf U}}[k]}-10\log_{10}\frac{P_{\mathbf Y}[k_\star]}{\max_{k\ne k_\star}P_{\mathbf Y}[k]}. \tag{10}
 $$
 
-SJRIF measures the change in target-to-largest-off-target-cell peak contrast. A non-target cell can contain a target sidelobe, the shoulder of a main lobe or noise as well as residual interference. The measure is not a direct ratio of removed jammer energies.
+Following the peak-contrast convention of Meng et al. [19], SJRIF measures how the target peak changes relative to the strongest off-target cell. A non-target cell can contain a target sidelobe, the shoulder of a main lobe or noise as well as residual interference. The measure is not a direct ratio of removed jammer energies.
 
 ## 3 ReCoVP-Hybrid waveform restoration
 
@@ -167,7 +165,7 @@ $$
 \boldsymbol\phi_n=\big[\,|x_n|,\;a_n,\;\operatorname{Re}\ell_n,\;\operatorname{Im}\ell_n\,\big]^\top,\qquad \ell_n=x_nx_{n-1}^{*}\ (\ell_0=0). \tag{13}
 $$
 
-A one-dimensional U-Net with group-normalized real features [18,26] uses channel widths 13, 26 and 44, with a 13-channel decoded feature map. Candidate peaks are selected with a 13-sample pooling window and a minimum separation of six samples. For each of $K=16$ candidates, pooled, local and position features are passed to a bounded delay head:
+A one-dimensional U-Net with group-normalized real features [20,21] uses channel widths 13, 26 and 44, with a 13-channel decoded feature map. Candidate peaks are selected with a 13-sample pooling window and a minimum separation of six samples. For each of $K=16$ candidates, pooled, local and position features are passed to a bounded delay head:
 
 <a id="E014"></a>
 
@@ -204,7 +202,7 @@ z_k=v_k+2\big[\ln 9-\ln(1+\rho_k)\big],\qquad
 \boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_K). \tag{17}
 $$
 
-The bounded exponential keeps the coefficient system positive definite. Conditional on the dictionary and diagonal weights, the complex ridge problem has a unique solution. Variable projection separates this linear solve from estimation of the representation [6,7,13]:
+The bounded exponential keeps the coefficient system positive definite. Conditional on the dictionary and diagonal weights, the complex ridge problem has a unique solution. Variable projection separates this linear solve from estimation of the representation [17,18]:
 
 <a id="E018"></a>
 
@@ -234,7 +232,7 @@ One identity separates shrinkage, representation residual and leakage. The other
 
 ### 3.3 Complex residual refinement
 
-The normalized preliminary restoration and removed component form two complex inputs. A four-level complex encoder–decoder uses widths 9, 13, 17 and 21, skip connections and dilations 1, 2 and 4 in its bottleneck. Additive biases on the complex paths would break commutation with a common phase rotation. Accordingly, bias-free complex convolutions [21] are modulated by real gates:
+The normalized preliminary restoration and removed component form two complex inputs. A four-level complex encoder–decoder uses widths 9, 13, 17 and 21, skip connections and dilations 1, 2 and 4 in its bottleneck. Additive biases on the complex paths would break commutation with a common phase rotation. Accordingly, bias-free complex convolutions [22] are modulated by real gates:
 
 <a id="E021"></a>
 
@@ -253,11 +251,11 @@ $$
 F_\theta(c\,\mathbf y)=c\,F_\theta(\mathbf y)\quad (\forall\, c\in\mathbb C\setminus\{0\}). \tag{22}
 $$
 
-Equation (22) describes the ideal equivariant mapping under homogeneous normalization, exact arithmetic and deterministic candidate selection [3]. Actual numerical errors and latency are reported separately.
+Equation (22) describes the ideal equivariant mapping under homogeneous normalization, exact arithmetic and a consistent tie rule for candidate selection.
 
 ### 3.4 Four-state supervision and optimization
 
-For state $ab$, the correction target is $\mathbf j^\star_{ab}=b\mathbf j$ and the same-noise reference is $\mathbf u_{ab}=a\mathbf s+\boldsymbol\epsilon$. Angle brackets denote averaging over the applicable training records, states and pulses. The known template defines the compression operator $\mathcal H$.
+For state $ab$, the correction target is $\mathbf j^\star_{ab}=b\mathbf j$ and the same-noise reference is $\mathbf u_{ab}=a\mathbf s+\boldsymbol\epsilon$. Angle brackets denote averaging over the applicable training records, states and pulses. The known template defines the compression operator $\mathcal H$. The use of both waveform and pulse-compression losses follows the dual-domain supervision in CVEDNet [11].
 
 The target-absent residual is compressed and transformed across the $P$ pulses. Its strongest eight peaks in the valid interval are measured relative to noise power. With $N_r=436$ reference cells, $p_0=10^{-6}$, $\gamma=N_r(p_0^{-1/N_r}-1)$ and $q_0=10\log_{10}\gamma$, the tail term penalizes exceedances above the reference level:
 
@@ -281,7 +279,7 @@ $$
 \mathcal L=\mathcal L_{\mathrm{stage}}(C_{\mathrm{final}})+0.25\,\mathcal L_{\mathrm{stage}}(C_1). \tag{24}
 $$
 
-The first-stage correction receives auxiliary supervision with weight 0.25. Both stages used the same objective throughout training. Adam [12] updated the weights 48 times per epoch with an effective batch of 32 records. A first-epoch warm-up reached $10^{-3}$, followed by a cosine schedule reaching $2\times10^{-5}$ at epoch 128 and $2\times10^{-6}$ at epoch 256. All eight instances (seeds 17, 29, 41, 53, 67, 79, 97 and 109) resumed from their own epoch-256 weights, optimizer states and random-number states. Training continued at $2\times10^{-6}$ through epoch 512 for a total of 24,576 updates per instance. The training endpoint was fixed in advance. One instance was then selected on development data and retained throughout subsequent evaluation.
+The first-stage correction receives auxiliary supervision with weight 0.25. Both stages used the same objective throughout training. Adam [23] updated the weights 48 times per epoch with an effective batch of 32 records. A first-epoch warm-up reached $10^{-3}$, followed by a cosine schedule reaching $2\times10^{-5}$ at epoch 128 and $2\times10^{-6}$ at epoch 256. All eight instances (seeds 17, 29, 41, 53, 67, 79, 97 and 109) resumed from their own epoch-256 weights, optimizer states and random-number states. Training continued at $2\times10^{-6}$ through epoch 512 for a total of 24,576 updates per instance. The training endpoint was fixed in advance. One instance was then selected on development data and retained throughout subsequent evaluation.
 
 ## 4 Experiments and results
 
@@ -299,11 +297,11 @@ We used three complementary comparisons. The main grid tests receiver outputs at
 | Reference / extended width sweep | 128 | 55 / 1,450 settings; different JSR definitions |
 | Waveform / controlled grid | 16 / 128 | 4 waveform conditions / 48 controlled cells |
 
-The waveform bandwidth was 30 MHz and the sampling rate was 60 MHz, with eight pulses per coherent processing interval. The common two-dimensional CA-CFAR setting used a nominal cell false-alarm probability of $10^{-6}$. A target-present frame counted once if the target window contained a hit. A jammed target-absent frame counted once if any valid cell raised an alarm. Grid summaries equally weight intensity settings and the three families. Extreme and ordinary SNR correspond to $[-30,-20)$ and $[-20,0]$ dB, respectively; the main grid also includes positive SNR.
+The waveform bandwidth was 30 MHz and the sampling rate was 60 MHz, with eight pulses per coherent processing interval. The common two-dimensional cell-averaging constant false-alarm rate (CA-CFAR) setting [24] used a nominal cell false-alarm probability of $10^{-6}$. A target-present frame counted once if the target window contained a hit. A jammed target-absent frame counted once if any valid cell raised an alarm. Grid summaries equally weight intensity settings and the three families. Extreme and ordinary SNR correspond to $[-30,-20)$ and $[-20,0]$ dB, respectively; the main grid also includes positive SNR.
 
 The primary endpoint was epoch 512 of seed 97. The native development set was split at its median SNR and crossed with the three families. Within each of the six groups, the eight instances were ranked on detection, frame false alarms, SJRIF and three waveform errors. Among the better half by average rank, selection minimized the 95th percentile of the bootstrapped worst-group rank. The rule was fixed before endpoint evaluation and did not use the test grids. Native development contained no extreme-SNR physical parents; behavior in that stratum is measured separately. Hybrid denotes this single frozen instance unless indicated otherwise.
 
-Paired intervals resample physical parents jointly [5]. Mechanisms, pulses and conditions from a parent remain together. Between-seed standard deviations are reported separately. For the independent evaluation, 95% intervals use 4,000 paired resamples conditional on the selected checkpoints and fitted thresholds. These are individual intervals without multiplicity adjustment. All measurements concern single-target simulations.
+Paired intervals resample physical parents jointly [25]. Mechanisms, pulses and conditions from a parent remain together. Between-seed standard deviations are reported separately. For the independent evaluation, 95% intervals use 4,000 paired resamples conditional on the selected checkpoints and fitted thresholds. These are individual intervals without multiplicity adjustment. All measurements concern single-target simulations.
 
 ### 4.2 A typical waveform and its inter-pulse response
 
@@ -331,7 +329,7 @@ Fig. 5. The 55-cell energy-defined width sweep. Left: detection probability. Rig
 
 ### 4.4 Method comparisons at common and independently calibrated thresholds
 
-Table 2 compares six methods on 145 intensity settings, each evaluated for three families. At the common nominal threshold, Hybrid and U-Net differed by only 0.29 percentage points in detection, but Hybrid produced 6.31 percentage points fewer jammed-frame false alarms. Whole-waveform error was also lower, although interference-free inputs were modified slightly more. Figures 6–8 show detection, restoration error and achieved frame false alarms for repetitive retransmission; methods share the vertical scale within each figure.
+Table 2 compares six methods on 145 intensity settings, each evaluated for three families. Max-TF and GMM-OMP implement the existing time–frequency filtering [4] and mixture-model sparse reconstruction [6] baselines. U-Net-Tail adds the tail loss to the training objective of the same U-Net architecture. At the common nominal threshold, Hybrid and U-Net differed by only 0.29 percentage points in detection, but Hybrid produced 6.31 percentage points fewer jammed-frame false alarms. Whole-waveform error was also lower, although interference-free inputs were modified slightly more. Figures 6–8 show detection, restoration error and achieved frame false alarms for repetitive retransmission; methods share the vertical scale within each figure.
 
 **Table 2. Main grid of 145 intensity settings; entries for detection / jammed-frame false alarms are percentages**
 
@@ -375,7 +373,7 @@ At the 1% calibration target on the independent evaluation set, Hybrid detected 
 
 Fig. 9. Paired differences in detection and frame false alarms on independent evaluation scenes. Bars are physical-parent 95% intervals; positive values denote larger measurements for Hybrid.
 
-Historical CVED-Net was trained for 320 epochs on earlier data with a noise-free target. It achieved 91.78% detection and 0.94% frame false alarms at the independent 1% calibration target, yet its main-grid frame false-alarm rate at the common nominal threshold was 82.23%. These measurements address different questions: detection after model-specific calibration and the response of a fixed detector to a changed background. Removing noise also counts as error against the same-noise waveform reference, so this comparison cannot isolate architecture under identical supervision.
+The reused CVED-Net baseline [11] was trained for 320 epochs on earlier data with a noise-free target. It achieved 91.78% detection and 0.94% frame false alarms at the independent 1% calibration target, yet its main-grid frame false-alarm rate at the common nominal threshold was 82.23%. These measurements address different questions: detection after model-specific calibration and the response of a fixed detector to a changed background. Removing noise also counts as error against the same-noise waveform reference, so this comparison cannot isolate architecture under identical supervision.
 
 ### 4.5 Effects of refinement and matched retraining controls
 
@@ -398,7 +396,7 @@ Each holdout is evaluated on the family excluded from both training and threshol
 
 ### 4.6 Interference-free inputs, training variability and latency
 
-Interference-free preservation depended on what the input contained. On fixed DEV256, relative modification of noise alone was $2.12\times10^{-6}$ and the noise-only frame false-alarm rate was 0.39%. When jammer-free inputs also included targets, the pooled $E_0$ on the main grid was 0.12847 at positive SNR, versus 0.00002 at ordinary SNR. A small noise-only error does not establish transparency to strong unjammed targets.
+Interference-free preservation depended on what the input contained. On fixed DEV256, relative modification of noise alone was $2.12\times10^{-6}$ and the noise-only frame false-alarm rate was 0.39%. On the main grid, $E_0$ pools unjammed target-present and noise-only inputs. It was 0.12847 at positive SNR and 0.00002 at ordinary SNR. The pooled error thus reveals a difference across SNR groups that the noise-only result cannot describe.
 
 All eight instances showed small decreases in restoration error and target-increment distortion after continuation on the common development set. At epoch 512, mean detection across instances was 87.63% (sample SD, 0.43 percentage points); mean frame false alarms were 5.79% (0.57 points). Continuing from 256 to 512 epochs increased mean detection by only 0.049 points and frame false alarms by 0.016 points. Both paired scene intervals included zero. Selecting the final endpoint does not imply that doubling the training budget materially improved detection.
 
@@ -431,67 +429,55 @@ ReCoVP-Hybrid constrains the initial correction with the known transmit template
 
 ## References
 
-[1] Cai TT, Wang L (2011) Orthogonal matching pursuit for sparse signal recovery with noise. IEEE Transactions on Information Theory 57(7):4680--4688. <https://doi.org/10.1109/TIT.2011.2146090>
+[1] Wang X, Liu J, Zhang W, Fu Q, Liu Z, Xie X (2007) Mathematic principles of interrupted-sampling repeater jamming (ISRJ). Science in China Series F: Information Sciences 50(1):113--123. <https://doi.org/10.1007/s11432-007-2017-y>
 
-[2] Chen J, Wu W, Xu S, et al (2019) Band pass filter design against interrupted-sampling repeater jamming based on time-frequency analysis. IET Radar, Sonar & Navigation 13(10):1646--1654. <https://doi.org/10.1049/iet-rsn.2018.5658>
+[2] Zhang Y, Jiu B, Peng X, Liu H, Jiang W (2022) A new scheme of target detection for pulse Doppler radar in interrupted sampling repeater jamming environment. IET Radar, Sonar & Navigation 16(11):1836--1850. <https://doi.org/10.1049/rsn2.12300>
 
-[3] Cohen T, Welling M (2016) Group equivariant convolutional networks. In: Proceedings of the 33rd International Conference on Machine Learning, PMLR 48, pp 2990--2999
+[3] Guo T, Zhan H, Su X, Wang T (2023) Anti-interrupted sampling repeater jamming method for random pulse repetition interval and intra-pulse frequency agile radar. IET Radar, Sonar & Navigation 17(12):1796--1811. <https://doi.org/10.1049/rsn2.12465>
 
-[4] Dai G, Yang X, Huan S, et al (2025) End-to-End Interrupted Sampling Repeater Jamming Countermeasure Network Under Low Signal-to-Noise Ratio. Sensors 25(13):3925. <https://doi.org/10.3390/s25133925>
+[4] Chen J, Wu W, Xu S, Chen Z, Zou J (2019) Band pass filter design against interrupted-sampling repeater jamming based on time-frequency analysis. IET Radar, Sonar & Navigation 13(10):1646--1654. <https://doi.org/10.1049/iet-rsn.2018.5658>
 
-[5] Efron B (1979) Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics 7(1):1--26. <https://doi.org/10.1214/aos/1176344552>
+[5] Zhou C, Liu Q, Hu C (2019) Time-frequency analysis techniques for recognition and suppression of interrupted sampling repeater jamming. Journal of Radars 8(1):100--106. <https://radars.ac.cn/cn/article/doi/10.12000/JR18080>
 
-[6] Golub GH, Pereyra V (1973) The differentiation of pseudo-inverses and nonlinear least squares problems whose variables separate. SIAM Journal on Numerical Analysis 10(2):413--432. <https://doi.org/10.1137/0710036>
+[6] Liu Z, Liang W, Fu N, Qiao L, Zhang J (2025) Interrupted sampling repeater jamming suppression based on Gaussian mixture model and sparse reconstruction. Digital Signal Processing 161:105132. <https://doi.org/10.1016/j.dsp.2025.105132>
 
-[7] Golub G, Pereyra V (2003) Separable nonlinear least squares: the variable projection method and its applications. Inverse Problems 19(2):R1--R26. <https://doi.org/10.1088/0266-5611/19/2/201>
+[7] Su H, Bao Q, Pan J, Guo F, Hu W (2024) Waveform domain adaptive matched filtering for suppressing interrupted sampling repeater jamming. IEEE Transactions on Aerospace and Electronic Systems 60(6):9247--9260. <https://doi.org/10.1109/TAES.2024.3439493>
 
-[8] Guo T, Zhan H, Su X, Wang T (2023) Anti-interrupted sampling repeater jamming method for random pulse repetition interval and intra-pulse frequency agile radar. IET Radar, Sonar & Navigation 17(12):1796--1811. <https://doi.org/10.1049/rsn2.12465>
+[8] He X, Liao K, Peng S, Tian Z, Huang J (2022) Interrupted-Sampling Repeater Jamming-Suppression Method Based on a Multi-Stages Multi-Domains Joint Anti-Jamming Depth Network. Remote Sensing 14(14):3445. <https://doi.org/10.3390/rs14143445>
 
-[9] He K, Zhang X, Ren S, Sun J (2016) Deep Residual Learning for Image Recognition. In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pp 770--778. <https://doi.org/10.1109/CVPR.2016.90>
+[9] Wang H, Chen B, Ye Q, Huang F (2024) MREDNet: A Multi-Residual Encoder-Decoder Network for recovering LFM interfered by intra-pulse retransmission interferences. Signal Processing 217:109329. <https://doi.org/10.1016/j.sigpro.2023.109329>
 
-[10] He X, Liao K, Peng S, et al (2022) Interrupted-Sampling Repeater Jamming-Suppression Method Based on a Multi-Stages Multi-Domains Joint Anti-Jamming Depth Network. Remote Sensing 14(14):3445. <https://doi.org/10.3390/rs14143445>
+[10] Wang Y, Li Y, Zhou Z, Yu G, Li Y (2024) An Attention-Guided Complex-Valued Transformer for Intra-Pulse Retransmission Interference Suppression. Remote Sensing 16(11):1989. <https://doi.org/10.3390/rs16111989>
 
-[11] Huang Q, Zhang L (2026) Interrupted Sampling Repeater Jamming Suppression Using Complex-Valued FISTA-Net. IEEE Transactions on Aerospace and Electronic Systems 62:3270--3286. <https://doi.org/10.1109/TAES.2025.3646182>
+[11] Dai G, Yang X, Huan S, Chen Z, Peng C, Xu Y (2025) End-to-End Interrupted Sampling Repeater Jamming Countermeasure Network Under Low Signal-to-Noise Ratio. Sensors 25(13):3925. <https://doi.org/10.3390/s25133925>
 
-[12] Kingma DP, Ba J (2015) Adam: A Method for Stochastic Optimization. In: Proceedings of the 3rd International Conference on Learning Representations, <https://arxiv.org/abs/1412.6980>
+[12] Huang Q, Zhang L (2026) Interrupted Sampling Repeater Jamming Suppression Using Complex-Valued FISTA-Net. IEEE Transactions on Aerospace and Electronic Systems 62:3270--3286. <https://doi.org/10.1109/TAES.2025.3646182>
 
-[13] Kovács P, Bognár G, Huber C, Huemer M (2022) VPNET: Variable projection networks. International Journal of Neural Systems 32(1):2150054. <https://doi.org/10.1142/S0129065721500544>
+[13] Wei S, Han H, Zhang H, Wei S, Zhou Y, Zhang L (2026) Interrupted Sampling Repeater Jamming Suppression for Wideband Radar With MCA-ADMM-Net. IEEE Transactions on Neural Networks and Learning Systems pp 1--15. <https://doi.org/10.1109/TNNLS.2026.3736439>, Early Access
 
-[14] Lei C, Ke W, Xiaoyi P, et al (2026) Interrupted sampling repeater jamming suppression based on point-wise temporal classification and sparse signal reconstruction. IET Radar, Sonar & Navigation 20(1):e70251. <https://doi.org/10.1049/rsn2.70251>
+[14] Lei C, Ke W, Pan X, Gu Z, Xiao S (2026) Interrupted sampling repeater jamming suppression based on point-wise temporal classification and sparse signal reconstruction. IET Radar, Sonar & Navigation 20(1):e70251. <https://doi.org/10.1049/rsn2.70251>
 
 [15] Liu M, Gao X, Qiu X, Zhao Y (2026) Structure-informed deep filtering for radar HRRP ISRJ mitigation. IEEE Signal Processing Letters 33:3601--3605. <https://doi.org/10.1109/LSP.2026.3726844>
 
-[16] Liu Z, Liang W, Fu N, et al (2025) Interrupted sampling repeater jamming suppression based on Gaussian mixture model and sparse reconstruction. Digital Signal Processing 161:105132. <https://doi.org/10.1016/j.dsp.2025.105132>
+[16] Huang X, Xiang H, Zhou B, Zeng X (2026) Reliability-guided selective waveform restoration against interrupted-sampling repeater jamming. Author manuscript.
 
-[17] Meng Y, Yu L, Wei Y (2024) Interrupted sampling repeater jamming suppression based on multiple extended complex-valued convolutional auto-encoders. IET Radar, Sonar & Navigation 18(8):1274--1290. <https://doi.org/10.1049/rsn2.12568>
+[17] Golub GH, Pereyra V (1973) The differentiation of pseudo-inverses and nonlinear least squares problems whose variables separate. SIAM Journal on Numerical Analysis 10(2):413--432. <https://doi.org/10.1137/0710036>
 
-[18] Ronneberger O, Fischer P, Brox T (2015) U-Net: Convolutional Networks for Biomedical Image Segmentation. In: Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015, pp 234--241. <https://doi.org/10.1007/978-3-319-24574-4_28>
+[18] Kovács P, Bognár G, Huber C, Huemer M (2022) VPNET: Variable projection networks. International Journal of Neural Systems 32(1):2150054. <https://doi.org/10.1142/S0129065721500544>
 
-[19] Shlezinger N, Whang J, Eldar YC, Dimakis AG (2023) Model-based deep learning. Proceedings of the IEEE 111(5):465--499. <https://doi.org/10.1109/JPROC.2023.3247480>
+[19] Meng Y, Yu L, Wei Y (2024) Interrupted sampling repeater jamming suppression based on multiple extended complex-valued convolutional auto-encoders. IET Radar, Sonar & Navigation 18(8):1274--1290. <https://doi.org/10.1049/rsn2.12568>
 
-[20] Su H, Bao Q, Pan J, et al (2024) Waveform domain adaptive matched filtering for suppressing interrupted sampling repeater jamming. IEEE Transactions on Aerospace and Electronic Systems 60(6):9247--9260. <https://doi.org/10.1109/TAES.2024.3439493>
+[20] Ronneberger O, Fischer P, Brox T (2015) U-Net: Convolutional Networks for Biomedical Image Segmentation. In: Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015. Lecture Notes in Computer Science, vol 9351, pp 234--241. <https://doi.org/10.1007/978-3-319-24574-4_28>
 
-[21] Trabelsi C, Bilaniuk O, Zhang Y, et al (2018) Deep complex networks. In: Proceedings of the 6th International Conference on Learning Representations
+[21] Wu Y, He K (2018) Group Normalization. In: Computer Vision – ECCV 2018. Lecture Notes in Computer Science, vol 11217, pp 3--19. <https://doi.org/10.1007/978-3-030-01261-8_1>
 
-[22] Wang H, Chen B, Ye Q, Huang F (2024) MREDNet: A Multi-Residual Encoder-Decoder Network for recovering LFM interfered by intra-pulse retransmission interferences. Signal Processing 217:109329. <https://doi.org/10.1016/j.sigpro.2023.109329>
+[22] Trabelsi C, Bilaniuk O, Zhang Y, Serdyuk D, Subramanian S, Santos JF, Mehri S, Rostamzadeh N, Bengio Y, Pal CJ (2018) Deep complex networks. In: Proceedings of the 6th International Conference on Learning Representations. <https://openreview.net/forum?id=H1T2hmZAb>
 
-[23] Wang X, Liu J, Zhang W, et al (2007) Mathematic principles of interrupted-sampling repeater jamming (ISRJ). Science in China Series F: Information Sciences 50(1):113--123. <https://doi.org/10.1007/s11432-007-2017-y>
+[23] Kingma DP, Ba J (2015) Adam: A Method for Stochastic Optimization. In: Proceedings of the 3rd International Conference on Learning Representations. <https://arxiv.org/abs/1412.6980>
 
-[24] Wang Y, Li Y, Zhou Z, et al (2024) An Attention-Guided Complex-Valued Transformer for Intra-Pulse Retransmission Interference Suppression. Remote Sensing 16(11):1989. <https://doi.org/10.3390/rs16111989>
+[24] Gandhi PP, Kassam SA (1988) Analysis of CFAR processors in nonhomogeneous background. IEEE Transactions on Aerospace and Electronic Systems 24(4):427--445. <https://doi.org/10.1109/7.7185>
 
-[25] Wei S, Han H, Zhang H, et al (2026) Interrupted Sampling Repeater Jamming Suppression for Wideband Radar With MCA-ADMM-Net. IEEE Transactions on Neural Networks and Learning Systems pp 1--15. <https://doi.org/10.1109/TNNLS.2026.3736439>, Early Access
-
-[26] Wu Y, He K (2018) Group normalization. In: Proceedings of the European Conference on Computer Vision (ECCV), pp 3--19
-
-[27] Zhang H, Wei S, Wei S, et al (2024) Intensive Interrupted Sampling Repeater Jamming Detection Based on Transformer-CFAR Fusion Detection Model. IEEE Transactions on Radar Systems 2:936--949. <https://doi.org/10.1109/TRS.2024.3465017>
-
-[28] Zhang Y, Jiu B, Peng X, et al (2022) A new scheme of target detection for pulse Doppler radar in interrupted sampling repeater jamming environment. IET Radar, Sonar & Navigation 16(11):1836--1850. <https://doi.org/10.1049/rsn2.12300>
-
-[29] Zhou C, Liu Q, Hu C (2019) Time-frequency analysis techniques for recognition and suppression of interrupted sampling repeater jamming. Journal of Radars 8(1):100--106. <https://doi.org/10.12000/JR18080>
-
-[30] Zhang K, Zuo W, Chen Y, Meng D, Zhang L (2017) Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising. IEEE Transactions on Image Processing 26:3142–3155. https://doi.org/10.1109/TIP.2017.2662206
-
-[31] Zamir SW, Arora A, Khan S, Hayat M, Khan FS, Yang M-H, Shao L (2021) Multi-Stage Progressive Image Restoration. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp 14821–14831. https://openaccess.thecvf.com/content/CVPR2021/html/Zamir_Multi-Stage_Progressive_Image_Restoration_CVPR_2021_paper.html
+[25] Efron B (1979) Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics 7(1):1--26. <https://doi.org/10.1214/aos/1176344552>
 
 ## Equation index
 

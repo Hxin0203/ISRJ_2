@@ -16,29 +16,29 @@
     },
     "ReCoVP_Hybrid_投稿精简稿_中文版.md": {
       "equations": 24,
-      "references": 31,
+      "references": 25,
       "tables": 5,
       "figures": 9,
-      "sha256": "e1db9ee2ac7ed1c6a9c267e4f300079138d5322a3a0b3a94795dafbfe323a0b5"
+      "sha256": "f8dc46c7056bd36e106b0c3c1bbe51832a282cba2e01fe64efa2582e362b4af1"
     },
     "ReCoVP_Hybrid_投稿精简稿_英文版.md": {
       "equations": 24,
-      "references": 31,
+      "references": 25,
       "tables": 5,
       "figures": 9,
-      "sha256": "c187515ea40d88ef819c37475c10d00f778b6870c5cc3d194a3b63775aa86535"
+      "sha256": "56090943c7e05e9bd4d82f6eca9c066639a1ac715520f6eb563c903c2c629ecb"
     },
     "ReCoVP_Hybrid_投稿精简稿_中文版.pdf": {
-      "pages": 18,
-      "minimum_page_text_characters": 485,
+      "pages": 17,
+      "minimum_page_text_characters": 587,
       "text_inside_media_box": true,
-      "sha256": "67be431f4e0b97fe98b4cc08f94b476fa2d801b69aeffa977d8a672c56cfec53"
+      "sha256": "0d75fce066a5342ae663ec8bb320c80d8743a3d36d4afd79958340e3bb393d0c"
     },
     "ReCoVP_Hybrid_投稿精简稿_英文版.pdf": {
       "pages": 18,
-      "minimum_page_text_characters": 1087,
+      "minimum_page_text_characters": 1082,
       "text_inside_media_box": true,
-      "sha256": "7808cf72179761b970f8dcb23ec5ca440aca113e10257f880658ec1b888d3fee"
+      "sha256": "3f9a75b15c13cabbb150b4be85977bf0adda9c59075c7d3769f37b116a66f3e7"
     }
   },
   "figures": {
@@ -108,7 +108,8 @@
     "ReCoVP_Hybrid_完整原稿_中文版.md",
     "ReCoVP_Hybrid_完整原稿_英文版.md",
     "ReCoVP_Hybrid_投稿精简稿_中文版.md",
-    "ReCoVP_Hybrid_投稿精简稿_英文版.md"
+    "ReCoVP_Hybrid_投稿精简稿_英文版.md",
+    "REFERENCE_REVIEW_25.md"
   ],
   "offline_style_diagnostic": {
     "ReCoVP_Hybrid_完整原稿_中文版.md": {
@@ -147,7 +148,7 @@
         "unicode_findings": []
       },
       "revised": {
-        "sha256": "e1db9ee2ac7ed1c6a9c267e4f300079138d5322a3a0b3a94795dafbfe323a0b5",
+        "sha256": "f8dc46c7056bd36e106b0c3c1bbe51832a282cba2e01fe64efa2582e362b4af1",
         "density_tier": "low",
         "diagnostic_score": 0.0325,
         "unicode_findings": []
@@ -161,7 +162,7 @@
         "unicode_findings": []
       },
       "revised": {
-        "sha256": "c187515ea40d88ef819c37475c10d00f778b6870c5cc3d194a3b63775aa86535",
+        "sha256": "56090943c7e05e9bd4d82f6eca9c066639a1ac715520f6eb563c903c2c629ecb",
         "density_tier": "low",
         "diagnostic_score": 0.1225,
         "unicode_findings": []

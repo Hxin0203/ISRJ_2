@@ -14,7 +14,7 @@ def wrapeq(eq):
  return eq
 
 def render(zh):
- f=D/('ReCoVP_Hybrid_投稿精简稿_中文版.md' if zh else 'ReCoVP_Hybrid_投稿精简稿_英文版.md');t=f.read_text(encoding='utf8');paragraph=t.strip().split('\n\n');ti=paragraph[0][2:];ii=paragraph.index('## 摘要' if zh else '## Abstract');ab=paragraph[ii+1];kw=paragraph[ii+2].split('**')[-1].strip();foot=next(x.split(':',1)[1].strip().replace('*','') for x in paragraph if x.startswith('[^rsdr]:'));preamble=(r'\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}' if zh else r'\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}');body=[preamble,r'\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,placeins}',r'\usepackage{url}',r'\newsavebox{\eqsizebox}',r'\newcommand{\fitmath}[1]{\sbox{\eqsizebox}{$\displaystyle #1$}\ifdim\wd\eqsizebox>.90\linewidth\resizebox{.90\linewidth}{!}{\usebox{\eqsizebox}}\else\usebox{\eqsizebox}\fi}'];
+ f=D/('ReCoVP_Hybrid_投稿精简稿_中文版.md' if zh else 'ReCoVP_Hybrid_投稿精简稿_英文版.md');t=f.read_text(encoding='utf8');paragraph=t.strip().split('\n\n');ti=paragraph[0][2:];ii=paragraph.index('## 摘要' if zh else '## Abstract');ab=paragraph[ii+1];kw=paragraph[ii+2].split('**')[-1].strip();preamble=(r'\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}' if zh else r'\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}');body=[preamble,r'\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,placeins}',r'\usepackage{url}',r'\newsavebox{\eqsizebox}',r'\newcommand{\fitmath}[1]{\sbox{\eqsizebox}{$\displaystyle #1$}\ifdim\wd\eqsizebox>.90\linewidth\resizebox{.90\linewidth}{!}{\usebox{\eqsizebox}}\else\usebox{\eqsizebox}\fi}'];
  if zh:body += [r'\usepackage[margin=23mm]{geometry}',r'\usepackage[hidelinks]{hyperref}',r'\setlength{\parindent}{2em}',r'\setlength{\parskip}{.2em}',r'\date{}',r'\title{'+inline(ti)+'}',r'\author{Xin Huang$^{1}$，Houhong Xiang$^{1,*}$，Bilei Zhou$^{2}$，Xiaolu Zeng$^{3}$}',r'\begin{document}\maketitle',r'\begin{center}\small 1. 合肥工业大学计算机与信息学院\quad 2. 空军预警学院\\3. 北京理工大学信息与电子学院\\通信作者：Houhong Xiang（hhxiang@hfut.edu.cn）\end{center}',r'\begin{abstract}'+inline(ab)+r'\end{abstract}',r'\noindent\textbf{关键词：}'+inline(kw)+r'\par']
  else:body += [r'\usepackage[T1]{fontenc}',r'\raggedbottom',r'\begin{document}',r'\title{'+inline(ti)+'}',r'\author[1]{\fnm{Xin} \sur{Huang}}',r'\author*[1]{\fnm{Houhong} \sur{Xiang}}\email{hhxiang@hfut.edu.cn}',r'\author[2]{\fnm{Bilei} \sur{Zhou}}',r'\author[3]{\fnm{Xiaolu} \sur{Zeng}}',r'\affil[1]{School of Computer Science and Information Engineering, Hefei University of Technology, Hefei 230601, China}',r'\affil[2]{Air Force Early Warning Academy, Wuhan 430019, China}',r'\affil[3]{School of Information and Electronics, Beijing Institute of Technology, Beijing 100081, China}',r'\abstract{'+inline(ab)+'}',r'\keywords{'+inline(kw)+'}',r'\maketitle'];
  # Permit line breaks in long bibliography URLs and grouped numeric citations.
@@ -23,7 +23,7 @@ def render(zh):
  body[pre:pre]=[r'\setlength{\emergencystretch}{3em}',r'\setlength{\textfloatsep}{11pt plus 2pt minus 3pt}']
  tab=None;ref=False;figs=[]
  for b in paragraph[ii+3:]:
-  if not b or b.strip()=='---' or b.startswith(('<a id=','[^rsdr]:')):continue
+  if not b or b.strip()=='---' or b.startswith('<a id='):continue
   if b.startswith('## 公式索引') or b.startswith('## Equation index'):
    body += [r'\FloatBarrier\section*{'+('公式索引' if zh else 'Equation index')+'}',', '.join(r'\hyperref[E'+str(i)+']{('+str(i)+')}' for i in range(1,25))+r'\par'];break
   if b.startswith('#'):
@@ -38,7 +38,7 @@ def render(zh):
   if re.match(r'^\*\*(?:Table|表) \d+',b):tab=re.sub(r'^\*\*(?:Table|表) \d+[. ]*|\*\*$','',b);continue
   if b.startswith('|'):
    assert tab;rr=[[v.strip() for v in line.strip('| ').split('|')] for line in b.splitlines()];n=len(rr[0]);assert all(len(x)==n for x in rr);cols= 'l c X' if n==3 else (r'Xrrrrrr' if n==7 else ('Xrrrr' if n==5 else 'XXXX'));body += [r'\begin{table}[htbp]\caption{'+inline(tab)+'}',r'\centering\footnotesize\setlength{\tabcolsep}{2pt}\begin{tabularx}{\linewidth}{@{}'+cols+r'@{}}\toprule',' & '.join(inline(c) for c in rr[0])+r'\\\midrule'];body+=[' & '.join(inline(c) for c in row)+r'\\' for row in rr[2:]];body+= [r'\bottomrule\end{tabularx}\end{table}'];tab=None;continue
-  b=re.sub(r'\[([^\]]+)\]\(Online_Resource_1.md\)',r'\1',b);body.append(inline(b).replace('[^rsdr]',r'\footnote{'+inline(foot)+'}')+r'\par')
+  b=re.sub(r'\[([^\]]+)\]\(Online_Resource_1.md\)',r'\1',b);body.append(inline(b)+r'\par')
  body+= [r'\end{document}'];text='\n'.join(body)+'\n'
  if zh:text=re.sub(r'\[(\d+(?:,\d+)+)\]',lambda m:'['+m[1].replace(',',r',\allowbreak{}')+']',text).replace(r'\setlength{\parskip}{.2em}',r'\setlength{\parskip}{.1em}')
  else:text=text.replace(r'\section{Introduction}',r'\section{Introduction}\enlargethispage{4pt}')
