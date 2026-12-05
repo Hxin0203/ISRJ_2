@@ -1,0 +1,36 @@
+{
+  "zh": {
+    "suspicious_total": 0,
+    "u3000": 0,
+    "emdash": 3,
+    "double_emdash": 0,
+    "abstract_count": 469,
+    "stylometry": {
+      "word_count": 7746,
+      "sentence_count": 459,
+      "burstiness_cv": 1.0697,
+      "lexical_diversity": 0.7373,
+      "ai_ngram_density": 0.0,
+      "score": 0.0625,
+      "density_tier": "low",
+      "confidence_level": "CLEAN"
+    }
+  },
+  "en": {
+    "suspicious_total": 0,
+    "u3000": 0,
+    "emdash": 0,
+    "double_emdash": 0,
+    "abstract_count": 253,
+    "stylometry": {
+      "word_count": 12545,
+      "sentence_count": 716,
+      "burstiness_cv": 0.7738,
+      "lexical_diversity": 0.8079,
+      "ai_ngram_density": 0.0,
+      "score": 0.0325,
+      "density_tier": "low",
+      "confidence_level": "CLEAN"
+    }
+  }
+}
