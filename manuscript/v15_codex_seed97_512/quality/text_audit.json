@@ -1,0 +1,90 @@
+{
+  "zh": {
+    "v14": {
+      "sha256": "f8dc46c7056bd36e106b0c3c1bbe51832a282cba2e01fe64efa2582e362b4af1",
+      "full": {
+        "unicode_findings": 9,
+        "fullwidth_spaces": 9,
+        "burstiness_cv": 1.0142,
+        "lexical_diversity": 0.7457,
+        "ai_ngram_density": 0.0,
+        "score": 0.0625,
+        "density_tier": "low"
+      },
+      "prose_only": {
+        "unicode_findings": 0,
+        "fullwidth_spaces": 0,
+        "burstiness_cv": 0.8232,
+        "lexical_diversity": 0.9267,
+        "ai_ngram_density": 0.0,
+        "score": 0.0325,
+        "density_tier": "low"
+      }
+    },
+    "v15": {
+      "sha256": "642c0ca38ddf9355f7ff6dc512e9694aa1cacfa4980a72eea18a3c81e2677ae2",
+      "full": {
+        "unicode_findings": 0,
+        "fullwidth_spaces": 0,
+        "burstiness_cv": 0.9643,
+        "lexical_diversity": 0.7465,
+        "ai_ngram_density": 0.0,
+        "score": 0.0625,
+        "density_tier": "low"
+      },
+      "prose_only": {
+        "unicode_findings": 0,
+        "fullwidth_spaces": 0,
+        "burstiness_cv": 0.9273,
+        "lexical_diversity": 0.8912,
+        "ai_ngram_density": 0.0,
+        "score": 0.0325,
+        "density_tier": "low"
+      }
+    }
+  },
+  "en": {
+    "v14": {
+      "sha256": "56090943c7e05e9bd4d82f6eca9c066639a1ac715520f6eb563c903c2c629ecb",
+      "full": {
+        "unicode_findings": 9,
+        "fullwidth_spaces": 9,
+        "burstiness_cv": 0.6873,
+        "lexical_diversity": 0.7895,
+        "ai_ngram_density": 0.0,
+        "score": 0.0325,
+        "density_tier": "low"
+      },
+      "prose_only": {
+        "unicode_findings": 0,
+        "fullwidth_spaces": 0,
+        "burstiness_cv": 0.5032,
+        "lexical_diversity": 0.8008,
+        "ai_ngram_density": 0.0,
+        "score": 0.1225,
+        "density_tier": "low"
+      }
+    },
+    "v15": {
+      "sha256": "d46ecfd269ea94acfae699627096db9045b570597d609b63f4c5ead34d210d1c",
+      "full": {
+        "unicode_findings": 0,
+        "fullwidth_spaces": 0,
+        "burstiness_cv": 0.6632,
+        "lexical_diversity": 0.7824,
+        "ai_ngram_density": 0.0,
+        "score": 0.0325,
+        "density_tier": "low"
+      },
+      "prose_only": {
+        "unicode_findings": 0,
+        "fullwidth_spaces": 0,
+        "burstiness_cv": 0.5225,
+        "lexical_diversity": 0.789,
+        "ai_ngram_density": 0.0,
+        "score": 0.1225,
+        "density_tier": "low"
+      }
+    }
+  }
+}

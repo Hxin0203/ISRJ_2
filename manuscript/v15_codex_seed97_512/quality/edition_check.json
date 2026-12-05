@@ -1,0 +1,216 @@
+{
+  "frozen_v14_files_verified": 92,
+  "checkpoint_sha256": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed",
+  "manuscripts": {
+    "zh": {
+      "main_sections": 5,
+      "experimental_subsections": 6,
+      "equations": 24,
+      "tables": 7,
+      "figures": 9,
+      "references": 24,
+      "first_citation_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "abstract_han_characters": 399,
+      "proof_pages": 16,
+      "minimum_extracted_characters_on_page": 558
+    },
+    "en": {
+      "main_sections": 5,
+      "experimental_subsections": 6,
+      "equations": 24,
+      "tables": 7,
+      "figures": 9,
+      "references": 24,
+      "first_citation_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "abstract_words": 232,
+      "proof_pages": 15,
+      "minimum_extracted_characters_on_page": 813
+    }
+  },
+  "numbers": {
+    "matched_comparison_counts_lower_equal_higher": {
+      "UNet17": [
+        92,
+        21,
+        32
+      ],
+      "UNetTail17": [
+        112,
+        16,
+        17
+      ]
+    },
+    "exact_figure9_rows": 16,
+    "independent_detection_intervals_above_zero": 8,
+    "main_and_paired_tables_checked_from_csv": 5,
+    "selected_prose_crosschecks": {
+      "Main paired detection and false alarms": [
+        "0.29",
+        "0.23",
+        "0.35",
+        "-7.32",
+        "-5.33",
+        "-6.26",
+        "-4.34"
+      ],
+      "Full-grid peak frame false alarms": [
+        "19.53",
+        "42.19",
+        "41.02"
+      ],
+      "Independent two-percent contrasts": [
+        "12.60",
+        "11.44",
+        "13.77",
+        "-0.03",
+        "-0.34",
+        "0.28",
+        "9.90",
+        "8.85",
+        "10.94",
+        "-0.23",
+        "-0.52",
+        "0.08"
+      ],
+      "Low and ordinary SNR, dense grid": [
+        "99.35",
+        "7.95",
+        "37.29",
+        "6.90"
+      ],
+      "Width endpoints": [
+        "53.91",
+        "99.22",
+        "5.01",
+        "95.31",
+        "7.03",
+        "11.50"
+      ],
+      "Four phase conditions": [
+        "3.86",
+        "2.61",
+        "16.06",
+        "5.48",
+        "19.53",
+        "19.48",
+        "62.96",
+        "62.89"
+      ],
+      "Operational and paired-increment peak-frequency error": [
+        "202.43",
+        "61.54",
+        "3630.57",
+        "3647.36",
+        "8.65"
+      ],
+      "Matched-retraining ISRRJ ordinary and extreme": [
+        "13.56",
+        "11.48",
+        "15.75",
+        "20.83",
+        "17.85",
+        "23.93"
+      ],
+      "Stage decomposition, 2048 parents": [
+        "0.14367",
+        "0.04486",
+        "0.00053",
+        "0.00770",
+        "0.14421",
+        "0.05257",
+        "68.8%",
+        "63.5%"
+      ],
+      "K sensitivity": [
+        "2.15%",
+        "6.34%",
+        "1.77024",
+        "0.38494"
+      ],
+      "Four pulse gates": [
+        "0.00078",
+        "0.00081",
+        "0.02543",
+        "0.02395"
+      ],
+      "Numerical equivariance": [
+        "9.23\\times10^{-7}",
+        "2.84\\times10^{-6}"
+      ],
+      "DEV stage differences": [
+        "97.27%",
+        "33.20%",
+        "-0.06803",
+        "0.00346"
+      ],
+      "Epoch comparison for eight seeds": [
+        "0.049",
+        "0.000",
+        "0.114",
+        "0.016",
+        "-0.049",
+        "0.081"
+      ],
+      "Frozen latency": [
+        "28.47",
+        "2.42",
+        "8.65"
+      ],
+      "Regularizer at zero evidence and independent-span approximations": [
+        "78.51",
+        "0.89",
+        "5.09"
+      ]
+    }
+  }
+}
