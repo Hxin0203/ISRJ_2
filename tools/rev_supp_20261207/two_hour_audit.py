@@ -141,7 +141,7 @@ def loop():
         raise RuntimeError('Expected a single two-hour audit process')
     registration = read(REGISTRATION) if REGISTRATION.is_file() else {}
     next_check = registration.get('next_due_epoch_seconds') or time.time()
-    if registration.get('state') == 'GATE_1_REACHED':
+    if registration.get('state') in {'GATE_1_REACHED', 'MIGRATED_TO_CODEX'}:
         return
     while True:
         gate = read(STATE)['gates']['GATE_1']['status']
