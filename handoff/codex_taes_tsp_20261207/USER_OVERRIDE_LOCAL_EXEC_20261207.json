@@ -1,10 +1,15 @@
 {
-  "schema_version": "1.0.0",
-  "override_id": "USER_OVERRIDE_LOCAL_EXEC_20261207",
+  "schema_version": "1.1.0",
+  "override_id": "USER_OVERRIDE_LOCAL_EXEC_20261207_V1_1",
   "issued_date_local": "2026-12-07",
   "timezone": "America/Los_Angeles",
-  "scope": "ISRJ_2 ReCoVP-Hybrid IEEE TAES/TSP supplementary experiments and training (WP-00 through WP-25)",
-  "user_instruction_summary": "Run all new training and evaluation on the local workstation so that Server B (rsdr-b) experiments for Paper 1 are NOT affected.",
+  "scope": "ISRJ_2 ReCoVP-Hybrid IEEE TAES/TSP defensive receiver-side signal restoration benchmark and training (WP-00 through WP-25)",
+  "user_instruction_summary": "Run all ISRJ_2 experiments and training on the local workstation so Paper 1 on Server B (rsdr-b) is unaffected; maximize resource utilization via persistent pipelined execution with NO hardware resource locks; admit additional tasks whenever physical RAM usage < 85% and GPU utilization < 90%; set up a recurring scheduled watchdog check.",
+  "scientific_scope_statement": {
+    "defensive_receiver_only": true,
+    "no_new_jammer_waveform_generator_required": true,
+    "ood_construction_method": "Strictly linear algebraic recombination, cross-parent re-pairing, time/phase rotation, and receiver front-end impairment injection (ADC quantization, I/Q imbalance, template error, additive clutter/colored noise) applied to already-frozen separated test component tensors (s, j, epsilon) stored in the repository."
+  },
   "execution_host": {
     "hostname": "DESKTOP-RHKS2SI",
     "workspace_root": "G:/Project Code/ISRJ_222",
@@ -26,6 +31,19 @@
       "g_free_gb_at_issue": 2310.8
     }
   },
+  "local_scheduling_policy": {
+    "pipeline_mode": "persistent_unattended_concurrent",
+    "hardware_resource_locks_allowed": false,
+    "gpu_exclusivity_allowed": false,
+    "per_gpu_single_task_cap_allowed": false,
+    "ram_usage_max_percent_strict": 85.0,
+    "ram_formula": "(total_physical_bytes - available_physical_bytes) / total_physical_bytes * 100.0",
+    "gpu_utilization_max_percent_strict": 90.0,
+    "recheck_before_each_dispatch": true,
+    "oom_recovery": "Catch CUDA/RAM OOM gracefully, record traceback and memory snapshot, back off / lower microbatch while preserving effective RECORD_BATCH=32, and retry from verified checkpoint without adding global hardware locks.",
+    "scheduled_watchdog_required": true,
+    "watchdog_log_path": "G:/Project Code/ISRJ_222/handoff/codex_taes_tsp_20261207/WATCHDOG_LOG.md"
+  },
   "server_b_policy": {
     "ssh_alias": "rsdr-b",
     "compute_allowed": false,
@@ -33,16 +51,14 @@
     "evaluation_allowed": false,
     "modify_or_stop_remote_jobs": false,
     "readonly_scp_small_checkpoints_only": true,
-    "readonly_scp_note": "Only read-only copy of tiny frozen .pt weights (<15 MB total) that are absent locally; never launch GPU/CPU workloads on rsdr-b."
+    "readonly_scp_note": "Only read-only copy of tiny frozen .pt weights (<15 MB total) absent locally; never launch GPU/CPU workloads on rsdr-b."
   },
-  "supersedes_for_this_suite": [
-    "Historical rule prohibiting local workstation training in AGENTS.md (ONLY for rev_supp_local_20261207 while Paper 1 runs on rsdr-b; frozen server-B guard scripts MUST remain unmodified)."
-  ],
   "unchanged_hard_rules": [
-    "Keep seed 97 / epoch 512 (SHA-256: 432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed) and all historical outputs/checkpoints strictly read-only.",
+    "Keep seed 97 / epoch 512 (SHA-256: 432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed) and all historical outputs/checkpoints/scripts strictly read-only.",
     "Do NOT start MCA-ADMM or FNet work.",
-    "Do NOT modify or push to origin (Paper 1). Sync reviewable artifacts ONLY to paper2 (Hxin0203/ISRJ_2).",
+    "Do NOT modify or push to origin (Paper 1). Sync reviewable artifacts ONLY to paper2 (Hxin0203/ISRJ_2) using exact paths.",
     "Do NOT mix RTX 4060 local timing measurements with historical Server B RTX 5060 Ti timing measurements; label device explicitly in every table.",
-    "WP-14 (CVED-Net retraining) and WP-24 (ReCoVP-Hybrid v2 architecture/distribution change) remain gated until explicit user confirmation."
+    "WP-14 (CVED-Net retraining), WP-22 (measured data), and WP-24 (v2 model update) remain gated until explicit user confirmation.",
+    "Fail-soft rule: if any individual sub-item cannot be executed, mark ONLY that sub-item DEFERRED_FOR_USER with rationale and continue executing all remaining ready work packages without stalling."
   ]
 }

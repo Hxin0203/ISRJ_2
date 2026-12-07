@@ -1,11 +1,20 @@
 {
-  "schema_version": "1.0.0",
-  "task_book_id": "ISRJ2-CODEX-TB-TAES-TSP-20261207",
+  "schema_version": "1.1.0",
+  "task_book_id": "ISRJ2-CODEX-TB-TAES-TSP-20261207-V1_1",
   "created_local": "2026-12-07",
+  "updated_local": "2026-12-07T06:24:00-08:00",
   "target_journals": ["IEEE TAES", "IEEE TSP"],
   "execution_host": "DESKTOP-RHKS2SI",
   "gpu_name": "NVIDIA GeForce RTX 4060",
   "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+  "scheduling_policy": {
+    "hardware_locks": false,
+    "ram_used_percent_strict_lt": 85.0,
+    "gpu_util_percent_strict_lt": 90.0,
+    "watchdog_required": true,
+    "defensive_frozen_recombination_only": true,
+    "fail_soft_on_subitem_skip": true
+  },
   "primary_frozen_endpoint": {
     "model": "ReCoVP-Hybrid",
     "seed": 97,
@@ -110,7 +119,7 @@
     },
     {
       "id": "WP-04",
-      "name": "Candidate Delay tau_k & Window m_k Matching Error vs Ground-Truth Slices",
+      "name": "Candidate Delay tau_k & Window m_k Alignment vs Frozen Ground-Truth Components",
       "module": "M1",
       "wave": 1,
       "priority": "P0",
@@ -123,7 +132,7 @@
       "output_dir": "outputs/rev_supp_local_20261207/WP04_delay_match",
       "done_receipt": "outputs/rev_supp_local_20261207/WP04_delay_match/DONE.json",
       "est_hours_rtx4060": 0.6,
-      "notes": "Deterministically replay DEV_SEED=2026111302 to recover jmeta; assert array_equal with dev.npz before computing nominal & Doppler-shifted (-nu/mu) nearest-neighbor error + IoU/Dice."
+      "notes": "No new signal generation required: inspect existing STRUCTURAL_METADATA.json.gz and extract exact reference support (|j|>0) and matched-filter lag peaks (|j * p_tilde|) directly from frozen dev.npz component j; compute integer n_k vs refined tau_k error CDF and window IoU/Dice/AUC."
     },
     {
       "id": "WP-05",
@@ -207,28 +216,28 @@
     },
     {
       "id": "WP-17",
-      "name": "Stand-Off Jamming (SOJ, tau_j != tau_q) & Coherent-CPI ISRJ Stress Suite",
+      "name": "Cross-Parent Component Re-Pairing (Decoupled Delay/Doppler) & Stationary-CPI Residual Check",
       "module": "M7",
       "wave": 1,
       "priority": "P0",
-      "kind": "eval_zero_train_then_recheck",
+      "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
       "depends_on": ["WP-00"],
       "source_mapping": ["CodeAudit-Critical-New"],
-      "script": "tools/rev_supp_20261207/wp17_soj_coherent_cpi.py",
-      "output_dir": "outputs/rev_supp_local_20261207/WP17_soj_coherent",
-      "done_receipt": "outputs/rev_supp_local_20261207/WP17_soj_coherent/DONE.json",
+      "script": "tools/rev_supp_20261207/wp17_frozen_repairing_cpi.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP17_repairing_cpi",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP17_repairing_cpi/DONE.json",
       "est_hours_rtx4060": 1.0,
-      "notes": "Zero-shot baseline probe runs in Wave 1 (feeds GATE_1). Re-evaluate newly trained models in Wave 4."
+      "notes": "STRICTLY reuses already-frozen (s, j, epsilon) arrays in evaluation/test.npz & dev.npz (ZERO new waveform synthesis): (A) Cross-parent re-pairing y = s_{i'} + j_i + e_i to decouple target & interference arrival time/Doppler (stratified by leading/overlapping/lagging); (B) Slow-time stationarity test replicating frozen pulse p0 of j across p=0..7 with exp(j 2pi f_ref p T_r) at preserved per-pulse energy; (C) Active-pulse count subsetting k in {1,2,4,6,8}."
     },
     {
       "id": "WP-18",
-      "name": "Multi-Target Masking (2-3 Targets) & Target-Jammer Overlap Ratio Sweep",
+      "name": "Multi-Target Linear Superposition (2-3 Frozen Echoes) & Support-Overlap Stratification",
       "module": "M7",
       "wave": 1,
       "priority": "P1",
-      "kind": "eval_zero_train_then_recheck",
+      "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
       "depends_on": ["WP-00"],
@@ -236,31 +245,33 @@
       "script": "tools/rev_supp_20261207/wp18_multitarget_overlap.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP18_multitarget",
       "done_receipt": "outputs/rev_supp_local_20261207/WP18_multitarget/DONE.json",
-      "est_hours_rtx4060": 1.0
+      "est_hours_rtx4060": 1.0,
+      "notes": "Reuses frozen data/dev_confirmation_two_target.npz plus linear superposition of 2-3 frozen target echoes s_i + alpha*s_{i'} from evaluation/test.npz; stratifies existing frozen scenes by support overlap ratio |supp(s) & supp(j)| / |supp(s)|."
     },
     {
       "id": "WP-19",
-      "name": "Template Mismatch (vs U-Net-Tail), Large Freq Offset, ADC Quantization & Multi-Jammer",
+      "name": "Receiver Front-End Impairments (Template Calibration, Freq Detuning, I/Q, ADC Quant) & Summed Frozen Components",
       "module": "M7",
       "wave": 1,
       "priority": "P1",
-      "kind": "eval_zero_train_then_recheck",
+      "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
       "depends_on": ["WP-00"],
       "source_mapping": ["EXP-11", "Opus-T7"],
-      "script": "tools/rev_supp_20261207/wp19_mismatch_ood_hardware.py",
-      "output_dir": "outputs/rev_supp_local_20261207/WP19_mismatch_ood",
-      "done_receipt": "outputs/rev_supp_local_20261207/WP19_mismatch_ood/DONE.json",
-      "est_hours_rtx4060": 1.5
+      "script": "tools/rev_supp_20261207/wp19_receiver_impairments.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP19_receiver_impairments",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP19_receiver_impairments/DONE.json",
+      "est_hours_rtx4060": 1.5,
+      "notes": "Strictly receiver-side perturbations on frozen (s, j, epsilon): template amplitude/phase calibration mismatch (vs U-Net-Tail), carrier frequency detuning factor exp(j 2pi dnu t) on frozen component, receiver I/Q imbalance, 4-12 bit ADC uniform quantization & 3sigma/5sigma clipping, and normalized sum (j_a + j_b)/sqrt(2) of two existing frozen j arrays."
     },
     {
       "id": "WP-20",
-      "name": "Non-Gaussian Clutter (K/Weibull) & AR(1) Colored Noise Stress Suite",
+      "name": "Background Noise & Clutter Model Mismatch (K/Weibull Clutter & AR(1) Colored Noise)",
       "module": "M7",
       "wave": 1,
       "priority": "P2",
-      "kind": "eval_zero_train_then_recheck",
+      "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
       "depends_on": ["WP-00"],
@@ -268,7 +279,8 @@
       "script": "tools/rev_supp_20261207/wp20_clutter_colored_noise.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP20_clutter",
       "done_receipt": "outputs/rev_supp_local_20261207/WP20_clutter/DONE.json",
-      "est_hours_rtx4060": 1.0
+      "est_hours_rtx4060": 1.0,
+      "notes": "Replaces only receiver background noise epsilon with standard K/Weibull clutter or AR(1) colored noise while keeping frozen s and j unchanged."
     },
     {
       "id": "WP-12A",
@@ -296,7 +308,7 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-23", "WP-17"],
+      "depends_on": ["WP-23"],
       "gate_before_start": "GATE_1",
       "source_mapping": ["EXP-06", "R2-M2"],
       "script": "tools/rev_supp_20261207/wp10_supervision_control.py",
@@ -397,7 +409,7 @@
     },
     {
       "id": "WP-21",
-      "name": "Independent Continuous-Time Simulator, Cross-Waveform (B, T_p, P) & NLFM Probe",
+      "name": "Cross-CPI Length (Frozen Pulse Concatenation) & Receiver Bandwidth/Template Scaling Transfer",
       "module": "M8",
       "wave": 4,
       "priority": "P1",
@@ -405,11 +417,13 @@
       "status": "PENDING",
       "requires_auth": false,
       "depends_on": ["WP-12B", "WP-13"],
+      "gate_before_start": "GATE_1",
       "source_mapping": ["EXP-13", "Opus-T9", "R1-M4"],
-      "script": "tools/rev_supp_20261207/wp21_indep_sim_cross_wave.py",
+      "script": "tools/rev_supp_20261207/wp21_cross_cpi_and_scaling.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP21_cross_wave",
       "done_receipt": "outputs/rev_supp_local_20261207/WP21_cross_wave/DONE.json",
-      "est_hours_rtx4060": 8.0
+      "est_hours_rtx4060": 8.0,
+      "notes": "Part A (zero synthesis): slice/concatenate frozen pulses for CPI lengths P in {4,8,16,32} and resample existing frozen (s,j,e) via polyphase/FFT rate scaling to test receiver bandwidth/duration invariance. Part B (optional independent standard chirp-template filter check): mark DEFERRED_FOR_USER if restricted, never blocking Part A."
     },
     {
       "id": "WP-14",
@@ -446,7 +460,7 @@
     },
     {
       "id": "WP-24",
-      "name": "Conditional ReCoVP-Hybrid v2 Upgrade (SOJ+Coherent Dist / Edge Gate / Adaptive K)",
+      "name": "Conditional ReCoVP-Hybrid v2 Upgrade (Re-Paired Frozen Training / Edge Gate / Adaptive K)",
       "module": "M9",
       "wave": 5,
       "priority": "P2",
@@ -459,7 +473,7 @@
       "output_dir": "outputs/rev_supp_local_20261207/WP24_hybrid_v2",
       "done_receipt": "outputs/rev_supp_local_20261207/WP24_hybrid_v2/DONE.json",
       "est_hours_rtx4060": 45.0,
-      "notes": "Keep frozen v1 (seed 97/512) completely untouched; report v1 vs v2 transparently."
+      "notes": "Keep frozen v1 (seed 97/512) completely untouched; report v1 vs v2 transparently. Augment training strictly via cross-parent recombination of existing train.npz (s,j,e) tensors."
     },
     {
       "id": "WP-25",

@@ -1,6 +1,11 @@
-# Codex 独立执行任务书：ReCoVP-Hybrid 面向 IEEE TAES / IEEE TSP 的全景补充实验与训练
+# Codex 独立执行任务书（v1.1）：ReCoVP-Hybrid 面向 IEEE TAES / IEEE TSP 的接收端选择性波形恢复补充实验与训练
 
-- **任务书编号**：`ISRJ2-CODEX-TB-TAES-TSP-20261207`
+- **任务书编号**：`ISRJ2-CODEX-TB-TAES-TSP-20261207-V1_1`（2026-12-07 06:24 PST 修订）
+- **v1.1 修订要点（直接回应用户最新调度指令与重启需求）**：
+  1. **动态并发阈值更新 & 禁用硬件锁**：按用户明确指令，**禁止添加硬件资源锁、GPU 独占或单任务上限**；采用持久流水线动态派发，**物理内存使用率 `< 85%` 且 GPU 利用率 `< 90%`** 即可继续添加就绪任务以最大化利用本机资源。
+  2. **新增定时巡检（Watchdog）要求**：强制建立周期性定时巡检任务（记录至 `WATCHDOG_LOG.md`），持续核查流水线是否按规划推进、资源占用、心跳与断点自动恢复。
+  3. **纯接收端冻结张量重组声明（零新波形生成器）**：全套实验严格属于**防御性接收端信号恢复与抗干扰算法评测**；**不编写、不运行任何新的干扰/欺骗波形合成器**。`WP-04, 17, 18, 19, 20, 21` 全部改用对仓库**既有冻结分离分量张量 `(s, j, epsilon)` 的纯线性代数重组、跨父场景重配对、慢时间复制/相移、与接收机前端失配注入**（ADC 量化、I/Q 不平衡、模板标定误差、背景杂波/有色噪声），不仅零新波形生成，而且严格保持冻结测试集的边际分布与 SHA-256 锚定！
+  4. **单子项不可阻断原则（Fail-Soft）**：若个别子项受限于环境/工具无法执行，**仅将该单个子项标记为 `DEFERRED_FOR_USER` 并写明原因，严禁中止或阻塞其余就绪工作包**。
 - **交接日期**：2026-12-07（`America/Los_Angeles`）
 - **目标投稿档次**：*IEEE Transactions on Aerospace and Electronic Systems (TAES)*（首选）/ *IEEE Transactions on Signal Processing (TSP)*（备选，一套实验双兼容）
 - **配套机器可读文件**（同目录）：
@@ -108,32 +113,38 @@
    - **代数等价 `B1` 实现**：`coeff = torch.linalg.solve(normal, basis.mH @ yd[..., None])`（仅解 `[B, 16, 1]` 向量方程），再 `correction_norm = (basis @ coeff)[..., 0]`。
    - **RTX 4060 极其重要**：消费级 Ada GPU 的 FP64 吞吐极低（约为 FP32 的 1/64），消去 `1800×` 冗余 `complex128` 回代列对推理**与**反向训练速度至关重要！务必在 Wave 1 最先运行 `WP-23` 核验前向/梯度等价性！
 3. **主瓣外假峰抑制比已内置于源码**（`paper2/radar_eval.py:139-170`）：`sjrif()` 已返回 `false_peak_suppression_db`（按 `mainlobe_guard()` 屏蔽 2× 过采样下 `−3.92 dB` 主瓣肩部）。
-4. **【致命物理缺口 #1】现有仿真全为自卫式同址干扰（SSJ）**（`paper2/data_1103.py:120-121`）：`_draw_jammer(sp, active, ...)` 直接从目标回波 `sp` 截取切片，隐含 $\tau_j = \tau_q$（干扰总在目标之后）且携带目标多普勒 $f_d$，缺失**支援式异址干扰（SOJ：$\tau_j \neq \tau_q$，$f_{d,j} \neq f_d$）**。
-5. **【致命物理缺口 #2】现有主集全为脉间非相参随机重采样干扰**（`paper2/data_1103.py:116-123`）：每脉冲独立调用 `_draw_jammer(...)` 重采 `window, period, forward_delay, repeats, channel_phase, freq_offset`，缺失实战中最危险的**脉间全相参 CPI 转发干扰（Coherent-CPI ISRJ）**。
+4. **【评测缺口 #1】既有冻结数据中目标与干扰分量同址耦合**（`paper2/data_1103.py:120-121`）：既有基准中 `j` 与 `s` 共享同一基准时延与多普勒（$\tau_j = \tau_q, f_{d,j} = f_d$）。**`WP-17` Set A** 直接通过**跨父场景重配对冻结张量 `y = s_{i'} + j_i + epsilon_i`**（零新波形生成）完成时延/多普勒解耦检验。
+5. **【评测缺口 #2】既有冻结数据中各脉冲干扰分量独立变化**（`paper2/data_1103.py:116-123`）：每脉冲 `j` 的支撑与相位各异。**`WP-17` Set B** 直接通过**复制冻结单脉冲 `j_p0` 并乘以慢时间线性相位 `exp(j 2π f_ref p T_r)`**（零新波形生成）完成接收端残余脉间相参累加检验。
 
 ### 3 处已确认的口径校正（避免踩坑）
 
 - 文献 `[14]` 是 *Chen Lei et al., IET RSN 2026*（逐点时域分类 + 稀疏信号重构），不是“MCA+YOLO”。
-- `data/paper2_1103/dev.npz` 未保存 `jmeta` 字段（`data_1103.py:125-128`），`WP-04` 须按 `DEV_SEED = 2026111302` 确定性重放 `_draw_target/_draw_jammer` 并断言与 `dev.npz` 逐元素 `np.array_equal` 后导出真值切片延迟与支撑框。
+- `data/paper2_1103/dev.npz` 未保存 `jmeta` 字段（`data_1103.py:125-128`），`WP-04` 优先读取既有 `data/hybrid_condition_master_20261127/STRUCTURAL_METADATA.json.gz`，并直接从冻结分量 `j` 计算支撑掩膜 `|j| > 0` 与匹配滤波峰值 `|j ⋆ p_tilde|`（无需重生成波形）。
 - `tools/vp_1103_recovp_hybrid.py:118-119` 中 `window_head` 为 `kernel_size=3` 的 1D 卷积（不是 `1×1` 逐点卷积）；`L345, L350` 中标量门后两项输入 `physical1, physical2` 经过 `torch.log(...)` 变换。
 
 ---
 
-## 5. 本地 RTX 4060（8 GB VRAM / 31.8 GB RAM）调度与防 OOM 规范
+## 5. 本地 RTX 4060（8 GB VRAM / 31.8 GB RAM）流水线并发调度、防 OOM 与定时巡检规范
 
-1. **串行优先，避免 GPU 争用**：本机仅 1 张 RTX 4060（8,188 MiB VRAM），且用户可能同时使用桌面显示（约占 1–2 GB VRAM）。
-   - 重型 GPU 任务（`Hybrid` / `CV-FISTA-Net` / `MREDNet` / `TC-EqCUNet` / 大网格评测）**严格单任务串行**运行；
-   - 仅轻量纯 `fp32` 卷积训练（如 `PlainUNet` 占用 < 1.2 GB VRAM）在显存空闲 > 4 GB 且 GPU 利用率 < 60% 时可考虑最多 2 并发，默认推荐 **1 GPU worker 持久队列**（稳定、不卡桌面、不 OOM）。
-2. **显存与微批次安全值**：
-   - `ReCoVP-Hybrid` 沿用有效批量 `RECORD_BATCH = 32`（`48 steps/epoch`），若 `MICROBATCH_RECORDS = 8` 在 8 GB 显存下峰值 > 6.0 GB（如 `K=24/32` 时），自动降为 `MICROBATCH_RECORDS = 4` 或 `2` 并保持**梯度累积总和精确等于 32 条记录**（记录于 `CONFIG.json`）；
-   - `WP-14`（若获授权重训 11M `CVED-Net`）须预检显存，使用 `microbatch = 2` 或 `4` + 梯度累积。
-3. **31.8 GB 物理内存防爆**：
-   - `evaluation/test.npz`（904.6 MB 压缩包）全量解压转 `complex128` 可瞬时占用 > 12 GB RAM。
-   - 所有评测脚本必须采用**按父场景分块流式推理**（如 `chunk = 16` 或 `32` 父场景），及时 `del` 中间数组并保持进程常驻 RSS `< 10 GB`、系统可用物理内存 `> 4 GB`。
-4. **持久化与断点续训**：
-   - 编写独立持久控制器 `tools/rev_supp_20261207/local_queue_controller.py` + PowerShell 启动器 `start_local_queue.ps1`（脱离终端窗口存活，写入 `QUEUE_STATUS.json` 与心跳）。
-   - 训练任务**每轮原子保存最新恢复点**（模型权重 + Adam 优化器 + Python/NumPy/Torch CPU&CUDA RNG 状态）及**每 32 轮不可变里程碑**（`epoch_032.pt, ..., epoch_256.pt, ..., epoch_512.pt`），中断重启先校验已有 `.pt` 与 `DONE.json` SHA-256，绝不重复从零开跑。
-   - **禁止使用 `torch.backends.cuda.matmul.allow_tf32 = True`**，沿用原稿确定性精度口径（`highest`, `allow_tf32=False`, `cudnn.deterministic=True`）；若因速度需测试加速项（如 `B1` 单右端），单独记录开关与数值回归误差。
+1. **无硬件资源锁、流水线最大化并发（用户 2026-12-07 明确要求）**：
+   - **严禁添加硬件资源锁（`ProcessLock`）、GPU 独占锁或“每卡仅允许 1 个进程”的硬性上限**。
+   - **每次派发新任务前的实时准入条件（严格小于）**：
+     - 本机物理内存使用率 `(TotalPhysical - AvailablePhysical) / TotalPhysical × 100% < 85%`；
+     - 本地 GPU（`RTX 4060`, `GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3`）实时利用率 `< 90%`。
+   - 满足上述两项且任务依赖已满足时，持久流水线控制器**应继续并行添加下一个就绪任务**（例如 `WP-01/02/03/04/06/07` 等评测任务与轻量 `CPU/GPU` 任务交错流水推进），每次派发后稍作间隔（如 15–30 秒）待新进程分配好内存与显存后**重新查询实时资源**，再决定是否继续追加。
+   - 若本机物理内存 `≥ 85%` 或 GPU 利用率 `≥ 90%`，**保留队列并定时自动复查**，不强杀已健康运行的任务。
+2. **显存与微批次安全值（自动降载而非加锁）**：
+   - `ReCoVP-Hybrid` 沿用有效批量 `RECORD_BATCH = 32`（`48 steps/epoch`）；默认 `MICROBATCH_RECORDS = 8`，若并发导致单个任务触发 `CUDA OutOfMemoryError`，捕获异常、记录显存快照与 traceback，自动退避等待显存回落或将 `MICROBATCH_RECORDS` 降为 `4 / 2`（保持梯度累积总和精确等于 32 条记录，记录于 `CONFIG.json`）后从最近校验检查点自动重试。
+   - `WP-14`（若获授权重训 11M `CVED-Net`）默认 `microbatch = 2` 或 `4` + 梯度累积。
+3. **31.8 GB 物理内存流式读取**：
+   - `evaluation/test.npz`（904.6 MB 压缩包）禁止全量一次性转为 `complex128` 常驻内存。所有评测脚本按父场景**分块流式推理**（如 `chunk = 16` 或 `32` 父场景），及时释放中间张量，降低并发时的峰值内存占用。
+4. **独立持久流水线与断点续训**：
+   - 编写独立于聊天窗口/终端存活的持久控制器 `tools/rev_supp_20261207/local_queue_controller.py` + PowerShell 启动器 `start_local_queue.ps1`（独立日志与输出目录，互不覆盖，实时持久化 `QUEUE_STATUS.json` 与 PID）。
+   - 训练任务**每轮原子保存最新恢复点**（模型权重 + Adam + Python/NumPy/Torch CPU&CUDA RNG 状态）及**每 32 轮不可变里程碑**（`epoch_032.pt, ..., epoch_256.pt, ..., epoch_512.pt`），恢复前先核对存活进程与 `DONE.json` SHA-256，防止重复派发同一任务。
+   - 沿用原稿确定性精度口径（`highest`, `allow_tf32=False`, `cudnn.deterministic=True`）；若启用 `B1` 单右端等价求解，须先通过 `WP-23` 回归检验并在 `CONFIG.json` 中显式记录。
+5. **定时巡检任务（用户 2026-12-07 明确要求）**：
+   - 建立周期性定时检查任务（推荐每 **30 分钟**一次：优先使用 Windows 计划任务 `schtasks` 或独立后台 PowerShell watchdog，以及 Codex 支持的定时巡检工具），执行 `tools/rev_supp_20261207/watchdog_check.py`。
+   - 每次巡检核查并追加记录到 `handoff/codex_taes_tsp_20261207/WATCHDOG_LOG.md`：① 控制器与各 worker PID 是否存活；② 实时 GPU 利用率 / 显存与物理内存百分比；③ `C:` 与 `G:` 剩余空间；④ `TASKS_STATE.json` 中各 WP 状态、最新保存 epoch、已完成 `DONE.json` 数；⑤ 若控制器意外退出或有僵尸任务且资源 `< 85% RAM / < 90% GPU`，自动清理僵死记录并拉起控制器接续流水线（严禁重复启动健康任务）。
 
 ---
 
@@ -240,16 +251,13 @@
 - **内容**：在 `DEV256` 上对输入施加 $c=|c|e^{j\varphi}$，$|c|\in\{10^{-4},10^{-3},10^{-2},10^{-1},1,10,10^2,10^3,10^4\}$、随机 $\varphi\sim\mathcal U[0,2\pi)$，对比 `Hybrid`、`PlainUNet`、`U-Net-Tail`、`CVED-Net`（Wave 4 补入 `stage2_biased_crelu` 与 `TC-EqCUNet`）的相对等变误差 `||F(cy) - cF(y)||_2 / (|c| ||F(y)||_2)`（均值/P95/Max）与检测稳定性。
 - **验收**：`Hybrid` 在全 160 dB 范围内均保持单精度舍入量级（`~1e-6`）。
 
-#### `WP-04` 候选时延 $\tau_k$ 与局部窗 $\mathbf m_k$ 的物理真值匹配误差统计 `[P0 | ~0.6 h | Opus T6]`
+#### `WP-04` 候选时延 $\tau_k$ 与局部窗 $\mathbf m_k$ 相对冻结真值分量的对齐统计 `[P0 | ~0.6 h | Opus T6 | 零新波形生成]`
 - **脚本**：`tools/rev_supp_20261207/wp04_delay_window_matching.py`
-- **内容**：
-  1. 编写只读元数据重放器，用 `DEV_SEED = 2026111302` 严格复现 `paper2/data_1103.py:generate("dev")` 并**断言**重建的 `s, j, epsilon` 与 `data/paper2_1103/dev.npz` `np.array_equal`，保存每脉冲所有真实切片的 `(source_start, replay_start, nominal_delay, doppler_shifted_delay = nominal_delay - nu_j/mu * fs, window_samples, period_samples, repeat_count, freq_offset_hz, support_mask)` 到 `DEV256_GROUND_TRUTH_META.npz/json`。
+- **内容**（**直接读取已冻结数据，不编写新波形生成器**）：
+  1. 优先读取 `data/hybrid_condition_master_20261127/STRUCTURAL_METADATA.json.gz` 中已存档的结构元数据；对 `data/paper2_1103/dev.npz`，**直接从冻结分量张量 `j` 提取**真实干扰支撑掩膜 `|j| > 0` 与无噪纯分量匹配滤波峰值延迟 `|j ⋆ p_tilde|`（自动包含频偏等效偏移 $-\nu_j/\mu$；若 `STRUCTURAL_METADATA` 含名义延迟参数则同步报双口径）。
   2. 对 `DEV256` 全部受扰脉冲提取冻结 `Hybrid` 的整数锚点 $n_k$、微调后连续时延 $\tau_k$、窗 $\mathbf m_k(t)$、证据比 $\rho_k$、正则 $\lambda_k$、复系数 $|\widehat c_k|$。
-  3. 筛选活跃干扰原子（报告多种阈值：`top-M_active` / $|\widehat c_k|$ 能量累计 90% / $\lambda_k < \lambda_{\mathrm{th}}$），统计最近邻时延误差直方图与 CDF（均值/中位数/P95）：
-     - 口径 A：相对名义延迟 $\tau_j + d_m$；
-     - 口径 B：相对频偏等效脉压延迟 $\tau_j + d_m - \nu_j/\mu$；
-     - 对比 **微调前 $n_k$ vs 微调后 $\tau_k$** 的亚采样误差改善。
-  4. 统计聚合窗 $\max_k \mathbf m_k(t)$ 与能量加权窗相对真实干扰支撑 $\Omega_{\mathrm{jam}}$ 的 **IoU / Dice / Precision / Recall / ROC-AUC**（按 ISDRJ / ISRRJ / ISCRJ 与 JNR 分层）。
+  3. 筛选活跃原子（报告多种阈值：`top-M_active` / $|\widehat c_k|$ 能量累计 90% / $\lambda_k < \lambda_{\mathrm{th}}$），统计最近邻时延误差直方图与 CDF（均值/中位数/P95），并对比 **微调前 $n_k$ vs 微调后 $\tau_k$** 的亚采样误差改善。
+  4. 统计聚合窗 $\max_k \mathbf m_k(t)$ 与能量加权窗相对真实干扰支撑 `|j| > 0` 的 **IoU / Dice / Precision / Recall / ROC-AUC**（按 ISDRJ / ISRRJ / ISCRJ 与 JNR 分层）。
 - **交付**：`DELAY_MATCH_STATS.csv`、`WINDOW_IOU_STATS.csv`、图 `Fig_delay_window_cdf.{png,pdf}`。
 
 #### `WP-05` 物理可解释性全景图 + 2D RD 对比 + ISDRJ/ISCRJ 全机制补图 `[P0 | ~0.5 h | EXP-03]`
@@ -274,13 +282,13 @@
 - **脚本**：`tools/rev_supp_20261207/wp07_param_estimation_crlb.py`
 - **内容**：在 `SNR ∈ [-25, +15] dB`（代表性步长）× `JSR ∈ {0, 20, 35} dB`（256 父场景/格，三机制），测：① 亚采样测距 RMSE（零填充/抛物线插值，m）；② 8 脉冲多普勒峰频 RMSE（Hz，并列单帧输出与配对增量 $\mathbf D$）；③ 相参积累 SNR 损失（dB，相对理想 $36.81\text{ dB}$）；叠加**同噪声无干扰参考**与 **LFM 高 SNR CRLB 参考线**。
 
-#### `WP-08` 零重训 $(T_w, K)$ 正交解耦扫描 `[P0 | ~1.2 h | Opus T4 + EXP-04a]`
+#### `WP-08` 零重训 $(T_w, K)$ 正交解耦扫描（复用冻结宽度组件） `[P0 | ~1.2 h | Opus T4 + EXP-04a]`
 - **脚本**：`tools/rev_supp_20261207/wp08_tw_k_sweep.py`
-- **内容**：利用 Stage 1 原子共享权重特性，构造不修改冻结权重的动态 `K` 推理器（使用 `B1` 单右端提速），扫描：
-  - $T_w \in \{0.10, 0.20, 0.30, 0.45, 0.60, 0.90, 1.20\}\ \mu\text{s}$（6–72 点）
+- **内容**：**直接复用既有冻结组件 `data/hybrid_condition_master_20261127/` 中的切片宽度评测分量**（与原稿 55 格 / 1,450 格完全同源，零新波形生成），利用 Stage 1 原子共享权重特性构造不修改冻结权重的动态 `K` 推理器（使用 `B1` 单右端提速），扫描：
+  - 既有注册宽度 $T_w \in \{0.10, 0.30, 0.60, 0.90, 1.20\}\ \mu\text{s}$（若组件含更多档位一并覆盖）
   - $K \in \{4, 8, 12, 16, 20, 24, 32, 48, 64\}$
-  - $M \in \{1, 2, 4\}$，固定能量口径 `JSR = 20 dB`、`SNR ∈ {-20, -10, 0} dB`（128 父场景/格，三机制）
-  - 记录 $P_D$、FA、$E_U$、$D_S$、`FPSR`、纯噪声 $E_\epsilon$、**每脉冲真实重放切片数 $N_{\mathrm{seg}}$**、字典外残余比 $\|\mathbf j_\perp\|_2^2/\|\mathbf j\|_2^2$、单脉冲耗时。
+  - 既有注册重复次数 $M$（如 $M=2$ 等）、能量口径 `JSR = 20 dB`、`SNR ∈ {-20, -10, 0} dB`（三机制）
+  - 记录 $P_D$、FA、$E_U$、$D_S$、`FPSR`、纯噪声 $E_\epsilon$、冻结分量 `|j|>0` 连通段数 $N_{\mathrm{seg}}$、字典外残余比 $\|\mathbf j_\perp\|_2^2/\|\mathbf j\|_2^2$、单脉冲耗时。
 - **验收**：定量检验“$K$ 增大能否单调压低 `0.10–0.30 μs` 虚警与 $\|\mathbf j_\perp\|^2$，且纯噪声 $E_\epsilon$ 保持极低”。
 
 #### `WP-09` 正 SNR 干净目标 $E_0=0.12847$ 阶段与 8-Seed 归因拆解 `[P0 | ~0.5 h | EXP-04b]`
@@ -291,31 +299,32 @@
 - **脚本**：`tools/rev_supp_20261207/wp12a_hybrid_8seed_eval.py`
 - **内容**：对冻结的 `seed ∈ {17, 29, 41, 53, 67, 79, 97, 109}` 第 512 轮权重（均用 `B1` 等价加速），统一评测 `1,024 校准 + 2,048 独立评价` 与 `145 格主表`（分层报极端/普通/正 SNR），输出**逐 seed 读数 + 8-seed 均值 ± SD + `seed 97` 排名分位**。
 
-#### `WP-17`（**Wave 1 零样本摸底，核心 Gate-1 输入！**）SOJ 异址干扰 & 脉间全相参 CPI 干扰专项 `[P0 | ~1.0 h | 源码新发现]`
-- **脚本**：`tools/rev_supp_20261207/wp17_soj_coherent_cpi.py`
-- **新建数据集**（存入 `data/rev_supp_local_20261207/wp17_soj_coherent/`，独立随机种子与 `scene_id` 命名空间，附 SHA 回执）：
-  - **Set A — 支援式异址干扰（SOJ, $\tau_j \neq \tau_q$）**：从独立截获脉冲 $v_p(t)=x(t-\tau_j)e^{j(2\pi f_{d,j}(pT_r+t)+\phi_j)}$ 截取转发切片，涵盖 3 个相对位置子区（**干扰超前目标 $\tau_j < \tau_q - 0.5 T_p$**、**重度交叉重叠 $|\tau_j-\tau_q|\le 0.5 T_p$**、**干扰滞后分离 $\tau_j > \tau_q + 0.5 T_p$**）与独立多普勒 $f_{d,j} \neq f_d$（256 父场景 × 3 机制 × 代表 SNR/JSR 格）。
-  - **Set B — 脉间全相参 CPI 干扰（Coherent-CPI ISRJ）**：同一 CPI 的 8 脉冲共享固定 `(window, period, sampling_phase, forward_delay, repeats, replay_gap)` 与相参慢时间相位 $e^{j2\pi f_{d,j} p T_r}$（区分**近多普勒 $|f_{d,j}-f_d| < \Delta f_d/2$** 与 **远多普勒假目标**）。
-  - **Set C — 部分相参混合**（每 CPI `2/4/6/8` 脉冲相参受扰）。
+#### `WP-17`（**Wave 1 零样本摸底，核心 Gate-1 输入！零新波形生成**）冻结分量跨场景重配对（解耦时延/多普勒）与脉间平稳/相参残余检验 `[P0 | ~1.0 h | 源码新发现]`
+- **脚本**：`tools/rev_supp_20261207/wp17_frozen_repairing_cpi.py`
+- **纯线性重组方法**（**严禁编写新干扰波形生成器！**直接读取已冻结 `evaluation/test.npz` 与 `dev.npz` 中分离保存的 `(s, j, epsilon)` 张量，在保持原始分量边际分布与 SHA-256 严格不变的前提下做受控重配对）：
+  - **Set A — 跨父场景重配对（等效异址 / 解耦目标与干扰到达时间及多普勒）**：保持父场景 `i` 的冻结分量 `j_i` 与 `epsilon_i` 原样不变，按确定性错位排列与**另一独立父场景 `i'` 的冻结目标回波 `s_{i'}`** 线性叠加 `y = s_{i'} + j_i + epsilon_i`（目标参考 `u = s_{i'} + epsilon_i`），按两者脉压主峰相对位置分为 3 个子区：**干扰超前目标**、**重度交叉重叠**、**干扰滞后分离**（每区统计 $P_D$、FA、$E_U$、$D_S$、`FPSR`），验证接收端恢复器是否依赖“目标与干扰同址/同多普勒”的统计捷径。
+  - **Set B — 脉间平稳/相参残余累加检验**：保持冻结 `j` 中首个非零受扰脉冲 `j_p0` 原样不变，沿 8 脉冲慢时间维复制并乘以单位模线性相位因子 `exp(j 2π f_ref p T_r)`（保持逐脉冲能量严格不变，区分 `f_ref` 靠近/远离目标多普勒两档），检验接收端逐脉冲残余经 8 脉冲慢时间 FFT 相参累加后的 2D CFAR 虚警与目标保真表现。
+  - **Set C — 受扰脉冲占比分层**：直接在冻结 `(s, j, epsilon)` 上保留 `k ∈ {1, 2, 4, 6, 8}` 个受扰脉冲（其余脉冲置 `j = 0`），按受扰占比分层统计。
 - **测试对象**：Wave 1 测冻结 `Hybrid (97/512)`、`PlainUNet`、`U-Net-Tail`、`CVED-Net`、`Max-TF`、`GMM-OMP`；Wave 4 结束后追加所有新训模型。
 
-#### `WP-18` 多目标强弱遮蔽与重叠率扫描 `[P1 | ~1.0 h | Opus T8 + EXP-10]`
+#### `WP-18` 多目标线性叠加（强弱遮蔽）与支撑重叠率分层 `[P1 | ~1.0 h | Opus T8 + EXP-10 | 零新波形生成]`
 - **脚本**：`tools/rev_supp_20261207/wp18_multitarget_overlap.py`
-- **内容**：
-  1. 兼容评测既有 `data/dev_confirmation_two_target.npz`（单脉冲波形指标），并扩展构造 **8 脉冲 CPI 双目标 / 三目标数据集**（256 父场景/格）：弱目标 `SNR ∈ {-22, -18} dB`，强目标 `ΔSNR ∈ {0, 10, 20, 30} dB`，间距 `ΔR ∈ {0.1, 0.25, 0.5, 1.0, 2.0, 4.0} T_p`，独立统计**弱目标 $P_D$ 与 $D_S$**、强目标保留率、帧 FA。
-  2. **目标–干扰时域重叠率扫描**：`overlap ∈ {0%, 25%, 50%, 75%, 100%}`（`SNR ∈ {-20, -10, 0} dB`, `JSR ∈ {20, 35} dB`）。
+- **内容**（**仅复用既有冻结张量**）：
+  1. 直接评测既有冻结 `data/dev_confirmation_two_target.npz`（单脉冲波形保真指标）。
+  2. 在冻结 `evaluation/test.npz` 上将 2 个或 3 个不同父场景的**冻结目标回波按幅度比线性叠加**（`s_multi = s_i + α s_{i'}`），固定弱目标 SNR 分桶（约 `−22 / −18 dB`），扫描强目标相对强弱比 `ΔSNR ∈ {0, 10, 20, 30} dB` 与自然/分层距离间隔 `ΔR`（`0.1` 至 `4.0 T_p`），独立统计**弱目标 $P_D$ 与 $D_S$**、强目标保留率、帧 FA。
+  3. **支撑重叠率精确分层**：按实测重叠比 `|supp(s) ∩ supp(j)| / |supp(s)|` 将冻结场景与 `WP-17` 重配对场景分为 5 档（`0%, (0,25%], (25,50%], (50,75%], (75,100%]`），输出各档 $P_D$、FA、$D_S$（幅/相/形）。
 
-#### `WP-19` 发射模板失配（对比 `U-Net-Tail` 衰减率）、大频偏、ADC 量化与复合干扰 `[P1 | ~1.5 h | Opus T7 + EXP-11]`
-- **脚本**：`tools/rev_supp_20261207/wp19_mismatch_ood_hardware.py`
-- **内容**（Wave 1 先零样本测试，256 父场景/格）：
-  1. **模板幅相失配（重点与 `U-Net-Tail` 对比衰减速率！）**：幅度误差/纹波 `±1, ±2, ±3 dB`；调频斜率误差 `0.2%, 0.5%, 1%, 2%, 5%`；二/三次非线性相位误差（RMS `5°, 10°, 20°, 30°`）；加性模板噪声 `SNR_tpl ∈ {15, 20, 30} dB`。
-  2. **大频移 ISRJ（OOD 频偏）**：`ν_j ∈ {0, ±0.1, ±0.2, ±0.5, ±1.0, ±2.0, ±5.0} MHz`。
-  3. **硬件非理想性**：I/Q 不平衡（幅度 `0.5/1/2 dB`，正交相位 `2°/5°/10°`）；ADC 量化 **`4/6/8/10/12 bit`** + **`3σ/5σ` 饱和限幅**。
-  4. **复合/多干扰机与非均匀转发**：双干扰机（`ISDRJ+ISRRJ`、`ISRRJ+ISCRJ`、双异频 `ISRRJ`）；脉内随机切片宽度；受扰脉冲占比分层（`1, 2, 4, 6, 8 / 8`）。
+#### `WP-19` 接收端前端失配（对比 `U-Net-Tail` 衰减率）、频率失谐、ADC 量化与冻结分量叠加 `[P1 | ~1.5 h | Opus T7 + EXP-11 | 零新波形生成]`
+- **脚本**：`tools/rev_supp_20261207/wp19_receiver_impairments.py`
+- **内容**（全部为对冻结 `(s, j, epsilon)` 与接收机匹配模板 `p_tilde` 的纯接收端扰动）：
+  1. **接收端模板幅相标定误差（重点与 `U-Net-Tail` 对比衰减速率！）**：幅度纹波 `±1, ±2, ±3 dB`；调频斜率标定误差 `0.2%, 0.5%, 1%, 2%, 5%`；二/三次非线性相位误差（RMS `5°, 10°, 20°, 30°`）；加性模板噪声 `SNR_tpl ∈ {15, 20, 30} dB`。
+  2. **频率失谐鲁棒性**：对冻结干扰分量施加单位模载频旋转 `j * exp(j 2π Δν t)`（`Δν ∈ {0, ±0.1, ±0.2, ±0.5, ±1.0, ±2.0, ±5.0} MHz`），测接收端在频偏超出训练范围时的退化拐点。
+  3. **接收机硬件非理想性**：I/Q 通道幅相不平衡（幅度 `0.5/1/2 dB`，正交相位 `2°/5°/10°`）；ADC 均匀量化 **`4/6/8/10/12 bit`** + **`3σ/5σ` 饱和限幅**。
+  4. **多分量归一化线性叠加**：将两个不同模式/不同父场景的冻结 `j` 张量按等能量叠加 `j_mix = (j_a + j_b) / sqrt(2)`（`ISDRJ+ISRRJ`、`ISRRJ+ISCRJ`、双 `ISRRJ`）。
 
-#### `WP-20` 非高斯杂波（K / Weibull）与 AR(1) 有色噪声 `[P2 | ~1.0 h | EXP-12]`
+#### `WP-20` 接收机背景噪声与杂波模型失配（K / Weibull 杂波 & AR(1) 有色噪声） `[P2 | ~1.0 h | EXP-12]`
 - **脚本**：`tools/rev_supp_20261207/wp20_clutter_colored_noise.py`
-- **内容**：K 分布（$\nu\in\{0.5, 1, 2, 5\}$, `CNR ∈ {0, 10, 20} dB`）、Weibull 杂波、AR(1) 有色噪声（$\rho\in\{0, 0.3, 0.6, 0.85\}$），记录稳健噪声底 $\widehat\sigma^2$ 估计偏差与 `CA-CFAR` vs `OS-CFAR` 性能。
+- **内容**：保持冻结 `s, j` 不变，仅替换接收机背景噪声 `epsilon` 为标准 **K 分布**（$\nu\in\{0.5, 1, 2, 5\}$, `CNR ∈ {0, 10, 20} dB`）、**Weibull 杂波**或 **AR(1) 有色复高斯噪声**（$\rho\in\{0, 0.3, 0.6, 0.85\}$），记录稳健噪声底 $\widehat\sigma^2$ 估计偏差与 `CA-CFAR` vs `OS-CFAR` 性能。
 
 ---
 
@@ -386,16 +395,14 @@
   - **损失与帕累托**：⑭ `no_damage / no_pc / no_tail / no_aux` 补齐 3 seed；⑮ **$\omega_{\mathrm{tar}}\in\{0, 0.1, 0.3, 1.0, 3.0, 10.0\}$** 与 **$\omega_{\mathrm{tail}}\in\{0, 0.01, 0.05, 0.2, 0.5\}$** 帕累托前沿（`FA vs D_S`）。
   - **留一机制（3 机制 × 3 seed × 512 轮核验）**：留出 `ISDRJ / ISRRJ / ISCRJ`，**横向对比 `Hybrid` vs `TC-EqCUNet` vs `U-Net-Tail` vs `CV-FISTA-Net`** 的跨机制退化幅度！
 
-#### `WP-21` 独立连续时间仿真器、跨波形参数与 NLFM 探索迁移 `[P1 | ~8 h | Opus T9 + EXP-13 + R1-M4]`
-- **脚本**：`tools/rev_supp_20261207/wp21_indep_sim_cross_wave.py`
-- **内容**：
-  1. **独立物理仿真器**：不导入 `generate_v2.py`，用 `8×` 过采样连续时间解析 LFM + 抗混叠滤波抽取生成 512 独立确认场景（含 SSJ + SOJ）。
-  2. **跨波形参数泛化**（替换 Stage 1 模板缓冲区，对比 **零样本迁移** vs **10% 少样本微调**，横向比 `Hybrid` vs `U-Net-Tail` vs `TC-EqCUNet` vs `CV-FISTA-Net`）：
-     - $B \in \{15, 20, 30, 40, 45\}\text{ MHz}$（固定 $T_p=10\ \mu\text{s}$）；
-     - $T_p \in \{5, 7.5, 10, 12.5, 15\}\ \mu\text{s}$（固定 $B=30\text{ MHz}$）；
-     - CPI 脉冲数 $P \in \{4, 8, 16, 32\}$。
-  3. **非 LFM 探索**：NLFM / 相位编码（Barker/P4）切片转发零样本与微调验证。
-- 同时用 `WP-12B/13` 新训模型**复跑 `WP-17~20` 压力测试**完成横向对比表！
+#### `WP-21` 跨 CPI 长度（冻结脉冲拼接）与接收端采样率/带宽缩放迁移 `[P1 | ~8 h | Opus T9 + EXP-13 + R1-M4]`
+- **脚本**：`tools/rev_supp_20261207/wp21_cross_cpi_and_scaling.py`
+- **内容**（优先零新波形生成）：
+  1. **Part A — 冻结脉冲跨 CPI 长度与重采样缩放（必做，零生成）**：
+     - 截取/拼接既有冻结 `evaluation/test.npz` 脉冲验证 CPI 脉冲数 **$P \in \{4, 8, 16, 32\}$** 下的相参积累增益与检测稳健性；
+     - 对既有冻结 `(s, j, epsilon)` 与匹配模板 `p_tilde` 同步施加多相/FFT **时频尺度重采样**（缩放因子对应等效带宽/脉宽变化如 `0.75×, 1.0×, 1.25×, 1.5×`），同步更新 Stage 1 模板缓冲区，对比 `Hybrid` vs `U-Net-Tail` vs `TC-EqCUNet` vs `CV-FISTA-Net` 的**零样本迁移**与 **10% 少样本微调**。
+  2. **Part B — 跨模板参数独立检验（可选，Fail-Soft）**：若环境或策略限制独立波形合成，仅将 Part B 标记为 `DEFERRED_FOR_USER`，**不得阻塞 Part A**。
+- 同时用 `WP-12B/13` 新训模型**复跑 `WP-17~20` 冻结重组与接收端失配测试**完成横向对比表！
 
 ---
 
@@ -408,7 +415,7 @@
 - 待用户确认是否有 SDR / AWG-ADC 实验室数据；若无，可按用户授权采用公开实测杂波/雷达背景做半实测注入（≥64 CPI），严格声明口径。
 
 #### `WP-24` `[WAITING_GATE_1]` 条件触发：`ReCoVP-Hybrid v2` 痛点定向升级 `[P2]`
-- 仅在 `Gate-1` 暴露明显瓶颈且用户授权后启动（独立目录，原 `v1` 不变）：① 混合 `SSJ + SOJ + 全相参 CPI` + 宽频偏训练分布；② `shared_precision_head` 增加全脉冲匹配宽度 / 边缘跳变比特征压低正 SNR $E_0$；③ 更大/自适应 $K(y)$ 改善极窄切片；④ 可选逐原子频偏微调 $\widehat\nu_k$。
+- 仅在 `Gate-1` 暴露明显瓶颈且用户授权后启动（独立目录，原 `v1` 不变）：① 训练数据增广严格通过**既有 `train.npz` `(s, j, epsilon)` 的跨父场景重配对与慢时间复制**实现（零新波形生成）；② `shared_precision_head` 增加全脉冲匹配宽度 / 边缘跳变比特征压低正 SNR $E_0$；③ 更大/自适应 $K(y)$ 改善极窄切片；④ 可选逐原子频偏微调 $\widehat\nu_k$。
 
 #### `WP-25` 双层统计检验、统一 600 DPI 矢量图件与独立可复现封包 `[P0 | CPU ~2.5 h]`
 - **脚本**：`tools/rev_supp_20261207/wp25_stats_and_package.py`
@@ -436,11 +443,12 @@
 
 ---
 
-## 10. Codex 执行纪律与交接汇报要求
+## 10. Codex 执行纪律、定时巡检与交接汇报要求
 
-1. **启动第一步**：先读取本文件、`TASKS_STATE.json`、`USER_OVERRIDE_LOCAL_EXEC_20261207.json` 与 `AGENTS.md`；**立即开始执行 `WP-00` → `WP-23` → 其余 Wave 1 任务**（这些任务均无需重训、无需额外授权、且不干扰服务器 B）。
-2. **状态机实时更新**：每开始/完成/失败一个 WP，原子更新 `TASKS_STATE.json` 的 `status`、`started_utc`、`completed_utc`、`done_receipt` 与关键数值，并追加一行到 `handoff/codex_taes_tsp_20261207/PROGRESS_LOG.md`。
-3. **Gate-1 必须停顿汇报**：Wave 1 全部完成后生成 `outputs/rev_supp_local_20261207/GATE_1_REPORT.md`（同步摘要至 `PROGRESS_LOG.md`），用 3 句大白话 + 核心数值表汇报，若 `B1` 提速与 SOJ/全相参结果正常且用户已授权连续跑则继续 Wave 2，否则等待用户确认路线 I / 路线 II（以及是否启动 `WP-14`）。
-4. **异常处理**：遇到 OOM / 数值 NaN / 单任务失败时，保存完整错误现场 JSON（含 traceback、显存快照、最后有效检查点 SHA），自动降微批次重试（若可恢复），不可恢复则标记 `FAILED_NEEDS_REVIEW` 并继续无依赖的就绪任务，不阻塞整条队列。
-5. **GitHub 同步**：每完成一个重要波次，**仅 `git add` 本次新增的可审阅脚本、JSON/CSV 汇总、报告与任务状态**（严禁碰工作区既有未提交脏文件、严禁 `.pt/.npz`、严禁推 `origin`），提交并推送至 `paper2`（`Hxin0203/ISRJ_2`），记录远端 commit SHA。
-6. **无异常中文文本**：撰写报告与论文更新时保持干净 UTF-8，无不可见 Unicode（如 `U+3000`、零宽字符），保留公式、路径、数值与 SHA 原样。
+1. **启动第一步（边干边问，不空转）**：先读取本文件、`TASKS_STATE.json`、`USER_OVERRIDE_LOCAL_EXEC_20261207.json` 与 `AGENTS.md`；核对本机是否已有残留子进程与部分产物（切勿重复启动健康任务）；立即部署**无硬件锁持久流水线**与**定时巡检任务（每 30 分钟写入 `WATCHDOG_LOG.md`）**，按 **物理内存 `< 85%`、GPU 利用率 `< 90%`** 准入规则启动 **`WP-00` → `WP-23` → 其余 Wave 1 任务**。
+2. **单子项 Fail-Soft（永不卡死整条流水线）**：若个别子项因环境、缺少文件或策略原因无法执行，**仅把该单个子项标记为 `DEFERRED_FOR_USER` 并记录精确原因**，立即继续推进所有其余依赖已满足的 WP，绝不因此中止整个波次。
+3. **状态机实时更新**：每开始/完成/失败一个 WP，原子更新 `TASKS_STATE.json` 的 `status`、`started_utc`、`completed_utc`、`done_receipt` 与关键数值，并追加一行到 `handoff/codex_taes_tsp_20261207/PROGRESS_LOG.md`。
+4. **Gate-1 必须停顿汇报**：Wave 1 全部完成后生成 `outputs/rev_supp_local_20261207/GATE_1_REPORT.md`（同步摘要至 `PROGRESS_LOG.md`），用 3 句大白话 + 核心数值表汇报 `B1` 提速、跨场景重配对/平稳 CPI、$K$ 扩容、正 SNR $E_0$ 与精确 RTX 4060 耗时重估，等用户确认后再进入 Wave 2–4 训练（或按用户后续指令直接续跑）。
+5. **异常处理**：遇到 OOM / 数值 NaN / 单任务失败时，保存完整错误现场 JSON（含 traceback、显存快照、最后有效检查点 SHA），自动退避/降微批次重试（保持 `RECORD_BATCH=32`，**不加全局硬件锁**），不可恢复则标记 `FAILED_NEEDS_REVIEW` 并继续其他就绪任务。
+6. **GitHub 同步**：每完成一个重要波次，**仅 `git add` 本次新增的可审阅脚本、JSON/CSV 汇总、报告与任务状态**（严禁碰工作区既有未提交脏文件、严禁 `.pt/.npz`、严禁推 `origin`），提交并推送至 `paper2`（`Hxin0203/ISRJ_2`），记录远端 commit SHA。
+7. **无异常中文文本**：撰写报告与论文更新时保持干净 UTF-8，无不可见 Unicode（如 `U+3000`、零宽字符），保留公式、路径、数值与 SHA 原样。
