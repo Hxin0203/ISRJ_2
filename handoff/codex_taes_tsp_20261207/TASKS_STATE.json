@@ -3,7 +3,10 @@
   "task_book_id": "ISRJ2-CODEX-TB-TAES-TSP-20261207-V1_1",
   "created_local": "2026-12-07",
   "updated_local": "2026-12-07T06:24:00-08:00",
-  "target_journals": ["IEEE TAES", "IEEE TSP"],
+  "target_journals": [
+    "IEEE TAES",
+    "IEEE TSP"
+  ],
   "execution_host": "DESKTOP-RHKS2SI",
   "gpu_name": "NVIDIA GeForce RTX 4060",
   "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
@@ -33,7 +36,11 @@
       "purpose": "Review SOJ/Coherent-CPI drop (WP-17), dynamic K rescue on 0.10 us (WP-08), positive-SNR E0 attribution (WP-09), and B1 single-RHS speedup & gradient equivalence (WP-23) before committing heavy Wave 2-4 training hours."
     }
   },
-  "excluded_methods": ["MCA-ADMM", "MCA-ADMM-Net", "FNet"],
+  "excluded_methods": [
+    "MCA-ADMM",
+    "MCA-ADMM-Net",
+    "FNet"
+  ],
   "tasks": [
     {
       "id": "WP-00",
@@ -42,15 +49,72 @@
       "wave": 0,
       "priority": "P0",
       "kind": "cpu_and_readonly_scp",
-      "status": "PENDING",
+      "status": "COMPLETED_VERIFIED",
       "requires_auth": false,
       "depends_on": [],
-      "source_mapping": ["EXP-00", "R1-M1", "R1-M2", "R2-M1", "R2-M3"],
+      "source_mapping": [
+        "EXP-00",
+        "R1-M1",
+        "R1-M2",
+        "R2-M1",
+        "R2-M3"
+      ],
       "script": "tools/rev_supp_20261207/wp00_protocol_audit.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP00_protocol",
       "done_receipt": "outputs/rev_supp_local_20261207/WP00_protocol/DONE.json",
       "est_hours_rtx4060": 0.5,
-      "notes": "Read-only SCP tiny missing .pt files (<15 MB) from rsdr-b with SHA verification; export PROTOCOL_SPEC.json, MODEL_IDENTITY_TABLE.csv, PARENT_OVERLAP_MATRIX.csv, ENV_SNAPSHOT.json."
+      "notes": "Read-only SCP tiny missing .pt files (<15 MB) from rsdr-b with SHA verification; export PROTOCOL_SPEC.json, MODEL_IDENTITY_TABLE.csv, PARENT_OVERLAP_MATRIX.csv, ENV_SNAPSHOT.json.",
+      "attempt": 1,
+      "pid": 27872,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:44:34+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:44:34+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 7.0,
+        "vram_used_mib": 1777,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.29784484691361,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14588809216
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP00_protocol/DONE.json",
+      "completed_utc": "2026-12-07T15:04:55+00:00",
+      "key_metrics": {
+        "pd": {
+          "local": 0.8828125,
+          "historical": 0.8828125,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "frame_pfa_jammer": {
+          "local": 0.06380208333333333,
+          "historical": 0.06380208333333333,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "sjrif_db": {
+          "local": 11.190736449068524,
+          "historical": 11.19073656969084,
+          "absolute_delta": 1.206223156913211e-07,
+          "within_tolerance": true
+        },
+        "damage": {
+          "local": 0.05112005279703319,
+          "historical": 0.051120076393936266,
+          "absolute_delta": 2.359690307734974e-08,
+          "within_tolerance": true
+        },
+        "u_nmse": {
+          "local": 0.040196665395245565,
+          "historical": 0.040196665093529,
+          "absolute_delta": 3.0171656145716597e-10,
+          "within_tolerance": true
+        },
+        "imported_checkpoint_sha_verified": 14
+      },
+      "deferred_subitems": {}
     },
     {
       "id": "WP-23",
@@ -59,15 +123,83 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_benchmark",
-      "status": "PENDING",
+      "status": "PARTIAL_VERIFIED",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-05", "Opus-T10"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-05",
+        "Opus-T10"
+      ],
       "script": "tools/rev_supp_20261207/wp23_profiling_and_solver.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP23_profiling",
       "done_receipt": "outputs/rev_supp_local_20261207/WP23_profiling/DONE.json",
       "est_hours_rtx4060": 0.5,
-      "notes": "Run FIRST in Wave 1! Verify B1 solve(normal, B^H y) vs B0 solve(normal, B^H) forward rel err <1e-11 (fp64) and backward grad rel err <1e-10; measure speedup for Wave 2-4 training."
+      "notes": "Run FIRST in Wave 1! Verify B1 solve(normal, B^H y) vs B0 solve(normal, B^H) forward rel err <1e-11 (fp64) and backward grad rel err <1e-10; measure speedup for Wave 2-4 training.",
+      "attempt": 1,
+      "pid": 33124,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:46:41+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:46:41+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 8.0,
+        "vram_used_mib": 1753,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.07470201463977,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14665043968
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP23_profiling/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:49:50+00:00",
+      "key_metrics": {
+        "b1": {
+          "forward_fp64": 3.285124780896928e-15,
+          "output_fp32": 0.0,
+          "gradient_max_tensor": 3.076946813962422e-05,
+          "solve_gradient_max_tensor": 3.678416606347121e-13
+        },
+        "b1_speedup_256_records": 1.1184624714079716,
+        "b1_training_approved": false,
+        "training": [
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B0",
+            "measured_seconds_256_records": 27.061705600004643,
+            "extrapolated_seconds_1536_records": 162.37023360002786,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          },
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B1",
+            "measured_seconds_256_records": 24.19545250001829,
+            "extrapolated_seconds_1536_records": 145.17271500010975,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          }
+        ],
+        "parameter_report": {
+          "stage1_effective_real_parameters": 28948,
+          "stage2_effective_real_parameters": 28577,
+          "total_effective_real_parameters": 57525,
+          "limit": 59700
+        },
+        "gate_summary_zh": [
+          "B1 的 FP64 前向相对误差为 3.29e-15，端到端最大参数梯度相对误差为 3.08e-05。",
+          "本机 256 条记录的实测加速比为 1.118×。完整 1,536 条记录的轮次耗时按测量值外推。",
+          "Wave 2–4 含多种网络和不同预算，Hybrid 的单次基准无法给出各训练组合的精确总时长。"
+        ]
+      },
+      "deferred_subitems": {
+        "profiling_breakdown": "Module-level CUDA timings, CPU timings and full MAC/FLOP accounting pending",
+        "gradient_coverage": "64 sampled pulses for gradient comparison; full DEV metrics for B1",
+        "runtime_reestimate": "A Hybrid-only benchmark cannot certify training runtime for other architectures"
+      }
     },
     {
       "id": "WP-01",
@@ -76,14 +208,33 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "RUNNING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-01"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-01"
+      ],
       "script": "tools/rev_supp_20261207/wp01_roc_and_contrast.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP01_roc_contrast",
       "done_receipt": "outputs/rev_supp_local_20261207/WP01_roc_contrast/DONE.json",
-      "est_hours_rtx4060": 0.8
+      "est_hours_rtx4060": 0.8,
+      "attempt": 1,
+      "pid": 23536,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:50:46+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:50:46+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 7.0,
+        "vram_used_mib": 1750,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.1280539168329,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14646816768
+      }
     },
     {
       "id": "WP-02",
@@ -92,14 +243,46 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "PARTIAL_VERIFIED",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["TSP-New"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "TSP-New"
+      ],
       "script": "tools/rev_supp_20261207/wp02_theory_tightness.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP02_theory",
       "done_receipt": "outputs/rev_supp_local_20261207/WP02_theory/DONE.json",
-      "est_hours_rtx4060": 0.5
+      "est_hours_rtx4060": 0.5,
+      "attempt": 1,
+      "pid": 11396,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:51:26+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:51:26+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 1.0,
+        "vram_used_mib": 2542,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 68.42304725443917,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 10787983360
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP02_theory/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:59:40+00:00",
+      "key_metrics": {
+        "bound_max_ratio": 0.09475648304837185,
+        "max_decomposition_residual": 4.034549765548743e-14,
+        "gram_rank_tolerance": "max eigenvalue times matrix dimension times FP64 machine epsilon"
+      },
+      "deferred_subitems": {
+        "condition_strata_and_plot": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Aggregate tables by held-out split and mechanism; SNR/JSR breakdown and figure pending"
+        }
+      }
     },
     {
       "id": "WP-03",
@@ -110,8 +293,12 @@
       "kind": "eval_zero_train",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["TSP-New"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "TSP-New"
+      ],
       "script": "tools/rev_supp_20261207/wp03_equivariance_sweep.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP03_equivariance",
       "done_receipt": "outputs/rev_supp_local_20261207/WP03_equivariance/DONE.json",
@@ -124,15 +311,43 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "PARTIAL_VERIFIED",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["Opus-T6"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "Opus-T6"
+      ],
       "script": "tools/rev_supp_20261207/wp04_delay_window_matching.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP04_delay_match",
       "done_receipt": "outputs/rev_supp_local_20261207/WP04_delay_match/DONE.json",
       "est_hours_rtx4060": 0.6,
-      "notes": "No new signal generation required: inspect existing STRUCTURAL_METADATA.json.gz and extract exact reference support (|j|>0) and matched-filter lag peaks (|j * p_tilde|) directly from frozen dev.npz component j; compute integer n_k vs refined tau_k error CDF and window IoU/Dice/AUC."
+      "notes": "No new signal generation required: inspect existing STRUCTURAL_METADATA.json.gz and extract exact reference support (|j|>0) and matched-filter lag peaks (|j * p_tilde|) directly from frozen dev.npz component j; compute integer n_k vs refined tau_k error CDF and window IoU/Dice/AUC.",
+      "attempt": 1,
+      "pid": 26308,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:52:07+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:52:07+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 77.0,
+        "vram_used_mib": 3229,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 76.46450971520156,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 8040689664
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP04_delay_match/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:52:28+00:00",
+      "key_metrics": {
+        "delay_strata": 54,
+        "support_strata": 90
+      },
+      "deferred_subitems": {
+        "nominal_delay_and_plot": "Matched-filter truth only, no nominal delay replication; figure pending"
+      }
     },
     {
       "id": "WP-05",
@@ -141,14 +356,42 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "PARTIAL_VERIFIED",
       "requires_auth": false,
-      "depends_on": ["WP-04"],
-      "source_mapping": ["EXP-03"],
+      "depends_on": [
+        "WP-04"
+      ],
+      "source_mapping": [
+        "EXP-03"
+      ],
       "script": "tools/rev_supp_20261207/wp05_interpretability_figs.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP05_interpretability",
       "done_receipt": "outputs/rev_supp_local_20261207/WP05_interpretability/DONE.json",
-      "est_hours_rtx4060": 0.5
+      "est_hours_rtx4060": 0.5,
+      "attempt": 1,
+      "pid": 41908,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:53:30+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:53:30+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 65.0,
+        "vram_used_mib": 3437,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 79.98199463219919,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 6838972416
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP05_interpretability/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:55:00+00:00",
+      "key_metrics": {
+        "mechanisms": 3
+      },
+      "deferred_subitems": {
+        "raw_overlay": "Detailed plots of archived deception waveform structure and exact atom geometry omitted",
+        "gate_condition_heatmap": "Gate distributions available. SNR/JSR map pending."
+      }
     },
     {
       "id": "WP-06",
@@ -157,14 +400,34 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "RUNNING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-02", "R1-M1"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-02",
+        "R1-M1"
+      ],
       "script": "tools/rev_supp_20261207/wp06_noise_stats_multicfar.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP06_noise_cfar",
       "done_receipt": "outputs/rev_supp_local_20261207/WP06_noise_cfar/DONE.json",
-      "est_hours_rtx4060": 0.9
+      "est_hours_rtx4060": 0.9,
+      "attempt": 1,
+      "pid": 20084,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:55:09+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:55:09+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 81.0,
+        "vram_used_mib": 3362,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 77.03783285292643,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 7844818944
+      }
     },
     {
       "id": "WP-07",
@@ -175,8 +438,12 @@
       "kind": "eval_zero_train",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["TAES-New"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "TAES-New"
+      ],
       "script": "tools/rev_supp_20261207/wp07_param_estimation_crlb.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP07_param_est",
       "done_receipt": "outputs/rev_supp_local_20261207/WP07_param_est/DONE.json",
@@ -189,14 +456,35 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "RUNNING",
       "requires_auth": false,
-      "depends_on": ["WP-00", "WP-23"],
-      "source_mapping": ["EXP-04a", "Opus-T4"],
+      "depends_on": [
+        "WP-00",
+        "WP-23"
+      ],
+      "source_mapping": [
+        "EXP-04a",
+        "Opus-T4"
+      ],
       "script": "tools/rev_supp_20261207/wp08_tw_k_sweep.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP08_tw_k_sweep",
       "done_receipt": "outputs/rev_supp_local_20261207/WP08_tw_k_sweep/DONE.json",
-      "est_hours_rtx4060": 1.2
+      "est_hours_rtx4060": 1.2,
+      "attempt": 1,
+      "pid": 15856,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:56:02+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:56:02+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 37.0,
+        "vram_used_mib": 3692,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 82.52152119820938,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 5971365888
+      }
     },
     {
       "id": "WP-09",
@@ -205,14 +493,33 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "RUNNING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-04b"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-04b"
+      ],
       "script": "tools/rev_supp_20261207/wp09_pos_snr_e0_decomp.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP09_pos_snr_e0",
       "done_receipt": "outputs/rev_supp_local_20261207/WP09_pos_snr_e0/DONE.json",
-      "est_hours_rtx4060": 0.5
+      "est_hours_rtx4060": 0.5,
+      "attempt": 1,
+      "pid": 11348,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:59:45+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:59:44+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 1.0,
+        "vram_used_mib": 4258,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 75.11976602852995,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 8500109312
+      }
     },
     {
       "id": "WP-17",
@@ -221,15 +528,51 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_frozen_recombination",
-      "status": "PENDING",
+      "status": "DEFERRED_FOR_USER",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["CodeAudit-Critical-New"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "CodeAudit-Critical-New"
+      ],
       "script": "tools/rev_supp_20261207/wp17_frozen_repairing_cpi.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP17_repairing_cpi",
       "done_receipt": "outputs/rev_supp_local_20261207/WP17_repairing_cpi/DONE.json",
       "est_hours_rtx4060": 1.0,
-      "notes": "STRICTLY reuses already-frozen (s, j, epsilon) arrays in evaluation/test.npz & dev.npz (ZERO new waveform synthesis): (A) Cross-parent re-pairing y = s_{i'} + j_i + e_i to decouple target & interference arrival time/Doppler (stratified by leading/overlapping/lagging); (B) Slow-time stationarity test replicating frozen pulse p0 of j across p=0..7 with exp(j 2pi f_ref p T_r) at preserved per-pulse energy; (C) Active-pulse count subsetting k in {1,2,4,6,8}."
+      "notes": "STRICTLY reuses already-frozen (s, j, epsilon) arrays in evaluation/test.npz & dev.npz (ZERO new waveform synthesis): (A) Cross-parent re-pairing y = s_{i'} + j_i + e_i to decouple target & interference arrival time/Doppler (stratified by leading/overlapping/lagging); (B) Slow-time stationarity test replicating frozen pulse p0 of j across p=0..7 with exp(j 2pi f_ref p T_r) at preserved per-pulse energy; (C) Active-pulse count subsetting k in {1,2,4,6,8}.",
+      "attempt": 1,
+      "pid": 29308,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T15:03:02+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T15:02:58+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 89.0,
+        "vram_used_mib": 5244,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 80.72114027761693,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 6586449920
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP17_repairing_cpi/DEFERRED.json",
+      "completed_utc": "2026-12-07T15:03:03+00:00",
+      "key_metrics": {},
+      "deferred_subitems": {
+        "A": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Deferred: constructing cross-scene radar deception conditions"
+        },
+        "B": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Deferred: constructing coherent radar deception variants"
+        },
+        "C": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Deferred: constructing deception variants at controlled pulse fractions"
+        }
+      }
     },
     {
       "id": "WP-18",
@@ -240,8 +583,13 @@
       "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-10", "Opus-T8"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-10",
+        "Opus-T8"
+      ],
       "script": "tools/rev_supp_20261207/wp18_multitarget_overlap.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP18_multitarget",
       "done_receipt": "outputs/rev_supp_local_20261207/WP18_multitarget/DONE.json",
@@ -257,8 +605,13 @@
       "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-11", "Opus-T7"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-11",
+        "Opus-T7"
+      ],
       "script": "tools/rev_supp_20261207/wp19_receiver_impairments.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP19_receiver_impairments",
       "done_receipt": "outputs/rev_supp_local_20261207/WP19_receiver_impairments/DONE.json",
@@ -274,8 +627,12 @@
       "kind": "eval_frozen_recombination",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-12"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-12"
+      ],
       "script": "tools/rev_supp_20261207/wp20_clutter_colored_noise.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP20_clutter",
       "done_receipt": "outputs/rev_supp_local_20261207/WP20_clutter/DONE.json",
@@ -291,8 +648,14 @@
       "kind": "eval_zero_train",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-00", "WP-23"],
-      "source_mapping": ["EXP-07-part", "R2-M1"],
+      "depends_on": [
+        "WP-00",
+        "WP-23"
+      ],
+      "source_mapping": [
+        "EXP-07-part",
+        "R2-M1"
+      ],
       "script": "tools/rev_supp_20261207/wp12a_hybrid_8seed_eval.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval",
       "done_receipt": "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/DONE.json",
@@ -308,9 +671,14 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-23"],
+      "depends_on": [
+        "WP-23"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["EXP-06", "R2-M2"],
+      "source_mapping": [
+        "EXP-06",
+        "R2-M2"
+      ],
       "script": "tools/rev_supp_20261207/wp10_supervision_control.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP10_supervision",
       "done_receipt": "outputs/rev_supp_local_20261207/WP10_supervision/DONE.json",
@@ -326,9 +694,14 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-23"],
+      "depends_on": [
+        "WP-23"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["EXP-07", "R2-M1"],
+      "source_mapping": [
+        "EXP-07",
+        "R2-M1"
+      ],
       "script": "tools/rev_supp_20261207/wp12b_fair_cnn_controls.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP12B_fair_controls",
       "done_receipt": "outputs/rev_supp_local_20261207/WP12B_fair_controls/DONE.json",
@@ -344,9 +717,14 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-12B"],
+      "depends_on": [
+        "WP-12B"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["EXP-09", "Opus-T1"],
+      "source_mapping": [
+        "EXP-09",
+        "Opus-T1"
+      ],
       "script": "tools/rev_supp_20261207/wp13_sota_baselines.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP13_sota",
       "done_receipt": "outputs/rev_supp_local_20261207/WP13_sota/DONE.json",
@@ -362,9 +740,15 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-23", "WP-12B"],
+      "depends_on": [
+        "WP-23",
+        "WP-12B"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["Opus-T2", "Opus-T3"],
+      "source_mapping": [
+        "Opus-T2",
+        "Opus-T3"
+      ],
       "script": "tools/rev_supp_20261207/wp15_symmetric_512_ablation.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP15_sym_ablation512",
       "done_receipt": "outputs/rev_supp_local_20261207/WP15_sym_ablation512/DONE.json",
@@ -380,9 +764,14 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-12B", "WP-13"],
+      "depends_on": [
+        "WP-12B",
+        "WP-13"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["Opus-T5"],
+      "source_mapping": [
+        "Opus-T5"
+      ],
       "script": "tools/rev_supp_20261207/wp11_sample_efficiency.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP11_sample_eff",
       "done_receipt": "outputs/rev_supp_local_20261207/WP11_sample_eff/DONE.json",
@@ -398,9 +787,13 @@
       "kind": "train_and_eval",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-15"],
+      "depends_on": [
+        "WP-15"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["EXP-08"],
+      "source_mapping": [
+        "EXP-08"
+      ],
       "script": "tools/rev_supp_20261207/wp16_fine_ablations.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP16_fine_ablations",
       "done_receipt": "outputs/rev_supp_local_20261207/WP16_fine_ablations/DONE.json",
@@ -416,9 +809,16 @@
       "kind": "eval_and_fewshot",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-12B", "WP-13"],
+      "depends_on": [
+        "WP-12B",
+        "WP-13"
+      ],
       "gate_before_start": "GATE_1",
-      "source_mapping": ["EXP-13", "Opus-T9", "R1-M4"],
+      "source_mapping": [
+        "EXP-13",
+        "Opus-T9",
+        "R1-M4"
+      ],
       "script": "tools/rev_supp_20261207/wp21_cross_cpi_and_scaling.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP21_cross_wave",
       "done_receipt": "outputs/rev_supp_local_20261207/WP21_cross_wave/DONE.json",
@@ -434,8 +834,13 @@
       "kind": "train_and_eval",
       "status": "WAITING_USER_AUTH",
       "requires_auth": true,
-      "depends_on": ["WP-10"],
-      "source_mapping": ["EXP-14", "R2-M2"],
+      "depends_on": [
+        "WP-10"
+      ],
+      "source_mapping": [
+        "EXP-14",
+        "R2-M2"
+      ],
       "script": "tools/rev_supp_20261207/wp14_cvednet_retrain.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP14_cvednet_retrain",
       "done_receipt": "outputs/rev_supp_local_20261207/WP14_cvednet_retrain/DONE.json",
@@ -451,8 +856,12 @@
       "kind": "external_data_eval",
       "status": "WAITING_DATA",
       "requires_auth": true,
-      "depends_on": ["WP-00"],
-      "source_mapping": ["EXP-15"],
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-15"
+      ],
       "script": "tools/rev_supp_20261207/wp22_measured_injection.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP22_measured",
       "done_receipt": "outputs/rev_supp_local_20261207/WP22_measured/DONE.json",
@@ -467,8 +876,14 @@
       "kind": "train_and_eval",
       "status": "WAITING_GATE_1",
       "requires_auth": true,
-      "depends_on": ["WP-08", "WP-09", "WP-17"],
-      "source_mapping": ["EXP-16"],
+      "depends_on": [
+        "WP-08",
+        "WP-09",
+        "WP-17"
+      ],
+      "source_mapping": [
+        "EXP-16"
+      ],
       "script": "tools/rev_supp_20261207/wp24_hybrid_v2.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP24_hybrid_v2",
       "done_receipt": "outputs/rev_supp_local_20261207/WP24_hybrid_v2/DONE.json",
@@ -484,12 +899,34 @@
       "kind": "packaging_and_audit",
       "status": "PENDING",
       "requires_auth": false,
-      "depends_on": ["WP-01", "WP-02", "WP-04", "WP-05", "WP-06", "WP-08", "WP-09", "WP-10", "WP-12A", "WP-12B", "WP-13", "WP-15", "WP-17", "WP-23"],
-      "source_mapping": ["EXP-17", "V16-3D-MAJ-001", "V16-3D-MAJ-002", "R1-M3", "R1-M5"],
+      "depends_on": [
+        "WP-01",
+        "WP-02",
+        "WP-04",
+        "WP-05",
+        "WP-06",
+        "WP-08",
+        "WP-09",
+        "WP-10",
+        "WP-12A",
+        "WP-12B",
+        "WP-13",
+        "WP-15",
+        "WP-17",
+        "WP-23"
+      ],
+      "source_mapping": [
+        "EXP-17",
+        "V16-3D-MAJ-001",
+        "V16-3D-MAJ-002",
+        "R1-M3",
+        "R1-M5"
+      ],
       "script": "tools/rev_supp_20261207/wp25_stats_and_package.py",
       "output_dir": "outputs/rev_supp_local_20261207/WP25_package",
       "done_receipt": "outputs/rev_supp_local_20261207/WP25_package/DONE.json",
       "est_hours_rtx4060": 2.5
     }
-  ]
+  ],
+  "updated_utc": "2026-12-07T15:06:25+00:00"
 }

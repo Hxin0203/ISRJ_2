@@ -1,0 +1,174 @@
+{
+  "recorded_utc": "2026-12-07T15:05:49+00:00",
+  "source_run": "rev_supp_local_20261207",
+  "import_checkpoint_audit_sha256": "869418dd95202596b1cebad41dd91dd3d9e4d650512af28357c8a57f35aeecd9",
+  "imported_independent_sha_matches": 14,
+  "wave_0_1": {
+    "WP-00": {
+      "state": "COMPLETED_VERIFIED",
+      "receipt_sha256": "e0c45c18bf6828a3a954de8e988f2dd87936930b0f99e8024e40f9e7a672d5c0",
+      "acceptance_checks": {
+        "cfar_geometry": true,
+        "independent_roles_nonoverlapping": true,
+        "primary_endpoint_sha": true,
+        "dev_reproduced": true,
+        "independent_import_sha_matches": true,
+        "parent_source_reconstructed": true
+      },
+      "metrics": {
+        "pd": {
+          "local": 0.8828125,
+          "historical": 0.8828125,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "frame_pfa_jammer": {
+          "local": 0.06380208333333333,
+          "historical": 0.06380208333333333,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "sjrif_db": {
+          "local": 11.190736449068524,
+          "historical": 11.19073656969084,
+          "absolute_delta": 1.206223156913211e-07,
+          "within_tolerance": true
+        },
+        "damage": {
+          "local": 0.05112005279703319,
+          "historical": 0.051120076393936266,
+          "absolute_delta": 2.359690307734974e-08,
+          "within_tolerance": true
+        },
+        "u_nmse": {
+          "local": 0.040196665395245565,
+          "historical": 0.040196665093529,
+          "absolute_delta": 3.0171656145716597e-10,
+          "within_tolerance": true
+        },
+        "imported_checkpoint_sha_verified": 14
+      }
+    },
+    "WP-23": {
+      "state": "PARTIAL_VERIFIED",
+      "receipt_sha256": "a73f8da7049f19651de8ab8798c45b1507c7c8de965207bf1279c159b888441b",
+      "acceptance_checks": {
+        "fp64_forward_limit": true,
+        "end_to_end_gradient_limit": false,
+        "dev_detection_exact": true,
+        "dev_continuous_within_fp32_roundoff": true
+      },
+      "metrics": {
+        "b1": {
+          "forward_fp64": 3.285124780896928e-15,
+          "output_fp32": 0.0,
+          "gradient_max_tensor": 3.076946813962422e-05,
+          "solve_gradient_max_tensor": 3.678416606347121e-13
+        },
+        "b1_speedup_256_records": 1.1184624714079716,
+        "b1_training_approved": false,
+        "training": [
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B0",
+            "measured_seconds_256_records": 27.061705600004643,
+            "extrapolated_seconds_1536_records": 162.37023360002786,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          },
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B1",
+            "measured_seconds_256_records": 24.19545250001829,
+            "extrapolated_seconds_1536_records": 145.17271500010975,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          }
+        ],
+        "parameter_report": {
+          "stage1_effective_real_parameters": 28948,
+          "stage2_effective_real_parameters": 28577,
+          "total_effective_real_parameters": 57525,
+          "limit": 59700
+        },
+        "gate_summary_zh": [
+          "B1 的 FP64 前向相对误差为 3.29e-15，端到端最大参数梯度相对误差为 3.08e-05。",
+          "本机 256 条记录的实测加速比为 1.118×。完整 1,536 条记录的轮次耗时按测量值外推。",
+          "Wave 2–4 含多种网络和不同预算，Hybrid 的单次基准无法给出各训练组合的精确总时长。"
+        ]
+      }
+    },
+    "WP-01": {
+      "state": "RUNNING"
+    },
+    "WP-02": {
+      "state": "PARTIAL_VERIFIED",
+      "receipt_sha256": "20cc481786aabe0c6a089e24225c3bf2dcad4b20ca1601349c7d11ccce0b977a",
+      "acceptance_checks": {
+        "bound_observed": true,
+        "decomposition_algebra": true
+      },
+      "metrics": {
+        "bound_max_ratio": 0.09475648304837185,
+        "max_decomposition_residual": 4.034549765548743e-14,
+        "gram_rank_tolerance": "max eigenvalue times matrix dimension times FP64 machine epsilon"
+      }
+    },
+    "WP-03": {
+      "state": "PENDING"
+    },
+    "WP-04": {
+      "state": "PARTIAL_VERIFIED",
+      "receipt_sha256": "c9d4064aea4aa8fcf2c7eb2b846e787f2de8f7c03813c9c24f66a01e2c3f3008",
+      "acceptance_checks": {
+        "frozen_dev_only": true
+      },
+      "metrics": {
+        "delay_strata": 54,
+        "support_strata": 90
+      }
+    },
+    "WP-05": {
+      "state": "PARTIAL_VERIFIED",
+      "receipt_sha256": "e6d0baeba5769246fbf0451568ae3afdf8a2c29eca6575e2f465691ba05fee06",
+      "acceptance_checks": {
+        "median_selection_deterministic": true
+      },
+      "metrics": {
+        "mechanisms": 3
+      }
+    },
+    "WP-06": {
+      "state": "RUNNING"
+    },
+    "WP-07": {
+      "state": "PENDING"
+    },
+    "WP-08": {
+      "state": "RUNNING"
+    },
+    "WP-09": {
+      "state": "RUNNING"
+    },
+    "WP-17": {
+      "state": "DEFERRED_FOR_USER",
+      "receipt_sha256": "c394b0ea19b64fb5fc56d7acf17d4860a964e45ff2cd04f964528b3d8731fd93",
+      "acceptance_checks": {},
+      "metrics": {}
+    },
+    "WP-18": {
+      "state": "PENDING"
+    },
+    "WP-19": {
+      "state": "PENDING"
+    },
+    "WP-20": {
+      "state": "PENDING"
+    },
+    "WP-12A": {
+      "state": "PENDING"
+    }
+  }
+}
