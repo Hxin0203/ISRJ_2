@@ -11,3 +11,5 @@ WP-23 的 RTX 4060 基准采用 256 条记录、每 32 条记录一次优化器�
 WP-17 的欺骗干扰变体复现与 WP-19 的欺骗干扰变换已延期。WP-18 使用冻结的双目标数据，WP-19 继续运行接收端模板、I/Q 和 ADC 失配实验。WP-08 的本机冻结数据支持通用 `K` 扫描，缺少 `0.10 μs` 专题所需的宽度组件。
 
 Wave 1 进入终态后，控制器将写入 `outputs/rev_supp_local_20261207/GATE_1_REPORT.md`，并同步可审阅摘要。Wave 2–4 等待用户确认。巡检在本轮 Gate 1 到达后结束。
+
+每两小时的独立核验由 `tools/rev_supp_20261207/start_two_hour_audit.ps1` 启动。核验检查派发依赖、准入采样、真实进程、最近产物及回执哈希。`outputs/rev_supp_local_20261207/TWO_HOUR_AUDIT_SCHEDULE.json` 保存上次和下次核验，`TWO_HOUR_AUDIT_LOG.md` 记录每轮摘要。Gate 1 结束本轮核验。30 分钟巡检继续负责快速恢复控制器。
