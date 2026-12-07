@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "override_id": "USER_OVERRIDE_LOCAL_EXEC_20261207",
+  "issued_date_local": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "scope": "ISRJ_2 ReCoVP-Hybrid IEEE TAES/TSP supplementary experiments and training (WP-00 through WP-25)",
+  "user_instruction_summary": "Run all new training and evaluation on the local workstation so that Server B (rsdr-b) experiments for Paper 1 are NOT affected.",
+  "execution_host": {
+    "hostname": "DESKTOP-RHKS2SI",
+    "workspace_root": "G:/Project Code/ISRJ_222",
+    "output_root": "G:/Project Code/ISRJ_222/outputs/rev_supp_local_20261207",
+    "data_root": "G:/Project Code/ISRJ_222/data/rev_supp_local_20261207",
+    "evidence_root": "G:/Project Code/ISRJ_222/evidence/outputs/rev_supp_local_20261207",
+    "temp_root": "G:/Project Code/ISRJ_222/outputs/rev_supp_local_20261207/_tmp",
+    "python_executable": "C:/Users/admin/AppData/Local/Programs/Python/Python313/python.exe",
+    "torch_version": "2.9.1+cu126",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12600KF (10 cores / 16 threads)",
+    "ram_total_gb": 31.82,
+    "gpu_index": 0,
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+    "gpu_vram_total_mib": 8188,
+    "disk_guard": {
+      "forbid_c_drive_writes": true,
+      "c_free_gb_at_issue": 10.7,
+      "g_free_gb_at_issue": 2310.8
+    }
+  },
+  "server_b_policy": {
+    "ssh_alias": "rsdr-b",
+    "compute_allowed": false,
+    "training_allowed": false,
+    "evaluation_allowed": false,
+    "modify_or_stop_remote_jobs": false,
+    "readonly_scp_small_checkpoints_only": true,
+    "readonly_scp_note": "Only read-only copy of tiny frozen .pt weights (<15 MB total) that are absent locally; never launch GPU/CPU workloads on rsdr-b."
+  },
+  "supersedes_for_this_suite": [
+    "Historical rule prohibiting local workstation training in AGENTS.md (ONLY for rev_supp_local_20261207 while Paper 1 runs on rsdr-b; frozen server-B guard scripts MUST remain unmodified)."
+  ],
+  "unchanged_hard_rules": [
+    "Keep seed 97 / epoch 512 (SHA-256: 432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed) and all historical outputs/checkpoints strictly read-only.",
+    "Do NOT start MCA-ADMM or FNet work.",
+    "Do NOT modify or push to origin (Paper 1). Sync reviewable artifacts ONLY to paper2 (Hxin0203/ISRJ_2).",
+    "Do NOT mix RTX 4060 local timing measurements with historical Server B RTX 5060 Ti timing measurements; label device explicitly in every table.",
+    "WP-14 (CVED-Net retraining) and WP-24 (ReCoVP-Hybrid v2 architecture/distribution change) remain gated until explicit user confirmation."
+  ]
+}
