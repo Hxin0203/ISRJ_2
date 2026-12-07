@@ -1,0 +1,150 @@
+{
+  "en": {
+    "lines": 554,
+    "bytes": 65926,
+    "total_count_vs_v16": {
+      "v16": 10626,
+      "v17": 8071,
+      "delta_pct": -24.0
+    },
+    "prose_only_vs_v16": {
+      "v16": 7969,
+      "v17": 5481,
+      "delta_pct": -31.2
+    },
+    "abstract_count": 210,
+    "abstract_digits": [],
+    "sec1_digits": [],
+    "sec2_3_leaks": [],
+    "equations_1_to_24": true,
+    "figures_count": 9,
+    "missing_figures": [],
+    "tables": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tables_3_to_7_identical_to_v16": true,
+    "refs_count": 24,
+    "refs_monotonic_1_to_24": true,
+    "rsdr_hits": 0,
+    "cvednet_bad_hits": 0,
+    "suspicious_total": 0,
+    "clean_text_byte_identical": true,
+    "u3000": 0,
+    "emdash": 0,
+    "double_emdash": 0,
+    "stylometry": {
+      "word_count": 10150,
+      "sentence_count": 625,
+      "burstiness_cv": 0.8389,
+      "lexical_diversity": 0.7861,
+      "ai_ngram_density": 0.0,
+      "matched_markers": [],
+      "score": 0.0325,
+      "density_tier": "low",
+      "confidence_level": "CLEAN"
+    },
+    "sections_v17": {
+      "HEADER": 74,
+      "## Abstract": 229,
+      "## 1 Introduction": 604,
+      "## 2 Signal model and selective restoration problem": 1008,
+      "## 3 Proposed ReCoVP-Hybrid methodology": 1594,
+      "## 4 Simulation experiments and analysis": 3531,
+      "## 5 Discussion and conclusion": 245,
+      "## Supplementary material and declarations": 113,
+      "## References": 673
+    },
+    "sections_v16": {
+      "HEADER": 79,
+      "## Abstract": 433,
+      "## 1 Introduction": 900,
+      "## 2 Signal model and selective restoration problem": 1411,
+      "## 3 Proposed ReCoVP-Hybrid methodology": 2204,
+      "## 4 Simulation experiments and analysis": 4356,
+      "## 5 Discussion and conclusion": 391,
+      "## Supplementary material": 74,
+      "## Declarations": 105,
+      "## References": 673
+    }
+  },
+  "zh": {
+    "lines": 554,
+    "bytes": 59463,
+    "total_count_vs_v16": {
+      "v16": 14072,
+      "v17": 7799,
+      "delta_pct": -44.6
+    },
+    "prose_only_vs_v16": {
+      "v16": 13235,
+      "v17": 7121,
+      "delta_pct": -46.2
+    },
+    "abstract_count": 383,
+    "abstract_digits": [],
+    "sec1_digits": [],
+    "sec2_3_leaks": [],
+    "equations_1_to_24": true,
+    "figures_count": 9,
+    "missing_figures": [],
+    "tables": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tables_3_to_7_identical_to_v16": true,
+    "refs_count": 24,
+    "refs_monotonic_1_to_24": true,
+    "rsdr_hits": 0,
+    "cvednet_bad_hits": 0,
+    "suspicious_total": 0,
+    "clean_text_byte_identical": true,
+    "u3000": 0,
+    "emdash": 3,
+    "double_emdash": 0,
+    "stylometry": {
+      "word_count": 7153,
+      "sentence_count": 431,
+      "burstiness_cv": 1.1616,
+      "lexical_diversity": 0.7259,
+      "ai_ngram_density": 0.0,
+      "matched_markers": [],
+      "score": 0.0625,
+      "density_tier": "low",
+      "confidence_level": "CLEAN"
+    },
+    "sections_v17": {
+      "HEADER": 102,
+      "## 摘要": 425,
+      "## 1 引言": 1041,
+      "## 2 信号模型与选择性恢复问题": 1078,
+      "## 3 ReCoVP-Hybrid 两阶段波形恢复方法": 1821,
+      "## 4 仿真实验与结果分析": 2757,
+      "## 5 讨论与结论": 402,
+      "## 补充材料与声明": 169,
+      "## 参考文献": 4
+    },
+    "sections_v16": {
+      "HEADER": 103,
+      "## 摘要": 723,
+      "## 1 引言": 1807,
+      "## 2 信号模型与选择性恢复问题": 2066,
+      "## 3 ReCoVP-Hybrid 两阶段波形恢复方法": 3466,
+      "## 4 仿真实验与结果分析": 4853,
+      "## 5 讨论与结论": 764,
+      "## 补充材料": 118,
+      "## 声明": 168,
+      "## 参考文献": 4
+    }
+  }
+}
