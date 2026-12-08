@@ -1,3 +1,4 @@
+param([switch]$Wave2A)
 $ErrorActionPreference = 'Stop'
 $revRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 if ($env:COMPUTERNAME -ne 'DESKTOP-RHKS2SI' -or $revRoot -notlike 'G:\*') {
@@ -18,6 +19,10 @@ $env:OMP_NUM_THREADS = '2'
 $revAuthorization = Get-Content -LiteralPath (Join-Path $revRoot 'handoff/codex_taes_tsp_20261207/USER_OVERRIDE_LOCAL_EXEC_20261207.json') -Raw | ConvertFrom-Json
 $revPython = $revAuthorization.execution_host.python_executable
 $revWatchdog = Join-Path $PSScriptRoot 'watchdog_check.py'
+if ($Wave2A) {
+    & $revPython -B (Join-Path $PSScriptRoot 'local_queue_controller.py') --register-wave2a
+    if ($LASTEXITCODE -ne 0) { throw 'Wave 2A registration failed' }
+}
 $revExisting = Get-CimInstance Win32_Process -Filter "Name = 'python.exe'" | Where-Object {
     $_.CommandLine -and $_.CommandLine.Contains($revWatchdog) -and $_.CommandLine.Contains('--loop')
 }

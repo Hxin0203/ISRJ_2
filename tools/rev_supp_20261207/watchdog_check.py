@@ -6,11 +6,16 @@ import time
 
 from common import HANDOFF, OUT, STATE, append_line, guard, now, read, resources
 from local_queue_controller import CONTROLLER, TERMINAL, matching_processes, spawn, task_dir
+from wave2a_plan import REGISTRY
 
 LOG = HANDOFF / 'WATCHDOG_LOG.md'
 
 
 def inspect_queue():
+    if REGISTRY.is_file() and 'GATE_2A' in read(STATE)['gates']:
+        from wave2a_queue import watchdog
+
+        return watchdog()
     snapshot = resources()
     free = {drive: shutil.disk_usage(drive + ':/').free / (1024**3) for drive in ('C', 'G')}
     state = read(STATE)
@@ -47,7 +52,8 @@ if __name__ == '__main__':
         try:
             finished = inspect_queue()
         except Exception as error:
-            append_line(LOG, f'- {now()} 巡检失败 {type(error).__name__} {error}')
+            log = OUT / 'WATCHDOG_LOG.md' if REGISTRY.is_file() else LOG
+            append_line(log, f'- {now()} 巡检失败 {type(error).__name__} {error}')
             if not options.loop:
                 raise
             finished = False

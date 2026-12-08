@@ -1,0 +1,56 @@
+{
+  "state": "COMPLETED_VERIFIED",
+  "benchmarked_utc": "2026-12-08T06:43:04+00:00",
+  "solver": "B0",
+  "effective_record_batch": 32,
+  "requested_probe_budget_seconds": 60,
+  "elapsed_seconds": 40.605948899989016,
+  "microbatch_records": 4,
+  "candidates": [
+    {
+      "microbatch_records": 2,
+      "feasible": true,
+      "seconds_per_update": 3.241620499989949,
+      "estimated_seconds_per_epoch": 155.59778399951756,
+      "warmups": 1,
+      "timed_updates": 1,
+      "peak_allocated_bytes": 1457177088,
+      "peak_reserved_bytes": 1782579200
+    },
+    {
+      "microbatch_records": 4,
+      "feasible": true,
+      "seconds_per_update": 3.185712300008163,
+      "estimated_seconds_per_epoch": 152.91419040039182,
+      "warmups": 1,
+      "timed_updates": 2,
+      "peak_allocated_bytes": 2881469952,
+      "peak_reserved_bytes": 3638558720
+    },
+    {
+      "microbatch_records": 8,
+      "feasible": true,
+      "seconds_per_update": 3.2459064499707893,
+      "estimated_seconds_per_epoch": 155.80350959859788,
+      "warmups": 1,
+      "timed_updates": 2,
+      "peak_allocated_bytes": 5714498560,
+      "peak_reserved_bytes": 7199522816
+    }
+  ],
+  "admission": {
+    "observed_utc": "2026-12-08T06:42:19+00:00",
+    "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_percent": 36.0,
+    "vram_used_mib": 1607,
+    "vram_capacity_mib": 8188,
+    "ram_percent": 52.325495519279464,
+    "ram_total_bytes": 34164105216,
+    "ram_available_bytes": 16287567872
+  },
+  "inputs": {
+    "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+  },
+  "source_sha256": "f3f951b2155462b7404269f62ffaa2d8ceabc310dce03d0872c878ca64b096e3"
+}

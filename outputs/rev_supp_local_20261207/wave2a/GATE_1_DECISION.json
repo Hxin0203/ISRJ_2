@@ -1,0 +1,24 @@
+{
+  "issued_utc": "2026-12-08T06:50:54+00:00",
+  "authorization": "User approved Wave 2A Route I in this chat",
+  "gate1_commit": "c03553a8849b4892453a0ea5efc9ecdefd95f71a",
+  "wp": [
+    "WP-10",
+    "WP-12B",
+    "WP-15",
+    "WP-13"
+  ],
+  "solver_training": "B0",
+  "solver_inference": "B1 when validated",
+  "excluded": [
+    "WP-14",
+    "WP-17",
+    "WP-19 deferred subitems",
+    "WP-22",
+    "WP-24",
+    "Wave 2B"
+  ],
+  "gpu_percent_strict_lt": 90,
+  "physical_memory_percent_strict_lt": 85,
+  "effective_record_batch": 32
+}

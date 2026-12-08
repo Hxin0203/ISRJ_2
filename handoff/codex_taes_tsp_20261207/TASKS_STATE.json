@@ -32,9 +32,19 @@
   "gates": {
     "GATE_1": {
       "after_wave": 1,
-      "status": "WAITING_USER_CONFIRMATION",
+      "status": "APPROVED_WAVE_2A",
       "purpose": "Review SOJ/Coherent-CPI drop (WP-17), dynamic K rescue on 0.10 us (WP-08), positive-SNR E0 attribution (WP-09), and B1 single-RHS speedup & gradient equivalence (WP-23) before committing heavy Wave 2-4 training hours.",
       "report": "outputs/rev_supp_local_20261207/GATE_1_REPORT.md"
+    },
+    "GATE_2A": {
+      "status": "PENDING",
+      "after": [
+        "WP-10",
+        "WP-12B",
+        "WP-15",
+        "WP-13"
+      ],
+      "decision": "outputs/rev_supp_local_20261207/wave2a/GATE_1_DECISION.json"
     }
   },
   "excluded_methods": [
@@ -955,7 +965,7 @@
       "wave": 2,
       "priority": "P0",
       "kind": "train_and_eval",
-      "status": "PENDING",
+      "status": "RUNNING",
       "requires_auth": false,
       "depends_on": [
         "WP-23"
@@ -969,7 +979,11 @@
       "output_dir": "outputs/rev_supp_local_20261207/WP10_supervision",
       "done_receipt": "outputs/rev_supp_local_20261207/WP10_supervision/DONE.json",
       "est_hours_rtx4060": 42.0,
-      "notes": "ReCoVP-Hybrid & PlainUNet x {clean S, indep S+E', same S+E} x 3 seeds (17,41,97) x 256 ep + unweighted L_wav check. Duration depends strongly on WP-23 B1 speedup!"
+      "notes": "ReCoVP-Hybrid & PlainUNet x {clean S, indep S+E', same S+E} x 3 seeds (17,41,97) x 256 ep + unweighted L_wav check. Duration depends strongly on WP-23 B1 speedup!",
+      "started_utc": "2026-12-08T06:51:30+00:00",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a"
     },
     {
       "id": "WP-12B",
@@ -992,7 +1006,10 @@
       "output_dir": "outputs/rev_supp_local_20261207/WP12B_fair_controls",
       "done_receipt": "outputs/rev_supp_local_20261207/WP12B_fair_controls/DONE.json",
       "est_hours_rtx4060": 45.0,
-      "notes": "PlainUNet, PlainUNet-Tail, PlainUNet-Template (~59k), and TC-EqCUNet (~58k bias-free complex equivariant + 4-ch matched features, no VP) x 3 seeds (17,41,97) x 512 ep (save 256 snapshot too)."
+      "notes": "PlainUNet, PlainUNet-Tail, PlainUNet-Template (~59k), and TC-EqCUNet (~58k bias-free complex equivariant + 4-ch matched features, no VP) x 3 seeds (17,41,97) x 512 ep (save 256 snapshot too).",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a"
     },
     {
       "id": "WP-13",
@@ -1015,7 +1032,10 @@
       "output_dir": "outputs/rev_supp_local_20261207/WP13_sota",
       "done_receipt": "outputs/rev_supp_local_20261207/WP13_sota/DONE.json",
       "est_hours_rtx4060": 75.0,
-      "notes": "STRICTLY EXCLUDE MCA-ADMM and FNet. Include CV-FISTA-Net [12] (~60k & standard, L in {4,8,12,16}), MREDNet [9] (same+clean), CV-Attn-UNet [10] (~60k), DEV-tuned Max-TF/GMM-OMP, Oracle BCS reference, optional WAMF [7] & CV-LISTA-CP."
+      "notes": "STRICTLY EXCLUDE MCA-ADMM and FNet. Include CV-FISTA-Net [12] (~60k & standard, L in {4,8,12,16}), MREDNet [9] (same+clean), CV-Attn-UNet [10] (~60k), DEV-tuned Max-TF/GMM-OMP, Oracle BCS reference, optional WAMF [7] & CV-LISTA-CP.",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a"
     },
     {
       "id": "WP-15",
@@ -1039,7 +1059,10 @@
       "output_dir": "outputs/rev_supp_local_20261207/WP15_sym_ablation512",
       "done_receipt": "outputs/rev_supp_local_20261207/WP15_sym_ablation512/DONE.json",
       "est_hours_rtx4060": 55.0,
-      "notes": "Seeds (17,41,97) x 512 ep: stage1_only_29k, stage1_only_matched_58k, refiner_only_29k (pair with TC-EqCUNet 58k & stage1_of_full)."
+      "notes": "Seeds (17,41,97) x 512 ep: stage1_only_29k, stage1_only_matched_58k, refiner_only_29k (pair with TC-EqCUNet 58k & stage1_of_full).",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a"
     },
     {
       "id": "WP-11",

@@ -205,8 +205,26 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--controller', action='store_true')
     parser.add_argument('--worker', nargs=3, metavar=('WP', 'PULSES', 'ATTEMPT'))
+    parser.add_argument('--register-wave2a', action='store_true')
+    parser.add_argument('--wave2a', action='store_true')
+    parser.add_argument('--wave2a-worker', nargs=3, metavar=('JOB', 'MICRO', 'ATTEMPT'))
     arguments = parser.parse_args()
-    if arguments.worker:
+    if arguments.register_wave2a:
+        from wave2a_plan import register
+
+        guard()
+        result=register()
+        print(f'Wave 2A registered: {len(result["jobs"])} jobs',flush=True)
+    elif arguments.wave2a:
+        from wave2a_queue import controller as controller_2a
+
+        controller_2a()
+    elif arguments.wave2a_worker:
+        from wave2a_queue import run_worker
+
+        job,micro,attempt=arguments.wave2a_worker
+        run_worker(job,int(micro),int(attempt))
+    elif arguments.worker:
         name, batch, attempt = arguments.worker
         worker(name, int(batch), int(attempt))
     elif arguments.controller:

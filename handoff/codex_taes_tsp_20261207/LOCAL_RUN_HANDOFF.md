@@ -12,6 +12,14 @@ WP-17 的欺骗干扰变体复现与 WP-19 的欺骗干扰变换已延期。WP-1
 
 Wave 1 进入终态后，控制器将写入 `outputs/rev_supp_local_20261207/GATE_1_REPORT.md`，并同步可审阅摘要。Wave 2–4 等待用户确认。巡检在本轮 Gate 1 到达后结束。
 
-每两小时核验已迁入 Codex「定时任务」，名称为「ISRJ_2 本机流水线两小时巡检」，任务 ID 为 `80f10e07-d44d-4e39-9266-7238be1fa7aa`。核验会在当前聊天记录真实进展，并在 Gate 1 结束。`outputs/rev_supp_local_20261207/TWO_HOUR_AUDIT_SCHEDULE.json` 记录迁移状态，`TWO_HOUR_AUDIT_LOG.md` 保存旧的本机核验回执。30 分钟巡检负责本机控制器的快速恢复。
+Wave 1 的 Codex「ISRJ_2 本机流水线两小时巡检」在 Gate 1 结束时关闭，原任务 ID 为 `80f10e07-d44d-4e39-9266-7238be1fa7aa`。`outputs/rev_supp_local_20261207/TWO_HOUR_AUDIT_SCHEDULE.json` 记录迁移状态，`TWO_HOUR_AUDIT_LOG.md` 保存旧的本机核验回执。
 
 2026-12-07 晚间追加三项 Wave 1 补充评测。WP-02C 按冻结数据的原生 SNR 和 JSR 对理论能量分解分层。WP-06C 从冻结的背景得分计算尾部统计和经拟合校准的检验。WP-23C 补测本机 CUDA 分模块耗时和单核、多核 CPU 耗时。本轮追加任务与 WP-12A 共用原队列。登记回执位于 `outputs/rev_supp_local_20261207/WAVE1_SUPPLEMENT_ENQUEUE.json`。
+
+## Wave 2A 路线 I
+
+用户已确认 Gate 1 并授权 WP-10、WP-12B、WP-15 和 WP-13。`start_local_queue.ps1 -Wave2A` 登记这四个工作包，启动同一套本机控制器和 30 分钟巡检。本轮巡检记录写入 `outputs/rev_supp_local_20261207/WATCHDOG_LOG.md`。`outputs/rev_supp_local_20261207/wave2a/REGISTRY.json` 固定作业身份，`QUEUE_STATE.json` 记录各作业状态，`MICROBATCH_PROBE.json` 保存 B0 探测回执。每轮恢复目录同时提交检查点和哈希回执，恢复时核验模型、优化器和随机数状态。每 32 轮另存里程碑。
+
+训练使用 B0。历史 256 轮学习率曲线用于前 256 轮，512 轮对照从第 257 轮开始使用固定学习率 `2e-6`。独立噪声参考以冻结 TRAIN 噪声功率及固定种子构造，输入波形仍来自冻结 TRAIN。若本机缺少 Plain U-Net seed 97 的历史 256 轮同噪声权重，WP-10 等待复用 WP-12B 的对应 256 轮里程碑，并记录权重来源。
+
+WP-13 的现代基线采用统一输入和预算下的本地适配，具体公式和与发表实现的差异见 `tools/rev_supp_20261207/SOURCE_AND_FORMULA_AUDIT.md`。旧 BCS 作为非盲支持上界参照并标明侧信息。输出按独立校准、独立评价和 145 格主表保留父场景计数。Gate 2A 由控制器生成，Wave 2B 等待用户确认。
