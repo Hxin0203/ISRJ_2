@@ -1,0 +1,507 @@
+{
+  "created_utc": "2026-12-08T05:09:00+00:00",
+  "report_sha256": "4b96ba8d216a0edc89ca6e913a4686aaf25d4219d6c2e1de956376d1a4f76808",
+  "work_packages": {
+    "WP-00": {
+      "status": "COMPLETED_VERIFIED",
+      "receipt_sha256": "e0c45c18bf6828a3a954de8e988f2dd87936930b0f99e8024e40f9e7a672d5c0",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP00_protocol/DEV256_SMOKE.json": "5a24062df7f07b77e00ab8e5e51c2e174200677eb1c715ade4eb758109d8151b",
+        "outputs/rev_supp_local_20261207/WP00_protocol/ENV_SNAPSHOT.json": "e0ec0497da5b931b88e4e6ec17099b08efc37be4734f8ace36dff38cc114b583",
+        "outputs/rev_supp_local_20261207/WP00_protocol/MODEL_IDENTITY_TABLE.csv": "c7973e24c97ce1b2fe91eba1e0732bcffb3b4c7b4c5dda51397837b157fdd119",
+        "outputs/rev_supp_local_20261207/WP00_protocol/PARENT_OVERLAP_MATRIX.csv": "0e22d8bfb8f79d07424114f3cf1a60cdf247c81d64f72e275eefc6455e98775f",
+        "outputs/rev_supp_local_20261207/WP00_protocol/PROTOCOL_SPEC.json": "cc15ce94d34fdcc371c027b6faffba25e86e355924d57de90989dfdfdae9cfd7",
+        "outputs/rev_supp_local_20261207/WP00_protocol/SOURCE_VS_MANUSCRIPT_DIFF.md": "7fd522928cf4b552002519ddbf6b3e404d6cdfd0ddc8dccf12bc2c9195415125",
+        "outputs/rev_supp_local_20261207/WP00_protocol/PARENT_OVERLAP_MATRIX_SOURCE_BOUND.csv": "1bbf0c132c2875aeba5ef00dab44bab0598e6f1352bf66f7531f175c66fad839",
+        "outputs/rev_supp_local_20261207/WP00_protocol/PARENT_PROVENANCE.json": "d754b87f5b18fcaf293715216b3b47bc885c403f771532e8a9c8d6ad87f151d6",
+        "outputs/rev_supp_local_20261207/_frozen_imports/INDEPENDENT_HASH_AUDIT.json": "869418dd95202596b1cebad41dd91dd3d9e4d650512af28357c8a57f35aeecd9"
+      },
+      "completed_utc": "2026-12-07T15:04:55+00:00",
+      "key_metrics": {
+        "pd": {
+          "local": 0.8828125,
+          "historical": 0.8828125,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "frame_pfa_jammer": {
+          "local": 0.06380208333333333,
+          "historical": 0.06380208333333333,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "sjrif_db": {
+          "local": 11.190736449068524,
+          "historical": 11.19073656969084,
+          "absolute_delta": 1.206223156913211e-07,
+          "within_tolerance": true
+        },
+        "damage": {
+          "local": 0.05112005279703319,
+          "historical": 0.051120076393936266,
+          "absolute_delta": 2.359690307734974e-08,
+          "within_tolerance": true
+        },
+        "u_nmse": {
+          "local": 0.040196665395245565,
+          "historical": 0.040196665093529,
+          "absolute_delta": 3.0171656145716597e-10,
+          "within_tolerance": true
+        },
+        "imported_checkpoint_sha_verified": 14
+      },
+      "deferred_subitems": {}
+    },
+    "WP-23": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "a73f8da7049f19651de8ab8798c45b1507c7c8de965207bf1279c159b888441b",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP23_profiling/SOLVER_ERRORS.csv": "f7a62b727d508efcc87e0d3aad2961d05209422d85cd89b2048e43dc45e80751",
+        "outputs/rev_supp_local_20261207/WP23_profiling/SOLVER_VALIDATION.json": "62cd86c08c73508bb05d7d4c491b076b0ca78892925bb3fc73c10a81955996f0",
+        "outputs/rev_supp_local_20261207/WP23_profiling/RTX4060_LATENCY.csv": "062a17995224551070120545e77fb0efcf15f13ccc292c06a75ed194f65fef44",
+        "outputs/rev_supp_local_20261207/WP23_profiling/RTX4060_TRAINING_THROUGHPUT.csv": "c081d54fac5aba0ca8eaab3856b12142b21f55389daeb568cdf818915a5a93c8",
+        "outputs/rev_supp_local_20261207/WP23_profiling/SOLVER_SUMMARY.json": "1fa210a087e84ef7890895dbd084471bf0834e5e3aa467b4348ea3fbce91ebad"
+      },
+      "completed_utc": "2026-12-07T14:49:50+00:00",
+      "key_metrics": {
+        "b1": {
+          "forward_fp64": 3.285124780896928e-15,
+          "output_fp32": 0.0,
+          "gradient_max_tensor": 3.076946813962422e-05,
+          "solve_gradient_max_tensor": 3.678416606347121e-13
+        },
+        "b1_speedup_256_records": 1.1184624714079716,
+        "b1_training_approved": false,
+        "training": [
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B0",
+            "measured_seconds_256_records": 27.061705600004643,
+            "extrapolated_seconds_1536_records": 162.37023360002786,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          },
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B1",
+            "measured_seconds_256_records": 24.19545250001829,
+            "extrapolated_seconds_1536_records": 145.17271500010975,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          }
+        ],
+        "parameter_report": {
+          "stage1_effective_real_parameters": 28948,
+          "stage2_effective_real_parameters": 28577,
+          "total_effective_real_parameters": 57525,
+          "limit": 59700
+        },
+        "gate_summary_zh": [
+          "B1 的 FP64 前向相对误差为 3.29e-15，端到端最大参数梯度相对误差为 3.08e-05。",
+          "本机 256 条记录的实测加速比为 1.118×。完整 1,536 条记录的轮次耗时按测量值外推。",
+          "Wave 2–4 含多种网络和不同预算，Hybrid 的单次基准无法给出各训练组合的精确总时长。"
+        ]
+      },
+      "deferred_subitems": {
+        "profiling_breakdown": "Module-level CUDA timings, CPU timings and full MAC/FLOP accounting pending",
+        "gradient_coverage": "64 sampled pulses for gradient comparison; full DEV metrics for B1",
+        "runtime_reestimate": "A Hybrid-only benchmark cannot certify training runtime for other architectures"
+      }
+    },
+    "WP-01": {
+      "status": "COMPLETED_VERIFIED",
+      "receipt_sha256": "05dafcb0b4690356fa7f5de4887804563206b5f6ce85f2fc1ea42b51751b80f7",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP01_roc_contrast/ROC_2048.csv": "9004e5f00adabc7d20e115fd0c7abe72b814c944d7105dcaf30a4898e080892c",
+        "outputs/rev_supp_local_20261207/WP01_roc_contrast/EQUAL_FA_INTERP.csv": "adc4b765e42a5dcc4677a41bbffe827e940dc762005bf0f676a66be0a370a6b4",
+        "outputs/rev_supp_local_20261207/WP01_roc_contrast/CONTRAST_METRICS.csv": "53332d93f721a0e7d389c43d39764a6d7e706ea9775c889db2cddd6eda9f1c4c",
+        "outputs/rev_supp_local_20261207/WP01_roc_contrast/Fig_ROC_2048.png": "ed48969592ff315ae40ee23d08cedcface863df4475264f9b2f0b3c25322f6ce",
+        "outputs/rev_supp_local_20261207/WP01_roc_contrast/Fig_ROC_2048.pdf": "5e4dbd237a3fbe856b1f8f0432ea09aced2dd7f0c2afdda30bdd4f3d516c1505",
+        "outputs/rev_supp_local_20261207/WP01_roc_contrast/ROC_SUMMARY.json": "24e10561659e04e3ef2d7d2cf2229f8ee7ec7bb07bc700ef1c74502db367e24c"
+      },
+      "completed_utc": "2026-12-07T18:34:46+00:00",
+      "key_metrics": {
+        "physical_parents": 2048,
+        "bootstrap_repeats": 4000,
+        "methods": [
+          "Hybrid",
+          "Hybrid Stage 1",
+          "PlainUNet",
+          "U-Net-Tail",
+          "CVED-Net",
+          "Max-TF",
+          "GMM-OMP"
+        ],
+        "pAUC_normalized": false,
+        "interval": "percentile; common physical-parent weights across methods and mechanisms",
+        "operating_point": "descriptive interpolation on evaluation data"
+      },
+      "deferred_subitems": {}
+    },
+    "WP-02": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "20cc481786aabe0c6a089e24225c3bf2dcad4b20ca1601349c7d11ccce0b977a",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP02_theory/BOUND_TIGHTNESS.csv": "1b129ab15e4bbce978ae27fed6a3ec16c4cb5cba9692c41d5770d26403d41680",
+        "outputs/rev_supp_local_20261207/WP02_theory/GRAM_COND.csv": "18aac529673448d91e8e4091e878284e04854220e70d39f7f9e964d37e57d042",
+        "outputs/rev_supp_local_20261207/WP02_theory/EQ20_DECOMP.csv": "4a27fd606d01ed3da301593c1914fe1d7997604cb87d3fcd35ed4cbe7571093e",
+        "outputs/rev_supp_local_20261207/WP02_theory/THEORY_SUMMARY.json": "b4eb07f1d7258d3b88851f2e3a2f7ee9c8c14a99ae99815b4ccb39d3be911a50"
+      },
+      "completed_utc": "2026-12-07T14:59:40+00:00",
+      "key_metrics": {
+        "bound_max_ratio": 0.09475648304837185,
+        "max_decomposition_residual": 4.034549765548743e-14,
+        "gram_rank_tolerance": "max eigenvalue times matrix dimension times FP64 machine epsilon"
+      },
+      "deferred_subitems": {
+        "condition_strata_and_plot": "Aggregate tables by held-out split and mechanism; SNR/JSR breakdown and figure pending"
+      }
+    },
+    "WP-03": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "f2bd46dc34a5c60629775fd9ef5982131b04f637bbfc61c07bff268cee9dac12",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP03_equivariance/COMPLEX_SCALE_EQUIVARIANCE.csv": "12bfd25a61d88447c495202be6a348084ebea60167b1e06e96d697375603609b"
+      },
+      "completed_utc": "2026-12-07T17:44:55+00:00",
+      "key_metrics": {
+        "hybrid_max_relative_error": 0.0003203739470336586
+      },
+      "deferred_subitems": {}
+    },
+    "WP-04": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "c9d4064aea4aa8fcf2c7eb2b846e787f2de8f7c03813c9c24f66a01e2c3f3008",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP04_delay_match/DELAY_MATCH_STATS.csv": "3315b04f980315d49dcadf7aa90b8eb791e18a16cafbc25ee182e6559de62d88",
+        "outputs/rev_supp_local_20261207/WP04_delay_match/WINDOW_IOU_STATS.csv": "68ca59453424b7a3b47bd7788a13041666838015ce7bee4be5514d797eab95b2"
+      },
+      "completed_utc": "2026-12-07T14:52:28+00:00",
+      "key_metrics": {
+        "delay_strata": 54,
+        "support_strata": 90
+      },
+      "deferred_subitems": {
+        "nominal_delay_and_plot": "Matched-filter truth only, no nominal delay replication; figure pending"
+      }
+    },
+    "WP-05": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "e6d0baeba5769246fbf0451568ae3afdf8a2c29eca6575e2f465691ba05fee06",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP05_interpretability/FROZEN_MECHANISM_GRID.pdf": "7024bfbfa9ea9d96463ba77dbaa37792c5f8bb592719e72078ddf027934ac0d3",
+        "outputs/rev_supp_local_20261207/WP05_interpretability/REFINER_GATE.pdf": "820b495fba0f1a708da6e087ade2a66789579626a69dc84452552f7516fdedf9",
+        "outputs/rev_supp_local_20261207/WP05_interpretability/REFINER_GATE_STATS.csv": "570c0428a044ddebf09c31de305f58f58a31c0d1d5127f35de9e456c04f306a1",
+        "outputs/rev_supp_local_20261207/WP05_interpretability/EXAMPLE_SELECTION_SUMMARY.csv": "79e57586c0aefdcf829dfaf78f6d380456c5c0443b04322c2061fe50a4a95dc7"
+      },
+      "completed_utc": "2026-12-07T14:55:00+00:00",
+      "key_metrics": {
+        "mechanisms": 3
+      },
+      "deferred_subitems": {
+        "raw_overlay": "Detailed plots of archived deception waveform structure and exact atom geometry omitted",
+        "gate_condition_heatmap": "Gate distributions available. SNR/JSR map pending."
+      }
+    },
+    "WP-06": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "ab6d250e1d84da28ba7c7ab52efe69b51f800fd886b7e7784a7b0226627a9d1c",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP06_noise_cfar/MULTI_CFAR_2048.csv": "c1581d6493670961ebaa591ca1904635efe67a72dfe1a3d2b3068185583611d7",
+        "outputs/rev_supp_local_20261207/WP06_noise_cfar/NOISE_DIST_STATS.csv": "60c613d892e9effd442b8c2da8573222c87ac6f17ac05eb22c4a39036afa484b",
+        "outputs/rev_supp_local_20261207/WP06_noise_cfar/NOISE_ACF.csv": "c763f7451986515d6f0228380a7e789f383c4509f4a52892cf643735ea10300f",
+        "outputs/rev_supp_local_20261207/WP06_noise_cfar/NOISE_QQ.csv": "b882ef4ce2479669bf3cd21371120bb357bffcce456dc0988676a61832421609",
+        "outputs/rev_supp_local_20261207/WP06_noise_cfar/NOISE_SUMMARY.json": "6d5c4b98d182000bb7ea2e40eb2f04eb8ce5bfb2c333023458582911228f321d"
+      },
+      "completed_utc": "2026-12-07T17:47:53+00:00",
+      "key_metrics": {
+        "detectors": [
+          "CA",
+          "GO",
+          "SO",
+          "OS"
+        ],
+        "nominal_thresholds": {
+          "CA": 14.036726631195176,
+          "GO": 13.583745781445332,
+          "SO": 14.697888438608661,
+          "OS": 10.240280666984152
+        },
+        "rows": 120,
+        "noise_unit": "one RD cell per physical parent per mechanism",
+        "os_rank": 327,
+        "go_so_geometry": "two reflected halves of 218 reference cells"
+      },
+      "deferred_subitems": {
+        "tail_and_p_values": "Descriptive K-S and A-D with fit-on-sample normalization; calibrated composite-null p-values, 1e-5 empirical tail and final figure pending."
+      }
+    },
+    "WP-07": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "d9fad0de01be12a949fbd3b893d04870ad46b58d091f25e3968a6288ac0ed8cf",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP07_param_est/FROZEN_PARAMETER_ESTIMATION.csv": "8fb72f581a91cf2613abb3ae79de3364b102ef3a888fefbbfbad9f91b8709c23"
+      },
+      "completed_utc": "2026-12-07T17:48:52+00:00",
+      "key_metrics": {
+        "locally_registered_datasets": 3,
+        "rows": 45
+      },
+      "deferred_subitems": {
+        "condition_grid": "Local inputs cover native DEV and two frozen engineering cells. The full requested condition grid is unavailable as frozen arrays.",
+        "snr_gain_reference": "Coherent projected power versus target reference is reported. Noise-relative accumulation gain needs a separate noise-estimation definition."
+      }
+    },
+    "WP-08": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "593c74d837c4739993dc360719f5b3919b8dcaac4983e4ee2d4c0ffbbfc01dc7",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP08_tw_k_sweep/DEV256_K_SWEEP.csv": "f7eac7eb6a802a3c3d5bc459c61ee2d4dc1bcc51c0a18197e7dd4d5bd7b78970",
+        "outputs/rev_supp_local_20261207/WP08_tw_k_sweep/K_SUMMARY.json": "1c268cfdb5a827b0d80cad4e213e805789cb57fc8c992aac2ee39d9bd3eb0a8f"
+      },
+      "completed_utc": "2026-12-07T15:19:01+00:00",
+      "key_metrics": {
+        "dev256_frame_fa_by_K": {
+          "16": 0.06380208333333333,
+          "4": 0.09635416666666667,
+          "8": 0.06770833333333333,
+          "12": 0.06510416666666667,
+          "20": 0.0625,
+          "24": 0.061197916666666664,
+          "32": 0.059895833333333336,
+          "48": 0.061197916666666664,
+          "64": 0.061197916666666664
+        },
+        "gate_summary_zh": [
+          "冻结 DEV256 的 K=16 帧虚警率为 6.38%，K=64 时为 6.12%。",
+          "本机缺少已冻结的切片宽度组件。DEV256 使用原始混合工况，因此这两项读数不能回答 0.10 μs 专题。"
+        ]
+      },
+      "deferred_subitems": {
+        "registered_width_grid": "No local frozen width-specific component archives; cache-miss regeneration excluded"
+      }
+    },
+    "WP-09": {
+      "status": "COMPLETED_VERIFIED",
+      "receipt_sha256": "f9ff55f05415122302a74d93d749e6c6c9631002b84ef27593b303385aaff5a5",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP09_pos_snr_e0/CLEAN_TARGET_E10_BY_SEED.csv": "24feb563bb805a92ac2a5d88c6fcb78ee5884c79f205b6b04b38c67aeef17d85",
+        "outputs/rev_supp_local_20261207/WP09_pos_snr_e0/HISTORICAL_POSITIVE_E0_BY_SEED.csv": "c60c6b7ab36080690dfaa21a59c603050d2ac0c0f9413cc0f711d8d88fe2b480",
+        "outputs/rev_supp_local_20261207/WP09_pos_snr_e0/E10_SUMMARY.json": "c2f3439795b9e70e481629001617064da80270deeea05681844adf07ace189da"
+      },
+      "completed_utc": "2026-12-07T17:50:24+00:00",
+      "key_metrics": {
+        "e10_seed97_positive_grid": {
+          "stage1": 0.618540175967893,
+          "stage2_alone": 0.0027236249594929755,
+          "cross": 0.002950355637193441,
+          "final": 0.624214156580397
+        },
+        "e10_by_seed512_positive_grid": {
+          "17": 0.5010812054024122,
+          "29": 0.4733455405447485,
+          "41": 0.5823315661467846,
+          "53": 0.5503623218370051,
+          "67": 0.5667656090545103,
+          "79": 0.5710909589031605,
+          "97": 0.624214156580397,
+          "109": 0.5746128762478572
+        },
+        "historical_positive_e0": {
+          "97/512": {
+            "stage1_e0": 0.12093007252640987,
+            "stage2_alone_e0": 0.001595257721055082,
+            "cross_e0": 0.005942436021343408,
+            "total_e0": 0.1284677662729851,
+            "historical_e0": 0.12846777573625143,
+            "absolute_difference": 9.463266337217391e-09
+          },
+          "67/256": {
+            "stage1_e0": 0.0219440238174141,
+            "stage2_alone_e0": 0.003006708158325462,
+            "cross_e0": 0.011103059943926134,
+            "total_e0": 0.03605379192259405,
+            "historical_e0": 0.036053792092411045,
+            "absolute_difference": 1.698169938002536e-10
+          }
+        },
+        "gate_summary_zh": [
+          "seed 97 的正 SNR 网格均值中，第一阶段 E10 为 0.61854，第二阶段单独贡献为 0.00272362，交叉项为 0.00295036，总 E10 为 0.624214。",
+          "按历史正 SNR 主表协议，seed 97 的本机合并 E0 为 0.128468。其中第一阶段为 0.12093，第二阶段单独贡献为 0.00159526，交叉项为 0.00594244。"
+        ]
+      },
+      "deferred_subitems": {}
+    },
+    "WP-17": {
+      "status": "DEFERRED_FOR_USER",
+      "receipt_sha256": "c394b0ea19b64fb5fc56d7acf17d4860a964e45ff2cd04f964528b3d8731fd93",
+      "output_sha256": {},
+      "completed_utc": "2026-12-07T15:03:03+00:00",
+      "key_metrics": {},
+      "deferred_subitems": {
+        "A": "Deferred: constructing cross-scene radar deception conditions",
+        "B": "Deferred: constructing coherent radar deception variants",
+        "C": "Deferred: constructing deception variants at controlled pulse fractions"
+      }
+    },
+    "WP-18": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "98f15e46882e91da0deed8d0fc3402dc8deff23edb4b325fadd8c7cfcae60f5d",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP18_multitarget/FROZEN_DUAL_TARGET_FIDELITY.csv": "7b1d525bf7f7616f6f8c284449db22ac4fcdcd8305a849aab98f207d56b4972f"
+      },
+      "completed_utc": "2026-12-07T17:49:19+00:00",
+      "key_metrics": {
+        "physical_parents": 96,
+        "pulses_per_variant": 1
+      },
+      "deferred_subitems": {
+        "controlled_target_spacings": "Frozen dual-target archive only; no new multi-target mixtures",
+        "cross_scene_overlap": "Cross-scene deception variants excluded"
+      }
+    },
+    "WP-19": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "facc629cc31269ce4a234da7f748c8454a5dd4a8ceb31c7e063c626feeb4a389",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP19_receiver_impairments/RECEIVER_ONLY_IMPAIRMENTS.csv": "78a12087c055d116567a97a3cde47d2611ac20b7628c2b11e52345f3d06d4bff"
+      },
+      "completed_utc": "2026-12-07T17:57:52+00:00",
+      "key_metrics": {
+        "physical_parents": 64,
+        "receiver_impairment_cases": 39
+      },
+      "deferred_subitems": {
+        "interference_frequency_variants": "Radar deception signal frequency changes deferred",
+        "interference_mixtures": "Multi-component radar deception mixtures deferred"
+      }
+    },
+    "WP-20": {
+      "status": "COMPLETED_VERIFIED",
+      "receipt_sha256": "cd05f4ef18b7c727a04879ae24a3ad7bbfe43117633a4eed75a30adfd33a95e0",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP20_clutter/BACKGROUND_MISMATCH.csv": "1aa9ff3c7a5d61243e581cff7e203ea3fc64c1f962506e3c792a27587848e3d9"
+      },
+      "completed_utc": "2026-12-07T17:56:25+00:00",
+      "key_metrics": {
+        "physical_parents": 64,
+        "background_cases": 26
+      },
+      "deferred_subitems": {}
+    },
+    "WP-12A": {
+      "status": "COMPLETED_VERIFIED",
+      "receipt_sha256": "9755d1580ba9f059a4239665dbf2da29f7d23a0e95c17b035e60c3b2c1b86735",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/INDEPENDENT_BY_SEED.csv": "3f6452db07adbe2c5f26b9c7f8afa0616922a133c227da012d469056126b0608",
+        "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/INDEPENDENT_SEED_AGGREGATES.csv": "423041493d0a8a213eef26477691d64f9577937856cced105483cb05a00e63bf",
+        "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/MAIN145_BY_SEED.csv": "9a7469a1f39a94eb32171b27b986379b0297bd319b873bc1cbba5cc9505599c0",
+        "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/MAIN145_SEED_AGGREGATES.csv": "780ab7dee197639ca38e2afe067d7246f007ee9ea38b80fe4aa12d7214ef11d9",
+        "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/MULTISEED_SUMMARY.json": "a895fbd588400ccb93853c1b4d3f90a41ed2b1e832b3af08829234ce6dedd340"
+      },
+      "completed_utc": "2026-12-08T05:08:45+00:00",
+      "key_metrics": {
+        "seeds": [
+          17,
+          29,
+          41,
+          53,
+          67,
+          79,
+          97,
+          109
+        ],
+        "calibration_physical_parents": 1024,
+        "evaluation_physical_parents": 2048,
+        "main_conditions": 145,
+        "main_physical_parents": 256,
+        "solver": "B1",
+        "thresholds": "Independent calibration; pooled mechanisms, strict exceedance"
+      },
+      "deferred_subitems": {}
+    },
+    "WP-02C": {
+      "status": "COMPLETED_VERIFIED",
+      "receipt_sha256": "919771e7825d3db093bc0ecdcec34d2ba391b286e6833d77ecf3df5568c99769",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP02C_condition_strata/EQ20_BY_NATIVE_SNR_JSR.csv": "b0b70306097a6bf533add7cc86efc377f127fe51e874c350b44961aacf313fa6",
+        "outputs/rev_supp_local_20261207/WP02C_condition_strata/THEORY_CONDITION_SUMMARY.json": "f43f7d4d8e1693608dbbeb2e1f995190a7860202c81a09733b378f921ed8e095",
+        "outputs/rev_supp_local_20261207/WP02C_condition_strata/Fig_theory_verify.png": "3c0a459a68610ff983ca3fb59d682dd23cfa14a1f5b00fd6d3ce5f38cee6dfa8",
+        "outputs/rev_supp_local_20261207/WP02C_condition_strata/Fig_theory_verify.pdf": "71aac1af3ef6f558211ba173167c853f3a56aca2795799e979c95fd5561fae3f"
+      },
+      "completed_utc": "2026-12-08T02:49:02+00:00",
+      "key_metrics": {
+        "physical_parents": {
+          "dev": 256,
+          "independent_evaluation": 2048
+        },
+        "rows": 1298,
+        "inference_solver": "B1",
+        "bound_ratio_max": 0.09475648304837185,
+        "decomposition_residual_max": 4.034549765548743e-14,
+        "aggregation": "Average pulses within each physical parent and mechanism before tabulating grouped moments.",
+        "snr_intervals": "Ordinary includes -20 dB and 0 dB. Positive SNR excludes zero."
+      },
+      "deferred_subitems": {}
+    },
+    "WP-06C": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "b418eb7d44a5d077a985f54b09832b3f0a25bfdc850451b47dd1e653d50dcf70",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP06C_tail_calibration/NOISE_COMPOSITE_NULL_TESTS.csv": "191f1e22b7b5333b28bbb9b46ed40649230c702fb713906ff7ebd59a1cad93d7",
+        "outputs/rev_supp_local_20261207/WP06C_tail_calibration/NOISE_CCDF.csv": "6880db3c25cd90a7859eb63a245be0ee43ae671eb95bc8d3cae7397189b6b6a2",
+        "outputs/rev_supp_local_20261207/WP06C_tail_calibration/NOISE_TAIL_SUMMARY.json": "0d1c6970fccbba5392c327e6b81973aaa4dae1bd890e4aef54ba86c0baec0fa2",
+        "outputs/rev_supp_local_20261207/WP06C_tail_calibration/Fig_noise_cfar.pdf": "f4a60f6cd2abf989831e1d65b5b15b3590645df1bbb24d7ff375961ee8fa0d5a",
+        "outputs/rev_supp_local_20261207/WP06C_tail_calibration/Fig_noise_cfar.png": "c3b276f9e65f782fe022a52292a43dd1709a54e710dd85bb9deafb80f0287fec"
+      },
+      "completed_utc": "2026-12-08T02:42:36+00:00",
+      "key_metrics": {
+        "test_groups": 54,
+        "null_simulations": 4000,
+        "physical_parents": 2048,
+        "sampling": "One frozen cell per physical parent and mechanism. Null simulations refit mean in each draw.",
+        "p_values": "Single-group diagnostics from fitted exponential Monte Carlo; no cross-group independence claim.",
+        "tail_reference_min": 1e-05,
+        "minimum_empirical_nonzero": 0.00048828125
+      },
+      "deferred_subitems": {
+        "empirical_1e-5": "The exponential reference extends to 1e-5. The frozen physical-parent count cannot resolve empirical 1e-5 tails."
+      }
+    },
+    "WP-23C": {
+      "status": "PARTIAL_VERIFIED",
+      "receipt_sha256": "f0176e6d32fdd418820348297f65a00bd3939edf2cefa2b13815fd90c01d1d85",
+      "output_sha256": {
+        "outputs/rev_supp_local_20261207/WP23C_module_profile/CUDA_MODULE_LATENCY.csv": "16678e6a1b429e1b5cd257665175aff85a889f27f33054f817496fbf61b900ad",
+        "outputs/rev_supp_local_20261207/WP23C_module_profile/CPU_LATENCY.csv": "9d3a300a7d047911934959b7562f206a545ddd8a8ced368bc0ccafb074d06f99",
+        "outputs/rev_supp_local_20261207/WP23C_module_profile/NETWORK_MACS.csv": "f322f1a81caf8ab1d3b4e99a1309f2134320f65f9f3419fd295adaa8d3df2a58",
+        "outputs/rev_supp_local_20261207/WP23C_module_profile/MODULE_PROFILE_SUMMARY.json": "3225ef084076846f9a18bc3fa744b93c886614ced3ec8b3702a20a5a3378a686"
+      },
+      "completed_utc": "2026-12-08T02:45:55+00:00",
+      "key_metrics": {
+        "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+        "gpu_rows": 300,
+        "cpu_rows": 12,
+        "solvers": [
+          "B0",
+          "B1"
+        ],
+        "cpu_threads": [
+          1,
+          8
+        ],
+        "fixture": "Frozen DEV target-plus-noise input. No benchmark based on a new received condition.",
+        "module_timing": "CUDA events under the current shared local workload, including queue gaps within each range.",
+        "network_macs": {
+          "stage1": 42402512,
+          "stage2": 26028759
+        }
+      },
+      "deferred_subitems": {
+        "non_network_flops": "Convolution and linear FLOPs are measured by executed operator shape. No aggregate FFT/solver FLOP claim."
+      }
+    }
+  }
+}

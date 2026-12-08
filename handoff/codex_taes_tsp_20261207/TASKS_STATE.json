@@ -32,8 +32,9 @@
   "gates": {
     "GATE_1": {
       "after_wave": 1,
-      "status": "PENDING",
-      "purpose": "Review SOJ/Coherent-CPI drop (WP-17), dynamic K rescue on 0.10 us (WP-08), positive-SNR E0 attribution (WP-09), and B1 single-RHS speedup & gradient equivalence (WP-23) before committing heavy Wave 2-4 training hours."
+      "status": "WAITING_USER_CONFIRMATION",
+      "purpose": "Review SOJ/Coherent-CPI drop (WP-17), dynamic K rescue on 0.10 us (WP-08), positive-SNR E0 attribution (WP-09), and B1 single-RHS speedup & gradient equivalence (WP-23) before committing heavy Wave 2-4 training hours.",
+      "report": "outputs/rev_supp_local_20261207/GATE_1_REPORT.md"
     }
   },
   "excluded_methods": [
@@ -895,7 +896,7 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "RUNNING",
+      "status": "COMPLETED_VERIFIED",
       "requires_auth": false,
       "depends_on": [
         "WP-00",
@@ -924,7 +925,28 @@
         "ram_percent": 84.10601274738796,
         "ram_total_bytes": 34164105216,
         "ram_available_bytes": 5430038528
-      }
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/DONE.json",
+      "completed_utc": "2026-12-08T05:08:45+00:00",
+      "key_metrics": {
+        "seeds": [
+          17,
+          29,
+          41,
+          53,
+          67,
+          79,
+          97,
+          109
+        ],
+        "calibration_physical_parents": 1024,
+        "evaluation_physical_parents": 2048,
+        "main_conditions": 145,
+        "main_physical_parents": 256,
+        "solver": "B1",
+        "thresholds": "Independent calibration; pooled mechanisms, strict exceedance"
+      },
+      "deferred_subitems": {}
     },
     {
       "id": "WP-10",
@@ -1198,7 +1220,7 @@
       "wave": 1,
       "priority": "P0",
       "kind": "eval_zero_train",
-      "status": "RUNNING",
+      "status": "COMPLETED_VERIFIED",
       "requires_auth": false,
       "depends_on": [
         "WP-02",
@@ -1224,7 +1246,22 @@
         "ram_percent": 52.82614017810663,
         "ram_total_bytes": 34164105216,
         "ram_available_bytes": 16116527104
-      }
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP02C_condition_strata/DONE.json",
+      "completed_utc": "2026-12-08T02:49:02+00:00",
+      "key_metrics": {
+        "physical_parents": {
+          "dev": 256,
+          "independent_evaluation": 2048
+        },
+        "rows": 1298,
+        "inference_solver": "B1",
+        "bound_ratio_max": 0.09475648304837185,
+        "decomposition_residual_max": 4.034549765548743e-14,
+        "aggregation": "Average pulses within each physical parent and mechanism before tabulating grouped moments.",
+        "snr_intervals": "Ordinary includes -20 dB and 0 dB. Positive SNR excludes zero."
+      },
+      "deferred_subitems": {}
     },
     {
       "id": "WP-06C",
@@ -1285,7 +1322,7 @@
       "wave": 1,
       "priority": "P1",
       "kind": "eval_zero_train",
-      "status": "PENDING",
+      "status": "PARTIAL_VERIFIED",
       "requires_auth": false,
       "depends_on": [
         "WP-23",
@@ -1296,8 +1333,50 @@
       "done_receipt": "outputs/rev_supp_local_20261207/WP23C_module_profile/DONE.json",
       "supplements": "WP-23",
       "registered_utc": "2026-12-08T02:41:51+00:00",
-      "notes": "Frozen receiver-only Wave 1 follow-up, local authorization 2026-12-07."
+      "notes": "Frozen receiver-only Wave 1 follow-up, local authorization 2026-12-07.",
+      "attempt": 1,
+      "pid": 4160,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-08T02:43:49+00:00",
+      "admission": {
+        "observed_utc": "2026-12-08T02:43:47+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 79.0,
+        "vram_used_mib": 3113,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 63.19554395321529,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 12573913088
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP23C_module_profile/PARTIAL.json",
+      "completed_utc": "2026-12-08T02:45:55+00:00",
+      "key_metrics": {
+        "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+        "gpu_rows": 300,
+        "cpu_rows": 12,
+        "solvers": [
+          "B0",
+          "B1"
+        ],
+        "cpu_threads": [
+          1,
+          8
+        ],
+        "fixture": "Frozen DEV target-plus-noise input. No benchmark based on a new received condition.",
+        "module_timing": "CUDA events under the current shared local workload, including queue gaps within each range.",
+        "network_macs": {
+          "stage1": 42402512,
+          "stage2": 26028759
+        }
+      },
+      "deferred_subitems": {
+        "non_network_flops": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Convolution and linear FLOPs are measured by executed operator shape. No aggregate FFT/solver FLOP claim."
+        }
+      }
     }
   ],
-  "updated_utc": "2026-12-08T02:42:56+00:00"
+  "updated_utc": "2026-12-08T05:09:00+00:00"
 }
