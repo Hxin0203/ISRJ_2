@@ -6,7 +6,7 @@ import subprocess
 import time
 import traceback
 
-from common import CODE, HANDOFF, OUT, ROOT, STATE, append_line, guard, now, read, resources, sha, write
+from common import CODE, HANDOFF, OUT, ROOT, STATE, USER_PAUSE, append_line, guard, now, read, resources, sha, write
 from wave2a_plan import FOLDER, PACKAGES, PERMIT, QUEUE, REGISTRY, STATE2A
 
 FINISHED={'COMPLETED_VERIFIED','FAILED_NEEDS_REVIEW','DEPENDENCY_FAILED'}
@@ -117,6 +117,8 @@ def reconcile(jobs,journal,live):
             path,record=result
             persist(journal,item,'COMPLETED_VERIFIED',receipt=path.relative_to(ROOT).as_posix(),
                     receipt_sha256=sha(path),completed_utc=record['completed_utc'])
+        elif item['status']=='PAUSED_BY_USER':
+            persist(journal,item,'RETRY_PENDING',retry_after=0)
         elif item['status']=='RUNNING':
             attempt=item['attempt']
             failure=job_dir(job)/f'ERROR_{attempt}.json'
@@ -195,7 +197,7 @@ def close_packages(tasks,jobs,journal):
             extra=[j for j in jobs.values() if j['wp']=='WP-12B' and j.get('model')=='tc_eqcunet' and j['kind']=='eval']
             group.extend(journal[j['id']] for j in extra)
         if not all(j['status'] in FINISHED for j in group):
-            if task['status']=='PENDING' and any(j['status']!='PENDING' for j in group):
+            if task['status'] in {'PENDING','PAUSED_BY_USER'} and any(j['status']!='PENDING' for j in group):
                 task.update(status='RUNNING',started_utc=now())
                 write(STATE,tasks)
                 append_line(HANDOFF/'PROGRESS_LOG.md',f'- {now()} `{wp}` `RUNNING` Wave 2A')
@@ -257,7 +259,7 @@ def controller():
     jobs={job['id']:job for job in registry['jobs']}
     if not STATE2A.is_file():
         write(STATE2A,{key:dict(id=key,status='PENDING',attempt=0) for key in jobs})
-    while True:
+    while not USER_PAUSE.exists():
         if sha(PERMIT)!=registry['decision_sha256']:
             raise ValueError('Wave 2A decision changed')
         tasks=read(STATE)
@@ -293,7 +295,7 @@ def controller():
             continue
         write(QUEUE,dict(state='WAVE_2A_ACTIVE',pid=os.getpid(),heartbeat_utc=now(),resources=sample,active=active,
                          counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}))
-        if sample['ram_percent']<85 and sample['gpu_percent']<90 and PROBE.is_file():
+        if not USER_PAUSE.exists() and sample['ram_percent']<85 and sample['gpu_percent']<90 and PROBE.is_file():
             for job in sorted(jobs.values(),key=lambda j:j['priority']):
                 key=job['id']
                 entry=journal[key]

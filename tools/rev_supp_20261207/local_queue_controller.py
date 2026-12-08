@@ -11,7 +11,7 @@ import traceback
 
 import psutil
 
-from common import (CODE, GPU_LABEL, GPU_UUID, HANDOFF, OUT, ROOT, STATE, append_line,
+from common import (CODE, GPU_LABEL, GPU_UUID, HANDOFF, OUT, ROOT, STATE, USER_PAUSE, append_line,
                     git_head, guard, now, paths_sha, read, replace, resources, sha, write)
 
 CONTROLLER = OUT / 'QUEUE_STATUS.json'
@@ -209,6 +209,8 @@ if __name__ == '__main__':
     parser.add_argument('--wave2a', action='store_true')
     parser.add_argument('--wave2a-worker', nargs=3, metavar=('JOB', 'MICRO', 'ATTEMPT'))
     arguments = parser.parse_args()
+    if USER_PAUSE.exists():
+        parser.exit(1, f'Local queue paused by user: {USER_PAUSE}\n')
     if arguments.register_wave2a:
         from wave2a_plan import register
 

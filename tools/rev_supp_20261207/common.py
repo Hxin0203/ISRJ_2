@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CODE = Path(__file__).resolve().parent
 HANDOFF = ROOT / 'handoff/codex_taes_tsp_20261207'
 OUT = ROOT / 'outputs/rev_supp_local_20261207'
+USER_PAUSE = OUT / 'wave2a/USER_PAUSE.json'
 TMP = OUT / '_tmp'
 IMPORTS = OUT / '_frozen_imports'
 STATE = HANDOFF / 'TASKS_STATE.json'

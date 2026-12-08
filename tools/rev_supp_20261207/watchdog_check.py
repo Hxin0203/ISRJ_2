@@ -4,7 +4,7 @@ import argparse
 import shutil
 import time
 
-from common import HANDOFF, OUT, STATE, append_line, guard, now, read, resources
+from common import HANDOFF, OUT, STATE, USER_PAUSE, append_line, guard, now, read, resources
 from local_queue_controller import CONTROLLER, TERMINAL, matching_processes, spawn, task_dir
 from wave2a_plan import REGISTRY
 
@@ -12,6 +12,8 @@ LOG = HANDOFF / 'WATCHDOG_LOG.md'
 
 
 def inspect_queue():
+    if USER_PAUSE.exists():
+        return True
     if REGISTRY.is_file() and 'GATE_2A' in read(STATE)['gates']:
         from wave2a_queue import watchdog
 
@@ -45,6 +47,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--loop', action='store_true')
     options = parser.parse_args()
+    if USER_PAUSE.exists():
+        parser.exit(0, f'Local queue paused by user: {USER_PAUSE}\n')
     guard()
     if options.loop and len(matching_processes('watchdog_check.py', '--loop')) != 1:
         raise RuntimeError('Expected one watchdog process')

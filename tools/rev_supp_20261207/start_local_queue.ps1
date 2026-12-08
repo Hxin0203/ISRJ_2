@@ -5,6 +5,10 @@ if ($env:COMPUTERNAME -ne 'DESKTOP-RHKS2SI' -or $revRoot -notlike 'G:\*') {
     throw 'This queue is bound to DESKTOP-RHKS2SI and G:.'
 }
 $revOutput = Join-Path $revRoot 'outputs/rev_supp_local_20261207'
+$revPause = Join-Path $revOutput 'wave2a/USER_PAUSE.json'
+if (Test-Path -LiteralPath $revPause) {
+    throw "Local queue paused by user. A new user instruction is required to resume: $revPause"
+}
 $revTemp = Join-Path $revOutput '_tmp'
 New-Item -Path $revTemp -ItemType Directory -Force | Out-Null
 foreach ($revVariable in @('TMP', 'TEMP', 'TMPDIR', 'TORCH_HOME', 'MPLCONFIGDIR', 'HF_HOME', 'CUDA_CACHE_PATH', 'PYTHONPYCACHEPREFIX')) {

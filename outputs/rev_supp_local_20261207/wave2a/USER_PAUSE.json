@@ -1,0 +1,94 @@
+{
+  "state": "PAUSED_BY_USER",
+  "paused_utc": "2026-12-08T13:22:00.2464959+00:00",
+  "authorization": "2026-12-08 user requires immediate pause and will specify when experiments may restart",
+  "restart_requires_new_user_message": true,
+  "observed_processes": [
+    {
+      "pid": 27044,
+      "arguments": "--wave2a-worker 10_hybrid_clean_17 4 1"
+    },
+    {
+      "pid": 20252,
+      "arguments": "--wave2a-worker 10_hybrid_indep_17 4 1"
+    },
+    {
+      "pid": 21644,
+      "arguments": "--wave2a-worker 10_hybrid_clean_41 4 1"
+    },
+    {
+      "pid": 25360,
+      "arguments": "--loop"
+    },
+    {
+      "pid": 22464,
+      "arguments": "--wave2a"
+    },
+    {
+      "pid": 14612,
+      "arguments": "--wave2a-worker 10_hybrid_indep_41 4 1"
+    }
+  ],
+  "verified_utc": "2026-12-08T13:24:07+00:00",
+  "live_experiment_process_count": 0,
+  "resume_checkpoints": {
+    "10_hybrid_clean_17": {
+      "last_pid": 27044,
+      "saved_epoch": 27,
+      "checkpoint_sha256": "ce33bf2ec98e5b2a13f3d6a269101f6313dcc1b518d4e2b8b967d6e04ba0ab93",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_17/recovery/epoch_027/CHECKPOINT.json",
+      "interrupted_epoch": 28,
+      "last_reported_step": 8
+    },
+    "10_hybrid_indep_17": {
+      "last_pid": 20252,
+      "saved_epoch": 24,
+      "checkpoint_sha256": "f59cb0d317cb3af94d448d3529c81150a013d91eabebfcb022befb9ec3b8f759",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_17/recovery/epoch_024/CHECKPOINT.json",
+      "interrupted_epoch": 25,
+      "last_reported_step": 16
+    },
+    "10_hybrid_clean_41": {
+      "last_pid": 21644,
+      "saved_epoch": 7,
+      "checkpoint_sha256": "8c611d70ccb610c803bb666abf1772fb1e5eb2dd968b50bdf15b1da5f2f0143e",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_41/recovery/epoch_007/CHECKPOINT.json",
+      "interrupted_epoch": 8,
+      "last_reported_step": 16
+    },
+    "10_hybrid_indep_41": {
+      "last_pid": 14612,
+      "saved_epoch": 6,
+      "checkpoint_sha256": "23a2d43c851b700731277a31c7a21240401de55f8d5605858268dadf84af1eff",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_41/recovery/epoch_006/CHECKPOINT.json",
+      "interrupted_epoch": 7,
+      "last_reported_step": 32
+    }
+  },
+  "previous_resources": {
+    "observed_utc": "2026-12-08T13:21:52+00:00",
+    "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_percent": 99.0,
+    "vram_used_mib": 7652,
+    "vram_capacity_mib": 8188,
+    "ram_percent": 91.02185797459875,
+    "ram_total_bytes": 34164105216,
+    "ram_available_bytes": 3067301888
+  },
+  "resources_after_pause": {
+    "observed_utc": "2026-12-08T13:24:07+00:00",
+    "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+    "gpu_name": "NVIDIA GeForce RTX 4060",
+    "gpu_percent": 38.0,
+    "vram_used_mib": 566,
+    "vram_capacity_mib": 8188,
+    "ram_percent": 41.831943666146095,
+    "ram_total_bytes": 34164105216,
+    "ram_available_bytes": 19872595968
+  },
+  "counts": {
+    "PAUSED_BY_USER": 4,
+    "PENDING": 129
+  }
+}

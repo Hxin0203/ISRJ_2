@@ -965,7 +965,7 @@
       "wave": 2,
       "priority": "P0",
       "kind": "train_and_eval",
-      "status": "RUNNING",
+      "status": "PAUSED_BY_USER",
       "requires_auth": false,
       "depends_on": [
         "WP-23"
@@ -983,7 +983,9 @@
       "started_utc": "2026-12-08T06:51:30+00:00",
       "execution_stage": "Wave 2A",
       "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
-      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a"
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a",
+      "paused_utc": "2026-12-08T13:22:00.2464959+00:00",
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/USER_PAUSE.json"
     },
     {
       "id": "WP-12B",
