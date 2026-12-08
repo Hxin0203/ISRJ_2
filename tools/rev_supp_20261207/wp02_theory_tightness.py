@@ -19,7 +19,7 @@ def norm2(value):
     return value.abs().square().sum(-1)
 
 
-def math_block(model, s, j, e, batch):
+def math_block(model, s, j, e, batch, *, capture_sides=False):
     pending = {}
     y = states_from_components(s, j, e).astype(np.complex64)
     def retain(label, value):
@@ -41,6 +41,9 @@ def math_block(model, s, j, e, batch):
                 atom_count = f['rho'].shape[-1]
                 rhs = atom_count * f['sigma'] * f['rho'].sum(-1) / (1800 * normal_eig[:, 0].square())
                 retain(f'bound_{index}', lhs / rhs.clamp_min(1e-30))
+                if capture_sides:
+                    retain(f'lhs_{index}', lhs)
+                    retain(f'rhs_{index}', rhs)
                 retain(f'gram_{index}', gram_eig[:, -1] / gram_eig[:, 0].clamp_min(eps))
                 retain(f'normal_{index}', normal_eig[:, -1] / normal_eig[:, 0])
             absent, present = factors[2:]

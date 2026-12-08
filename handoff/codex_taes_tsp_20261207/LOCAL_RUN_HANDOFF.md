@@ -13,3 +13,5 @@ WP-17 的欺骗干扰变体复现与 WP-19 的欺骗干扰变换已延期。WP-1
 Wave 1 进入终态后，控制器将写入 `outputs/rev_supp_local_20261207/GATE_1_REPORT.md`，并同步可审阅摘要。Wave 2–4 等待用户确认。巡检在本轮 Gate 1 到达后结束。
 
 每两小时核验已迁入 Codex「定时任务」，名称为「ISRJ_2 本机流水线两小时巡检」，任务 ID 为 `80f10e07-d44d-4e39-9266-7238be1fa7aa`。核验会在当前聊天记录真实进展，并在 Gate 1 结束。`outputs/rev_supp_local_20261207/TWO_HOUR_AUDIT_SCHEDULE.json` 记录迁移状态，`TWO_HOUR_AUDIT_LOG.md` 保存旧的本机核验回执。30 分钟巡检负责本机控制器的快速恢复。
+
+2026-12-07 晚间追加三项 Wave 1 补充评测。WP-02C 按冻结数据的原生 SNR 和 JSR 对理论能量分解分层。WP-06C 从冻结的背景得分计算尾部统计和经拟合校准的检验。WP-23C 补测本机 CUDA 分模块耗时和单核、多核 CPU 耗时。本轮追加任务与 WP-12A 共用原队列。登记回执位于 `outputs/rev_supp_local_20261207/WAVE1_SUPPLEMENT_ENQUEUE.json`。
