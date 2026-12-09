@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 import statistics
 
-from common import CODE, OUT, ROOT, csv_rows, read, replace, write
+from common import CODE, OUT, ROOT, SERVER_MODE, csv_rows, read, replace, write
 from wave2a_plan import FOLDER, PACKAGES
 from wave2a_probe import PROBE
 
@@ -113,9 +113,10 @@ def gate_report(tasks):
         lines.append(f'| {wp} | {task["status"]} | {result["eval_complete"]}/{result["eval_expected"]} | [{receipt.name}]({link}) |')
         if task['status']!='COMPLETED_VERIFIED':
             incomplete.append((wp,read(receipt)['failed']))
+    timing_device='服务器 B 的 RTX 5060 Ti' if SERVER_MODE else '本机的 RTX 4060'
     lines.extend(['','独立 ROC 使用 1,024 个校准父场景和 2,048 个评价父场景，报告四种 CFAR 的实际帧虚警。'
                   '145 格主表使用每格 256 个父场景，跨种子统计按干扰类别分别汇总。',
-                  '学习模型耗时来自同一张 RTX 4060，并记录测量时的 GPU 利用率。传统接收器耗时来自本机 CPU。',''])
+                  f'学习模型耗时来自{timing_device}，并记录具体设备及测量时的 GPU 利用率。传统接收器耗时来自运行主机的 CPU。',''])
     if incomplete:
         lines.extend(f'- {wp} 待核验作业 {", ".join(f"`{job}`" for job in failed)}。' for wp,failed in incomplete)
     lines.extend(['','WP-14、WP-22、WP-24 以及 Wave 2B 继续等待各自授权。',''])

@@ -8,7 +8,7 @@ import uuid
 import numpy as np
 import torch
 
-from common import CODE, GPU_UUID, OVERRIDE, ROOT, TRAIN, now, paths_sha, read, sha, write
+from common import CODE, GPU_UUID, HOST, OVERRIDE, ROOT, SERVER_MODE, TRAIN, now, paths_sha, read, sha, write
 from paper2.network import matched_filter, training_loss
 from paper2.train_1103 import batches, load_arrays, make_batch
 from paper2.train_256_8seed import restore_rng, rng_snapshot
@@ -145,11 +145,20 @@ def learn(job, folder, microbatch):
     if (probe['state']!='COMPLETED_VERIFIED' or probe['solver']!='B0' or probe['effective_record_batch']!=RECORD_BATCH
             or probe['inputs']!=frozen or microbatch<1 or RECORD_BATCH%microbatch):
         raise ValueError('Wave 2A probe or training protocol is invalid')
-    identity=dict(job=job,host='DESKTOP-RHKS2SI',gpu_uuid=GPU_UUID,solver='B0',effective_record_batch=RECORD_BATCH,
+    identity=dict(job=job,host=HOST,gpu_uuid=GPU_UUID,solver='B0',effective_record_batch=RECORD_BATCH,
                   frozen_train=frozen,source_sha256=paths_sha(SOURCES),permit_sha256=sha(OVERRIDE),
                   precision=dict(tf32=False,cudnn_benchmark=False,cudnn_deterministic=True,matmul='highest'),
                   reference_noise_seed=NOISE_SEED if job['reference']=='indep' else None,
                   lr='Historic 256-epoch warmup and two cosine phases. Constant 2e-6 from 257 through 512.')
+    origin = None
+    if SERVER_MODE:
+        from wave2a_server import migration_origin
+
+        origin = migration_origin(folder, identity)
+
+    def recovery_identity(epoch):
+        return origin['identity'] if origin and epoch <= origin['saved_epoch'] else identity
+
     config=folder/'CONFIG.json'
     if config.exists() and read(config)!=identity:
         raise ValueError('Training identity differs from saved configuration')
@@ -164,7 +173,8 @@ def learn(job, folder, microbatch):
     optimizer=torch.optim.Adam(model.parameters(),lr=.001,betas=(.9,.999),eps=1e-8,weight_decay=0)
     recovered=sorted((folder/'recovery').glob('epoch_*'))
     if recovered:
-        receipt,payload=checkpoint(recovered[-1],identity)
+        saved_epoch = int(recovered[-1].name.split('_')[-1])
+        receipt,payload=checkpoint(recovered[-1],recovery_identity(saved_epoch))
         model.load_state_dict(payload['model'],strict=True)
         optimizer.load_state_dict(payload['optimizer'])
         restore_rng(payload['rng'])
@@ -208,7 +218,7 @@ def learn(job, folder, microbatch):
     for epoch in range(job['epochs']+1):
         archive=folder/'recovery'/f'epoch_{epoch:03d}'
         pair=read(archive/'CHECKPOINT.json')
-        if (pair['identity']!=identity or pair['epoch']!=epoch or sha(archive/'checkpoint.pt')!=pair['sha256']):
+        if (pair['identity']!=recovery_identity(epoch) or pair['epoch']!=epoch or sha(archive/'checkpoint.pt')!=pair['sha256']):
             raise ValueError(f'Training recovery history failed at epoch {epoch}')
         if epoch>0 and epoch%32==0:
             if sha(folder/'milestones'/f'epoch_{epoch:03d}.pt')!=pair['sha256']:

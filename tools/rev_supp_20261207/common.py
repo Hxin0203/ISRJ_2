@@ -24,8 +24,12 @@ TRAIN = DEV.with_name('train.npz')
 EQUAL = ROOT / 'data/unet_ablation_3seed_256_20261115/equal_pfa'
 MASTER = ROOT / 'data/hybrid_condition_master_20261127'
 PRIMARY_SHA = '432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed'
-GPU_UUID = 'GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3'
-GPU_LABEL = 'RTX 4060 (local workstation, DESKTOP-RHKS2SI)'
+SERVER_ROOT = Path('D:/code/Xin/ISRJ_222/outputs/rev_supp_server_20261208/workspace')
+SERVER_MODE = ROOT == SERVER_ROOT and socket.gethostname().casefold() == 'desktop-rfferm3'
+HOST = 'DESKTOP-RFFERM3' if SERVER_MODE else 'DESKTOP-RHKS2SI'
+SERVER_GPUS = ('GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d', 'GPU-bb60dd3a-738e-2398-908f-7f77ac05549b')
+GPU_UUID = os.environ.get('CUDA_VISIBLE_DEVICES') if SERVER_MODE else 'GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3'
+GPU_LABEL = f'RTX 5060 Ti (server B, {GPU_UUID})' if SERVER_MODE else 'RTX 4060 (local workstation, DESKTOP-RHKS2SI)'
 SEEDS = (17, 29, 41, 53, 67, 79, 97, 109)
 
 
@@ -87,8 +91,8 @@ def paths_sha(paths):
 
 
 def guard():
-    if socket.gethostname().casefold() != 'desktop-rhks2si' or ROOT.drive.upper() != 'G:':
-        raise RuntimeError('This queue is bound to DESKTOP-RHKS2SI and its G: workspace.')
+    if not SERVER_MODE and (socket.gethostname().casefold() != 'desktop-rhks2si' or ROOT.drive.upper() != 'G:'):
+        raise RuntimeError('This queue requires the registered workstation or server B workspace.')
     for key in ('TMP', 'TEMP', 'TORCH_HOME', 'MPLCONFIGDIR', 'HF_HOME', 'CUDA_CACHE_PATH', 'PYTHONPYCACHEPREFIX'):
         if key not in os.environ or not Path(os.environ[key]).resolve().is_relative_to(TMP):
             raise RuntimeError(f'{key} must resolve under {TMP}')
@@ -97,6 +101,12 @@ def guard():
 def resources():
     import psutil
 
+    if SERVER_MODE:
+        snapshot = server_resources()
+        if GPU_UUID is None:
+            return snapshot
+        gpu = next(card for card in snapshot['gpus'] if card['gpu_uuid'] == GPU_UUID)
+        return {**snapshot, **gpu}
     row = subprocess.check_output([
         'nvidia-smi', f'--id={GPU_UUID}', '--query-gpu=uuid,name,utilization.gpu,memory.used,memory.total',
         '--format=csv,noheader,nounits',
@@ -108,6 +118,25 @@ def resources():
     return dict(observed_utc=now(), gpu_uuid=uuid, gpu_name=name, gpu_percent=float(utilization),
                 vram_used_mib=int(used), vram_capacity_mib=int(capacity),
                 ram_percent=(memory.total - memory.available) / memory.total * 100,
+                ram_total_bytes=memory.total, ram_available_bytes=memory.available)
+
+
+def server_resources():
+    import psutil
+
+    rows = subprocess.check_output([
+        'nvidia-smi', '--query-gpu=index,uuid,name,utilization.gpu,memory.used,memory.total',
+        '--format=csv,noheader,nounits',
+    ], text=True, timeout=12, creationflags=subprocess.CREATE_NO_WINDOW).splitlines()
+    cards = []
+    for row in rows:
+        index, uuid, name, utilization, used, capacity = (part.strip() for part in row.split(','))
+        cards.append(dict(index=int(index), gpu_uuid=uuid, gpu_name=name, gpu_percent=float(utilization),
+                          vram_used_mib=int(used), vram_capacity_mib=int(capacity)))
+    if tuple(card['gpu_uuid'] for card in sorted(cards, key=lambda card: card['index'])) != SERVER_GPUS:
+        raise RuntimeError('Unexpected server B GPU identities')
+    memory = psutil.virtual_memory()
+    return dict(observed_utc=now(), gpus=cards, ram_percent=(memory.total-memory.available)/memory.total*100,
                 ram_total_bytes=memory.total, ram_available_bytes=memory.available)
 
 

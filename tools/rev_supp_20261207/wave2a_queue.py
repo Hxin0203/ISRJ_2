@@ -6,7 +6,8 @@ import subprocess
 import time
 import traceback
 
-from common import CODE, HANDOFF, OUT, ROOT, STATE, USER_PAUSE, append_line, guard, now, read, resources, sha, write
+from common import (CODE, GPU_UUID, HANDOFF, OUT, ROOT, SERVER_GPUS, SERVER_MODE, STATE, USER_PAUSE,
+                    append_line, guard, now, read, resources, sha, write)
 from wave2a_plan import FOLDER, PACKAGES, PERMIT, QUEUE, REGISTRY, STATE2A
 
 FINISHED={'COMPLETED_VERIFIED','FAILED_NEEDS_REVIEW','DEPENDENCY_FAILED'}
@@ -16,7 +17,8 @@ WATCHDOG_LOG=OUT/'WATCHDOG_LOG.md'
 
 
 def synced(path):
-    return path.is_file() and read(path).get('state')=='REMOTE_VERIFIED'
+    accepted={'REMOTE_VERIFIED', 'SERVER_READY_FOR_PAPER2'} if SERVER_MODE else {'REMOTE_VERIFIED'}
+    return path.is_file() and read(path).get('state') in accepted
 
 
 def job_dir(job):
@@ -42,6 +44,8 @@ def job_done(job):
 
 def run_worker(job_id,micro,attempt):
     guard()
+    if SERVER_MODE and (GPU_UUID not in SERVER_GPUS or read(STATE2A)[job_id].get('gpu_uuid')!=GPU_UUID):
+        raise RuntimeError('Worker GPU does not match the recorded server binding')
     registry=read(REGISTRY)
     if sha(PERMIT)!=registry['decision_sha256']:
         raise ValueError('Wave 2A decision changed')
@@ -156,6 +160,19 @@ def git(*args):
 def publish(paths,message,receipt):
     if synced(receipt):
         return read(receipt)
+    if SERVER_MODE:
+        if any(p.suffix not in ('.md','.json','.csv') for p in paths):
+            raise RuntimeError('The publication allowlist accepts only reviewable text summaries')
+        bundle=FOLDER/'publication'/receipt.parent.name
+        for path in paths:
+            snapshot=bundle/path.relative_to(ROOT)
+            snapshot.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(path,snapshot)
+        result=dict(state='SERVER_READY_FOR_PAPER2', message=message, prepared_utc=now(),
+                    bundle=bundle.relative_to(ROOT).as_posix(),
+                    path_sha256={p.relative_to(ROOT).as_posix():sha(bundle/p.relative_to(ROOT)) for p in paths})
+        write(receipt,result)
+        return result
     if (git('branch','--show-current')!=BRANCH or git('remote','get-url','--push','paper2')!='https://github.com/Hxin0203/ISRJ_2.git'
             or git('diff','--cached','--name-only')):
         raise RuntimeError('Unexpected local Git or remote identity')
@@ -253,6 +270,8 @@ def controller():
     from wave2a_probe import PROBE
 
     guard()
+    if SERVER_MODE and not (FOLDER/'SERVER_MIGRATION.json').is_file():
+        raise RuntimeError('Server migration preflight receipt required')
     if len(matching_processes('local_queue_controller.py','--wave2a'))!=1:
         raise RuntimeError('Expected one Wave 2A controller')
     registry=read(REGISTRY)
@@ -295,7 +314,8 @@ def controller():
             continue
         write(QUEUE,dict(state='WAVE_2A_ACTIVE',pid=os.getpid(),heartbeat_utc=now(),resources=sample,active=active,
                          counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}))
-        if not USER_PAUSE.exists() and sample['ram_percent']<85 and sample['gpu_percent']<90 and PROBE.is_file():
+        ram_limit=90 if SERVER_MODE else 85
+        if not USER_PAUSE.exists() and sample['ram_percent']<ram_limit and PROBE.is_file():
             for job in sorted(jobs.values(),key=lambda j:j['priority']):
                 key=job['id']
                 entry=journal[key]
@@ -304,12 +324,27 @@ def controller():
                     continue
                 if time.time()<entry.get('retry_after',0) or dependencies(job,jobs,journal)!='READY':
                     continue
+                worker_env=None
+                admission=sample
+                if SERVER_MODE:
+                    cards=[card for card in sample['gpus'] if card['gpu_percent']<85 and
+                           entry.get('gpu_uuid',card['gpu_uuid'])==card['gpu_uuid']]
+                    if not cards:
+                        continue
+                    card=min(cards,key=lambda gpu:(gpu['gpu_percent'],sum(journal[k].get('gpu_uuid')==gpu['gpu_uuid']
+                                                                         for k in active),gpu['index']))
+                    admission={**sample,'selected_gpu':card}
+                    persist(journal,entry,entry['status'],gpu_uuid=card['gpu_uuid'],gpu_index=card['index'])
+                    worker_env={**os.environ,'CUDA_VISIBLE_DEVICES':card['gpu_uuid']}
+                elif sample['gpu_percent']>=90:
+                    break
                 micro=entry.get('micro',read(PROBE)['microbatch_records'])
                 attempt=entry['attempt']+1
-                child=spawn('local_queue_controller.py',['--wave2a-worker',key,str(micro),str(attempt)],job_dir(job)/f'worker_{attempt}.log')
-                persist(journal,entry,'RUNNING',pid=child.pid,micro=micro,attempt=attempt,admission=sample,started_utc=now())
+                child=spawn('local_queue_controller.py',['--wave2a-worker',key,str(micro),str(attempt)],
+                            job_dir(job)/f'worker_{attempt}.log',env=worker_env)
+                persist(journal,entry,'RUNNING',pid=child.pid,micro=micro,attempt=attempt,admission=admission,started_utc=now())
                 break
-        time.sleep(20)
+        time.sleep(10 if SERVER_MODE else 20)
 
 
 def watchdog():
@@ -334,7 +369,8 @@ def watchdog():
                 epochs[job['id']]=archives[-1].name
     rss=resources()
     free_gib=shutil.disk_usage(OUT).free/(1024**3)
-    append_line(WATCHDOG_LOG,f'- {now()} Wave 2A GPU {rss["gpu_percent"]:.0f}% / RAM {rss["ram_percent"]:.1f}%'
-                f' / G: {free_gib:.2f} GiB / controller={[p.pid for p in live]} restarted={restarted}'
+    gpu_usage=','.join(f'{card["index"]}={card["gpu_percent"]:.0f}%' for card in rss['gpus']) if SERVER_MODE else f'{rss["gpu_percent"]:.0f}%'
+    append_line(WATCHDOG_LOG,f'- {now()} Wave 2A GPU {gpu_usage} / RAM {rss["ram_percent"]:.1f}%'
+                f' / {OUT.drive} {free_gib:.2f} GiB / controller={[p.pid for p in live]} restarted={restarted}'
                 f' / heartbeat={status.get("heartbeat_utc")} / workers={active} / saved={epochs}')
     return False

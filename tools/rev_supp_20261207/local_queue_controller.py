@@ -28,7 +28,7 @@ def task_dir(task):
 
 def matching_processes(filename, *arguments):
     found = []
-    for process in psutil.process_iter(['cmdline', 'create_time']):
+    for process in psutil.process_iter(['cmdline', 'create_time', 'ppid']):
         try:
             command = process.info['cmdline'] or []
             if any(os.path.normcase(value) == os.path.normcase(str(CODE / filename)) for value in command):
@@ -36,13 +36,14 @@ def matching_processes(filename, *arguments):
                     found.append(process)
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
-    return found
+    launchers = {process.info['ppid'] for process in found}
+    return [process for process in found if process.pid not in launchers]
 
 
-def spawn(filename, arguments, logfile):
+def spawn(filename, arguments, logfile, env=None):
     with logfile.open('ab') as log:
         return subprocess.Popen([sys.executable, '-B', str(CODE / filename), *arguments], cwd=ROOT,
-                                stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env,
                                 creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
 
 

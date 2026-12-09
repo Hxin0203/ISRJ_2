@@ -1,0 +1,233 @@
+{
+  "state": "SERVER_PREFLIGHT_VERIFIED",
+  "verified_utc": "2026-12-09T04:37:53+00:00",
+  "host": "DESKTOP-RFFERM3",
+  "authorized_scope": [
+    "WP-10",
+    "WP-12B",
+    "WP-15",
+    "WP-13"
+  ],
+  "gpu_uuids": [
+    "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+    "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b"
+  ],
+  "gpu_utilization_strict_lt": 85,
+  "physical_memory_strict_lt": 90,
+  "origin_pause_sha256": "54198b4870970253e12293da5f04b9f3ca26a971d973691f18d74a95878966d1",
+  "registry_sha256": "a4c36c8b93defb9e0749db31deb332b45acab785992cbb612bdd3ee4b5a27875",
+  "data_sha256": {
+    "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd",
+    "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1",
+    "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+    "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+    "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235"
+  },
+  "server_trainer_sha256": "86ae00f89ebaf3ea6dd3baf3d04900a25bbfa6a11cf73387fd774059078677e5",
+  "jobs": {
+    "10_hybrid_clean_17": {
+      "last_pid": 27044,
+      "saved_epoch": 27,
+      "checkpoint_sha256": "ce33bf2ec98e5b2a13f3d6a269101f6313dcc1b518d4e2b8b967d6e04ba0ab93",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_17/recovery/epoch_027/CHECKPOINT.json",
+      "interrupted_epoch": 28,
+      "last_reported_step": 8,
+      "identity": {
+        "job": {
+          "id": "10_hybrid_clean_17",
+          "wp": "WP-10",
+          "kind": "train",
+          "seed": 17,
+          "priority": 0,
+          "model": "hybrid",
+          "reference": "clean",
+          "recipe": "tail",
+          "epochs": 256,
+          "steps": null,
+          "depends_on": []
+        },
+        "host": "DESKTOP-RHKS2SI",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "solver": "B0",
+        "effective_record_batch": 32,
+        "frozen_train": {
+          "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+        },
+        "source_sha256": {
+          "tools/rev_supp_20261207/wave2a_training.py": "a6b28a83c36e9c0243dd009eacde54b7451b2c900225281d95880890f76711f3",
+          "tools/rev_supp_20261207/wave2a_models.py": "4ff67d486084f6d709f5ff01c2e4fb84a6b2cbd480d791540d27f516f9f59c16",
+          "paper2/train_1103.py": "5ed0d495cdaf73170c1a1af482306a23c32963fea9edfad95ea3a5c74ff59fa7",
+          "paper2/train_256_8seed.py": "bb90faa4cf4086c9379a499cd534aa7d805ae0067dde98057f17f01152fa97ab",
+          "paper2/network.py": "121c709ce117e4eb000835c87fe6c16ceeab1142dabdd6d296ead5593ee87b30",
+          "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+          "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+          "tools/unet_ablation/models.py": "60a6803f3f68c9f0c8f9dd0943e863581908e0c16dc6be9f887d6c30f367803f",
+          "tools/unet_tail_loss/objective.py": "69430d6acb597312770e997f1f4cafb39ad7e7bfe96f76eddcb25c29c6079c3d"
+        },
+        "permit_sha256": "6f27667a580cc38ef83c11327127db4270110e2d698b59a938ec86e75b9dcd34",
+        "precision": {
+          "tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true,
+          "matmul": "highest"
+        },
+        "reference_noise_seed": null,
+        "lr": "Historic 256-epoch warmup and two cosine phases. Constant 2e-6 from 257 through 512."
+      },
+      "recovery_pairs": 28
+    },
+    "10_hybrid_indep_17": {
+      "last_pid": 20252,
+      "saved_epoch": 24,
+      "checkpoint_sha256": "f59cb0d317cb3af94d448d3529c81150a013d91eabebfcb022befb9ec3b8f759",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_17/recovery/epoch_024/CHECKPOINT.json",
+      "interrupted_epoch": 25,
+      "last_reported_step": 16,
+      "identity": {
+        "job": {
+          "id": "10_hybrid_indep_17",
+          "wp": "WP-10",
+          "kind": "train",
+          "seed": 17,
+          "priority": 0,
+          "model": "hybrid",
+          "reference": "indep",
+          "recipe": "tail",
+          "epochs": 256,
+          "steps": null,
+          "depends_on": []
+        },
+        "host": "DESKTOP-RHKS2SI",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "solver": "B0",
+        "effective_record_batch": 32,
+        "frozen_train": {
+          "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+        },
+        "source_sha256": {
+          "tools/rev_supp_20261207/wave2a_training.py": "a6b28a83c36e9c0243dd009eacde54b7451b2c900225281d95880890f76711f3",
+          "tools/rev_supp_20261207/wave2a_models.py": "4ff67d486084f6d709f5ff01c2e4fb84a6b2cbd480d791540d27f516f9f59c16",
+          "paper2/train_1103.py": "5ed0d495cdaf73170c1a1af482306a23c32963fea9edfad95ea3a5c74ff59fa7",
+          "paper2/train_256_8seed.py": "bb90faa4cf4086c9379a499cd534aa7d805ae0067dde98057f17f01152fa97ab",
+          "paper2/network.py": "121c709ce117e4eb000835c87fe6c16ceeab1142dabdd6d296ead5593ee87b30",
+          "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+          "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+          "tools/unet_ablation/models.py": "60a6803f3f68c9f0c8f9dd0943e863581908e0c16dc6be9f887d6c30f367803f",
+          "tools/unet_tail_loss/objective.py": "69430d6acb597312770e997f1f4cafb39ad7e7bfe96f76eddcb25c29c6079c3d"
+        },
+        "permit_sha256": "6f27667a580cc38ef83c11327127db4270110e2d698b59a938ec86e75b9dcd34",
+        "precision": {
+          "tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true,
+          "matmul": "highest"
+        },
+        "reference_noise_seed": 2026120821,
+        "lr": "Historic 256-epoch warmup and two cosine phases. Constant 2e-6 from 257 through 512."
+      },
+      "recovery_pairs": 25
+    },
+    "10_hybrid_clean_41": {
+      "last_pid": 21644,
+      "saved_epoch": 7,
+      "checkpoint_sha256": "8c611d70ccb610c803bb666abf1772fb1e5eb2dd968b50bdf15b1da5f2f0143e",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_41/recovery/epoch_007/CHECKPOINT.json",
+      "interrupted_epoch": 8,
+      "last_reported_step": 16,
+      "identity": {
+        "job": {
+          "id": "10_hybrid_clean_41",
+          "wp": "WP-10",
+          "kind": "train",
+          "seed": 41,
+          "priority": 0,
+          "model": "hybrid",
+          "reference": "clean",
+          "recipe": "tail",
+          "epochs": 256,
+          "steps": null,
+          "depends_on": []
+        },
+        "host": "DESKTOP-RHKS2SI",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "solver": "B0",
+        "effective_record_batch": 32,
+        "frozen_train": {
+          "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+        },
+        "source_sha256": {
+          "tools/rev_supp_20261207/wave2a_training.py": "a6b28a83c36e9c0243dd009eacde54b7451b2c900225281d95880890f76711f3",
+          "tools/rev_supp_20261207/wave2a_models.py": "4ff67d486084f6d709f5ff01c2e4fb84a6b2cbd480d791540d27f516f9f59c16",
+          "paper2/train_1103.py": "5ed0d495cdaf73170c1a1af482306a23c32963fea9edfad95ea3a5c74ff59fa7",
+          "paper2/train_256_8seed.py": "bb90faa4cf4086c9379a499cd534aa7d805ae0067dde98057f17f01152fa97ab",
+          "paper2/network.py": "121c709ce117e4eb000835c87fe6c16ceeab1142dabdd6d296ead5593ee87b30",
+          "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+          "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+          "tools/unet_ablation/models.py": "60a6803f3f68c9f0c8f9dd0943e863581908e0c16dc6be9f887d6c30f367803f",
+          "tools/unet_tail_loss/objective.py": "69430d6acb597312770e997f1f4cafb39ad7e7bfe96f76eddcb25c29c6079c3d"
+        },
+        "permit_sha256": "6f27667a580cc38ef83c11327127db4270110e2d698b59a938ec86e75b9dcd34",
+        "precision": {
+          "tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true,
+          "matmul": "highest"
+        },
+        "reference_noise_seed": null,
+        "lr": "Historic 256-epoch warmup and two cosine phases. Constant 2e-6 from 257 through 512."
+      },
+      "recovery_pairs": 8
+    },
+    "10_hybrid_indep_41": {
+      "last_pid": 14612,
+      "saved_epoch": 6,
+      "checkpoint_sha256": "23a2d43c851b700731277a31c7a21240401de55f8d5605858268dadf84af1eff",
+      "checkpoint_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_41/recovery/epoch_006/CHECKPOINT.json",
+      "interrupted_epoch": 7,
+      "last_reported_step": 32,
+      "identity": {
+        "job": {
+          "id": "10_hybrid_indep_41",
+          "wp": "WP-10",
+          "kind": "train",
+          "seed": 41,
+          "priority": 0,
+          "model": "hybrid",
+          "reference": "indep",
+          "recipe": "tail",
+          "epochs": 256,
+          "steps": null,
+          "depends_on": []
+        },
+        "host": "DESKTOP-RHKS2SI",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "solver": "B0",
+        "effective_record_batch": 32,
+        "frozen_train": {
+          "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+        },
+        "source_sha256": {
+          "tools/rev_supp_20261207/wave2a_training.py": "a6b28a83c36e9c0243dd009eacde54b7451b2c900225281d95880890f76711f3",
+          "tools/rev_supp_20261207/wave2a_models.py": "4ff67d486084f6d709f5ff01c2e4fb84a6b2cbd480d791540d27f516f9f59c16",
+          "paper2/train_1103.py": "5ed0d495cdaf73170c1a1af482306a23c32963fea9edfad95ea3a5c74ff59fa7",
+          "paper2/train_256_8seed.py": "bb90faa4cf4086c9379a499cd534aa7d805ae0067dde98057f17f01152fa97ab",
+          "paper2/network.py": "121c709ce117e4eb000835c87fe6c16ceeab1142dabdd6d296ead5593ee87b30",
+          "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+          "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+          "tools/unet_ablation/models.py": "60a6803f3f68c9f0c8f9dd0943e863581908e0c16dc6be9f887d6c30f367803f",
+          "tools/unet_tail_loss/objective.py": "69430d6acb597312770e997f1f4cafb39ad7e7bfe96f76eddcb25c29c6079c3d"
+        },
+        "permit_sha256": "6f27667a580cc38ef83c11327127db4270110e2d698b59a938ec86e75b9dcd34",
+        "precision": {
+          "tf32": false,
+          "cudnn_benchmark": false,
+          "cudnn_deterministic": true,
+          "matmul": "highest"
+        },
+        "reference_noise_seed": 2026120821,
+        "lr": "Historic 256-epoch warmup and two cosine phases. Constant 2e-6 from 257 through 512."
+      },
+      "recovery_pairs": 7
+    }
+  }
+}
