@@ -1,0 +1,30 @@
+{
+  "wp": "WP-10",
+  "scope": "Supervision",
+  "eval_receipts": [
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_eval_e256_17/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_eval_e256_17/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_same_eval_e256_17/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_eval_e256_41/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_eval_e256_41/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_same_eval_e256_41/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_eval_e256_97/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_eval_e256_97/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_same_eval_e256_97/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_eval_e256_17/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_eval_e256_17/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_same_eval_e256_17/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_eval_e256_41/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_eval_e256_41/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_same_eval_e256_41/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_eval_e256_97/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_eval_e256_97/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_same_eval_e256_97/EVAL_DONE.json",
+    "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_wav_only_eval_e256_17/EVAL_DONE.json"
+  ],
+  "eval_complete": 19,
+  "eval_expected": 19,
+  "classical_dev_selection": null,
+  "evaluation_units": "1,024 independent calibration parents, 2,048 independent evaluation parents, and a separate 145-cell grid with 256 parents per cell.",
+  "solver": "B0 training. B1 only for validated inference paths."
+}

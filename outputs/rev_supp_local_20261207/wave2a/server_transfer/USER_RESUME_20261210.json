@@ -1,0 +1,60 @@
+{
+  "state": "RELEASED_BY_USER",
+  "utc": "2026-12-10T15:23:13+00:00",
+  "pause_sha256": "807079d800991a9470ea76797dc3751506b41b1b6af45c6aae843f092833c570",
+  "release_sha256": "f9e0305ce3a1663225922c11e975c6f83e89f87fc64becf2b15fbffb8279681f",
+  "scope": [
+    "WP-12B",
+    "WP-15",
+    "WP-13"
+  ],
+  "expected_jobs": 101,
+  "pause_workers": {
+    "12B_plain_unet_17": {
+      "last_pid": 28920,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "recovery": {
+        "epoch": 489,
+        "checkpoint_sha256": "bf086f53bc926240570140354665ee2563d1d575f6487aad70343e5d19e77afc",
+        "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_17/recovery/epoch_489/CHECKPOINT.json"
+      }
+    },
+    "12B_plain_unet_41": {
+      "last_pid": 23488,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "recovery": {
+        "epoch": 489,
+        "checkpoint_sha256": "20a02c30cbeb90cbe6a217abcf6b974212fda48befeec07744fbd4b7800ba64c",
+        "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_41/recovery/epoch_489/CHECKPOINT.json"
+      }
+    },
+    "12B_plain_unet_97": {
+      "last_pid": 40488,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "recovery": {
+        "epoch": 475,
+        "checkpoint_sha256": "78edeaf1913dface248eac46e989da28a6c0da05cde9bc6a52fc19a4bc4f81f5",
+        "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_97/recovery/epoch_475/CHECKPOINT.json"
+      }
+    },
+    "12B_plain_unet_tail_17": {
+      "last_pid": 11416,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "recovery": {
+        "epoch": 354,
+        "checkpoint_sha256": "41c6e970db68e611cfd07dd7d64de3cedd3f63a765aa151a72da5890a080823f",
+        "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_17/recovery/epoch_354/CHECKPOINT.json"
+      }
+    },
+    "12B_plain_unet_tail_41": {
+      "last_pid": 15492,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "recovery": {
+        "epoch": 128,
+        "checkpoint_sha256": "b89f045d5a856d9c38e3211a08416c833bcaf98237cd232af12ea837cdc25912",
+        "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_41/recovery/epoch_128/CHECKPOINT.json"
+      }
+    }
+  },
+  "registry_sha256": "a4c36c8b93defb9e0749db31deb332b45acab785992cbb612bdd3ee4b5a27875"
+}

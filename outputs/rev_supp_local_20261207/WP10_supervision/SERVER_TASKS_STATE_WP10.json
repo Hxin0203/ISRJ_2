@@ -1,0 +1,1416 @@
+{
+  "schema_version": "1.1.0",
+  "task_book_id": "ISRJ2-CODEX-TB-TAES-TSP-20261207-V1_1",
+  "created_local": "2026-12-07",
+  "updated_local": "2026-12-07T06:24:00-08:00",
+  "target_journals": [
+    "IEEE TAES",
+    "IEEE TSP"
+  ],
+  "execution_host": "DESKTOP-RHKS2SI",
+  "gpu_name": "NVIDIA GeForce RTX 4060",
+  "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+  "scheduling_policy": {
+    "hardware_locks": false,
+    "ram_used_percent_strict_lt": 85.0,
+    "gpu_util_percent_strict_lt": 90.0,
+    "watchdog_required": true,
+    "defensive_frozen_recombination_only": true,
+    "fail_soft_on_subitem_skip": true
+  },
+  "primary_frozen_endpoint": {
+    "model": "ReCoVP-Hybrid",
+    "seed": 97,
+    "epoch": 512,
+    "sha256": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed",
+    "remote_path": "rsdr-b:D:/code/Xin/ISRJ_222/outputs/recovp_hybrid_512_seed97/seed_97/epoch_512.pt",
+    "local_target_path": "G:/Project Code/ISRJ_222/outputs/rev_supp_local_20261207/_frozen_imports/recovp_hybrid_512_seed97/seed_97/epoch_512.pt"
+  },
+  "output_root": "G:/Project Code/ISRJ_222/outputs/rev_supp_local_20261207",
+  "data_root": "G:/Project Code/ISRJ_222/data/rev_supp_local_20261207",
+  "evidence_root": "G:/Project Code/ISRJ_222/evidence/outputs/rev_supp_local_20261207",
+  "gates": {
+    "GATE_1": {
+      "after_wave": 1,
+      "status": "APPROVED_WAVE_2A",
+      "purpose": "Review SOJ/Coherent-CPI drop (WP-17), dynamic K rescue on 0.10 us (WP-08), positive-SNR E0 attribution (WP-09), and B1 single-RHS speedup & gradient equivalence (WP-23) before committing heavy Wave 2-4 training hours.",
+      "report": "outputs/rev_supp_local_20261207/GATE_1_REPORT.md"
+    },
+    "GATE_2A": {
+      "status": "PENDING",
+      "after": [
+        "WP-10",
+        "WP-12B",
+        "WP-15",
+        "WP-13"
+      ],
+      "decision": "outputs/rev_supp_local_20261207/wave2a/GATE_1_DECISION.json"
+    }
+  },
+  "excluded_methods": [
+    "MCA-ADMM",
+    "MCA-ADMM-Net",
+    "FNet"
+  ],
+  "tasks": [
+    {
+      "id": "WP-00",
+      "name": "Protocol Lock, Asset Sync & Source Audit",
+      "module": "M0",
+      "wave": 0,
+      "priority": "P0",
+      "kind": "cpu_and_readonly_scp",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [],
+      "source_mapping": [
+        "EXP-00",
+        "R1-M1",
+        "R1-M2",
+        "R2-M1",
+        "R2-M3"
+      ],
+      "script": "tools/rev_supp_20261207/wp00_protocol_audit.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP00_protocol",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP00_protocol/DONE.json",
+      "est_hours_rtx4060": 0.5,
+      "notes": "Read-only SCP tiny missing .pt files (<15 MB) from rsdr-b with SHA verification; export PROTOCOL_SPEC.json, MODEL_IDENTITY_TABLE.csv, PARENT_OVERLAP_MATRIX.csv, ENV_SNAPSHOT.json.",
+      "attempt": 1,
+      "pid": 27872,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:44:34+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:44:34+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 7.0,
+        "vram_used_mib": 1777,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.29784484691361,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14588809216
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP00_protocol/DONE.json",
+      "completed_utc": "2026-12-07T15:04:55+00:00",
+      "key_metrics": {
+        "pd": {
+          "local": 0.8828125,
+          "historical": 0.8828125,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "frame_pfa_jammer": {
+          "local": 0.06380208333333333,
+          "historical": 0.06380208333333333,
+          "absolute_delta": 0.0,
+          "within_tolerance": true
+        },
+        "sjrif_db": {
+          "local": 11.190736449068524,
+          "historical": 11.19073656969084,
+          "absolute_delta": 1.206223156913211e-07,
+          "within_tolerance": true
+        },
+        "damage": {
+          "local": 0.05112005279703319,
+          "historical": 0.051120076393936266,
+          "absolute_delta": 2.359690307734974e-08,
+          "within_tolerance": true
+        },
+        "u_nmse": {
+          "local": 0.040196665395245565,
+          "historical": 0.040196665093529,
+          "absolute_delta": 3.0171656145716597e-10,
+          "within_tolerance": true
+        },
+        "imported_checkpoint_sha_verified": 14
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-23",
+      "name": "Module Latency Profiling, B1 Single-RHS Speedup, FLOPs & VRAM",
+      "module": "M9",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_benchmark",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-05",
+        "Opus-T10"
+      ],
+      "script": "tools/rev_supp_20261207/wp23_profiling_and_solver.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP23_profiling",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP23_profiling/DONE.json",
+      "est_hours_rtx4060": 0.5,
+      "notes": "Run FIRST in Wave 1! Verify B1 solve(normal, B^H y) vs B0 solve(normal, B^H) forward rel err <1e-11 (fp64) and backward grad rel err <1e-10; measure speedup for Wave 2-4 training.",
+      "attempt": 1,
+      "pid": 33124,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:46:41+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:46:41+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 8.0,
+        "vram_used_mib": 1753,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.07470201463977,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14665043968
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP23_profiling/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:49:50+00:00",
+      "key_metrics": {
+        "b1": {
+          "forward_fp64": 3.285124780896928e-15,
+          "output_fp32": 0.0,
+          "gradient_max_tensor": 3.076946813962422e-05,
+          "solve_gradient_max_tensor": 3.678416606347121e-13
+        },
+        "b1_speedup_256_records": 1.1184624714079716,
+        "b1_training_approved": false,
+        "training": [
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B0",
+            "measured_seconds_256_records": 27.061705600004643,
+            "extrapolated_seconds_1536_records": 162.37023360002786,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          },
+          {
+            "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+            "backend": "B1",
+            "measured_seconds_256_records": 24.19545250001829,
+            "extrapolated_seconds_1536_records": 145.17271500010975,
+            "effective_record_batch": 32,
+            "microbatch_records": 1,
+            "optimizer_updates": 8
+          }
+        ],
+        "parameter_report": {
+          "stage1_effective_real_parameters": 28948,
+          "stage2_effective_real_parameters": 28577,
+          "total_effective_real_parameters": 57525,
+          "limit": 59700
+        },
+        "gate_summary_zh": [
+          "B1 的 FP64 前向相对误差为 3.29e-15，端到端最大参数梯度相对误差为 3.08e-05。",
+          "本机 256 条记录的实测加速比为 1.118×。完整 1,536 条记录的轮次耗时按测量值外推。",
+          "Wave 2–4 含多种网络和不同预算，Hybrid 的单次基准无法给出各训练组合的精确总时长。"
+        ]
+      },
+      "deferred_subitems": {
+        "profiling_breakdown": "Module-level CUDA timings, CPU timings and full MAC/FLOP accounting pending",
+        "gradient_coverage": "64 sampled pulses for gradient comparison; full DEV metrics for B1",
+        "runtime_reestimate": "A Hybrid-only benchmark cannot certify training runtime for other architectures"
+      }
+    },
+    {
+      "id": "WP-01",
+      "name": "Full Semi-Log ROC, Exact Equal-FA Interpolation, pAUC & FPSR/PSLR/ISLR",
+      "module": "M1",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-01"
+      ],
+      "script": "tools/rev_supp_20261207/wp01_roc_and_contrast.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP01_roc_contrast",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP01_roc_contrast/DONE.json",
+      "est_hours_rtx4060": 0.8,
+      "attempt": 1,
+      "pid": 23536,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:50:46+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:50:46+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 7.0,
+        "vram_used_mib": 1750,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.1280539168329,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14646816768
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP01_roc_contrast/DONE.json",
+      "completed_utc": "2026-12-07T18:34:46+00:00",
+      "key_metrics": {
+        "physical_parents": 2048,
+        "bootstrap_repeats": 4000,
+        "methods": [
+          "Hybrid",
+          "Hybrid Stage 1",
+          "PlainUNet",
+          "U-Net-Tail",
+          "CVED-Net",
+          "Max-TF",
+          "GMM-OMP"
+        ],
+        "pAUC_normalized": false,
+        "interval": "percentile; common physical-parent weights across methods and mechanisms",
+        "operating_point": "descriptive interpolation on evaluation data"
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-02",
+      "name": "Eq.(19) Bound Tightness, Gram Condition Number & Eq.(20) Operator Switching",
+      "module": "M1",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "TSP-New"
+      ],
+      "script": "tools/rev_supp_20261207/wp02_theory_tightness.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP02_theory",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP02_theory/DONE.json",
+      "est_hours_rtx4060": 0.5,
+      "attempt": 1,
+      "pid": 11396,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:51:26+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:51:26+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 1.0,
+        "vram_used_mib": 2542,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 68.42304725443917,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 10787983360
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP02_theory/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:59:40+00:00",
+      "key_metrics": {
+        "bound_max_ratio": 0.09475648304837185,
+        "max_decomposition_residual": 4.034549765548743e-14,
+        "gram_rank_tolerance": "max eigenvalue times matrix dimension times FP64 machine epsilon"
+      },
+      "deferred_subitems": {
+        "condition_strata_and_plot": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Aggregate tables by held-out split and mechanism; SNR/JSR breakdown and figure pending"
+        }
+      }
+    },
+    {
+      "id": "WP-03",
+      "name": "160 dB Dynamic-Range Complex-Scaling Equivariance Sweep",
+      "module": "M1",
+      "wave": 1,
+      "priority": "P1",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "TSP-New"
+      ],
+      "script": "tools/rev_supp_20261207/wp03_equivariance_sweep.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP03_equivariance",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP03_equivariance/DONE.json",
+      "est_hours_rtx4060": 0.3,
+      "attempt": 1,
+      "pid": 24316,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T15:20:22+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T15:20:17+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 23.0,
+        "vram_used_mib": 4872,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 79.92806724881385,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 6857396224
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP03_equivariance/PARTIAL.json",
+      "completed_utc": "2026-12-07T17:44:55+00:00",
+      "key_metrics": {
+        "hybrid_max_relative_error": 0.0003203739470336586
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-04",
+      "name": "Candidate Delay tau_k & Window m_k Alignment vs Frozen Ground-Truth Components",
+      "module": "M1",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "Opus-T6"
+      ],
+      "script": "tools/rev_supp_20261207/wp04_delay_window_matching.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP04_delay_match",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP04_delay_match/DONE.json",
+      "est_hours_rtx4060": 0.6,
+      "notes": "No new signal generation required: inspect existing STRUCTURAL_METADATA.json.gz and extract exact reference support (|j|>0) and matched-filter lag peaks (|j * p_tilde|) directly from frozen dev.npz component j; compute integer n_k vs refined tau_k error CDF and window IoU/Dice/AUC.",
+      "attempt": 1,
+      "pid": 26308,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:52:07+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:52:07+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 77.0,
+        "vram_used_mib": 3229,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 76.46450971520156,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 8040689664
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP04_delay_match/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:52:28+00:00",
+      "key_metrics": {
+        "delay_strata": 54,
+        "support_strata": 90
+      },
+      "deferred_subitems": {
+        "nominal_delay_and_plot": "Matched-filter truth only, no nominal delay replication; figure pending"
+      }
+    },
+    {
+      "id": "WP-05",
+      "name": "Interpretability Anatomy, alpha Distributions, 2D RD Maps & ISDRJ/ISCRJ Plots",
+      "module": "M1",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-04"
+      ],
+      "source_mapping": [
+        "EXP-03"
+      ],
+      "script": "tools/rev_supp_20261207/wp05_interpretability_figs.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP05_interpretability",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP05_interpretability/DONE.json",
+      "est_hours_rtx4060": 0.5,
+      "attempt": 1,
+      "pid": 41908,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:53:30+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:53:30+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 65.0,
+        "vram_used_mib": 3437,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 79.98199463219919,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 6838972416
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP05_interpretability/PARTIAL.json",
+      "completed_utc": "2026-12-07T14:55:00+00:00",
+      "key_metrics": {
+        "mechanisms": 3
+      },
+      "deferred_subitems": {
+        "raw_overlay": "Detailed plots of archived deception waveform structure and exact atom geometry omitted",
+        "gate_condition_heatmap": "Gate distributions available. SNR/JSR map pending."
+      }
+    },
+    {
+      "id": "WP-06",
+      "name": "CFAR Background Noise Statistics (CCDF/QQ/KS/AD/ACF) & 4 CFAR Variants",
+      "module": "M2",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-02",
+        "R1-M1"
+      ],
+      "script": "tools/rev_supp_20261207/wp06_noise_stats_multicfar.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP06_noise_cfar",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP06_noise_cfar/DONE.json",
+      "est_hours_rtx4060": 0.9,
+      "attempt": 1,
+      "pid": 20084,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:55:09+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:55:09+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 81.0,
+        "vram_used_mib": 3362,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 77.03783285292643,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 7844818944
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP06_noise_cfar/PARTIAL.json",
+      "completed_utc": "2026-12-07T17:47:53+00:00",
+      "key_metrics": {
+        "detectors": [
+          "CA",
+          "GO",
+          "SO",
+          "OS"
+        ],
+        "nominal_thresholds": {
+          "CA": 14.036726631195176,
+          "GO": 13.583745781445332,
+          "SO": 14.697888438608661,
+          "OS": 10.240280666984152
+        },
+        "rows": 120,
+        "noise_unit": "one RD cell per physical parent per mechanism",
+        "os_rank": 327,
+        "go_so_geometry": "two reflected halves of 218 reference cells"
+      },
+      "deferred_subitems": {
+        "tail_and_p_values": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Descriptive K-S and A-D with fit-on-sample normalization; calibrated composite-null p-values, 1e-5 empirical tail and final figure pending."
+        }
+      }
+    },
+    {
+      "id": "WP-07",
+      "name": "Downstream Range/Doppler Estimation RMSE, Coherent Loss & CRLB",
+      "module": "M2",
+      "wave": 1,
+      "priority": "P1",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "TAES-New"
+      ],
+      "script": "tools/rev_supp_20261207/wp07_param_estimation_crlb.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP07_param_est",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP07_param_est/DONE.json",
+      "est_hours_rtx4060": 0.7,
+      "attempt": 1,
+      "pid": 25872,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T17:47:56+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T17:47:54+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 3.0,
+        "vram_used_mib": 5826,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 64.7268754272648,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 12050747392
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP07_param_est/PARTIAL.json",
+      "completed_utc": "2026-12-07T17:48:52+00:00",
+      "key_metrics": {
+        "locally_registered_datasets": 3,
+        "rows": 45
+      },
+      "deferred_subitems": {
+        "condition_grid": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Local inputs cover native DEV and two frozen engineering cells. The full requested condition grid is unavailable as frozen arrays."
+        },
+        "snr_gain_reference": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Coherent projected power versus target reference is reported. Noise-relative accumulation gain needs a separate noise-estimation definition."
+        }
+      }
+    },
+    {
+      "id": "WP-08",
+      "name": "Zero-Retrain Orthogonal (T_w, K) Slice-Width & Atom-Budget Sweep",
+      "module": "M3",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00",
+        "WP-23"
+      ],
+      "source_mapping": [
+        "EXP-04a",
+        "Opus-T4"
+      ],
+      "script": "tools/rev_supp_20261207/wp08_tw_k_sweep.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP08_tw_k_sweep",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP08_tw_k_sweep/DONE.json",
+      "est_hours_rtx4060": 1.2,
+      "attempt": 1,
+      "pid": 15856,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:56:02+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:56:02+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 37.0,
+        "vram_used_mib": 3692,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 82.52152119820938,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 5971365888
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP08_tw_k_sweep/PARTIAL.json",
+      "completed_utc": "2026-12-07T15:19:01+00:00",
+      "key_metrics": {
+        "dev256_frame_fa_by_K": {
+          "16": 0.06380208333333333,
+          "4": 0.09635416666666667,
+          "8": 0.06770833333333333,
+          "12": 0.06510416666666667,
+          "20": 0.0625,
+          "24": 0.061197916666666664,
+          "32": 0.059895833333333336,
+          "48": 0.061197916666666664,
+          "64": 0.061197916666666664
+        },
+        "gate_summary_zh": [
+          "冻结 DEV256 的 K=16 帧虚警率为 6.38%，K=64 时为 6.12%。",
+          "本机缺少已冻结的切片宽度组件。DEV256 使用原始混合工况，因此这两项读数不能回答 0.10 μs 专题。"
+        ]
+      },
+      "deferred_subitems": {
+        "registered_width_grid": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "No local frozen width-specific component archives; cache-miss regeneration excluded"
+        }
+      }
+    },
+    {
+      "id": "WP-09",
+      "name": "Positive-SNR Clean Target E_0=0.12847 Stagewise & 8-Seed Attribution",
+      "module": "M3",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-04b"
+      ],
+      "script": "tools/rev_supp_20261207/wp09_pos_snr_e0_decomp.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP09_pos_snr_e0",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP09_pos_snr_e0/DONE.json",
+      "est_hours_rtx4060": 0.5,
+      "attempt": 1,
+      "pid": 11348,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T14:59:45+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T14:59:44+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 1.0,
+        "vram_used_mib": 4258,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 75.11976602852995,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 8500109312
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP09_pos_snr_e0/DONE.json",
+      "completed_utc": "2026-12-07T17:50:24+00:00",
+      "key_metrics": {
+        "e10_seed97_positive_grid": {
+          "stage1": 0.618540175967893,
+          "stage2_alone": 0.0027236249594929755,
+          "cross": 0.002950355637193441,
+          "final": 0.624214156580397
+        },
+        "e10_by_seed512_positive_grid": {
+          "17": 0.5010812054024122,
+          "29": 0.4733455405447485,
+          "41": 0.5823315661467846,
+          "53": 0.5503623218370051,
+          "67": 0.5667656090545103,
+          "79": 0.5710909589031605,
+          "97": 0.624214156580397,
+          "109": 0.5746128762478572
+        },
+        "historical_positive_e0": {
+          "97/512": {
+            "stage1_e0": 0.12093007252640987,
+            "stage2_alone_e0": 0.001595257721055082,
+            "cross_e0": 0.005942436021343408,
+            "total_e0": 0.1284677662729851,
+            "historical_e0": 0.12846777573625143,
+            "absolute_difference": 9.463266337217391e-09
+          },
+          "67/256": {
+            "stage1_e0": 0.0219440238174141,
+            "stage2_alone_e0": 0.003006708158325462,
+            "cross_e0": 0.011103059943926134,
+            "total_e0": 0.03605379192259405,
+            "historical_e0": 0.036053792092411045,
+            "absolute_difference": 1.698169938002536e-10
+          }
+        },
+        "gate_summary_zh": [
+          "seed 97 的正 SNR 网格均值中，第一阶段 E10 为 0.61854，第二阶段单独贡献为 0.00272362，交叉项为 0.00295036，总 E10 为 0.624214。",
+          "按历史正 SNR 主表协议，seed 97 的本机合并 E0 为 0.128468。其中第一阶段为 0.12093，第二阶段单独贡献为 0.00159526，交叉项为 0.00594244。"
+        ]
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-17",
+      "name": "Cross-Parent Component Re-Pairing (Decoupled Delay/Doppler) & Stationary-CPI Residual Check",
+      "module": "M7",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_frozen_recombination",
+      "status": "DEFERRED_FOR_USER",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "CodeAudit-Critical-New"
+      ],
+      "script": "tools/rev_supp_20261207/wp17_frozen_repairing_cpi.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP17_repairing_cpi",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP17_repairing_cpi/DONE.json",
+      "est_hours_rtx4060": 1.0,
+      "notes": "STRICTLY reuses already-frozen (s, j, epsilon) arrays in evaluation/test.npz & dev.npz (ZERO new waveform synthesis): (A) Cross-parent re-pairing y = s_{i'} + j_i + e_i to decouple target & interference arrival time/Doppler (stratified by leading/overlapping/lagging); (B) Slow-time stationarity test replicating frozen pulse p0 of j across p=0..7 with exp(j 2pi f_ref p T_r) at preserved per-pulse energy; (C) Active-pulse count subsetting k in {1,2,4,6,8}.",
+      "attempt": 1,
+      "pid": 29308,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T15:03:02+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T15:02:58+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 89.0,
+        "vram_used_mib": 5244,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 80.72114027761693,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 6586449920
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP17_repairing_cpi/DEFERRED.json",
+      "completed_utc": "2026-12-07T15:03:03+00:00",
+      "key_metrics": {},
+      "deferred_subitems": {
+        "A": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Deferred: constructing cross-scene radar deception conditions"
+        },
+        "B": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Deferred: constructing coherent radar deception variants"
+        },
+        "C": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Deferred: constructing deception variants at controlled pulse fractions"
+        }
+      }
+    },
+    {
+      "id": "WP-18",
+      "name": "Multi-Target Linear Superposition (2-3 Frozen Echoes) & Support-Overlap Stratification",
+      "module": "M7",
+      "wave": 1,
+      "priority": "P1",
+      "kind": "eval_frozen_recombination",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-10",
+        "Opus-T8"
+      ],
+      "script": "tools/rev_supp_20261207/wp18_multitarget_overlap.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP18_multitarget",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP18_multitarget/DONE.json",
+      "est_hours_rtx4060": 1.0,
+      "notes": "Reuses frozen data/dev_confirmation_two_target.npz plus linear superposition of 2-3 frozen target echoes s_i + alpha*s_{i'} from evaluation/test.npz; stratifies existing frozen scenes by support overlap ratio |supp(s) & supp(j)| / |supp(s)|.",
+      "attempt": 1,
+      "pid": 20552,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T17:49:02+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T17:49:01+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 70.0,
+        "vram_used_mib": 4434,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 63.162070130535916,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 12585349120
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP18_multitarget/PARTIAL.json",
+      "completed_utc": "2026-12-07T17:49:19+00:00",
+      "key_metrics": {
+        "physical_parents": 96,
+        "pulses_per_variant": 1
+      },
+      "deferred_subitems": {
+        "controlled_target_spacings": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Frozen dual-target archive only; no new multi-target mixtures"
+        },
+        "cross_scene_overlap": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Cross-scene deception variants excluded"
+        }
+      }
+    },
+    {
+      "id": "WP-19",
+      "name": "Receiver Front-End Impairments (Template Calibration, Freq Detuning, I/Q, ADC Quant) & Summed Frozen Components",
+      "module": "M7",
+      "wave": 1,
+      "priority": "P1",
+      "kind": "eval_frozen_recombination",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-11",
+        "Opus-T7"
+      ],
+      "script": "tools/rev_supp_20261207/wp19_receiver_impairments.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP19_receiver_impairments",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP19_receiver_impairments/DONE.json",
+      "est_hours_rtx4060": 1.5,
+      "notes": "Strictly receiver-side perturbations on frozen (s, j, epsilon): template amplitude/phase calibration mismatch (vs U-Net-Tail), carrier frequency detuning factor exp(j 2pi dnu t) on frozen component, receiver I/Q imbalance, 4-12 bit ADC uniform quantization & 3sigma/5sigma clipping, and normalized sum (j_a + j_b)/sqrt(2) of two existing frozen j arrays.",
+      "attempt": 1,
+      "pid": 18848,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T17:49:33+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T17:49:32+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 81.0,
+        "vram_used_mib": 4434,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 62.45225004753714,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 12827852800
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP19_receiver_impairments/PARTIAL.json",
+      "completed_utc": "2026-12-07T17:57:52+00:00",
+      "key_metrics": {
+        "physical_parents": 64,
+        "receiver_impairment_cases": 39
+      },
+      "deferred_subitems": {
+        "interference_frequency_variants": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Radar deception signal frequency changes deferred"
+        },
+        "interference_mixtures": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Multi-component radar deception mixtures deferred"
+        }
+      }
+    },
+    {
+      "id": "WP-20",
+      "name": "Background Noise & Clutter Model Mismatch (K/Weibull Clutter & AR(1) Colored Noise)",
+      "module": "M7",
+      "wave": 1,
+      "priority": "P2",
+      "kind": "eval_frozen_recombination",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-12"
+      ],
+      "script": "tools/rev_supp_20261207/wp20_clutter_colored_noise.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP20_clutter",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP20_clutter/DONE.json",
+      "est_hours_rtx4060": 1.0,
+      "notes": "Replaces only receiver background noise epsilon with standard K/Weibull clutter or AR(1) colored noise while keeping frozen s and j unchanged.",
+      "attempt": 1,
+      "pid": 5128,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T17:50:31+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T17:50:30+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 82.0,
+        "vram_used_mib": 4362,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 65.53151802586932,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 11775848448
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP20_clutter/DONE.json",
+      "completed_utc": "2026-12-07T17:56:25+00:00",
+      "key_metrics": {
+        "physical_parents": 64,
+        "background_cases": 26
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-12A",
+      "name": "All 8 Frozen 512-Epoch Hybrid Seeds Eval on 145-Cell & 2048-Scene Sets",
+      "module": "M5",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-00",
+        "WP-23"
+      ],
+      "source_mapping": [
+        "EXP-07-part",
+        "R2-M1"
+      ],
+      "script": "tools/rev_supp_20261207/wp12a_hybrid_8seed_eval.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/DONE.json",
+      "est_hours_rtx4060": 2.0,
+      "notes": "Eliminates 1-of-8 selection bias concern by reporting both seed 97 and 8-seed mean +/- SD.",
+      "attempt": 1,
+      "pid": 17608,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-07T15:08:14+00:00",
+      "admission": {
+        "observed_utc": "2026-12-07T15:08:10+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 75.0,
+        "vram_used_mib": 5172,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 84.10601274738796,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 5430038528
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP12A_hybrid_8seed_eval/DONE.json",
+      "completed_utc": "2026-12-08T05:08:45+00:00",
+      "key_metrics": {
+        "seeds": [
+          17,
+          29,
+          41,
+          53,
+          67,
+          79,
+          97,
+          109
+        ],
+        "calibration_physical_parents": 1024,
+        "evaluation_physical_parents": 2048,
+        "main_conditions": 145,
+        "main_physical_parents": 256,
+        "solver": "B1",
+        "thresholds": "Independent calibration; pooled mechanisms, strict exceedance"
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-10",
+      "name": "Same-Architecture 3-Reference Supervision Study (S vs S+E' vs S+E)",
+      "module": "M4",
+      "wave": 2,
+      "priority": "P0",
+      "kind": "train_and_eval",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-23"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "EXP-06",
+        "R2-M2"
+      ],
+      "script": "tools/rev_supp_20261207/wp10_supervision_control.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP10_supervision",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP10_supervision/DONE.json",
+      "est_hours_rtx4060": 42.0,
+      "notes": "ReCoVP-Hybrid & PlainUNet x {clean S, indep S+E', same S+E} x 3 seeds (17,41,97) x 256 ep + unweighted L_wav check. Duration depends strongly on WP-23 B1 speedup!",
+      "started_utc": "2026-12-09T04:41:40+00:00",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a",
+      "paused_utc": "2026-12-08T13:22:00.2464959+00:00",
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/USER_PAUSE.json",
+      "completed_utc": "2026-12-10T15:16:31+00:00",
+      "result_receipt": "outputs/rev_supp_local_20261207/WP10_supervision/DONE.json"
+    },
+    {
+      "id": "WP-12B",
+      "name": "512-Epoch Multi-Seed Fair Controls & TC-EqCUNet Golden Baseline",
+      "module": "M5",
+      "wave": 2,
+      "priority": "P0",
+      "kind": "train_and_eval",
+      "status": "PAUSED_BY_USER",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-23"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "EXP-07",
+        "R2-M1"
+      ],
+      "script": "tools/rev_supp_20261207/wp12b_fair_cnn_controls.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP12B_fair_controls",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP12B_fair_controls/DONE.json",
+      "est_hours_rtx4060": 45.0,
+      "notes": "PlainUNet, PlainUNet-Tail, PlainUNet-Template (~59k), and TC-EqCUNet (~58k bias-free complex equivariant + 4-ch matched features, no VP) x 3 seeds (17,41,97) x 512 ep (save 256 snapshot too).",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a",
+      "started_utc": "2026-12-10T07:07:38+00:00",
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json"
+    },
+    {
+      "id": "WP-13",
+      "name": "Modern SOTA Baselines: CV-FISTA-Net, MREDNet, CV-Attn & Classical Tuning",
+      "module": "M5",
+      "wave": 3,
+      "priority": "P0",
+      "kind": "train_and_eval",
+      "status": "PAUSED_BY_USER",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-12B"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "EXP-09",
+        "Opus-T1"
+      ],
+      "script": "tools/rev_supp_20261207/wp13_sota_baselines.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP13_sota",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP13_sota/DONE.json",
+      "est_hours_rtx4060": 75.0,
+      "notes": "STRICTLY EXCLUDE MCA-ADMM and FNet. Include CV-FISTA-Net [12] (~60k & standard, L in {4,8,12,16}), MREDNet [9] (same+clean), CV-Attn-UNet [10] (~60k), DEV-tuned Max-TF/GMM-OMP, Oracle BCS reference, optional WAMF [7] & CV-LISTA-CP.",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a",
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json"
+    },
+    {
+      "id": "WP-15",
+      "name": "512-Epoch Symmetric 2-Stage Ablations & Param-Matched Standalone Stage 1",
+      "module": "M6",
+      "wave": 3,
+      "priority": "P0",
+      "kind": "train_and_eval",
+      "status": "PAUSED_BY_USER",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-23",
+        "WP-12B"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "Opus-T2",
+        "Opus-T3"
+      ],
+      "script": "tools/rev_supp_20261207/wp15_symmetric_512_ablation.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP15_sym_ablation512",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP15_sym_ablation512/DONE.json",
+      "est_hours_rtx4060": 55.0,
+      "notes": "Seeds (17,41,97) x 512 ep: stage1_only_29k, stage1_only_matched_58k, refiner_only_29k (pair with TC-EqCUNet 58k & stage1_of_full).",
+      "execution_stage": "Wave 2A",
+      "execution_registry": "outputs/rev_supp_local_20261207/wave2a/REGISTRY.json",
+      "controller_entry": "tools/rev_supp_20261207/local_queue_controller.py --wave2a",
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json"
+    },
+    {
+      "id": "WP-11",
+      "name": "Training Sample-Efficiency Curve (12.5/25/50/75/100% Parent Scenes)",
+      "module": "M4",
+      "wave": 4,
+      "priority": "P1",
+      "kind": "train_and_eval",
+      "status": "PENDING",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-12B",
+        "WP-13"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "Opus-T5"
+      ],
+      "script": "tools/rev_supp_20261207/wp11_sample_efficiency.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP11_sample_eff",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP11_sample_eff/DONE.json",
+      "est_hours_rtx4060": 60.0,
+      "notes": "Stratified nested subsets of 512 train parents: 64, 128, 256, 384, 512 x 3 seeds for Hybrid, U-Net-Tail, TC-EqCUNet, CV-FISTA-Net."
+    },
+    {
+      "id": "WP-16",
+      "name": "Fine-Grained Internal Ablations, Loss Pareto & Leave-One-Mode-Out (All 3 Modes)",
+      "module": "M6",
+      "wave": 4,
+      "priority": "P1",
+      "kind": "train_and_eval",
+      "status": "PENDING",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-15"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "EXP-08"
+      ],
+      "script": "tools/rev_supp_20261207/wp16_fine_ablations.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP16_fine_ablations",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP16_fine_ablations/DONE.json",
+      "est_hours_rtx4060": 95.0,
+      "notes": "MUST report ISDRJ, ISRRJ, ISCRJ separately AND equal-weighted mean. Start core seed 17+97+41; tier exploration scans by priority."
+    },
+    {
+      "id": "WP-21",
+      "name": "Cross-CPI Length (Frozen Pulse Concatenation) & Receiver Bandwidth/Template Scaling Transfer",
+      "module": "M8",
+      "wave": 4,
+      "priority": "P1",
+      "kind": "eval_and_fewshot",
+      "status": "PENDING",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-12B",
+        "WP-13"
+      ],
+      "gate_before_start": "GATE_1",
+      "source_mapping": [
+        "EXP-13",
+        "Opus-T9",
+        "R1-M4"
+      ],
+      "script": "tools/rev_supp_20261207/wp21_cross_cpi_and_scaling.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP21_cross_wave",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP21_cross_wave/DONE.json",
+      "est_hours_rtx4060": 8.0,
+      "notes": "Part A (zero synthesis): slice/concatenate frozen pulses for CPI lengths P in {4,8,16,32} and resample existing frozen (s,j,e) via polyphase/FFT rate scaling to test receiver bandwidth/duration invariance. Part B (optional independent standard chirp-template filter check): mark DEFERRED_FOR_USER if restricted, never blocking Part A."
+    },
+    {
+      "id": "WP-14",
+      "name": "CVED-Net (11.02M) Same-Data Dual-Supervision Retraining",
+      "module": "M5",
+      "wave": 5,
+      "priority": "P1",
+      "kind": "train_and_eval",
+      "status": "WAITING_USER_AUTH",
+      "requires_auth": true,
+      "depends_on": [
+        "WP-10"
+      ],
+      "source_mapping": [
+        "EXP-14",
+        "R2-M2"
+      ],
+      "script": "tools/rev_supp_20261207/wp14_cvednet_retrain.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP14_cvednet_retrain",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP14_cvednet_retrain/DONE.json",
+      "est_hours_rtx4060": 65.0,
+      "notes": "Do NOT launch without explicit user authorization! Watch 8 GB VRAM (use microbatching/grad accum)."
+    },
+    {
+      "id": "WP-22",
+      "name": "Measured / Hardware-in-Loop / Semi-Real Clutter Injection Validation",
+      "module": "M8",
+      "wave": 5,
+      "priority": "P1",
+      "kind": "external_data_eval",
+      "status": "WAITING_DATA",
+      "requires_auth": true,
+      "depends_on": [
+        "WP-00"
+      ],
+      "source_mapping": [
+        "EXP-15"
+      ],
+      "script": "tools/rev_supp_20261207/wp22_measured_injection.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP22_measured",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP22_measured/DONE.json",
+      "est_hours_rtx4060": 2.0
+    },
+    {
+      "id": "WP-24",
+      "name": "Conditional ReCoVP-Hybrid v2 Upgrade (Re-Paired Frozen Training / Edge Gate / Adaptive K)",
+      "module": "M9",
+      "wave": 5,
+      "priority": "P2",
+      "kind": "train_and_eval",
+      "status": "WAITING_GATE_1",
+      "requires_auth": true,
+      "depends_on": [
+        "WP-08",
+        "WP-09",
+        "WP-17"
+      ],
+      "source_mapping": [
+        "EXP-16"
+      ],
+      "script": "tools/rev_supp_20261207/wp24_hybrid_v2.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP24_hybrid_v2",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP24_hybrid_v2/DONE.json",
+      "est_hours_rtx4060": 45.0,
+      "notes": "Keep frozen v1 (seed 97/512) completely untouched; report v1 vs v2 transparently. Augment training strictly via cross-parent recombination of existing train.npz (s,j,e) tensors."
+    },
+    {
+      "id": "WP-25",
+      "name": "Hierarchical Bootstrap, Holm-Bonferroni Correction, Vector Figs & Release Bundle",
+      "module": "M9",
+      "wave": 5,
+      "priority": "P0",
+      "kind": "packaging_and_audit",
+      "status": "PENDING",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-01",
+        "WP-02",
+        "WP-04",
+        "WP-05",
+        "WP-06",
+        "WP-08",
+        "WP-09",
+        "WP-10",
+        "WP-12A",
+        "WP-12B",
+        "WP-13",
+        "WP-15",
+        "WP-17",
+        "WP-23"
+      ],
+      "source_mapping": [
+        "EXP-17",
+        "V16-3D-MAJ-001",
+        "V16-3D-MAJ-002",
+        "R1-M3",
+        "R1-M5"
+      ],
+      "script": "tools/rev_supp_20261207/wp25_stats_and_package.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP25_package",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP25_package/DONE.json",
+      "est_hours_rtx4060": 2.5
+    },
+    {
+      "id": "WP-02C",
+      "name": "理论界与能量分解的原生 SNR/JSR 分层",
+      "module": "M1",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "COMPLETED_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-02",
+        "WP-00"
+      ],
+      "script": "tools/rev_supp_20261207/wp02_condition_strata.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP02C_condition_strata",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP02C_condition_strata/DONE.json",
+      "supplements": "WP-02",
+      "registered_utc": "2026-12-08T02:41:51+00:00",
+      "notes": "Frozen receiver-only Wave 1 follow-up, local authorization 2026-12-07.",
+      "attempt": 1,
+      "pid": 13448,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-08T02:42:03+00:00",
+      "admission": {
+        "observed_utc": "2026-12-08T02:42:01+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 79.0,
+        "vram_used_mib": 2424,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 52.82614017810663,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 16116527104
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP02C_condition_strata/DONE.json",
+      "completed_utc": "2026-12-08T02:49:02+00:00",
+      "key_metrics": {
+        "physical_parents": {
+          "dev": 256,
+          "independent_evaluation": 2048
+        },
+        "rows": 1298,
+        "inference_solver": "B1",
+        "bound_ratio_max": 0.09475648304837185,
+        "decomposition_residual_max": 4.034549765548743e-14,
+        "aggregation": "Average pulses within each physical parent and mechanism before tabulating grouped moments.",
+        "snr_intervals": "Ordinary includes -20 dB and 0 dB. Positive SNR excludes zero."
+      },
+      "deferred_subitems": {}
+    },
+    {
+      "id": "WP-06C",
+      "name": "冻结背景得分的复合零假设与尾部检验",
+      "module": "M2",
+      "wave": 1,
+      "priority": "P0",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-06",
+        "WP-00"
+      ],
+      "script": "tools/rev_supp_20261207/wp06_tail_calibration.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP06C_tail_calibration",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP06C_tail_calibration/DONE.json",
+      "supplements": "WP-06",
+      "registered_utc": "2026-12-08T02:41:51+00:00",
+      "notes": "Frozen receiver-only Wave 1 follow-up, local authorization 2026-12-07.",
+      "attempt": 1,
+      "pid": 34132,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-08T02:42:31+00:00",
+      "admission": {
+        "observed_utc": "2026-12-08T02:42:29+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 66.0,
+        "vram_used_mib": 3108,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 57.95454082235783,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 14364454912
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP06C_tail_calibration/PARTIAL.json",
+      "completed_utc": "2026-12-08T02:42:36+00:00",
+      "key_metrics": {
+        "test_groups": 54,
+        "null_simulations": 4000,
+        "physical_parents": 2048,
+        "sampling": "One frozen cell per physical parent and mechanism. Null simulations refit mean in each draw.",
+        "p_values": "Single-group diagnostics from fitted exponential Monte Carlo; no cross-group independence claim.",
+        "tail_reference_min": 1e-05,
+        "minimum_empirical_nonzero": 0.00048828125
+      },
+      "deferred_subitems": {
+        "empirical_1e-5": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "The exponential reference extends to 1e-5. The frozen physical-parent count cannot resolve empirical 1e-5 tails."
+        }
+      }
+    },
+    {
+      "id": "WP-23C",
+      "name": "接收模型分模块 CUDA 与 CPU 耗时基准",
+      "module": "M9",
+      "wave": 1,
+      "priority": "P1",
+      "kind": "eval_zero_train",
+      "status": "PARTIAL_VERIFIED",
+      "requires_auth": false,
+      "depends_on": [
+        "WP-23",
+        "WP-00"
+      ],
+      "script": "tools/rev_supp_20261207/wp23_module_profile.py",
+      "output_dir": "outputs/rev_supp_local_20261207/WP23C_module_profile",
+      "done_receipt": "outputs/rev_supp_local_20261207/WP23C_module_profile/DONE.json",
+      "supplements": "WP-23",
+      "registered_utc": "2026-12-08T02:41:51+00:00",
+      "notes": "Frozen receiver-only Wave 1 follow-up, local authorization 2026-12-07.",
+      "attempt": 1,
+      "pid": 4160,
+      "pulse_batch": 48,
+      "started_utc": "2026-12-08T02:43:49+00:00",
+      "admission": {
+        "observed_utc": "2026-12-08T02:43:47+00:00",
+        "gpu_uuid": "GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3",
+        "gpu_name": "NVIDIA GeForce RTX 4060",
+        "gpu_percent": 79.0,
+        "vram_used_mib": 3113,
+        "vram_capacity_mib": 8188,
+        "ram_percent": 63.19554395321529,
+        "ram_total_bytes": 34164105216,
+        "ram_available_bytes": 12573913088
+      },
+      "result_receipt": "outputs/rev_supp_local_20261207/WP23C_module_profile/PARTIAL.json",
+      "completed_utc": "2026-12-08T02:45:55+00:00",
+      "key_metrics": {
+        "device": "RTX 4060 (local workstation, DESKTOP-RHKS2SI)",
+        "gpu_rows": 300,
+        "cpu_rows": 12,
+        "solvers": [
+          "B0",
+          "B1"
+        ],
+        "cpu_threads": [
+          1,
+          8
+        ],
+        "fixture": "Frozen DEV target-plus-noise input. No benchmark based on a new received condition.",
+        "module_timing": "CUDA events under the current shared local workload, including queue gaps within each range.",
+        "network_macs": {
+          "stage1": 42402512,
+          "stage2": 26028759
+        }
+      },
+      "deferred_subitems": {
+        "non_network_flops": {
+          "status": "DEFERRED_FOR_USER",
+          "reason": "Convolution and linear FLOPs are measured by executed operator shape. No aggregate FFT/solver FLOP claim."
+        }
+      }
+    }
+  ],
+  "updated_utc": "2026-12-08T05:09:00+00:00"
+}
