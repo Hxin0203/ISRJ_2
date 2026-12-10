@@ -1,4 +1,4 @@
-param([switch]$RunWatchdog)
+param([switch]$RunWatchdog, [switch]$RunController)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $project = 'D:/code/Xin/ISRJ_222'
@@ -23,6 +23,10 @@ $env:OMP_NUM_THREADS = '2'
 [Environment]::SetEnvironmentVariable('CUDA_VISIBLE_DEVICES', $null, 'Process')
 $python = Join-Path $project '.venv/Scripts/python.exe'
 $watchdog = Join-Path $PSScriptRoot 'watchdog_check.py'
+if ($RunController) {
+    & $python -B (Join-Path $PSScriptRoot 'local_queue_controller.py') --wave2a 1>> (Join-Path $out 'wave2a/controller.log') 2>&1
+    exit $LASTEXITCODE
+}
 if ($RunWatchdog) {
     & $python -B $watchdog --loop 1>> (Join-Path $out 'watchdog.stdout.log') 2>> (Join-Path $out 'watchdog.stderr.log')
     exit $LASTEXITCODE

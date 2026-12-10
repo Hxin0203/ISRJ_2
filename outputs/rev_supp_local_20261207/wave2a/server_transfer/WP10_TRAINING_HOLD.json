@@ -1,0 +1,13 @@
+{
+  "state": "ARMED",
+  "requested_utc": "2026-12-10T08:21:32.7658845+00:00",
+  "trigger": "all registered WP-10 training jobs and their final checkpoints verified",
+  "pause_packages": [
+    "WP-12B",
+    "WP-15",
+    "WP-13"
+  ],
+  "allow_wp10_evaluation": true,
+  "resume_requires_explicit_user_instruction": true,
+  "host": "DESKTOP-RFFERM3"
+}

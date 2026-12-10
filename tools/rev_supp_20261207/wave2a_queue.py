@@ -14,6 +14,8 @@ FINISHED={'COMPLETED_VERIFIED','FAILED_NEEDS_REVIEW','DEPENDENCY_FAILED'}
 BRANCH='codex/hybrid-seed17-pipeline-20261125'
 GATE_SYNC=FOLDER/'GATE_2A_PAPER2_SYNC.json'
 WATCHDOG_LOG=OUT/'WATCHDOG_LOG.md'
+WP10_HOLD=FOLDER/'WP10_TRAINING_HOLD.json'
+OTHER_PACKAGES=frozenset(PACKAGES)-{'WP-10'}
 
 
 def synced(path):
@@ -52,6 +54,8 @@ def run_worker(job_id,micro,attempt):
     if read(STATE)['gates']['GATE_2A']['status']!='PENDING':
         raise RuntimeError('The Wave 2A dispatch gate is closed')
     job=next(j for j in registry['jobs'] if j['id']==job_id)
+    if job['wp'] in held_packages(read(WP10_HOLD) if SERVER_MODE and WP10_HOLD.is_file() else None):
+        return
     folder=job_dir(job)
     try:
         if job['kind']=='train':
@@ -103,7 +107,7 @@ def persist(journal,entry,state,**fields):
     write(STATE2A,journal)
 
 
-def reconcile(jobs,journal,live):
+def reconcile(jobs,journal,live,held=frozenset()):
     for key,job in jobs.items():
         item=journal[key]
         if key in live:
@@ -121,9 +125,9 @@ def reconcile(jobs,journal,live):
             path,record=result
             persist(journal,item,'COMPLETED_VERIFIED',receipt=path.relative_to(ROOT).as_posix(),
                     receipt_sha256=sha(path),completed_utc=record['completed_utc'])
-        elif item['status']=='PAUSED_BY_USER':
+        elif item['status']=='PAUSED_BY_USER' and job['wp'] not in held:
             persist(journal,item,'RETRY_PENDING',retry_after=0)
-        elif item['status']=='RUNNING':
+        elif item['status']=='RUNNING' and job['wp'] not in held:
             attempt=item['attempt']
             failure=job_dir(job)/f'ERROR_{attempt}.json'
             data=read(failure) if failure.is_file() else {}
@@ -133,6 +137,88 @@ def reconcile(jobs,journal,live):
                         error_receipt=failure.relative_to(ROOT).as_posix() if data else None)
             else:
                 persist(journal,item,'FAILED_NEEDS_REVIEW',error_receipt=failure.relative_to(ROOT).as_posix() if data else None)
+
+
+def held_packages(order):
+    return OTHER_PACKAGES if order and order['state'] in {'PAUSING','PAUSED_BY_USER'} else frozenset()
+
+
+def verified_recovery(job, epoch=None):
+    recovery=job_dir(job)/'recovery'
+    paths=sorted(recovery.glob('epoch_*/CHECKPOINT.json')) if epoch is None else [recovery/f'epoch_{epoch:03d}'/'CHECKPOINT.json']
+    if not paths:
+        return None
+    path=paths[-1]
+    receipt=read(path)
+    if (receipt['state']!='CHECKPOINT_VERIFIED' or receipt['identity']['job']!=job
+            or path.parent.name!=f'epoch_{receipt["epoch"]:03d}'
+            or receipt['sha256']!=sha(path.with_name('checkpoint.pt'))):
+        raise ValueError(f'Recovery identity differs for {job["id"]}: {path}')
+    return dict(epoch=receipt['epoch'],checkpoint_sha256=receipt['sha256'],receipt=path.relative_to(ROOT).as_posix())
+
+
+def apply_wp10_hold(order,jobs,journal,active,tasks):
+    from local_queue_controller import matching_processes
+    import psutil
+
+    if order['state']=='ARMED':
+        training=[j for j in jobs.values() if j['wp']=='WP-10' and j['kind']=='train']
+        if not training or not all(journal[j['id']]['status']=='COMPLETED_VERIFIED' for j in training):
+            return active
+        trigger={}
+        for job in training:
+            path,done=job_done(job)
+            recovery=verified_recovery(job,job['epochs'])
+            if done['checkpoint_sha256']!=recovery['checkpoint_sha256']:
+                raise ValueError(f'Final training receipt differs for {job["id"]}')
+            trigger[job['id']]=dict(**recovery,training_done_sha256=sha(path))
+        order.update(state='PAUSING',trigger_verified_utc=now(),training_verified=trigger,stopping={})
+        write(WP10_HOLD,order)
+
+    held=held_packages(order)
+    if not held:
+        return active
+    targets={key:row for key,row in active.items() if jobs[key]['wp'] in held}
+    if targets:
+        order['stopping'].update({key:row['pid'] for key,row in targets.items()})
+        order['state']='PAUSING'
+        write(WP10_HOLD,order)
+        for worker in matching_processes('local_queue_controller.py','--wave2a-worker'):
+            try:
+                args=worker.cmdline()
+                key=args[args.index('--wave2a-worker')+1]
+                if key in targets and targets[key]['pid']==worker.pid:
+                    worker.terminate()
+            except psutil.NoSuchProcess:
+                continue
+        active=live_jobs()
+        reconcile(jobs,journal,active,held)
+
+    changed=False
+    saved=order.setdefault('paused_workers',{})
+    for key,job in jobs.items():
+        item=journal[key]
+        if job['wp'] not in held or key in active or item['status'] in FINISHED|{'PAUSED_BY_USER'}:
+            continue
+        if item['status']=='RUNNING':
+            point=verified_recovery(job) if job['kind']=='train' else None
+            saved[key]=dict(last_pid=item.get('pid'),gpu_uuid=item.get('gpu_uuid'),recovery=point)
+        item.update(status='PAUSED_BY_USER',paused_utc=now(),paused_from=item['status'],pid=None,
+                    pause_receipt=WP10_HOLD.relative_to(ROOT).as_posix())
+        changed=True
+    if changed:
+        write(WP10_HOLD,order)
+        write(STATE2A,journal)
+    if order['state']=='PAUSING' and not any(jobs[key]['wp'] in held for key in active):
+        for task in tasks['tasks']:
+            if task['id'] in held and task['status'] not in FINISHED|{'PARTIAL_VERIFIED'}:
+                task.update(status='PAUSED_BY_USER',paused_utc=now(),pause_receipt=WP10_HOLD.relative_to(ROOT).as_posix())
+        write(STATE,tasks)
+        order.update(state='PAUSED_BY_USER',applied_utc=now(),
+                     paused_job_count=sum(item['status']=='PAUSED_BY_USER' for key,item in journal.items() if jobs[key]['wp'] in held))
+        write(WP10_HOLD,order)
+        append_line(HANDOFF/'PROGRESS_LOG.md',f'- {now()} WP-10 training verified. WP-12B, WP-15 and WP-13 paused by user.')
+    return active
 
 
 def dependencies(job,jobs,journal):
@@ -203,7 +289,7 @@ def publish(paths,message,receipt):
     return result
 
 
-def close_packages(tasks,jobs,journal):
+def close_packages(tasks,jobs,journal,held=frozenset()):
     from wave2a_report import package_results
 
     for wp in PACKAGES:
@@ -214,7 +300,7 @@ def close_packages(tasks,jobs,journal):
             extra=[j for j in jobs.values() if j['wp']=='WP-12B' and j.get('model')=='tc_eqcunet' and j['kind']=='eval']
             group.extend(journal[j['id']] for j in extra)
         if not all(j['status'] in FINISHED for j in group):
-            if task['status'] in {'PENDING','PAUSED_BY_USER'} and any(j['status']!='PENDING' for j in group):
+            if wp not in held and task['status'] in {'PENDING','PAUSED_BY_USER'} and any(j['status']!='PENDING' for j in group):
                 task.update(status='RUNNING',started_utc=now())
                 write(STATE,tasks)
                 append_line(HANDOFF/'PROGRESS_LOG.md',f'- {now()} `{wp}` `RUNNING` Wave 2A')
@@ -294,11 +380,15 @@ def controller():
             continue
         journal=read(STATE2A)
         active=live_jobs()
-        reconcile(jobs,journal,active)
+        hold=read(WP10_HOLD) if SERVER_MODE and WP10_HOLD.is_file() else None
+        reconcile(jobs,journal,active,held_packages(hold))
+        if hold:
+            active=apply_wp10_hold(hold,jobs,journal,active,tasks)
+        held=held_packages(hold)
         for key,job in jobs.items():
-            if journal[key]['status'] not in FINISHED|{'RUNNING'} and dependencies(job,jobs,journal)=='FAILED':
+            if job['wp'] not in held and journal[key]['status'] not in FINISHED|{'RUNNING'} and dependencies(job,jobs,journal)=='FAILED':
                 persist(journal,journal[key],'DEPENDENCY_FAILED')
-        close_packages(tasks,jobs,journal)
+        close_packages(tasks,jobs,journal,held)
         if all(item['status'] in FINISHED for item in journal.values()):
             pending=[t['id'] for t in tasks['tasks'] if t['id'] in PACKAGES and not synced(ROOT/t['output_dir']/'PAPER2_SYNC.json')]
             if not pending and finalize(tasks):
@@ -313,6 +403,7 @@ def controller():
             time.sleep(20)
             continue
         write(QUEUE,dict(state='WAVE_2A_ACTIVE',pid=os.getpid(),heartbeat_utc=now(),resources=sample,active=active,
+                         wp10_training_hold=hold['state'] if hold else None,held_packages=sorted(held),
                          counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}))
         ram_limit=90 if SERVER_MODE else 85
         if not USER_PAUSE.exists() and sample['ram_percent']<ram_limit and PROBE.is_file():
@@ -320,7 +411,7 @@ def controller():
                 key=job['id']
                 entry=journal[key]
                 required={'train':'wave2a_training.py','eval':'wave2a_eval.py','select':'wave2a_classical.py'}[job['kind']]
-                if not (CODE/required).is_file() or key in active or entry['status'] not in {'PENDING','RETRY_PENDING'}:
+                if job['wp'] in held or not (CODE/required).is_file() or key in active or entry['status'] not in {'PENDING','RETRY_PENDING'}:
                     continue
                 if time.time()<entry.get('retry_after',0) or dependencies(job,jobs,journal)!='READY':
                     continue
