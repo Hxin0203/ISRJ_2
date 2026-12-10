@@ -26,8 +26,10 @@ def package_results(wp, folder, jobs, all_jobs, journal):
         if job['kind']=='select':
             selection=receipt['selected']
             continue
+        training_job=all_jobs.get(job.get('train_job'),{})
+        loss_control='wav_only' if training_job.get('recipe')=='wav_only' else 'standard'
         identity=dict(job=job['id'],model=job['model'],seed=job['seed'],epoch=job.get('epoch'),
-                      reference=job.get('reference'),steps=job.get('steps'))
+                      reference=job.get('reference'),loss_control=loss_control,steps=job.get('steps'))
         independent=dict(calibration_physical_parents=receipt['calibration_physical_parents'],
                          evaluation_physical_parents=receipt['evaluation_physical_parents'])
         rows.extend(dict(**identity,**independent,origin=receipt['checkpoint_origin'],
@@ -44,7 +46,7 @@ def package_results(wp, folder, jobs, all_jobs, journal):
     table=folder/'WAVE2A_OPERATING_POINTS.csv'
     csv_rows(table,rows)
     grouped={}
-    group_fields=('model','epoch','reference','steps','cfar','mechanism','target_fa')
+    group_fields=('model','epoch','reference','loss_control','steps','cfar','mechanism','target_fa')
     for row in rows:
         group=tuple(row[k] for k in group_fields)
         grouped.setdefault(group,[]).append(row)
@@ -100,7 +102,8 @@ def package_results(wp, folder, jobs, all_jobs, journal):
 def gate_report(tasks):
     report=OUT/'GATE_2A_REPORT.md'
     probe=read(PROBE)
-    lines=['# Gate 2A | 本机核心训练','',
+    execution_host='服务器 B' if SERVER_MODE else '本机'
+    lines=[f'# Gate 2A | {execution_host}核心训练','',
            '本次训练采用原版 B0，保留八个冻结的 512 轮主模型端点。','',
            f'探测选择每微批 {probe["microbatch_records"]} 条记录，每次更新 32 条记录。','',
            '| 工作包 | 状态 | 评测完成 | 核验回执 |','|---|---|---|---|']
