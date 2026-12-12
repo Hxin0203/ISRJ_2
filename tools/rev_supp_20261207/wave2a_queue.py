@@ -71,13 +71,16 @@ def run_worker(job_id,micro,attempt):
 
             select(job,folder)
     except Exception as error:
-        oom=isinstance(error,MemoryError) or 'out of memory' in str(error).lower()
+        message=str(error).lower()
+        oom=isinstance(error,MemoryError) or 'out of memory' in message
+        cuda_busy='cuda error: cuda-capable device(s) is/are busy or unavailable' in message
         try:
             sample=resources()
         except Exception:
             sample=None
         recovery=sorted((folder/'recovery').glob('epoch_*'))
-        record=dict(id=job_id,attempt=attempt,oom=oom,retryable=oom or isinstance(error,(OSError,subprocess.SubprocessError)),
+        record=dict(id=job_id,attempt=attempt,oom=oom,
+                    retryable=oom or cuda_busy or isinstance(error,(OSError,subprocess.SubprocessError)),
                     recorded_utc=now(),traceback=traceback.format_exc(),resources=sample,
                     saved_epoch=recovery[-1].name if recovery else None,
                     recovery_receipt_sha256=sha(recovery[-1]/'CHECKPOINT.json') if recovery else None)
