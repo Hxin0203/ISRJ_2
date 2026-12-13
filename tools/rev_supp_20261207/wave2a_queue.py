@@ -303,8 +303,13 @@ def close_packages(tasks,jobs,journal,held=frozenset()):
             extra=[j for j in jobs.values() if j['wp']=='WP-12B' and j.get('model')=='tc_eqcunet' and j['kind']=='eval']
             group.extend(journal[j['id']] for j in extra)
         if not all(j['status'] in FINISHED for j in group):
-            if wp not in held and task['status'] in {'PENDING','PAUSED_BY_USER'} and any(j['status']!='PENDING' for j in group):
-                task.update(status='RUNNING',started_utc=now())
+            resumable={'PENDING','PAUSED_BY_USER','PARTIAL_VERIFIED'}
+            if (wp not in held and task['status'] in resumable
+                    and any(j['status']!='PENDING' for j in group)):
+                task.pop('completed_utc',None)
+                task.pop('result_receipt',None)
+                task['status']='RUNNING'
+                task.setdefault('started_utc',now())
                 write(STATE,tasks)
                 append_line(HANDOFF/'PROGRESS_LOG.md',f'- {now()} `{wp}` `RUNNING` Wave 2A')
             continue
@@ -323,6 +328,8 @@ def close_packages(tasks,jobs,journal,held=frozenset()):
             task.update(status=receipt['state'],completed_utc=receipt['completed_utc'],result_receipt=path.relative_to(ROOT).as_posix())
             write(STATE,tasks)
             append_line(HANDOFF/'PROGRESS_LOG.md',f'- {now()} `{wp}` `{receipt["state"]}` Wave 2A')
+        if not done:
+            continue
         sync=folder/'PAPER2_SYNC.json'
         try:
             publish([path,*[ROOT/k for k in receipt['output_sha256']],STATE,HANDOFF/'PROGRESS_LOG.md'],f'Publish Wave 2A {wp} summaries',sync)
@@ -392,7 +399,14 @@ def controller():
             if job['wp'] not in held and journal[key]['status'] not in FINISHED|{'RUNNING'} and dependencies(job,jobs,journal)=='FAILED':
                 persist(journal,journal[key],'DEPENDENCY_FAILED')
         close_packages(tasks,jobs,journal,held)
+        counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}
         if all(item['status'] in FINISHED for item in journal.values()):
+            incomplete=[t['id'] for t in tasks['tasks'] if t['id'] in PACKAGES and t['status']!='COMPLETED_VERIFIED']
+            if incomplete:
+                write(QUEUE,dict(state='WAVE_2A_NEEDS_REVIEW',pid=os.getpid(),heartbeat_utc=now(),
+                                 packages_pending=incomplete,counts=counts))
+                time.sleep(60)
+                continue
             pending=[t['id'] for t in tasks['tasks'] if t['id'] in PACKAGES and not synced(ROOT/t['output_dir']/'PAPER2_SYNC.json')]
             if not pending and finalize(tasks):
                 return
@@ -402,14 +416,13 @@ def controller():
         try:
             sample=resources()
         except (OSError,ValueError,subprocess.SubprocessError) as error:
-            counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}
             write(QUEUE,dict(state='RESOURCE_PROBE_RETRY',wave='2A',pid=os.getpid(),heartbeat_utc=now(),error=str(error),
                              active=active,counts=counts))
             time.sleep(20)
             continue
         write(QUEUE,dict(state='WAVE_2A_ACTIVE',pid=os.getpid(),heartbeat_utc=now(),resources=sample,active=active,
                          wp10_training_hold=hold['state'] if hold else None,held_packages=sorted(held),
-                         counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}))
+                         counts=counts))
         ram_limit=90 if SERVER_MODE else 85
         if not USER_PAUSE.exists() and sample['ram_percent']<ram_limit and PROBE.is_file():
             for job in sorted(jobs.values(),key=lambda j:j['priority']):
