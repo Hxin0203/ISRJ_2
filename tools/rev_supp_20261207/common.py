@@ -31,6 +31,7 @@ SERVER_GPUS = ('GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d', 'GPU-bb60dd3a-738e-23
 GPU_UUID = os.environ.get('CUDA_VISIBLE_DEVICES') if SERVER_MODE else 'GPU-d23ab9c1-073a-1ae7-92a6-7690b8f578d3'
 GPU_LABEL = f'RTX 5060 Ti (server B, {GPU_UUID})' if SERVER_MODE else 'RTX 4060 (local workstation, DESKTOP-RHKS2SI)'
 SEEDS = (17, 29, 41, 53, 67, 79, 97, 109)
+_timed_out_server_probe = None
 
 
 def now():
@@ -124,17 +125,37 @@ def resources():
 def server_resources():
     import psutil
 
-    rows = subprocess.check_output([
+    global _timed_out_server_probe
+    command = [
         'nvidia-smi', '--query-gpu=index,uuid,name,utilization.gpu,memory.used,memory.total',
         '--format=csv,noheader,nounits',
-    ], text=True, timeout=12, creationflags=subprocess.CREATE_NO_WINDOW).splitlines()
+    ]
+    if _timed_out_server_probe is not None:
+        if _timed_out_server_probe.poll() is None:
+            raise subprocess.TimeoutExpired(command, 12)
+        _timed_out_server_probe = None
+    # A driver reset can keep the child alive after termination is requested.
+    # Avoid waiting for a pipe to close or replacing a probe that is still blocked.
+    with tempfile.TemporaryFile(dir=TMP) as output:
+        probe = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output,
+                                 stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
+        try:
+            exit_code = probe.wait(timeout=12)
+        except subprocess.TimeoutExpired:
+            _timed_out_server_probe = probe
+            raise
+        output.seek(0)
+        text = output.read().decode('ascii', errors='replace')
+    if exit_code:
+        raise subprocess.CalledProcessError(exit_code, command, output=text)
+    rows = text.splitlines()
     cards = []
     for row in rows:
         index, uuid, name, utilization, used, capacity = (part.strip() for part in row.split(','))
         cards.append(dict(index=int(index), gpu_uuid=uuid, gpu_name=name, gpu_percent=float(utilization),
                           vram_used_mib=int(used), vram_capacity_mib=int(capacity)))
     if tuple(card['gpu_uuid'] for card in sorted(cards, key=lambda card: card['index'])) != SERVER_GPUS:
-        raise RuntimeError('Unexpected server B GPU identities')
+        raise ValueError('Unexpected server B GPU identities')
     memory = psutil.virtual_memory()
     return dict(observed_utc=now(), gpus=cards, ram_percent=(memory.total-memory.available)/memory.total*100,
                 ram_total_bytes=memory.total, ram_available_bytes=memory.available)

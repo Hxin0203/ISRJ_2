@@ -402,7 +402,9 @@ def controller():
         try:
             sample=resources()
         except (OSError,ValueError,subprocess.SubprocessError) as error:
-            write(QUEUE,dict(state='RESOURCE_PROBE_RETRY',wave='2A',pid=os.getpid(),heartbeat_utc=now(),error=str(error)))
+            counts={s:sum(item['status']==s for item in journal.values()) for s in sorted({v['status'] for v in journal.values()})}
+            write(QUEUE,dict(state='RESOURCE_PROBE_RETRY',wave='2A',pid=os.getpid(),heartbeat_utc=now(),error=str(error),
+                             active=active,counts=counts))
             time.sleep(20)
             continue
         write(QUEUE,dict(state='WAVE_2A_ACTIVE',pid=os.getpid(),heartbeat_utc=now(),resources=sample,active=active,
@@ -461,10 +463,14 @@ def watchdog():
             archives=sorted((job_dir(job)/'recovery').glob('epoch_*'))
             if archives:
                 epochs[job['id']]=archives[-1].name
-    rss=resources()
     free_gib=shutil.disk_usage(OUT).free/(1024**3)
-    gpu_usage=','.join(f'{card["index"]}={card["gpu_percent"]:.0f}%' for card in rss['gpus']) if SERVER_MODE else f'{rss["gpu_percent"]:.0f}%'
-    append_line(WATCHDOG_LOG,f'- {now()} Wave 2A GPU {gpu_usage} / RAM {rss["ram_percent"]:.1f}%'
+    try:
+        rss=resources()
+        gpu_usage=','.join(f'{card["index"]}={card["gpu_percent"]:.0f}%' for card in rss['gpus']) if SERVER_MODE else f'{rss["gpu_percent"]:.0f}%'
+        resource_note=f'GPU {gpu_usage} / RAM {rss["ram_percent"]:.1f}%'
+    except (OSError,ValueError,subprocess.SubprocessError) as error:
+        resource_note=f'resource probe unavailable ({type(error).__name__})'
+    append_line(WATCHDOG_LOG,f'- {now()} Wave 2A {resource_note}'
                 f' / {OUT.drive} {free_gib:.2f} GiB / controller={[p.pid for p in live]} restarted={restarted}'
                 f' / heartbeat={status.get("heartbeat_utc")} / workers={active} / saved={epochs}')
     return False
