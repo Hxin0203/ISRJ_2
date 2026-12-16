@@ -1,0 +1,94 @@
+{
+  "verified_utc": "2026-12-16T16:52:59Z",
+  "scope": "Local Chinese short manuscript, chapter 4, conclusion and appendix index. Third revision.",
+  "result": "PASS",
+  "file_identity": {
+    "source_sha256": "15685B59C2B769855E3402A10CA930C319797A9D2C365A6FBF3A77A747452F15",
+    "revision_sha256": "4825B3CAEA2A2A5E94DC92C8F621C517D9242555094C19AF716EA29CF417028E",
+    "chapter_sha256": "230268E24F5CDCC8A093AC926FB514E03FFF195CC38AE004A74765A8595B0F26",
+    "proof_sha256": "D967F9F006C5592B4193782075220FC04B8B91D67C1CBCE11F2E88D35F45548C",
+    "file_manifest_sha256": "12D8189B9680F16CF70155746863110371B34469C3EC56B6EA637F0274682E3C"
+  },
+  "protected": {
+    "before_chapter_4_sha256": "D051E2E6BCA0491E22A7F7E8C7FA2D69F51C47FECDEEA4F61564AE74E1D2A2B0",
+    "declarations_to_end_sha256": "6FED47FBA2C1783DBF9F830494C572CB39872DAB7AFD653EE6C891B37FD8D3BF",
+    "references_sha256": "4CA9A134204D4D352441FCD81BE4F35F86B996EE3EB34591D3EBACCD70458541",
+    "byte_equality": true,
+    "previous_files_verified": 92
+  },
+  "checks": {
+    "local_links": 105,
+    "manifest_entries": 96,
+    "reference_numbers_matched": 24,
+    "external_bibliographic_review": false,
+    "main_table_rows": 17,
+    "source_rows_checked": 8120,
+    "equal_weight_rows_reaggregated": 2030,
+    "appendix_csv_files": 51,
+    "offline_text_checks": 7,
+    "proof_pages_visually_reviewed": 8
+  },
+  "rendering": {
+    "software": "MATLAB R2021a",
+    "png_dpi": 600,
+    "embedded_pdf_fonts": true,
+    "raster_objects_in_figure_pdfs": 0,
+    "repeated_export_rgb_equal": true,
+    "figures": [
+      {
+        "figure": 3,
+        "png_pixels": [
+          4470,
+          4170
+        ],
+        "png_sha256": "84290BC853C18BBA907C4F642B5B812959FCF92A02DF7C2F8FA08EB62C19A05E",
+        "pdf_sha256": "789937E2EC7C3AD9363C607773C178209F8E765E35DBCF9070EFE94171DBC72C"
+      },
+      {
+        "figure": 4,
+        "png_pixels": [
+          4500,
+          3216
+        ],
+        "png_sha256": "56B5E90BE82085F997C5D91D83DB76985F38C5F40B2F64D73581BD2FE467B583",
+        "pdf_sha256": "A7D7C57AD6F7A3E9E91D47947A63B6A6DFE7D658AD6F3FA4CF58951BE1A3739C"
+      },
+      {
+        "figure": 5,
+        "png_pixels": [
+          4530,
+          1872
+        ],
+        "png_sha256": "1627B5903C5049FD771094A03F461FEF8AB17DA94C4A68D3BE5E29C2CEA70985",
+        "pdf_sha256": "9DC6AE132B9E29586A8296B60D858B826076AEE0833404360DB53BA689FF84C4"
+      },
+      {
+        "figure": 6,
+        "png_pixels": [
+          4530,
+          1872
+        ],
+        "png_sha256": "B8CAFACFA4260081864D8DD0B32EB87957C07412C1D912DE6E6B45E1C7A54071",
+        "pdf_sha256": "3428C81497DE263ECF742CD1AE36DF87A9840FC24E7F3BFD541C01A37131765A"
+      },
+      {
+        "figure": 7,
+        "png_pixels": [
+          4548,
+          3864
+        ],
+        "png_sha256": "3066438A0EF4087640920550DE18A8686CF16DD6F204199E110F55E9CBBB1C9D",
+        "pdf_sha256": "934B582D9F0824D84E8E188B5A4DD3540FFFA1573AA6729E3F6E003D7C20FCDE"
+      },
+      {
+        "figure": 8,
+        "png_pixels": [
+          4770,
+          4110
+        ],
+        "png_sha256": "8B26ABBA005AC9FFDAB9D9065172D13DD7C7A337ECFD4D47D9478E1B52CD6E99",
+        "pdf_sha256": "EF8237CF4040120DA5B8DEB14CE071E2AC4CE63115FC1DE5300AC75D23CEA2EF"
+      }
+    ]
+  }
+}
