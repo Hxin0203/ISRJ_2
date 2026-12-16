@@ -1,0 +1,97 @@
+{
+  "verified_utc": "2026-12-16T09:38:40Z",
+  "scope": "Local Chinese short manuscript, chapter 4, conclusion and appendix index",
+  "result": "PASS",
+  "file_identity": {
+    "source_sha256": "15685B59C2B769855E3402A10CA930C319797A9D2C365A6FBF3A77A747452F15",
+    "revision_sha256": "9AF4D4612A2097B2415F2F349861FB652AE75E4BB838181A496CB45AFE7068CE",
+    "chapter_sha256": "95C224E89AB468EA4B03AD24EFD1A9E8E153FCAF11C8E236212F946E888B501A",
+    "proof_sha256": "56B7A8E648E31BB2276F4DFBDDA125892CDCA9266975922AABFE53BAEE2E1275",
+    "file_manifest_sha256": "A97ABD6BE06719F01C0E9C9A3D7B27AE4CF2BA0BA0A742A93D506C20CFB40A47"
+  },
+  "protected": {
+    "before_chapter_4_sha256": "D051E2E6BCA0491E22A7F7E8C7FA2D69F51C47FECDEEA4F61564AE74E1D2A2B0",
+    "declarations_to_end_sha256": "6FED47FBA2C1783DBF9F830494C572CB39872DAB7AFD653EE6C891B37FD8D3BF",
+    "references_sha256": "4CA9A134204D4D352441FCD81BE4F35F86B996EE3EB34591D3EBACCD70458541",
+    "byte_equality": true,
+    "previous_files_verified": 83
+  },
+  "checks": {
+    "local_links": 96,
+    "manifest_entries": 92,
+    "reference_numbers_matched": 24,
+    "external_bibliographic_review": false,
+    "main_table_rows": 17,
+    "source_rows_checked": 10440,
+    "equal_weight_rows_reaggregated": 2610,
+    "appendix_csv_files": 48,
+    "offline_text_checks": 7,
+    "proof_pages_visually_reviewed": 7
+  },
+  "rendering": {
+    "software": "MATLAB R2021a 9.10.0.1602886",
+    "png_dpi": 600,
+    "embedded_pdf_fonts": true,
+    "raster_objects_in_figure_pdfs": 0,
+    "figures": [
+      {
+        "figure": 3,
+        "png_pixels": [
+          4500,
+          4830
+        ],
+        "png_sha256": "468038DFAA2D74667A73CA832711C817DEFD358D363704F334B01CD2608AD7E2",
+        "pdf_sha256": "A933849943F701B03EB5DB6C1B1B57DDAD8A7E24AD219E1951A14C59B48C53DA"
+      },
+      {
+        "figure": 4,
+        "png_pixels": [
+          4530,
+          3144
+        ],
+        "png_sha256": "C8523851466E6BE49F269E0C85F2BDF69354899034597624C048EADDBCDAB935",
+        "pdf_sha256": "D67EE03F8D5B0F3EBE0FBCD79210B13D7729BDCC99B5A903BFEE2BADEBA15F62"
+      },
+      {
+        "figure": 5,
+        "png_pixels": [
+          4500,
+          1992
+        ],
+        "png_sha256": "386ADD3E1191B32489D03D22213F1B89EEF795B2BD41C1F428B305DF5933C6EF",
+        "pdf_sha256": "7F263FD0073CCAD492BBF2E5561E2328E6071715C35DB654AC3E27094EC7F5F1"
+      },
+      {
+        "figure": 6,
+        "png_pixels": [
+          4350,
+          1872
+        ],
+        "png_sha256": "69591C851438D6144D8818B768C37E44187A16EA1422461F4165F7B7A44588EF",
+        "pdf_sha256": "55D24E755D986E482FF4234E39BF9F45FC2169FCE1906351E363F27E8A1AF3D9"
+      },
+      {
+        "figure": 7,
+        "png_pixels": [
+          4560,
+          3708
+        ],
+        "png_sha256": "2988535B316E9C4F8F6B02ECA2E48984C2821C464F32C610DAD38474A17AE9D8",
+        "pdf_sha256": "92FD440071F4D0A4DADC1D1F8D875431460BF52A23F3A9E262F774C5B9184D06"
+      },
+      {
+        "figure": 8,
+        "png_pixels": [
+          5064,
+          4098
+        ],
+        "png_sha256": "B3E023101E196D0B4FB6C03D60E8BF91CEEE23CB5FCB07354B133D5B4F14AB4B",
+        "pdf_sha256": "AB50D3D76F61A9CD93970957433CA298B8E2DBB0C2EE038E7A95D23E327EE737"
+      }
+    ]
+  },
+  "review_notes": [
+    "Frozen front matter and earlier sections have references to threshold comparisons and a superseded section number. See the local author notes.",
+    "This receipt contains verification metadata only. Manuscript text, figures, tables, data and checkpoints remain local."
+  ]
+}
