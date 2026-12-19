@@ -1,0 +1,1754 @@
+{
+  "wp_id": "WP-15",
+  "state": "COMPLETED_VERIFIED",
+  "completed_utc": "2026-12-19T01:10:41+00:00",
+  "jobs": {
+    "15_stage1_only_29k_17": {
+      "id": "15_stage1_only_29k_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 3,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 27868,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-13T07:59:43+00:00",
+      "retry_after": 1797140393.9416246,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-13T05:39:52+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 739,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 0,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 11.382513652223542,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 121501126656,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 0.0,
+          "vram_used_mib": 0,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-13T05:39:55+00:00",
+      "recovered_utc": "2026-12-13T05:40:07+00:00",
+      "error_receipt": null,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/cuda_illegal_address_c93002ecfbc14f128ec6afef5b25958c/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_17/TRAINING_DONE.json",
+      "receipt_sha256": "2808ea4e8796fb9435f0fb1f7e2dc8c86e8aa97e6b4ed7f6ccd0b61c494f3913",
+      "completed_utc": "2026-12-13T07:59:40+00:00"
+    },
+    "15_stage1_only_29k_eval_e256_17": {
+      "id": "15_stage1_only_29k_eval_e256_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 2,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 25432,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-13T16:15:23+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/cuda_illegal_address_c93002ecfbc14f128ec6afef5b25958c/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-13T11:58:57+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 378,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 100.0,
+            "vram_used_mib": 15545,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 28.046485150858956,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 98653589504,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 0.0,
+          "vram_used_mib": 378,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-13T11:58:57+00:00",
+      "recovered_utc": "2026-12-13T11:59:09+00:00",
+      "error_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_17/ERROR_1.json",
+      "gpu_reset_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/GPU0_RESET_20261213T1128Z/REQUEUE.json",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_17/EVAL_DONE.json",
+      "receipt_sha256": "425a3d75feecd6caaa6c80a87627b621d61cdb7549e09ad4c8a224c108cf707f",
+      "completed_utc": "2026-12-13T16:15:21+00:00"
+    },
+    "15_stage1_only_29k_eval_e512_17": {
+      "id": "15_stage1_only_29k_eval_e512_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 2,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 13608,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-13T16:44:13+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/cuda_illegal_address_c93002ecfbc14f128ec6afef5b25958c/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-13T11:59:09+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 493,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 100.0,
+            "vram_used_mib": 15529,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 29.576200386664254,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 96556236800,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 0.0,
+          "vram_used_mib": 493,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-13T11:59:09+00:00",
+      "recovered_utc": "2026-12-13T11:59:20+00:00",
+      "error_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_17/ERROR_1.json",
+      "gpu_reset_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/GPU0_RESET_20261213T1128Z/REQUEUE.json",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_17/EVAL_DONE.json",
+      "receipt_sha256": "5d458b951f4fb448b4c7f9dcf5f7275a0366c63c776b62231b4fbb5453130b98",
+      "completed_utc": "2026-12-13T16:44:07+00:00"
+    },
+    "15_stage1_only_matched_58k_17": {
+      "id": "15_stage1_only_matched_58k_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 40008,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T04:51:03+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-10T23:14:48+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 80.0,
+            "vram_used_mib": 4965,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 96.0,
+            "vram_used_mib": 13640,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 33.8158963729053,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 90743300096,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 80.0,
+          "vram_used_mib": 4965,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-10T23:14:49+00:00",
+      "recovered_utc": "2026-12-10T23:15:02+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_17/TRAINING_DONE.json",
+      "receipt_sha256": "664969f4dad0794eeed00e2097e4d79d462fffae433b4e2bd96e99b00314c8ed",
+      "completed_utc": "2026-12-12T04:50:57+00:00"
+    },
+    "15_stage1_only_matched_58k_eval_e256_17": {
+      "id": "15_stage1_only_matched_58k_eval_e256_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 3832,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T08:16:08+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T04:52:22+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 83.0,
+            "vram_used_mib": 4632,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 9447,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 43.99417329865713,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 76788129792,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 83.0,
+          "vram_used_mib": 4632,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T04:52:22+00:00",
+      "recovered_utc": "2026-12-12T04:52:33+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_17/EVAL_DONE.json",
+      "receipt_sha256": "fbd872ae68ba85a6f84ecef0c0345a5b8023dc8e3efda65149894eb0dbe018a9",
+      "completed_utc": "2026-12-12T08:16:00+00:00"
+    },
+    "15_stage1_only_matched_58k_eval_e512_17": {
+      "id": "15_stage1_only_matched_58k_eval_e512_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 16052,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T08:16:19+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T04:52:33+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 83.0,
+            "vram_used_mib": 5749,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 9447,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 46.74078602810553,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 73022320640,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 83.0,
+          "vram_used_mib": 5749,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T04:52:33+00:00",
+      "recovered_utc": "2026-12-12T04:52:44+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e512_17/EVAL_DONE.json",
+      "receipt_sha256": "19f87d18c03ca19cc2c3304f66727c54ff61b57645cec25a2ecfd2777472b9e2",
+      "completed_utc": "2026-12-12T08:16:14+00:00"
+    },
+    "15_refiner_only_29k_17": {
+      "id": "15_refiner_only_29k_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 29084,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T05:48:41+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-10T23:43:47+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 98.0,
+            "vram_used_mib": 8608,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 79.0,
+            "vram_used_mib": 13640,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 29.332320790619796,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 96890613760,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 79.0,
+          "vram_used_mib": 13640,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-10T23:43:47+00:00",
+      "recovered_utc": "2026-12-10T23:43:59+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_17/TRAINING_DONE.json",
+      "receipt_sha256": "7787e0265718d147942b1a0835c48371a61818758bb14c2be4c2604de0dd3c98",
+      "completed_utc": "2026-12-12T05:48:38+00:00"
+    },
+    "15_refiner_only_29k_eval_e256_17": {
+      "id": "15_refiner_only_29k_eval_e256_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 26884,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T08:29:26+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T06:18:15+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 72.0,
+            "vram_used_mib": 7666,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 8194,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 43.27880410420367,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 77768953856,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 72.0,
+          "vram_used_mib": 7666,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T06:18:15+00:00",
+      "recovered_utc": "2026-12-12T06:18:26+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e256_17/EVAL_DONE.json",
+      "receipt_sha256": "d0e3c5ffc57247980e968811497192c980b6f3ffcd0856bfe7f76de9616ae220",
+      "completed_utc": "2026-12-12T08:29:18+00:00"
+    },
+    "15_refiner_only_29k_eval_e512_17": {
+      "id": "15_refiner_only_29k_eval_e512_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 2504,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T09:33:14+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T07:09:16+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 95.0,
+            "vram_used_mib": 7598,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 81.0,
+            "vram_used_mib": 6941,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 42.774312265364664,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 78460649472,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 81.0,
+          "vram_used_mib": 6941,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T07:09:16+00:00",
+      "recovered_utc": "2026-12-12T07:09:27+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e512_17/EVAL_DONE.json",
+      "receipt_sha256": "da2c799f111f91d8f4cd09458a626cb308c9bd2e6f688eca7d82fc7ec4bd7a4f",
+      "completed_utc": "2026-12-12T09:33:04+00:00"
+    },
+    "15_stage1_of_full_eval_e256_17": {
+      "id": "15_stage1_of_full_eval_e256_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 18476,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-11T15:09:12+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-11T01:15:54+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 97.0,
+            "vram_used_mib": 11362,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 82.0,
+            "vram_used_mib": 15212,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 40.764515556118525,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 81216229376,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 82.0,
+          "vram_used_mib": 15212,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-11T01:15:54+00:00",
+      "recovered_utc": "2026-12-11T01:16:07+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e256_17/EVAL_DONE.json",
+      "receipt_sha256": "86830092516baf429a0661257697266190f65a3e75fd95102296db8d8f40ad08",
+      "completed_utc": "2026-12-11T15:09:04+00:00"
+    },
+    "15_stage1_of_full_eval_e512_17": {
+      "id": "15_stage1_of_full_eval_e512_17",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 41636,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-11T15:21:22+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-11T01:27:13+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 98.0,
+            "vram_used_mib": 11362,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 84.0,
+            "vram_used_mib": 15272,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 42.59065944283961,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 78712451072,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 84.0,
+          "vram_used_mib": 15272,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-11T01:27:13+00:00",
+      "recovered_utc": "2026-12-11T01:27:26+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e512_17/EVAL_DONE.json",
+      "receipt_sha256": "4c508e34b2561a5a555f6e8f5924307c483882c8ae7f50b0a6b863b44a780034",
+      "completed_utc": "2026-12-11T15:21:19+00:00"
+    },
+    "15_stage1_only_29k_97": {
+      "id": "15_stage1_only_29k_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 27416,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T05:05:05+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-11T00:14:17+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 71.0,
+            "vram_used_mib": 8608,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 98.0,
+            "vram_used_mib": 14893,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 28.407660570747268,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 98158391296,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 71.0,
+          "vram_used_mib": 8608,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-11T00:14:17+00:00",
+      "recovered_utc": "2026-12-11T00:14:30+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_97/TRAINING_DONE.json",
+      "receipt_sha256": "db0c425fa733af9d999d673a063bb373cc18ed159609c0652c10b9e73fc2319b",
+      "completed_utc": "2026-12-12T05:05:03+00:00"
+    },
+    "15_stage1_only_29k_eval_e256_97": {
+      "id": "15_stage1_only_29k_eval_e256_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 35028,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T08:28:07+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T05:05:28+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 80.0,
+            "vram_used_mib": 3574,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 98.0,
+            "vram_used_mib": 9447,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 44.81945635478349,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 75656605696,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 80.0,
+          "vram_used_mib": 3574,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T05:05:28+00:00",
+      "recovered_utc": "2026-12-12T05:05:39+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_97/EVAL_DONE.json",
+      "receipt_sha256": "f110146980afa597bc779585992747ef13ec133c368053c6494a513d466a9bcc",
+      "completed_utc": "2026-12-12T08:27:57+00:00"
+    },
+    "15_stage1_only_29k_eval_e512_97": {
+      "id": "15_stage1_only_29k_eval_e512_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 42028,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T08:28:19+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T05:05:39+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 62.0,
+            "vram_used_mib": 4595,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 98.0,
+            "vram_used_mib": 9447,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 47.24093711784118,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 72336576512,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 62.0,
+          "vram_used_mib": 4595,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T05:05:39+00:00",
+      "recovered_utc": "2026-12-12T05:05:51+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_97/EVAL_DONE.json",
+      "receipt_sha256": "b5c5d1a6203a4a34b08ebbefbabd29480386ff5b302b519cdefcae3bd43e30f7",
+      "completed_utc": "2026-12-12T08:28:17+00:00"
+    },
+    "15_stage1_only_matched_58k_97": {
+      "id": "15_stage1_only_matched_58k_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 6,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 21784,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-15T18:56:20+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 2,
+      "admission": {
+        "observed_utc": "2026-12-15T04:37:01+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 97.0,
+            "vram_used_mib": 11219,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 0,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 12.434495541769852,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 120058781696,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 0.0,
+          "vram_used_mib": 0,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-15T04:37:01+00:00",
+      "recovered_utc": "2026-12-15T04:37:12+00:00",
+      "error_receipt": null,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_97/TRAINING_DONE.json",
+      "receipt_sha256": "a3b6d92d31ea7a49aa78eb327324d9194a217a06b014d31a5faac7ebeca0c162",
+      "completed_utc": "2026-12-15T18:56:15+00:00"
+    },
+    "15_stage1_only_matched_58k_eval_e256_97": {
+      "id": "15_stage1_only_matched_58k_eval_e256_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 2,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 5716,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-16T17:02:36+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-16T08:48:03+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 83.0,
+            "vram_used_mib": 15238,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 100.0,
+            "vram_used_mib": 13135,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 25.983111707669522,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 101482627072,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 83.0,
+          "vram_used_mib": 15238,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-16T08:48:03+00:00",
+      "recovered_utc": "2026-12-16T08:48:14+00:00",
+      "error_receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_97/ERROR_1.json",
+      "verified_eval_retry_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/VERIFIED_EVAL_REQUEUE_20261216T081502Z/REQUEUE.json",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_97/EVAL_DONE.json",
+      "receipt_sha256": "e28f0cf7295900a0b41ac777b158f23cbfd1345dd45fc9a397247397dde9722f",
+      "completed_utc": "2026-12-16T17:02:26+00:00"
+    },
+    "15_stage1_only_matched_58k_eval_e512_97": {
+      "id": "15_stage1_only_matched_58k_eval_e512_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 32020,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-16T16:09:44+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-16T06:17:47+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 62.0,
+            "vram_used_mib": 14966,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 100.0,
+            "vram_used_mib": 13135,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 27.21819971837411,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 99789230080,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 62.0,
+          "vram_used_mib": 14966,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-16T06:17:47+00:00",
+      "recovered_utc": "2026-12-16T06:17:58+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e512_97/EVAL_DONE.json",
+      "receipt_sha256": "2a14f6212fc2099a0dcc8605d75b758d913c0488dfe96f086af3319318511e97",
+      "completed_utc": "2026-12-16T16:09:38+00:00"
+    },
+    "15_refiner_only_29k_97": {
+      "id": "15_refiner_only_29k_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 36696,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T06:42:01+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-11T00:59:25+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 11362,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 61.0,
+            "vram_used_mib": 15824,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 33.4728696459302,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 91213615104,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 61.0,
+          "vram_used_mib": 15824,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-11T00:59:25+00:00",
+      "recovered_utc": "2026-12-11T00:59:38+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_97/TRAINING_DONE.json",
+      "receipt_sha256": "3514404b64e3b52488820825cdc65558f363266981e2e5d4892f7dbc23824b8d",
+      "completed_utc": "2026-12-12T06:41:58+00:00"
+    },
+    "15_refiner_only_29k_eval_e256_97": {
+      "id": "15_refiner_only_29k_eval_e256_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 22380,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T09:40:32+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T07:17:19+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 93.0,
+            "vram_used_mib": 7598,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 84.0,
+            "vram_used_mib": 7466,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 45.31748038783533,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 74973777920,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 84.0,
+          "vram_used_mib": 7466,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T07:17:19+00:00",
+      "recovered_utc": "2026-12-12T07:17:30+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e256_97/EVAL_DONE.json",
+      "receipt_sha256": "0c9162bf4a1d8e48f187bb6a7fe5e0c74263a2e484c96709b98cfed281f150e9",
+      "completed_utc": "2026-12-12T09:40:22+00:00"
+    },
+    "15_refiner_only_29k_eval_e512_97": {
+      "id": "15_refiner_only_29k_eval_e512_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 25856,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T10:45:14+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T08:17:26+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 63.0,
+            "vram_used_mib": 5360,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 7991,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 42.88660412861105,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 78306689024,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 63.0,
+          "vram_used_mib": 5360,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T08:17:26+00:00",
+      "recovered_utc": "2026-12-12T08:17:38+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e512_97/EVAL_DONE.json",
+      "receipt_sha256": "8da7250f217522a5f127e4a4e201595c0333e99d75ac6420e9ae0899af2e7eeb",
+      "completed_utc": "2026-12-12T10:45:12+00:00"
+    },
+    "15_stage1_of_full_eval_e256_97": {
+      "id": "15_stage1_of_full_eval_e256_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 30848,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T09:39:24+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T05:09:46+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 72.0,
+            "vram_used_mib": 5616,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 97.0,
+            "vram_used_mib": 9447,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 47.52915031105964,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 71941414912,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 72.0,
+          "vram_used_mib": 5616,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T05:09:46+00:00",
+      "recovered_utc": "2026-12-12T05:09:58+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e256_97/EVAL_DONE.json",
+      "receipt_sha256": "4b1fccdf9c84811eaf1ef57fe72c75abed0a5a92654ff37c5103a1946fb73140",
+      "completed_utc": "2026-12-12T09:39:21+00:00"
+    },
+    "15_stage1_of_full_eval_e512_97": {
+      "id": "15_stage1_of_full_eval_e512_97",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 7712,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T10:00:23+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T05:26:25+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 67.0,
+            "vram_used_mib": 6641,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 97.0,
+            "vram_used_mib": 9447,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 43.67250974913428,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 77229154304,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 67.0,
+          "vram_used_mib": 6641,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T05:26:26+00:00",
+      "recovered_utc": "2026-12-12T05:26:37+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e512_97/EVAL_DONE.json",
+      "receipt_sha256": "936e8ee5e13625c36dc6b7254be41a43a7c9475e15a00da5f1c5b88f29b9307c",
+      "completed_utc": "2026-12-12T10:00:17+00:00"
+    },
+    "15_stage1_only_29k_41": {
+      "id": "15_stage1_only_29k_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 2,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 13256,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-18T17:27:52+00:00",
+      "retry_after": 1797575344.0469139,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T06:29:12+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 378,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 100.0,
+            "vram_used_mib": 5330,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 10.02153794264326,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 123367124992,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 0.0,
+          "vram_used_mib": 378,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T06:29:12+00:00",
+      "recovered_utc": "2026-12-18T06:29:24+00:00",
+      "error_receipt": null,
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_41/TRAINING_DONE.json",
+      "receipt_sha256": "e36b10ffdb3f4a8c1a5505eb5a5b575104ea5d95a4543cbf3a44b3505c982d17",
+      "completed_utc": "2026-12-18T17:27:42+00:00"
+    },
+    "15_stage1_only_29k_eval_e256_41": {
+      "id": "15_stage1_only_29k_eval_e256_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 28588,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-18T22:23:52+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T18:41:28+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 78.0,
+            "vram_used_mib": 6160,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 100.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 18.299415193846713,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 112017543168,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 78.0,
+          "vram_used_mib": 6160,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T18:41:28+00:00",
+      "recovered_utc": "2026-12-18T18:41:39+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_41/EVAL_DONE.json",
+      "receipt_sha256": "74ec55c8f878fea94bf1508e1ecc9a925af2743f63d89a41c9f36d10f99bf8e5",
+      "completed_utc": "2026-12-18T22:23:50+00:00"
+    },
+    "15_stage1_only_29k_eval_e512_41": {
+      "id": "15_stage1_only_29k_eval_e512_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 29484,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-18T22:28:23+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+      "gpu_index": 1,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T19:26:21+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 98.0,
+            "vram_used_mib": 7181,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 48.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 19.746901166699555,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 110032932864,
+        "selected_gpu": {
+          "index": 1,
+          "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 48.0,
+          "vram_used_mib": 5332,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T19:26:21+00:00",
+      "recovered_utc": "2026-12-18T19:26:32+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_41/EVAL_DONE.json",
+      "receipt_sha256": "ec87858a1d882e5df51dbcc693770dfc1db793e9ada85fc605a1bafdd7f9b349",
+      "completed_utc": "2026-12-18T22:28:22+00:00"
+    },
+    "15_stage1_only_matched_58k_41": {
+      "id": "15_stage1_only_matched_58k_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 2,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 4260,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-18T23:09:17+00:00",
+      "retry_after": 1797575344.1645997,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T06:29:24+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 3003,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 0.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 11.642537369503057,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 121144614912,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 0.0,
+          "vram_used_mib": 3003,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T06:29:24+00:00",
+      "recovered_utc": "2026-12-18T06:29:37+00:00",
+      "error_receipt": null,
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_41/TRAINING_DONE.json",
+      "receipt_sha256": "4111016842a9582885125c55a2f9c82bf2be781d5abd6d27abf7b18b3919d979",
+      "completed_utc": "2026-12-18T23:09:06+00:00"
+    },
+    "15_stage1_only_matched_58k_eval_e256_41": {
+      "id": "15_stage1_only_matched_58k_eval_e256_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 13036,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-19T01:09:13+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T23:09:17+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 78.0,
+            "vram_used_mib": 2517,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 93.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 17.336351443538074,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 113337974784,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 78.0,
+          "vram_used_mib": 2517,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T23:09:18+00:00",
+      "recovered_utc": "2026-12-18T23:09:29+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_41/EVAL_DONE.json",
+      "receipt_sha256": "4c67657b80550f44c7567b6d9dc4803924f5a05af5e517b99cb77cff16dd2a87",
+      "completed_utc": "2026-12-19T01:09:10+00:00"
+    },
+    "15_stage1_only_matched_58k_eval_e512_41": {
+      "id": "15_stage1_only_matched_58k_eval_e512_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 16204,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-19T01:10:33+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T23:11:12+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 76.0,
+            "vram_used_mib": 3636,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 97.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 19.788501257039716,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 109975896064,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 76.0,
+          "vram_used_mib": 3636,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T23:11:12+00:00",
+      "recovered_utc": "2026-12-18T23:11:23+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e512_41/EVAL_DONE.json",
+      "receipt_sha256": "dda880c760ee50128580a84c8323b9fdb5fea8d8de5e0005b601fe6847106bb7",
+      "completed_utc": "2026-12-19T01:10:27+00:00"
+    },
+    "15_refiner_only_29k_41": {
+      "id": "15_refiner_only_29k_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 4,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 9472,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-18T23:28:14+00:00",
+      "retry_after": 1797575404.2626207,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 2,
+      "admission": {
+        "observed_utc": "2026-12-18T06:37:36+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 83.0,
+            "vram_used_mib": 7408,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 94.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 14.176844747417247,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 117669892096,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 83.0,
+          "vram_used_mib": 7408,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T06:37:38+00:00",
+      "recovered_utc": "2026-12-18T06:37:50+00:00",
+      "error_receipt": null,
+      "verified_refiner_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/VERIFIED_REFINER_REQUEUE_20261216T141538Z/REQUEUE.json",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_41/TRAINING_DONE.json",
+      "receipt_sha256": "be3b7c74f33c34d7bb2d1ed828ccfd05d2c321af1f76801ea7ab7e0578e5a08d",
+      "completed_utc": "2026-12-18T23:28:05+00:00"
+    },
+    "15_refiner_only_29k_eval_e256_41": {
+      "id": "15_refiner_only_29k_eval_e256_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 18416,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-19T00:56:43+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "verified_refiner_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/VERIFIED_REFINER_REQUEUE_20261216T141538Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T23:28:14+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 78.0,
+            "vram_used_mib": 2872,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 94.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 17.254346238522817,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 113450409984,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 78.0,
+          "vram_used_mib": 2872,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T23:28:14+00:00",
+      "recovered_utc": "2026-12-18T23:28:26+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e256_41/EVAL_DONE.json",
+      "receipt_sha256": "bb65c6e885e5563be0e89acd1d96051cf7f64a478db0c10334a6a3107e0f1e94",
+      "completed_utc": "2026-12-19T00:56:38+00:00"
+    },
+    "15_refiner_only_29k_eval_e512_41": {
+      "id": "15_refiner_only_29k_eval_e512_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 12712,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-19T00:57:29+00:00",
+      "retry_after": 0,
+      "cuda_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/wp15_cuda_illegal_address_9ef232abdb2540db993d6516a33cda45/CUDA_ILLEGAL_ADDRESS_REQUEUE.json",
+      "recovery_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/WP15_WP13_VERIFIED_20261214T0253Z/REQUEUE.json",
+      "postboot_recovery_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/POSTBOOT_20261215T0252Z/REQUEUE.json",
+      "verified_refiner_requeue_receipt": "outputs/rev_supp_local_20261207/wave2a/recovery_admin/VERIFIED_REFINER_REQUEUE_20261216T141538Z/REQUEUE.json",
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-18T23:28:26+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 43.0,
+            "vram_used_mib": 3397,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 96.0,
+            "vram_used_mib": 5332,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 19.284651717620676,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 110666711040,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 43.0,
+          "vram_used_mib": 3397,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-18T23:28:26+00:00",
+      "recovered_utc": "2026-12-18T23:28:37+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e512_41/EVAL_DONE.json",
+      "receipt_sha256": "ab095468cd39b33065681085ac2d433b2d565b81670c75b9aae4c2a04df505c7",
+      "completed_utc": "2026-12-19T00:57:21+00:00"
+    },
+    "15_stage1_of_full_eval_e256_41": {
+      "id": "15_stage1_of_full_eval_e256_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 17724,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T12:55:34+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T08:17:38+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 67.0,
+            "vram_used_mib": 5360,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 7991,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 43.32339760858483,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 77707812864,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 67.0,
+          "vram_used_mib": 5360,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T08:17:38+00:00",
+      "recovered_utc": "2026-12-12T08:17:49+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e256_41/EVAL_DONE.json",
+      "receipt_sha256": "83a0817fdce476f7a0bcbc513ad6e38c53c14407ce88662641b8502b2f42a9fc",
+      "completed_utc": "2026-12-12T12:55:28+00:00"
+    },
+    "15_stage1_of_full_eval_e512_41": {
+      "id": "15_stage1_of_full_eval_e512_41",
+      "status": "COMPLETED_VERIFIED",
+      "attempt": 1,
+      "paused_utc": "2026-12-10T13:05:59+00:00",
+      "paused_from": "PENDING",
+      "pid": 808,
+      "pause_receipt": "outputs/rev_supp_local_20261207/wave2a/WP10_TRAINING_HOLD.json",
+      "updated_utc": "2026-12-12T12:59:29+00:00",
+      "retry_after": 0,
+      "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+      "gpu_index": 0,
+      "micro": 4,
+      "admission": {
+        "observed_utc": "2026-12-12T08:21:23+00:00",
+        "gpus": [
+          {
+            "index": 0,
+            "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 58.0,
+            "vram_used_mib": 6910,
+            "vram_capacity_mib": 16311
+          },
+          {
+            "index": 1,
+            "gpu_uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+            "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+            "gpu_percent": 99.0,
+            "vram_used_mib": 7991,
+            "vram_capacity_mib": 16311
+          }
+        ],
+        "ram_percent": 47.92872328650572,
+        "ram_total_bytes": 137107394560,
+        "ram_available_bytes": 71393570816,
+        "selected_gpu": {
+          "index": 0,
+          "gpu_uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "gpu_percent": 58.0,
+          "vram_used_mib": 6910,
+          "vram_capacity_mib": 16311
+        }
+      },
+      "started_utc": "2026-12-12T08:21:23+00:00",
+      "recovered_utc": "2026-12-12T08:21:34+00:00",
+      "receipt": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e512_41/EVAL_DONE.json",
+      "receipt_sha256": "0fa1510eca6a1a0e1811d0049ba1676e2dcc652589bf254c96d23d6c315c8157",
+      "completed_utc": "2026-12-12T12:59:17+00:00"
+    }
+  },
+  "failed": [],
+  "output_sha256": {
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/WAVE2A_OPERATING_POINTS.csv": "0f2cb2b75f0e3e34a85d7d63f65ed7dc3eb062e9c2b0aeb793de09a5d2a6d9fb",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/WAVE2A_SEED_AGGREGATES.csv": "cc0abce912d904fa99fa346105335fde85b770d207ab896272e2a97b54db0fcd",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/WAVE2A_MAIN145_BY_SEED.csv": "965f62d412e8b08389118194ed88cc803747cec707684238b6445a9888dbb59d",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/WAVE2A_INDEPENDENT_ROC.csv": "189bfafaa620ec5093397d4b7ba9699ba7a2fdcac845664699174c764e8cdf36",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/WAVE2A_LATENCY.csv": "f07702bc0400aabd6d5676c90fffb52e4a6e60c0f0c8eff7f0bfe9dcb75f5a1e",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/TABLE5_STAGE_RECEIVER_OPERATING_POINTS.csv": "2f638592f48015308226a8fdab65686187e59f708a728cab682e185c81caa6ad",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/TABLE6_STAGE_RECEIVER_SNR_REGIMES.csv": "59c5ccbb5596ba0daae78e1051b310c10bd8e36251d757408e6e31a1eb20f07a",
+    "outputs/rev_supp_local_20261207/WP15_sym_ablation512/WAVE2A_SUMMARY.json": "cefc00e60aa50e76011fdfc9e63465cbd0cd9121c45bf25d0684b939be515b6a"
+  }
+}
