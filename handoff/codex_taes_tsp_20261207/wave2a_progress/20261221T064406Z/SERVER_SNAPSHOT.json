@@ -1,0 +1,115 @@
+{
+  "captured_utc": "2026-12-21T06:44:06+00:00",
+  "verified_utc": "2026-12-21T06:44:39+00:00",
+  "state": "WAVE_2A_ACTIVE",
+  "counts": {
+    "COMPLETED_VERIFIED": 131,
+    "RUNNING": 1,
+    "RETRY_PENDING": 1
+  },
+  "packages": {
+    "WP-10": {
+      "counts": {
+        "COMPLETED_VERIFIED": 32
+      },
+      "completed_by_kind": {
+        "train": 13,
+        "eval": 19
+      },
+      "expected_by_kind": {
+        "train": 13,
+        "eval": 19
+      }
+    },
+    "WP-12B": {
+      "counts": {
+        "COMPLETED_VERIFIED": 36
+      },
+      "completed_by_kind": {
+        "train": 12,
+        "eval": 24
+      },
+      "expected_by_kind": {
+        "train": 12,
+        "eval": 24
+      }
+    },
+    "WP-15": {
+      "counts": {
+        "COMPLETED_VERIFIED": 33
+      },
+      "completed_by_kind": {
+        "train": 9,
+        "eval": 24
+      },
+      "expected_by_kind": {
+        "train": 9,
+        "eval": 24
+      }
+    },
+    "WP-13": {
+      "counts": {
+        "COMPLETED_VERIFIED": 30,
+        "RUNNING": 1,
+        "RETRY_PENDING": 1
+      },
+      "completed_by_kind": {
+        "train": 13,
+        "eval": 16,
+        "select": 1
+      },
+      "expected_by_kind": {
+        "train": 14,
+        "eval": 17,
+        "select": 1
+      }
+    }
+  },
+  "active": {
+    "13_cv_fista_L12_17": {
+      "gpu_index": 1,
+      "process_and_gpu_verified": true,
+      "attempt": 7
+    }
+  },
+  "resources": {
+    "controller_process_alive": true,
+    "watchdog_process_alive": true,
+    "watchdog_log_age_seconds": 571.4,
+    "physical_ram_used_pct": 17.53,
+    "gpus": [
+      {
+        "index": 0,
+        "uuid": "GPU-f12e73b1-3bed-5a1e-bcb0-f9726dd1621d",
+        "utilization_pct": 1.0,
+        "vram_mib": 634,
+        "capacity_mib": 16311
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-bb60dd3a-738e-2398-908f-7f77ac05549b",
+        "utilization_pct": 100.0,
+        "vram_mib": 7804,
+        "capacity_mib": 16311
+      }
+    ]
+  },
+  "controller_heartbeat_utc": "2026-12-21T06:44:06+00:00",
+  "verified_job_receipts": 131,
+  "user_pause": false,
+  "gate_2a": "PENDING",
+  "packages_published": {
+    "WP10_supervision": {
+      "state": "REMOTE_VERIFIED",
+      "commit": "7b4a3fa18ed46604e787426e548f40b657d0cc0b"
+    },
+    "WP12B_fair_controls": {
+      "state": "REMOTE_VERIFIED",
+      "commit": "35757d9d80e7d65ebfafe0092501ee8425014609"
+    },
+    "WP15_sym_ablation512": {
+      "state": "REMOTE_VERIFIED",
+      "commit": "409177d81bccc2aa9cf3d59b36fcec5b28ed9cc7"
+    }
+  }
+}

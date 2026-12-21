@@ -1,0 +1,852 @@
+{
+  "state": "VERIFIED_PROGRESS_SNAPSHOT",
+  "registry_sha256": "a4c36c8b93defb9e0749db31deb332b45acab785992cbb612bdd3ee4b5a27875",
+  "queue_state_sha256": "a1d3ea40dd3c906849b57340d143ac63731e977fa0197fde602cad7e66f578d1",
+  "decision_sha256": "e3f3648f21ea007ada807ebaa7aa11683268504e8eabbdbdfb84262463643cf6",
+  "verified_job_receipts": {
+    "10_hybrid_clean_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_17/TRAINING_DONE.json",
+      "sha256": "b0e239990f78f5b81e83ccbfb910ab39ee1b191720df94734caeedeb83e21df1"
+    },
+    "10_hybrid_clean_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_eval_e256_17/EVAL_DONE.json",
+      "sha256": "8eb0aeb0d52c8a5e694d9bf46ba21b9d6ac7c794edc8278738686c15ec88228e"
+    },
+    "10_hybrid_indep_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_17/TRAINING_DONE.json",
+      "sha256": "82ecb8fc8af0839377acd6570f91dffc76c3035018fae304c62d1101c93edfce"
+    },
+    "10_hybrid_indep_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_eval_e256_17/EVAL_DONE.json",
+      "sha256": "3e2529b58e96c74b4dde46d9268233774dd378022bae5fb05711399741bd9b11"
+    },
+    "10_hybrid_same_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_same_eval_e256_17/EVAL_DONE.json",
+      "sha256": "4b326696bf29da7da2aa4c3d74ea801036d9e44ac2612087d92bff18e316b694"
+    },
+    "10_hybrid_clean_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_41/TRAINING_DONE.json",
+      "sha256": "fe5f85061fe84a016391e606dae84d4af90db305edcadb9368a65afcfd80fa02"
+    },
+    "10_hybrid_clean_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_eval_e256_41/EVAL_DONE.json",
+      "sha256": "6697d72f7f37e4dfd16870c30a1546a6d786b7cff93909fb921e1269b42fb034"
+    },
+    "10_hybrid_indep_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_41/TRAINING_DONE.json",
+      "sha256": "dc047f4990fc088c7c50b5c989cffe71371bb8ed02ebeec0ba9a1f1813b65a05"
+    },
+    "10_hybrid_indep_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_eval_e256_41/EVAL_DONE.json",
+      "sha256": "6aa33a2281b0005d5a04140352c5627a9535054f58feff118a6323d733fb1b1f"
+    },
+    "10_hybrid_same_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_same_eval_e256_41/EVAL_DONE.json",
+      "sha256": "ca1ab353603bb7262a2f04e6ec891f48a7dc8f49af0e3e5b0cbee9ff4bae9eb0"
+    },
+    "10_hybrid_clean_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_97/TRAINING_DONE.json",
+      "sha256": "da1c68835a3024e06d99883b6be37c637b1f1a53361d92ff7170cfa0fae9d062"
+    },
+    "10_hybrid_clean_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_clean_eval_e256_97/EVAL_DONE.json",
+      "sha256": "264e99843d66080c718a2009f1663bf74a6cfb89547a7b7093c853d9de48d9df"
+    },
+    "10_hybrid_indep_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_97/TRAINING_DONE.json",
+      "sha256": "11e90c16cb027aa868ddd4bf1146db44695eaff68851aadd523d9ea7f9ac324a"
+    },
+    "10_hybrid_indep_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_indep_eval_e256_97/EVAL_DONE.json",
+      "sha256": "49d7991eee2aad2cc8abd4e253128bd770a17291c996705d62a589b44619650f"
+    },
+    "10_hybrid_same_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_same_eval_e256_97/EVAL_DONE.json",
+      "sha256": "a370e85b42445a5b6f21e503b057ed51557c99919325874cb0fb0294ccc98960"
+    },
+    "10_plain_unet_clean_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_17/TRAINING_DONE.json",
+      "sha256": "e1019334b68e944546bf46e52954e29d0bd8fa94541c158c0b7aaa2993679441"
+    },
+    "10_plain_unet_clean_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_eval_e256_17/EVAL_DONE.json",
+      "sha256": "26d046666e94e22a413a8830d679f51952d52ccfbb7ae96ac3b69f17ff85c6f5"
+    },
+    "10_plain_unet_indep_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_17/TRAINING_DONE.json",
+      "sha256": "70d8142339a98f410885d123332bcee488d6d2cbc0197fd8f535ca2365d337fc"
+    },
+    "10_plain_unet_indep_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_eval_e256_17/EVAL_DONE.json",
+      "sha256": "3d83262da711e7fd0d74742f58f16a6c2fedb5c40b696463fba799d7a1f3f61f"
+    },
+    "10_plain_unet_same_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_same_eval_e256_17/EVAL_DONE.json",
+      "sha256": "9784d168dae4a6fb6782309b99bb4f826b507c5b49d84896ebb2cf044febc34f"
+    },
+    "10_plain_unet_clean_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_41/TRAINING_DONE.json",
+      "sha256": "535e3c2fdd1f69a8a8603eb76d806bc947d0d5e1bdeb520e5549a07c5d9d04eb"
+    },
+    "10_plain_unet_clean_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_eval_e256_41/EVAL_DONE.json",
+      "sha256": "270dfd1142769d16ed77b00e2bc6b47d78c276b19320ba6bb5faaddba470ef04"
+    },
+    "10_plain_unet_indep_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_41/TRAINING_DONE.json",
+      "sha256": "6e383145faaeba324c2e1c7cf439917c8ff83a3498d27385ddad7dfcca034a5d"
+    },
+    "10_plain_unet_indep_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_eval_e256_41/EVAL_DONE.json",
+      "sha256": "df4bd9228ed30767a397afd4d29209f79562c8f59f22a1cd5d7d6d84f616b06d"
+    },
+    "10_plain_unet_same_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_same_eval_e256_41/EVAL_DONE.json",
+      "sha256": "5b152d4a9b9029d4fcd827567d87f7271821226fbdd9da20fe47c5912b958998"
+    },
+    "10_plain_unet_clean_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_97/TRAINING_DONE.json",
+      "sha256": "9f834373d52ba42a7e6b53cf180764620cba2fb6bc667b7dd5e491b909d0e3ef"
+    },
+    "10_plain_unet_clean_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_clean_eval_e256_97/EVAL_DONE.json",
+      "sha256": "a86202a0da64ac056c9ad80e263e3aa34b9f2e46719797f8f797bbd5be104895"
+    },
+    "10_plain_unet_indep_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_97/TRAINING_DONE.json",
+      "sha256": "79beef05ab54342b050215e7986b08c501d8e10fdd3316b290f085a583b69f54"
+    },
+    "10_plain_unet_indep_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_indep_eval_e256_97/EVAL_DONE.json",
+      "sha256": "01e8dcca95dea1622c5af286d4388c6777949eb6af87cd8a762ea4c1411606d6"
+    },
+    "10_plain_unet_same_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_plain_unet_same_eval_e256_97/EVAL_DONE.json",
+      "sha256": "89d9fe56b45c95344b9c30958bef4751ebea142c36e65e64e0b6ceaec6de828d"
+    },
+    "10_hybrid_wav_only_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_wav_only_17/TRAINING_DONE.json",
+      "sha256": "93b2320c96f0e30d0fb9b502c716cd1deb7793716dd8fbf5216801f0ef2b6aa4"
+    },
+    "10_hybrid_wav_only_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/10_hybrid_wav_only_eval_e256_17/EVAL_DONE.json",
+      "sha256": "a7b674d07a2619069edb87ec78c10767272d2d36fdfd9d76f2c1e5a6a8144e75"
+    },
+    "12B_plain_unet_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_17/TRAINING_DONE.json",
+      "sha256": "1f145bf3cc209096f9faec89c9db8734ccd42a922e7af269408323567dd0d191"
+    },
+    "12B_plain_unet_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_eval_e256_17/EVAL_DONE.json",
+      "sha256": "1a5971d43580cb79a9f48cfe534f34e242ad22755dce71d833466b0a80d1c8ec"
+    },
+    "12B_plain_unet_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_eval_e512_17/EVAL_DONE.json",
+      "sha256": "ee81436c339361bf963b4d364f4d0e82220afc583da82291f425ea5c85ead2fa"
+    },
+    "12B_plain_unet_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_41/TRAINING_DONE.json",
+      "sha256": "c0c8cad1a21647005ce92aa8101a1c22e6764bf0562915b1e92faf2dfacf759b"
+    },
+    "12B_plain_unet_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_eval_e256_41/EVAL_DONE.json",
+      "sha256": "d2251c2577b3508209073928d5672912681ea0236daf0187220daa5e304001c3"
+    },
+    "12B_plain_unet_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_eval_e512_41/EVAL_DONE.json",
+      "sha256": "b14e5f2dbe641dcc6e49a25917ff5fe003695f89c301cdd13d56652cfcddc516"
+    },
+    "12B_plain_unet_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_97/TRAINING_DONE.json",
+      "sha256": "b15b5802ed877ed48de8e33666bc837495d0dd42d51589bc65520ee33dcf430e"
+    },
+    "12B_plain_unet_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_eval_e256_97/EVAL_DONE.json",
+      "sha256": "1e4f68a8fc61693b613f83385e934d8b1604238110e23cbe3dd479f00b9e402d"
+    },
+    "12B_plain_unet_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_eval_e512_97/EVAL_DONE.json",
+      "sha256": "1453c81c086bb842c979f16a73ecbf1b755d4c93b07b5a4ac4e839756e97d463"
+    },
+    "12B_plain_unet_tail_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_17/TRAINING_DONE.json",
+      "sha256": "b2d332c42759ecd7d239f0cd55629c21ecfedad121254fd469528c15e21e0dae"
+    },
+    "12B_plain_unet_tail_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_eval_e256_17/EVAL_DONE.json",
+      "sha256": "ebacedf9cafd3c9add025ae24b536fd9fe6f9c6e54bc074b880bf37d518f11c8"
+    },
+    "12B_plain_unet_tail_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_eval_e512_17/EVAL_DONE.json",
+      "sha256": "f017d5a455d1f10347f79aa1334599539e1da02793c90c45a29cbb714add2cab"
+    },
+    "12B_plain_unet_tail_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_41/TRAINING_DONE.json",
+      "sha256": "5bb0f5bcddd6227a01c2ede87549e6724b0f5ad118b228fe51168ce2a1ed7847"
+    },
+    "12B_plain_unet_tail_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_eval_e256_41/EVAL_DONE.json",
+      "sha256": "d208c943ef558c2ce33cc6a39fde18edd724dc0a5c77f4b3fa342de3c4f1fc6d"
+    },
+    "12B_plain_unet_tail_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_eval_e512_41/EVAL_DONE.json",
+      "sha256": "1d3b3a9b8e767170e06b273f0c1194b890054da315e9755fc73e5d230efeae03"
+    },
+    "12B_plain_unet_tail_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_97/TRAINING_DONE.json",
+      "sha256": "f91e767f6677254968e4e2e7cccd59debd6d70716f89a407e93ae921a801ad5f"
+    },
+    "12B_plain_unet_tail_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_eval_e256_97/EVAL_DONE.json",
+      "sha256": "427cd655009b0c62c99f31e3afc48c1b3ff4f1cdb0687118656f530c809cc472"
+    },
+    "12B_plain_unet_tail_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_tail_eval_e512_97/EVAL_DONE.json",
+      "sha256": "75da58bf4dc6b2dd84dff1672f90c2c433120d6f56305070100a9c38a2741ad1"
+    },
+    "12B_plain_unet_template_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_17/TRAINING_DONE.json",
+      "sha256": "800ac217e04064233971ae45d5595843755efc4baa5a7a72d9835579a6cfc3c4"
+    },
+    "12B_plain_unet_template_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_eval_e256_17/EVAL_DONE.json",
+      "sha256": "fe68f2eab59fb8a54aca2366140e53edc140d877d81ad6f35f2b353cc91f0446"
+    },
+    "12B_plain_unet_template_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_eval_e512_17/EVAL_DONE.json",
+      "sha256": "3c2c3c5303c3f52f8b3fea5b2817401e1dd5d6d570577fcd440d56c8173f7217"
+    },
+    "12B_plain_unet_template_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_41/TRAINING_DONE.json",
+      "sha256": "9ed09a0e9a5eef705baee3dc3a4bb098c5edf41d9199cf107fda5d72cc7ab997"
+    },
+    "12B_plain_unet_template_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_eval_e256_41/EVAL_DONE.json",
+      "sha256": "77b5166378b9119f9ebe3470aaa1c84ba1ed44a883eab2191ce6be87e35e7087"
+    },
+    "12B_plain_unet_template_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_eval_e512_41/EVAL_DONE.json",
+      "sha256": "5969dd6f3d415e8aa11dd5b8c818d592611bb870fea67ebaebfb687f53589597"
+    },
+    "12B_plain_unet_template_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_97/TRAINING_DONE.json",
+      "sha256": "170819cccb9b32f35a6fe4289eb48431700aeed2bf546bf01567bf08bc0234b4"
+    },
+    "12B_plain_unet_template_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_eval_e256_97/EVAL_DONE.json",
+      "sha256": "b665c0cc35b1a255348ef0c18750fedc957930bc8da23db783b1d455187c00f9"
+    },
+    "12B_plain_unet_template_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_plain_unet_template_eval_e512_97/EVAL_DONE.json",
+      "sha256": "386c4fa202c54e5650696f90890f54a4aa45a49c3a26c3cb71eacdca48ae8f07"
+    },
+    "12B_tc_eqcunet_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_17/TRAINING_DONE.json",
+      "sha256": "e26fd88c4e52f894b354f04a3a622c5b7b1f759f6c1803942921947f2933c613"
+    },
+    "12B_tc_eqcunet_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_eval_e256_17/EVAL_DONE.json",
+      "sha256": "d5afd82fc2acfc4b646a46fa9434856321b70095b4ee0d9ee455483f866b4423"
+    },
+    "12B_tc_eqcunet_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_eval_e512_17/EVAL_DONE.json",
+      "sha256": "138b23845b36673714577a0dfb4293c697f84d266df9d87281140267e5f43e0c"
+    },
+    "12B_tc_eqcunet_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_41/TRAINING_DONE.json",
+      "sha256": "0369087d43a9266beae78305019191ead2160afd423647ddf97e1f91e729e231"
+    },
+    "12B_tc_eqcunet_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_eval_e256_41/EVAL_DONE.json",
+      "sha256": "2f12997a39fa0368e21614973eeba79518e9bc5544b87401a359eb55de7e0ac9"
+    },
+    "12B_tc_eqcunet_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_eval_e512_41/EVAL_DONE.json",
+      "sha256": "c5247f48c2b7401ff9dbfd229fe68422b200c1ae45317b85ee44f2c694482945"
+    },
+    "12B_tc_eqcunet_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_97/TRAINING_DONE.json",
+      "sha256": "0c122ff2dea852bc680857b11ee62ce12bbe567aafdc7596837801f0be5cd4d9"
+    },
+    "12B_tc_eqcunet_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_eval_e256_97/EVAL_DONE.json",
+      "sha256": "2bae497a505867ed820b8bdcd3473cad68a93fdadd554916a52401769a1b65d5"
+    },
+    "12B_tc_eqcunet_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/12B_tc_eqcunet_eval_e512_97/EVAL_DONE.json",
+      "sha256": "7ef8fd7a2b6e36d5b380df26dbb6e04e71cbf2c662779c15f12543428a08e43c"
+    },
+    "15_stage1_only_29k_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_17/TRAINING_DONE.json",
+      "sha256": "2808ea4e8796fb9435f0fb1f7e2dc8c86e8aa97e6b4ed7f6ccd0b61c494f3913"
+    },
+    "15_stage1_only_29k_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_17/EVAL_DONE.json",
+      "sha256": "425a3d75feecd6caaa6c80a87627b621d61cdb7549e09ad4c8a224c108cf707f"
+    },
+    "15_stage1_only_29k_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_17/EVAL_DONE.json",
+      "sha256": "5d458b951f4fb448b4c7f9dcf5f7275a0366c63c776b62231b4fbb5453130b98"
+    },
+    "15_stage1_only_matched_58k_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_17/TRAINING_DONE.json",
+      "sha256": "664969f4dad0794eeed00e2097e4d79d462fffae433b4e2bd96e99b00314c8ed"
+    },
+    "15_stage1_only_matched_58k_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_17/EVAL_DONE.json",
+      "sha256": "fbd872ae68ba85a6f84ecef0c0345a5b8023dc8e3efda65149894eb0dbe018a9"
+    },
+    "15_stage1_only_matched_58k_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e512_17/EVAL_DONE.json",
+      "sha256": "19f87d18c03ca19cc2c3304f66727c54ff61b57645cec25a2ecfd2777472b9e2"
+    },
+    "15_refiner_only_29k_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_17/TRAINING_DONE.json",
+      "sha256": "7787e0265718d147942b1a0835c48371a61818758bb14c2be4c2604de0dd3c98"
+    },
+    "15_refiner_only_29k_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e256_17/EVAL_DONE.json",
+      "sha256": "d0e3c5ffc57247980e968811497192c980b6f3ffcd0856bfe7f76de9616ae220"
+    },
+    "15_refiner_only_29k_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e512_17/EVAL_DONE.json",
+      "sha256": "da2c799f111f91d8f4cd09458a626cb308c9bd2e6f688eca7d82fc7ec4bd7a4f"
+    },
+    "15_stage1_of_full_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e256_17/EVAL_DONE.json",
+      "sha256": "86830092516baf429a0661257697266190f65a3e75fd95102296db8d8f40ad08"
+    },
+    "15_stage1_of_full_eval_e512_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e512_17/EVAL_DONE.json",
+      "sha256": "4c508e34b2561a5a555f6e8f5924307c483882c8ae7f50b0a6b863b44a780034"
+    },
+    "15_stage1_only_29k_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_97/TRAINING_DONE.json",
+      "sha256": "db0c425fa733af9d999d673a063bb373cc18ed159609c0652c10b9e73fc2319b"
+    },
+    "15_stage1_only_29k_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_97/EVAL_DONE.json",
+      "sha256": "f110146980afa597bc779585992747ef13ec133c368053c6494a513d466a9bcc"
+    },
+    "15_stage1_only_29k_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_97/EVAL_DONE.json",
+      "sha256": "b5c5d1a6203a4a34b08ebbefbabd29480386ff5b302b519cdefcae3bd43e30f7"
+    },
+    "15_stage1_only_matched_58k_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_97/TRAINING_DONE.json",
+      "sha256": "a3b6d92d31ea7a49aa78eb327324d9194a217a06b014d31a5faac7ebeca0c162"
+    },
+    "15_stage1_only_matched_58k_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_97/EVAL_DONE.json",
+      "sha256": "e28f0cf7295900a0b41ac777b158f23cbfd1345dd45fc9a397247397dde9722f"
+    },
+    "15_stage1_only_matched_58k_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e512_97/EVAL_DONE.json",
+      "sha256": "2a14f6212fc2099a0dcc8605d75b758d913c0488dfe96f086af3319318511e97"
+    },
+    "15_refiner_only_29k_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_97/TRAINING_DONE.json",
+      "sha256": "3514404b64e3b52488820825cdc65558f363266981e2e5d4892f7dbc23824b8d"
+    },
+    "15_refiner_only_29k_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e256_97/EVAL_DONE.json",
+      "sha256": "0c9162bf4a1d8e48f187bb6a7fe5e0c74263a2e484c96709b98cfed281f150e9"
+    },
+    "15_refiner_only_29k_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e512_97/EVAL_DONE.json",
+      "sha256": "8da7250f217522a5f127e4a4e201595c0333e99d75ac6420e9ae0899af2e7eeb"
+    },
+    "15_stage1_of_full_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e256_97/EVAL_DONE.json",
+      "sha256": "4b1fccdf9c84811eaf1ef57fe72c75abed0a5a92654ff37c5103a1946fb73140"
+    },
+    "15_stage1_of_full_eval_e512_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e512_97/EVAL_DONE.json",
+      "sha256": "936e8ee5e13625c36dc6b7254be41a43a7c9475e15a00da5f1c5b88f29b9307c"
+    },
+    "15_stage1_only_29k_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_41/TRAINING_DONE.json",
+      "sha256": "e36b10ffdb3f4a8c1a5505eb5a5b575104ea5d95a4543cbf3a44b3505c982d17"
+    },
+    "15_stage1_only_29k_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e256_41/EVAL_DONE.json",
+      "sha256": "74ec55c8f878fea94bf1508e1ecc9a925af2743f63d89a41c9f36d10f99bf8e5"
+    },
+    "15_stage1_only_29k_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_29k_eval_e512_41/EVAL_DONE.json",
+      "sha256": "ec87858a1d882e5df51dbcc693770dfc1db793e9ada85fc605a1bafdd7f9b349"
+    },
+    "15_stage1_only_matched_58k_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_41/TRAINING_DONE.json",
+      "sha256": "4111016842a9582885125c55a2f9c82bf2be781d5abd6d27abf7b18b3919d979"
+    },
+    "15_stage1_only_matched_58k_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e256_41/EVAL_DONE.json",
+      "sha256": "4c67657b80550f44c7567b6d9dc4803924f5a05af5e517b99cb77cff16dd2a87"
+    },
+    "15_stage1_only_matched_58k_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_only_matched_58k_eval_e512_41/EVAL_DONE.json",
+      "sha256": "dda880c760ee50128580a84c8323b9fdb5fea8d8de5e0005b601fe6847106bb7"
+    },
+    "15_refiner_only_29k_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_41/TRAINING_DONE.json",
+      "sha256": "be3b7c74f33c34d7bb2d1ed828ccfd05d2c321af1f76801ea7ab7e0578e5a08d"
+    },
+    "15_refiner_only_29k_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e256_41/EVAL_DONE.json",
+      "sha256": "bb65c6e885e5563be0e89acd1d96051cf7f64a478db0c10334a6a3107e0f1e94"
+    },
+    "15_refiner_only_29k_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_refiner_only_29k_eval_e512_41/EVAL_DONE.json",
+      "sha256": "ab095468cd39b33065681085ac2d433b2d565b81670c75b9aae4c2a04df505c7"
+    },
+    "15_stage1_of_full_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e256_41/EVAL_DONE.json",
+      "sha256": "83a0817fdce476f7a0bcbc513ad6e38c53c14407ce88662641b8502b2f42a9fc"
+    },
+    "15_stage1_of_full_eval_e512_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/15_stage1_of_full_eval_e512_41/EVAL_DONE.json",
+      "sha256": "0fa1510eca6a1a0e1811d0049ba1676e2dcc652589bf254c96d23d6c315c8157"
+    },
+    "13_cv_fista_L4_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_17/TRAINING_DONE.json",
+      "sha256": "833507bedd7771b2731fd64a852b75e5a8f417d5e62d2d0cd1056e49cb14dba3"
+    },
+    "13_cv_fista_L4_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_eval_e256_17/EVAL_DONE.json",
+      "sha256": "f8b2e9d95dbe2dbfeebc7e7427ff655f73ce36cc007326931c2d39cc3562684d",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_eval_e256_17/INDEPENDENT_OPERATING_POINTS.csv": "a70ed6f4bcb20dbcadfa3bd5c3dfcefb738624ddf3b44be87140dabb3a36a929",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_eval_e256_17/INDEPENDENT_ROC.csv": "8bbdd84557a75b5882f38403ac6bdda5e5a3431916e8ec6d5adb5fdaa835db6c",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_eval_e256_17/INDEPENDENT_TARGET_DAMAGE.csv": "61eeb980489cb6022ce5f32d96a6bce57cb17b3346971b28f3cc8a70c5c66754",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_eval_e256_17/MAIN145.csv": "446f44042363d6c90e9410fdc997b75b8b6af37594e4e658bc284ce341638422",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_eval_e256_17/LATENCY.csv": "7b53abb10991c4f6ecfc5a808a966992a5ca85ff2d56452b137bd839cd45fa8f"
+      }
+    },
+    "13_cv_fista_L8_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_17/TRAINING_DONE.json",
+      "sha256": "7ec453eae9fb806031864b335408b44904d81026141d75fbeb9921b202ba9f14"
+    },
+    "13_cv_fista_L8_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_17/EVAL_DONE.json",
+      "sha256": "7d16e4754f984a0f298fc8836603bf5d40b8fc2d04c878361490b6036a4737b5",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_17/INDEPENDENT_OPERATING_POINTS.csv": "58aef8e285b131a6891f712b64c301a57083c93cabe175772dcc550f5e039efd",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_17/INDEPENDENT_ROC.csv": "4f803f47599d4b388e41812610da2995497c437621b88e4a82eab818f22614a3",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_17/INDEPENDENT_TARGET_DAMAGE.csv": "08ee89effa185075f2bf08e4bde3eb8d6f6bd550b34888e27d0202a4a84ba270",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_17/MAIN145.csv": "8e54cfe6a786dacafc17b454f8781d2f559bd560315223c851394d600164fda9",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_17/LATENCY.csv": "671d40ed64c2f8de76e63ccd53ca4aca10580a759247e7632d28bb733d293f5e"
+      }
+    },
+    "13_mred_same_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_17/TRAINING_DONE.json",
+      "sha256": "a32d8b58917514fbd9f873a313433a6fc5d4711d180d1072a02e9185c8b3b110"
+    },
+    "13_mred_same_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_17/EVAL_DONE.json",
+      "sha256": "223e1d7bf7c375bbb4bb2f51d8110a821813f2e93be25169955ea8b365ad60e4",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_17/INDEPENDENT_OPERATING_POINTS.csv": "b88fe90ff3e34d97ec562df73e0c171f7d3f7b4d69d274a02792a05b8f411122",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_17/INDEPENDENT_ROC.csv": "d2da57d7a5959b79a4376ddc8b7e471f2f9fd3f073be422a6f569daaa42f7c6b",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_17/INDEPENDENT_TARGET_DAMAGE.csv": "7836be7893a74ccae9933db779851082396174fdd563c4d75eb594ddff79d0cc",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_17/MAIN145.csv": "b88a9833e67b8059b5a88e61daa051bbee1daecfbe54ab856d31324f87699039",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_17/LATENCY.csv": "d32e8b5bbe217896639b6cc43443e7ff944c03fd57da23cea68447190ccdfe2c"
+      }
+    },
+    "13_mred_clean_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_17/TRAINING_DONE.json",
+      "sha256": "8341a7dac3a43db2cb7d4e484fe6eb19387d5aab9a374bebe0058bc8031a1f8e"
+    },
+    "13_mred_clean_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_17/EVAL_DONE.json",
+      "sha256": "2c458fd07430674c9200512d65e186fe5fa8f28a69c828f8751004d95d093162",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_17/INDEPENDENT_OPERATING_POINTS.csv": "9086aba0f163e3d552ebbe42cd83b6878e9e8088e6b9376ab17d00a6c2bec32f",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_17/INDEPENDENT_ROC.csv": "dee23da6a5ac6b55d87e08742f1f41bb830c0131abaef10ed74993d1ad5910f2",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_17/INDEPENDENT_TARGET_DAMAGE.csv": "5e35c0b9cf0b12968a2866afd998eaa1bad327af08047ffcc606c90e51f34d89",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_17/MAIN145.csv": "8d12f4f894215970ca8aa0bafec55a9aeec62d8ce6c50134ae8627f7912724d9",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_17/LATENCY.csv": "083d2514e7078170d4dd2c5a95f26e75463a59569bdd38204200ee593e4acb53"
+      }
+    },
+    "13_cv_attn_unet_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_17/TRAINING_DONE.json",
+      "sha256": "d1a409e6be7de35d8c0da65e2b7e8280af0aba2131d3007057bc34e8a9d81f2c"
+    },
+    "13_cv_attn_unet_eval_e256_17": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_17/EVAL_DONE.json",
+      "sha256": "cb1c25f9cacebed4229e92605bed05f2d1e800c0445bd3f41da0b3980fb3360c",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_17/INDEPENDENT_OPERATING_POINTS.csv": "56de10744fcd841e9cf7c21be53a1e072310d6426717c8dd0e1e68618d7c8e43",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_17/INDEPENDENT_ROC.csv": "2e30f8a3402bb0fb892edee8f65874da3aab84520b53bf4dc5ea202c7ea73dfd",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_17/INDEPENDENT_TARGET_DAMAGE.csv": "76313c468cabe2341d3ecfa53f260a4c34a0ad1964075bf8d8958148d015d239",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_17/MAIN145.csv": "66e187769435b46a13ac762edf353b6be402abbad7e7029388e9bdffb5818896",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_17/LATENCY.csv": "826fea23318cbe0adb42396b9f5c66b6421cf7f8b1c6106252d45e5d8ecbe5a0"
+      }
+    },
+    "13_cv_fista_L8_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_41/TRAINING_DONE.json",
+      "sha256": "96f71a21da3bd071d2f0dc14cdfc75649823ca73abb9828ef083fef087da37a5"
+    },
+    "13_cv_fista_L8_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_41/EVAL_DONE.json",
+      "sha256": "feb59c064c1caefa9b244fda5d36817795e3dfd7bf077bf5a644c8d501ddc58a",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_41/INDEPENDENT_OPERATING_POINTS.csv": "4c2f37b20d208c1c4505c6fab8b7d3802e35a8f3d123788d0057a2c8ffea044d",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_41/INDEPENDENT_ROC.csv": "2fad42c9c1419d474529e22f80c60519c9953baa9766ab632caa906e03d83171",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_41/INDEPENDENT_TARGET_DAMAGE.csv": "7e5a3eeb90d38ab4be7403ff1da98c8ad548e6b0b4d6f4dac573eadfb9bcb785",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_41/MAIN145.csv": "c800f9e28fe6c85a3364abc5a63a15d8668bb85655756132f81c501953e8b43e",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_41/LATENCY.csv": "d9ddaa03ce630b29f059c119225e1fc83545cee8eb6f9a8aa81c08c084c61277"
+      }
+    },
+    "13_mred_same_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_41/TRAINING_DONE.json",
+      "sha256": "a744ecfaae7f1484a157280c65603ee3aea3fef4eacc964be49c59076dabc854"
+    },
+    "13_mred_same_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_41/EVAL_DONE.json",
+      "sha256": "f7ac864819b5e682add20c47e3c51f7dff219d0ca804ab217e4e5dde10b56433",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_41/INDEPENDENT_OPERATING_POINTS.csv": "8be0ce2fec301f7ab85173890824e42c908210b8a79bcaacfebe75af17b6a8ae",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_41/INDEPENDENT_ROC.csv": "65f9692f554f61bf9aa828c766a36dc3a0ce4cf72cd345811718d5fe343b6ace",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_41/INDEPENDENT_TARGET_DAMAGE.csv": "b2407e1a7a2fc3c42b21a2b92f76e184a436033b05d9b4cf3ebbc5af7284a422",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_41/MAIN145.csv": "7c563d450d804d1ff6fc71c56446633c399e12a05227634f6115b7c2ddd33dd4",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_41/LATENCY.csv": "014b27d79abf3bd70ace3d351ca81f99ca0dbce73f3c684168823bfd811460d8"
+      }
+    },
+    "13_mred_clean_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_41/TRAINING_DONE.json",
+      "sha256": "8791e74425c10f5b4b0d548049f1365967f2d16585da24c7f59cbecc7aa99448"
+    },
+    "13_mred_clean_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_41/EVAL_DONE.json",
+      "sha256": "b112999951d308a5639619063b3f994128f8f7f16fb9012b886d0d874e31d591",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_41/INDEPENDENT_OPERATING_POINTS.csv": "b7c91d955373b07c496b6e7146c0bc6b9c02ed34c73cfe930c156bb1ba2477c8",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_41/INDEPENDENT_ROC.csv": "e1b40882d4d180f2f5dc4c7d18f834f2ba41334a2c3f4fa93b3260c67d09924f",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_41/INDEPENDENT_TARGET_DAMAGE.csv": "5b79e0ce35dca424ea804e9194b5aebc0c00ab6e62ece61e65dc17a3953f8c00",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_41/MAIN145.csv": "3e58f73b27185b7f8ff5c6c82dfc29fbaa621e76e754b4ac24e530c77b342441",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_41/LATENCY.csv": "3bfa333fdc163451106d8509a1c0949fcc3294cb5c146307db2273212a83d2b9"
+      }
+    },
+    "13_cv_attn_unet_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_41/TRAINING_DONE.json",
+      "sha256": "925a907eae2e0d1cb9364eb59840276f9ace51c2c7be4e9221f243b0c16f214f"
+    },
+    "13_cv_attn_unet_eval_e256_41": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_41/EVAL_DONE.json",
+      "sha256": "3ae0e2072fa18bab1fe7d31808c30402e30d0f547edf7bbb08b89cf1e1f128bd",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_41/INDEPENDENT_OPERATING_POINTS.csv": "f19a85ccc1d584fe54db1b2b2ce24024e0fdade8fd10356f3a20fe2655c99f92",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_41/INDEPENDENT_ROC.csv": "5ff4c53d3aa1df804ee4512758f47e3c5b78ee193cc9e6be73ab7df16b78710d",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_41/INDEPENDENT_TARGET_DAMAGE.csv": "41e4aef893d8402b2beb98563f817cd323e8c8757c2c2072ae491aab074e23f6",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_41/MAIN145.csv": "fe15d945c61088e876ff4468b4140ce1bbfbad12e8befb826f8aa49726818c96",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_41/LATENCY.csv": "825c520c245a6189193f124e72edecd9fe721388cb871e76c0da63b879f8c551"
+      }
+    },
+    "13_cv_fista_L8_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_97/TRAINING_DONE.json",
+      "sha256": "d93b8f7236eadd4dca9d2c4ec56806a6fc9b4157c62a2be0af6e74158daddc42"
+    },
+    "13_cv_fista_L8_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_97/EVAL_DONE.json",
+      "sha256": "ceaa9ea0e3082a1241b507dcd4ad9c3218a17a7c4ee447b3101256fb2e4d763b",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_97/INDEPENDENT_OPERATING_POINTS.csv": "0011f030e62ec63b2a729a88c4f5551e2fc8af70b9c2bf80137da3a4150972ed",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_97/INDEPENDENT_ROC.csv": "eeed00c23baa4745e28791366b0c59ddb64e9028aa2fa80604a3c884f2c0086d",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_97/INDEPENDENT_TARGET_DAMAGE.csv": "14a7cf8e5946ac5504edc817b48505f2002fd6d62faf598b3569d02960d392e1",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_97/MAIN145.csv": "5f6a46f4b5c9e09184734f355d8bb082e93480ad2146c27e45aeb39ea24e9856",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_eval_e256_97/LATENCY.csv": "9704b28e00a3a777941cda7b03604515ff846c0091a4e69d5747103a8542083c"
+      }
+    },
+    "13_mred_same_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_97/TRAINING_DONE.json",
+      "sha256": "f8171eb586c9115f3ae1db82e72176e0a24de39c9d9ba1c618d05a7aff5f78f4"
+    },
+    "13_mred_same_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_97/EVAL_DONE.json",
+      "sha256": "1889015da001781e9aa98fce15731ae7d9aed4544d78525c23cf11d2d728f3d2",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_97/INDEPENDENT_OPERATING_POINTS.csv": "1f4a5d7cb0c2291ba280cf28d3a2cdb0c79a1f98f1e0b5d67a54f327a6a3b289",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_97/INDEPENDENT_ROC.csv": "6a7668270eff8b4d3e15a3400b9ad5bc8919ed7738cbd2f05cc0ef73d7b976ee",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_97/INDEPENDENT_TARGET_DAMAGE.csv": "8740aef62b7aa2f8b4deb3ef63fe85ce33150ac9f3d837f5f7fd09c0f7714edb",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_97/MAIN145.csv": "c6efe9fe3012093ace336b8bbe41222458b48ddb830c199c4eae61c8fcb9b0ea",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_eval_e256_97/LATENCY.csv": "1a18dad8566c4830f338c6f812a12336ecd09dfa21f266ce59f08d1e8bdee3dc"
+      }
+    },
+    "13_mred_clean_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_97/TRAINING_DONE.json",
+      "sha256": "fed8f2a448dfa2d7db24427d3fd881d921fb623a34e38715853a841ac50c0935"
+    },
+    "13_mred_clean_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_97/EVAL_DONE.json",
+      "sha256": "a83e82d0dba28b40d811a03af27d832679c2eec0b40079929d4d58b70efa0ac3",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_97/INDEPENDENT_OPERATING_POINTS.csv": "f3d912ef550f20bc0b21dd72a057935cce03c30f740aef029efcab1dfef05ede",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_97/INDEPENDENT_ROC.csv": "7a0771299ed936c21134da26d34cec85fa8b7cc369eaacb497794001dfb3e25b",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_97/INDEPENDENT_TARGET_DAMAGE.csv": "70eec55cdada53a950d663edd2944dcdddcb085ee000a3dc8e5e9af1d93a5be8",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_97/MAIN145.csv": "38a84471e85185e4714c5aec40b62965490cc99a0eb3e25a86d92d9ac1b6f9ac",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_eval_e256_97/LATENCY.csv": "becfa578cc2a503d470b6f3001d9820811df44dbf4ddaa9b549760d7a2dd51ab"
+      }
+    },
+    "13_cv_attn_unet_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_97/TRAINING_DONE.json",
+      "sha256": "9a0adc595fd493bd007fd8b2099e2073f2939677716859b77cb7dee5271837bd"
+    },
+    "13_cv_attn_unet_eval_e256_97": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_97/EVAL_DONE.json",
+      "sha256": "50b003f5ced4a544ba917a5f545e1f27eacb4a702220922eda4b0f9955a748d6",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_97/INDEPENDENT_OPERATING_POINTS.csv": "6870a802a9ed451cdfc7a367c9ac59832342eb3bcb45ae3fc86be966df297c6e",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_97/INDEPENDENT_ROC.csv": "a967d977cdf82443b3eb43889bbfb92fa67cae01fb3e4d27728341bf57e06e08",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_97/INDEPENDENT_TARGET_DAMAGE.csv": "b7f70d22f147b9bb05f1dedb16ef42dd385aa63335e654d31aa9697d8e004c58",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_97/MAIN145.csv": "73cc1e5b0c10e65367091b94543ee007673284a25a488b64e2edd8cd7e3574b4",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_eval_e256_97/LATENCY.csv": "7c1ae4fbc01b185c9b36800cf1a85670b095f35dd98ea7cc36d52c99b2dd400b"
+      }
+    },
+    "13_classical_dev_0": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_classical_dev_0/DEV_DONE.json",
+      "sha256": "6ecbfa6536bfa64fe8c7b70095baec02f2b4e2ea0f9d32ecf4bbd00ab76fdad7",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_classical_dev_0/DEV_HYPERPARAMETER_VERIFICATION.csv": "304232dc568e0fab9386e1028a3f38d06a4c4db08577194dbea206652496e901"
+      }
+    },
+    "13_max_tf_0": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_max_tf_0/EVAL_DONE.json",
+      "sha256": "8c7c6f0eb925864922f724838292b69513343e0b5e4760a06cd90c96d58519b7",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_max_tf_0/INDEPENDENT_OPERATING_POINTS.csv": "342bf2f790bed6e9518af26fd6c23850590fdc12ef3cfac34cf6318e5cde2504",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_max_tf_0/INDEPENDENT_ROC.csv": "dfc993ac9c1d250d04ac928d82147d863891cea7c75037877ee190a320de712d",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_max_tf_0/INDEPENDENT_TARGET_DAMAGE.csv": "d8af853a3a460c8a43647d6ebdbbd732a83e57e211b5b3c1f1dc503f225b1ccd",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_max_tf_0/MAIN145.csv": "5251fa321d3fb62f40e61f3d37dd3eb5872e07d4d111529d662e9dc5a8108076",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_max_tf_0/LATENCY.csv": "c9f4fb5048dcdfa33022d783a0ca918e335f913a0c4f8ee6c397b4334d6c53cd"
+      }
+    },
+    "13_gmm_omp_0": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_gmm_omp_0/EVAL_DONE.json",
+      "sha256": "a8dcf6400160dd804e313bc2877f045ef88a8517613b623eb8cdb813c48faebb",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_gmm_omp_0/INDEPENDENT_OPERATING_POINTS.csv": "b0c84e79f32c81059d35526d6b9fde53bfdb76ab841ca2f5ea78b22909b08692",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_gmm_omp_0/INDEPENDENT_ROC.csv": "2d1a4aee1c7beb2ee234b9aab42f31cc7ff95503a13909158620de89cd6d2695",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_gmm_omp_0/INDEPENDENT_TARGET_DAMAGE.csv": "0738d8ebe2ae7ae98418fda3a35a34a1d87633ac44115811dfedcac30c7eda02",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_gmm_omp_0/MAIN145.csv": "d1112e9b4f59a9df1030f2b8d78c4d23cd9c163609ef277846d95e650614c86c",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_gmm_omp_0/LATENCY.csv": "7b7bac1c647f45c3772498131f4f660e733643ccf1a1190612480ee08900d2cf"
+      }
+    },
+    "13_bcs_oracle_0": {
+      "path": "outputs/rev_supp_local_20261207/wave2a/jobs/13_bcs_oracle_0/EVAL_DONE.json",
+      "sha256": "79bb82a25b376273f74e5e415ac08830fe5db9f38e713b5cb7c982ed69ad8d1c",
+      "outputs": {
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_bcs_oracle_0/INDEPENDENT_OPERATING_POINTS.csv": "cd34d3dfaecd9a8abce0cbfb3353087a7130b8ecaa4f8acfd3835a9ffc79b128",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_bcs_oracle_0/INDEPENDENT_ROC.csv": "35fd561fd57150b54ca0157717870c74db0990b474e434750b77f84103bc3e6f",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_bcs_oracle_0/INDEPENDENT_TARGET_DAMAGE.csv": "450e6deaaf6742b350516fd93e017f75afc418df77549e36524f0a7c7ad11d4d",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_bcs_oracle_0/MAIN145.csv": "00b7ef382b80f416c32664a776e383345a88615b738fc620253d67ab44375d69",
+        "outputs/rev_supp_local_20261207/wave2a/jobs/13_bcs_oracle_0/LATENCY.csv": "b109f9b602cbd0ac5b83ada4a7f7ff91dbff91608f73c67633e7c8a7c829a448"
+      }
+    }
+  },
+  "wp13_inputs": {
+    "13_cv_fista_L4_17": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_fista_L4_eval_e256_17": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L4_17/recovery/epoch_256/checkpoint.pt": "934ff64ba6201e1766c0e31c91c637294a6cdbb8cfd58dcd1228024aa3badbb0",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_fista_L8_17": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_fista_L8_eval_e256_17": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_17/recovery/epoch_256/checkpoint.pt": "843a2ab1b46e972d26879313606a820acd6f32f6dd89420f6ec2209c579f9f76",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_fista_L12_17": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_same_17": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_same_eval_e256_17": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_17/recovery/epoch_256/checkpoint.pt": "03ae5ce05f57db07b6a75faafbc091e1f908286fe7075737694c03ccb5e1b10e",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_mred_clean_17": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_clean_eval_e256_17": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_17/recovery/epoch_256/checkpoint.pt": "8f8d824ff5a8ece66a6df64a8d4459e1c107c863a106d526b094d072577d468c",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_attn_unet_17": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_attn_unet_eval_e256_17": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_17/recovery/epoch_256/checkpoint.pt": "8d44c50b8f2011b511d446541efb6a06b9196b99ad4aee79053a31ae264181d2",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_fista_L8_41": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_fista_L8_eval_e256_41": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_41/recovery/epoch_256/checkpoint.pt": "3f7c19458a5f313b5dc22a3eafc8a756dec02fe99eeb192c587a7bfcf5aea44c",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_mred_same_41": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_same_eval_e256_41": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_41/recovery/epoch_256/checkpoint.pt": "fdeba2c04308d8b534230fa4c9b5902a31af9a5851a968b4a23b3e54210c6384",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_mred_clean_41": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_clean_eval_e256_41": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_41/recovery/epoch_256/checkpoint.pt": "8cd710a8454d00b152ab13813757e4e835b6aa0d53855671fe2169eae80e4086",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_attn_unet_41": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_attn_unet_eval_e256_41": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_41/recovery/epoch_256/checkpoint.pt": "175be4aa041e3c4c0e758c82d20c2d8d7da43497c39f37c3e6e270930217ae48",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_fista_L8_97": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_fista_L8_eval_e256_97": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_fista_L8_97/recovery/epoch_256/checkpoint.pt": "af80a512bcc67dff004ffcff45917af45ba680207f80e9ab1ca26c52f1ffe95c",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_mred_same_97": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_same_eval_e256_97": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_same_97/recovery/epoch_256/checkpoint.pt": "75a6eb09681df8e3dea9ed7a58216d60fae1975aec4450fcfe60d1ac5a21928c",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_mred_clean_97": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_mred_clean_eval_e256_97": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_mred_clean_97/recovery/epoch_256/checkpoint.pt": "b94dc8e04925073a9a12f60827458b0e55067810331d6360b7ce97c532991ed2",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_cv_attn_unet_97": {
+      "data/paper2_1103/train.npz": "6148d097fecb0381e56227eb80cf1379e5f2750816ba65ce12f5457ee678f0fd"
+    },
+    "13_cv_attn_unet_eval_e256_97": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_cv_attn_unet_97/recovery/epoch_256/checkpoint.pt": "212f8c17cd171d36a2054e9780e7ecacaf23f9446821c4b1712b6b0f9f5c47ec",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_classical_dev_0": {
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1",
+      "evidence/outputs/classical_baseline_dev_cal_20261116_v3/FROZEN_CONFIG.json": "42db411d6d6936c27793d4fd26b0b6a2b9d1d13af0a82b807b7b0ff7aedc0e4e"
+    },
+    "13_max_tf_0": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_classical_dev_0/DEV_DONE.json": "6ecbfa6536bfa64fe8c7b70095baec02f2b4e2ea0f9d32ecf4bbd00ab76fdad7",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_gmm_omp_0": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_classical_dev_0/DEV_DONE.json": "6ecbfa6536bfa64fe8c7b70095baec02f2b4e2ea0f9d32ecf4bbd00ab76fdad7",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    },
+    "13_bcs_oracle_0": {
+      "outputs/rev_supp_local_20261207/wave2a/jobs/13_classical_dev_0/DEV_DONE.json": "6ecbfa6536bfa64fe8c7b70095baec02f2b4e2ea0f9d32ecf4bbd00ab76fdad7",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/calibration/test.npz": "5ae29b5af490c5145bfda3c936fa7bfa5cf83331433cae63e1679fd3a3cd525f",
+      "data/unet_ablation_3seed_256_20261115/equal_pfa/evaluation/test.npz": "3da7c3b28afb35bedbd9eea4ad1d4bb792089a216472d0930e999128914f15f2",
+      "data/hybrid_condition_master_20261127/components/test_0_0.npz": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+      "data/paper2_1103/dev.npz": "0e71bf9ddb43a0a89f62ce3e09e741d9ea20c19596ab75aebc787cd1e7796dc1"
+    }
+  },
+  "wp13_frozen_source_sha256": {
+    "tools/rev_supp_20261207/wave2a_training.py": "86ae00f89ebaf3ea6dd3baf3d04900a25bbfa6a11cf73387fd774059078677e5",
+    "tools/rev_supp_20261207/wave2a_models.py": "4ff67d486084f6d709f5ff01c2e4fb84a6b2cbd480d791540d27f516f9f59c16",
+    "paper2/train_1103.py": "5ed0d495cdaf73170c1a1af482306a23c32963fea9edfad95ea3a5c74ff59fa7",
+    "paper2/train_256_8seed.py": "bb90faa4cf4086c9379a499cd534aa7d805ae0067dde98057f17f01152fa97ab",
+    "paper2/network.py": "121c709ce117e4eb000835c87fe6c16ceeab1142dabdd6d296ead5593ee87b30",
+    "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+    "tools/vp_1103_recovp_hybrid_train.py": "5be4c85e7f45cf3a645afe2c284bdda3697aff9d159de2344717ee52968d3360",
+    "tools/unet_ablation/models.py": "60a6803f3f68c9f0c8f9dd0943e863581908e0c16dc6be9f887d6c30f367803f",
+    "tools/unet_tail_loss/objective.py": "69430d6acb597312770e997f1f4cafb39ad7e7bfe96f76eddcb25c29c6079c3d",
+    "tools/rev_supp_20261207/wave2a_eval.py": "57ed1fc03955ed5371f3b238add3c458ea3b67c1e4ed79a7e721b92b25c26b89",
+    "tools/rev_supp_20261207/receiver.py": "ecaf396780c0e1efe9b56ac45892395de880577b2d93552a546a1d5e7fccc1a6",
+    "tools/rev_supp_20261207/noise_cfar.py": "a6febcf0fadb3a13c5b5350b917c98ac7b1e5495299e91ce6fa51bcaf77f3e8c",
+    "tools/submission_critical_eval.py": "616283197633566f43388fdcf08dd20ff505c0bac303e1dd8c59884e50f85a73",
+    "paper2/radar_eval.py": "9d4559b498d143b5ee3a780e8a915f099c29e7a35bda0587cafe8e77f6a89bb5"
+  },
+  "live_pipeline_source_sha256": {
+    "tools/rev_supp_20261207/local_queue_controller.py": "2082ffa344fca09583d43872b8ebb1520bc7e47d5288f9a8ce9e35bbb79a8ec0",
+    "tools/rev_supp_20261207/start_server_wave2a.ps1": "1102971b7220cff0ba9a6d9f11e8185c96349b3e5199f03cee57ae2975400814",
+    "tools/rev_supp_20261207/wave2a_queue.py": "2786eb282578b9f4bd48e50fb812f409080fe9d66a923e45da0696485dbd00fd",
+    "tools/rev_supp_20261207/wave2a_plan.py": "e3b8e2526f6d0a596620543e166e732304057f1693e5fdafb0ab039babbaecfc",
+    "tools/rev_supp_20261207/wave2a_report.py": "d1b6bcf88bb0a68058b6941dce0e15ca2100442b1ac18e52ef24ff2be2a569dc",
+    "tools/rev_supp_20261207/wave2a_server.py": "b762d7c5cecb621a76d87ac1a3be451262b3b358ae6c1cbd9724b2f952077c85",
+    "tools/rev_supp_20261207/wave2a_classical.py": "49c0f02cb2253b770e63388892dbd25cb405c5697131e548db51acf16785e4a4",
+    "tools/rev_supp_20261207/wave2a_probe.py": "f3f951b2155462b7404269f62ffaa2d8ceabc310dce03d0872c878ca64b096e3",
+    "tools/rev_supp_20261207/common.py": "1599ca4fd493751e068b8143142a10c3766b7c440edd220db248b3644b1de342",
+    "tools/rev_supp_20261207/SOURCE_AND_FORMULA_AUDIT.md": "5bdd4b97ff25b7c4f10d8f363b105b4113e0e2e3f876e36f4accc3006a9f49b6"
+  },
+  "classical_dev_screen": {
+    "max_tf": {
+      "confirmation_rule": "no candidate met the predeclared DEV constraints",
+      "dev_constraint_passed": false,
+      "origin": "historical default retained after screening"
+    },
+    "gmm_omp": {
+      "confirmation_rule": "no candidate met the predeclared DEV constraints",
+      "dev_constraint_passed": false,
+      "origin": "historical default retained after screening"
+    },
+    "bcs_oracle": {
+      "origin": "Frozen non-blind support reference",
+      "dev_constraint_passed": null,
+      "oracle_support": true
+    }
+  }
+}
