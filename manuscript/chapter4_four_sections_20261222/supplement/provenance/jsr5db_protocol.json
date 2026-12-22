@@ -1,0 +1,163 @@
+{
+  "dataset_version": "MAIN145_SNRm22_JSR5dB_20261222",
+  "base_commit": "8b9f82e2d539385661f6998f16e333d7647d9e83",
+  "master_sha256": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+  "old_figure_data_sha256": "f1dfffe19567abb46537cb49a520a3a2c2f787b8e99231c1375846087be18093",
+  "old_grid_sha256": "494d85376b2fa61570f8d3e31098cbc1b13cae5ae63cfce4df599842c23f8642",
+  "parent_selection_zero_based_half_open": [
+    0,
+    256
+  ],
+  "snr_db": -22,
+  "new_jsr_db": [
+    5,
+    15,
+    25
+  ],
+  "anchor_jsr_db": 35,
+  "mechanisms": [
+    "direct",
+    "repeat",
+    "cyclic"
+  ],
+  "ca_score_threshold": 14.036726631195176,
+  "algorithm_sources": {
+    "tools/rev_supp_20261207/receiver.py": "ecaf396780c0e1efe9b56ac45892395de880577b2d93552a546a1d5e7fccc1a6",
+    "tools/vp_1103_recovp_hybrid.py": "8fa2a6625a08fb00ed1e33c472199fd6b1f89c4f80fc5ee71b07e25c62314c30",
+    "paper2/radar_eval.py": "9d4559b498d143b5ee3a780e8a915f099c29e7a35bda0587cafe8e77f6a89bb5",
+    "paper2/evaluation_1103_v4.py": "ac719612cea2feb79c214c984de76378ebe1dc90e0f9040a7d033340f7216655",
+    "tools/rev_supp_20261207/wave2a_eval.py": "57ed1fc03955ed5371f3b238add3c458ea3b67c1e4ed79a7e721b92b25c26b89",
+    "tools/rev_supp_20261207/wave2a_classical.py": "49c0f02cb2253b770e63388892dbd25cb405c5697131e548db51acf16785e4a4",
+    "tools/paper2_baseline_suite/external_suite.py": "5095479afb06e35a00860738e7ad289014f3692ca0f06f9e0dbd1a5465a77e9e"
+  },
+  "receiver_binding_source_sha256": "cfad0010df35230ea224aad537a43fc0f5c368abb4b94fd58d2e690e19f3ce4f",
+  "endpoint_sha256": {
+    "ReCoVP-Hybrid": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed",
+    "MREDNet": "75a6eb09681df8e3dea9ed7a58216d60fae1975aec4450fcfe60d1ac5a21928c",
+    "CVED-Net": "8cbdad0225b315ba34d0f2b3ed8d456995760eba0d2498b515087f7da923663a",
+    "GMM-OMP": "6ecbfa6536bfa64fe8c7b70095baec02f2b4e2ea0f9d32ecf4bbd00ab76fdad7",
+    "Max-TF": "6ecbfa6536bfa64fe8c7b70095baec02f2b4e2ea0f9d32ecf4bbd00ab76fdad7"
+  },
+  "anchor_reference": [
+    {
+      "method": "CVED-Net",
+      "mechanism": "cyclic",
+      "target_trials": 256,
+      "hits": 21
+    },
+    {
+      "method": "CVED-Net",
+      "mechanism": "direct",
+      "target_trials": 256,
+      "hits": 18
+    },
+    {
+      "method": "CVED-Net",
+      "mechanism": "equal_weight",
+      "target_trials": 768,
+      "hits": 50
+    },
+    {
+      "method": "CVED-Net",
+      "mechanism": "repeat",
+      "target_trials": 256,
+      "hits": 11
+    },
+    {
+      "method": "GMM-OMP",
+      "mechanism": "cyclic",
+      "target_trials": 256,
+      "hits": 60
+    },
+    {
+      "method": "GMM-OMP",
+      "mechanism": "direct",
+      "target_trials": 256,
+      "hits": 65
+    },
+    {
+      "method": "GMM-OMP",
+      "mechanism": "equal_weight",
+      "target_trials": 768,
+      "hits": 159
+    },
+    {
+      "method": "GMM-OMP",
+      "mechanism": "repeat",
+      "target_trials": 256,
+      "hits": 34
+    },
+    {
+      "method": "MREDNet",
+      "mechanism": "cyclic",
+      "target_trials": 256,
+      "hits": 154
+    },
+    {
+      "method": "MREDNet",
+      "mechanism": "direct",
+      "target_trials": 256,
+      "hits": 184
+    },
+    {
+      "method": "MREDNet",
+      "mechanism": "equal_weight",
+      "target_trials": 768,
+      "hits": 465
+    },
+    {
+      "method": "MREDNet",
+      "mechanism": "repeat",
+      "target_trials": 256,
+      "hits": 127
+    },
+    {
+      "method": "Max-TF",
+      "mechanism": "cyclic",
+      "target_trials": 256,
+      "hits": 123
+    },
+    {
+      "method": "Max-TF",
+      "mechanism": "direct",
+      "target_trials": 256,
+      "hits": 124
+    },
+    {
+      "method": "Max-TF",
+      "mechanism": "equal_weight",
+      "target_trials": 768,
+      "hits": 371
+    },
+    {
+      "method": "Max-TF",
+      "mechanism": "repeat",
+      "target_trials": 256,
+      "hits": 124
+    },
+    {
+      "method": "ReCoVP-Hybrid",
+      "mechanism": "cyclic",
+      "target_trials": 256,
+      "hits": 214
+    },
+    {
+      "method": "ReCoVP-Hybrid",
+      "mechanism": "direct",
+      "target_trials": 256,
+      "hits": 213
+    },
+    {
+      "method": "ReCoVP-Hybrid",
+      "mechanism": "equal_weight",
+      "target_trials": 768,
+      "hits": 611
+    },
+    {
+      "method": "ReCoVP-Hybrid",
+      "mechanism": "repeat",
+      "target_trials": 256,
+      "hits": 184
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,headheight=13pt,headsep=7pt,footskip=21pt]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,graphicx,booktabs,fancyhdr,xcolor,array,placeins,caption}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small ReCoVP-Hybrid}
+\fancyhead[R]{\small 第四章\enspace 仿真实验与结果分析}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{5.1pt}
+\renewcommand{\arraystretch}{1.23}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.82}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.13}
+\renewcommand{\floatpagefraction}{.55}
+\emergencystretch=1.5em
+\clubpenalty=10000
+\widowpenalty=10000
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .5pt
+\newcommand{\Chap}[1]{\par\vspace{5pt}\noindent\sffamily\bfseries\fontsize{18}{23}\selectfont #1\par}
+\newcommand{\Sec}[1]{\par\vspace{7pt}\noindent\sffamily\bfseries\fontsize{13.3}{17}\selectfont #1\par}
+\newcommand{\Sub}[1]{\par\vspace{2pt}\noindent\sffamily\bfseries\fontsize{10.8}{14}\selectfont #1\par}
+\newcommand{\CaptionLine}[1]{{\noindent\raggedright\fontsize{9.2}{13.4}\selectfont #1\par}}
+\begin{document}
+\fontsize{10.4}{14.5}\selectfont
+
+\par\begingroup\Chap{4 仿真实验与结果分析}\endgroup\nopagebreak[4]
+\par\begingroup\Sec{4.1 仿真参数与恢复方法}\endgroup\nopagebreak[4]
+仿真采用带宽 30 MHz、脉宽 $10\,\mu\mathrm{s}$ 的线性调频（LFM）脉冲，复采样率为 60 MHz。每帧包含 8 个脉冲，脉冲重复间隔为 $30\,\mu\mathrm{s}$，单脉冲接收窗包含 1800 个复采样点。训练集和开发集分别包含 512 和 256 个基础场景。主评价从另外 256 个基础场景生成观测，组合 29 档信噪比（SNR）与 0、10、20、30、35 dB 五档干信比（JSR），构成 145 个工况。每个场景的直接、重复和循环转发观测共享目标与噪声，三类转发等权统计。干扰和目标功率分别在各自非零区间求平均。另取 2048 个基础场景构成独立评价集。
+
+各方法在脉压前处理接收波形。ReCoVP-Hybrid 先用发射模板和自适应局部窗构造候选干扰字典，通过正则化投影估计并扣除干扰主体，再以初步恢复波形和已扣除分量为输入修正残差。对照方法包括同噪声监督的单脉冲 MREDNet [9]、以无噪回波为参考的 CVED-Net [11]，以及 GMM-OMP [6] 和 Max-TF [4]。主比较使用 ReCoVP-Hybrid 和 MREDNet 的种子 97，分别取第 512 和 256 轮权重，CVED-Net 使用第 320 轮历史权重。重训消融使用种子 17、41 和 97。
+
+仿真以同一次噪声下的无干扰观测 $\mathbf U=\mathbf S+\mathbf E$ 为恢复参考。用式（9）的归一化误差 $E_U$ 衡量恢复波形与该参考的距离，能量分母下限取 $10^{-24}$。脉压后的性能由式（10）的峰值对比度改善量 SJRIF 和固定门限下的检出概率 $P_D$ 表征。检出与目标保真的比较见第 4.3 节。
+
+\par\begingroup\Sec{4.2 两阶段恢复过程}\endgroup\nopagebreak[4]
+以 SNR 为 \ensuremath{-}2 dB、JSR 为 15 dB 的四次重复转发干扰（ISRRJ）为例，图 3 依次给出原带噪信号、受扰输入、第一阶段输出和最终输出。接收窗中的目标从零基样点 777 开始。输入谱中标出的同一切片有四个连续副本，每个长 $0.90\,\mu\mathrm{s}$，覆盖 18.38 至 $21.98\,\mu\mathrm{s}$，与目标回波重叠。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{figures/Fig3_four_stage_STFT.pdf}
+\par\vspace{3pt}
+\CaptionLine{\textbf{图 3 四次重复转发下的时频恢复。}（a）原带噪信号 $\mathbf s+\boldsymbol\epsilon$。（b）信号、干扰和噪声的叠加。（c）第一阶段输出。（d）最终输出。四幅短时傅里叶变换（STFT）图共用时间范围、频率范围和功率色标。输入图中的 1–4 对应同一切片的四个副本。}
+\end{minipage}\par\smallskip
+第一阶段压低了重复转发条带，留在切片边缘的残余由第二阶段进一步修正。该脉冲的 $E_U$ 从受扰输入的 5.855 降至第一阶段输出的 0.645，精修后为 0.252。最终时频图中，目标的调频斜线贯穿回波活动区。二十组候选的选例与轨迹读数见补充材料。
+
+\newpage
+图 4 给出了上述变化在时域中对应的位置。第一阶段扣除量与干扰区间及其幅度起伏相符，窗响应在副本交界处随局部支撑变化。图 4（b）逐采样点取 16 个候选窗的最大权重，显示候选窗在该处的覆盖程度。实际扣除幅度由这些局部窗与投影求得的复系数共同决定。精修后，切片边缘的峰状残差进一步减小。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.35\textheight,keepaspectratio]{figures/Fig4_time_domain_process.pdf}
+\par\vspace{3pt}
+\CaptionLine{\textbf{图 4 同一受扰脉冲的时域处理。}（a）仿真干扰、第一阶段扣除量和最终总扣除量的幅值。（b）候选窗覆盖响应 $w(n)=\max_k m_k(n)$，其中 $m_k(n)$ 为第 $k$ 个候选窗的归一化权重。（c）两阶段输出相对同噪声参考的残差幅值。幅值以目标活动区内同噪声参考的均方根归一化，竖虚线标记四个副本的边界。}
+\end{minipage}\par\smallskip
+图 5 展示同一帧的脉压与距离–多普勒响应。恢复后的主峰仍位于第 775 个零基距离单元，其平均脉压功率比同噪声参考低 1.05 dB。排除目标距离左右各 12 个单元后，距离–多普勒图上的最强峰降低 18.23 dB。时频图中转发条带的减弱，在脉压后对应为目标邻域外的强峰下降。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{figures/Fig5_range_and_Doppler.pdf}
+\par\vspace{3pt}
+\CaptionLine{\textbf{图 5 同一帧恢复前后的脉压与距离–多普勒响应。}（a）8 脉冲的平均距离功率，虚线为目标位置。（b）受扰输入的距离–多普勒谱。（c）最终输出的距离–多普勒谱。两幅曲面共用视角和色标，以同噪声参考的谱峰为 0 dB。圆点为目标距离处的谱峰。}
+\end{minipage}\par\smallskip
+\newpage
+\par\begingroup\Sec{4.3 模型性能对比}\endgroup\nopagebreak[4]
+\par\begingroup\Sub{4.3.1 恢复误差与目标保真}\endgroup\nopagebreak[4]
+整帧恢复误差 $E_U$ 受残余干扰、背景改动和目标失真共同影响。为单独评价目标保留，在同一干扰和噪声背景下分别处理含目标输入 $\mathbf Y_{11}$ 和无目标输入 $\mathbf Y_{01}$，计算两次输出之差 $\mathbf D=\widehat{\mathbf U}_{11}-\widehat{\mathbf U}_{01}$。理想情况下，这一差值等于真实回波 $\mathbf S$。式（8）以真实目标能量归一化两者的平方误差，记为 $D_S$。该指标分为两个部分，复增益偏差衡量整体幅度和相位的变化，形状误差衡量对齐整体幅相后仍存在的波形畸变。
+
+在 145 个工况中，ReCoVP-Hybrid 有 140 个取得最低 $E_U$，有 132 个取得最低 $D_S$（表 1）。在极低 SNR 区间 $[-30,-20)\,\mathrm{dB}$ 和普通 SNR 区间 $[-20,0]\,\mathrm{dB}$，本文方法的 $E_U$ 分别为 0.0274 和 0.0742，MREDNet 则分别为 0.1074 和 0.2180。三个训练种子在全主网格的 $E_U$ 汇总为 $0.1303\pm0.0137$ 与 $0.6036\pm0.0123$（均值 ± 标准差）。图 6 展示了恢复误差随 SNR 与 JSR 的变化。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\CaptionLine{\textbf{表 1 五种方法在主网格上的恢复性能。} 各列为 145 个工况的等权均值。}\vspace{4pt}
+\centering\fontsize{9.0}{13.2}\selectfont
+\begin{tabular}{@{}lrrr@{}}\toprule
+方法 & $E_U$ & $D_S$ & SJRIF（dB） \\ \midrule
+ReCoVP-Hybrid & 0.1375 & 0.0846 & 6.50 \\
+MREDNet & 0.5909 & 0.2052 & 5.71 \\
+CVED-Net & 2.0789 & 0.6248 & 1.63 \\
+GMM-OMP & 2.0662 & 5.9771 & \ensuremath{-}2.10 \\
+Max-TF & 2.0690 & 8.9567 & 3.64 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\smallskip
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.23\textheight,keepaspectratio]{figures/Fig6_waveform_error.pdf}
+\par\vspace{3pt}
+\CaptionLine{\textbf{图 6 跨 SNR 与 JSR 的波形恢复误差。}（a）固定 JSR 为 20 dB。（b）固定 SNR 为 \ensuremath{-}10 dB。测点间隔均为 5 dB，各点使用同一批 256 个基础场景。}
+\end{minipage}\par\smallskip
+表 2 给出独立评价集上的目标失真分解。ReCoVP-Hybrid 的平均 $D_S$ 为 0.05257，较 CVED-Net 的 0.64650 低 91.9\%（配对 95\% 置信区间为 90.6\% 至 92.8\%）。两种方法的复增益偏差分别为 0.00770 和 0.28517，形状误差分别为 0.04486 和 0.36132。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\CaptionLine{\textbf{表 2 独立评价集的目标波形保真。} 在每个基础场景内对三类转发等权统计，再对 2048 个场景求均值。}\vspace{4pt}
+\centering\fontsize{9.0}{13.2}\selectfont
+\begin{tabular}{@{}lrrr@{}}\toprule
+方法 & 复增益偏差 & 形状误差 & $D_S$ \\ \midrule
+ReCoVP-Hybrid & 0.00770 & 0.04486 & 0.05257 \\
+MREDNet & 0.04702 & 0.10711 & 0.15413 \\
+CVED-Net & 0.28517 & 0.36132 & 0.64650 \\
+GMM-OMP & 0.66114 & 8.11630 & 8.77744 \\
+Max-TF & 0.13385 & 18.40029 & 18.53415 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\smallskip
+\newpage
+\par\begingroup\Sub{4.3.2 固定门限下的检测性能}\endgroup\nopagebreak[4]
+五种方法共用匹配滤波、8 脉冲相参积累及二维 CA-CFAR [23]。检测分数为待检单元功率与 436 个参考单元平均功率的比值。在最接近目标多普勒的频点，若无噪目标的脉压峰所在距离或左右相邻单元的分数超过统一门限 14.0367，则计为检出。
+
+固定 SNR 为 \ensuremath{-}22 dB 时，图 7 中 ReCoVP-Hybrid 在 25 dB JSR 的检出率为 81.12\%，比 MREDNet 高 6.25 个百分点。JSR 升至 35 dB 时，两者分别为 79.56\% 和 60.55\%，CVED-Net、GMM-OMP 和 Max-TF 分别为 6.51\%、20.70\% 和 48.31\%。在独立评价集上，CVED-Net 和 ReCoVP-Hybrid 的检出率分别为 98.13\% 和 88.88\%。同一评价集上的目标损伤则以 ReCoVP-Hybrid 较小（表 2）。检出率和目标损伤分别描述脉压后的判决和前端恢复后的波形保真。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.21\textheight,keepaspectratio]{figures/Fig7_fixed_threshold_detection.pdf}
+\par\vspace{3pt}
+\CaptionLine{\textbf{图 7 统一门限下的检出概率。}（a）固定 JSR 为 35 dB。（b）固定 SNR 为 \ensuremath{-}22 dB，JSR 从 0 至 35 dB，每 5 dB 测量一次。两图复用 256 个基础场景，三类转发等权统计。}
+\end{minipage}\par\smallskip
+\par\begingroup\Sub{4.3.3 无目标输入与背景改动}\endgroup\nopagebreak[4]
+从独立评价集中取同一批 128 个基础场景，撤去目标，分别使用纯噪声 $\mathbf E$ 和干扰叠加噪声 $\mathbf J+\mathbf E$ 作为输入。纯噪声输入以式（9）的 $E_\epsilon$ 衡量输出对原噪声的改动。受扰无目标输入以 $R_{01}=\lVert\widehat{\mathbf U}_{01}-\mathbf E\rVert_F^2/\max(\lVert\mathbf E\rVert_F^2,10^{-24})$ 衡量相对残差，其中同时包含未消除的干扰和背景改动。表 3 报告两项指标的均值和第 90 百分位 $P_{90}$。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\CaptionLine{\textbf{表 3 无目标输入的背景改动。} 五种方法使用相同的 128 个基础场景。两项指标均以输入噪声能量归一化，数值越小表示输出越接近原噪声波形。}\vspace{4pt}
+\centering\fontsize{9.0}{13.2}\selectfont
+\begin{tabular}{@{}lrrrr@{}}\toprule
+方法 & 纯噪声改动均值 & 纯噪声 $P_{90}$ & 受扰无目标残差均值 & 受扰无目标 $P_{90}$ \\ \midrule
+\textbf{ReCoVP-Hybrid} & $\mathbf{2.18\times10^{-6}}$ & $\mathbf{2.79\times10^{-6}}$ & \textbf{0.0389} & \textbf{0.0944} \\
+MREDNet & 0.0255 & 0.0265 & 0.159 & 0.301 \\
+CVED-Net & 0.9999 & 1.0001 & 1.109 & 1.020 \\
+GMM-OMP & 0.9995 & 1.0028 & 1.083 & 1.244 \\
+Max-TF & 0.00129 & 0.000292 & 1.267 & 2.901 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\smallskip
+ReCoVP-Hybrid 在两类无目标输入上均取得最低的均值和 $P_{90}$。纯噪声输入中，约九成场景的改动低于 $2.79\times10^{-6}$。加入转发干扰后，本文方法的平均残差为 0.0389，$P_{90}$ 为 0.0944，分别约为 MREDNet 的四分之一和三分之一。Max-TF 在纯噪声输入上的改动也较小，加入干扰后平均残差增至 1.267。
+
+\newpage
+\par\begingroup\Sec{4.4 模型消融与鲁棒性分析}\endgroup\nopagebreak[4]
+\par\begingroup\Sub{4.4.1 切片宽度与转发次数}\endgroup\nopagebreak[4]
+固定 JSR 为 20 dB，在同一批 128 个基础场景上比较 $0.30$、$0.60$ 和 $1.20\,\mu\mathrm{s}$ 三种切片宽度，每片分别转发两次和四次。SNR 从 \ensuremath{-}20 至 0 dB，每 2 dB 测量一次。两种方案的采样周期分别为 $3w+1$ 和 $5w+1$ 个样点，其中 $w$ 为切片长度的样点数。图 8 比较的是副本数与采样周期共同变化的两种转发安排。
+
+在 \ensuremath{-}20 dB SNR 下，转发两次时将切片从 0.30 增至 $1.20\,\mu\mathrm{s}$，检出数由 74/128 增至 123/128，$E_U$ 从 0.0511 降至 0.0222。转发四次时，两档宽度对应的 $E_U$ 为 0.0812 和 0.0452。较宽切片向模板匹配提供了更长的局部观测，这与较低的恢复误差一致。固定宽度为 $0.60\,\mu\mathrm{s}$ 时，两次和四次转发分别检出 105 帧和 111 帧，$E_U$ 分别为 0.0338 和 0.0635，SJRIF 分别为 4.53 和 2.61 dB。这两个方案的恢复质量差异在波形误差和峰值对比度上更为明显。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.26\textheight,keepaspectratio]{figures/Fig8_slice_width_joint.pdf}
+\par\vspace{3pt}
+\CaptionLine{\textbf{图 8 JSR 为 20 dB 时的切片宽度与转发次数对比。}（a）检出概率。（b）同噪声恢复误差。（c）峰值对比度改善量。颜色对应三档切片宽度，实线实心标记和虚线空心标记分别表示转发两次和四次。}
+\end{minipage}\par\smallskip
+\par\begingroup\Sub{4.4.2 监督参考对目标响应的影响}\endgroup\nopagebreak[4]
+在各自架构内固定训练场景、损失形式及 256 轮训练预算，比较不同的监督参考。表 4 中，ReCoVP-Hybrid 采用无噪声参考或独立噪声参考时，$D_S$ 分别为 0.1903 和 0.1820。采用同噪声参考后，$D_S$ 降至 0.0748，复增益偏差和形状误差均减小。当输入与参考共享同一次噪声实现时，两者的差值正是待扣除的干扰，如式（5）所示。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\CaptionLine{\textbf{表 4 同训练预算下监督参考的比较。} 各行为种子 17、41 和 97 的主网格均值。}\vspace{4pt}
+\centering\fontsize{9.0}{13.2}\selectfont
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+网络 & 监督参考 & $E_U$ & 复增益偏差 & 形状误差 & $D_S$ \\ \midrule
+ReCoVP-Hybrid & 无噪声 $\mathbf S$ & 0.5588 & 0.13407 & 0.05622 & 0.1903 \\
+ReCoVP-Hybrid & 独立噪声 $\mathbf S+\mathbf E'$ & 0.5452 & 0.12666 & 0.05534 & 0.1820 \\
+ReCoVP-Hybrid & 同噪声 $\mathbf S+\mathbf E$ & 0.1309 & 0.03160 & 0.04319 & 0.0748 \\
+MREDNet & 无噪声 $\mathbf S$ & 0.7304 & 0.25114 & 0.06169 & 0.3128 \\
+MREDNet & 同噪声 $\mathbf S+\mathbf E$ & 0.6036 & 0.11485 & 0.08397 & 0.1988 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\smallskip
+同噪声监督也使 MREDNet 的复增益偏差从 0.25114 降至 0.11485，其形状误差则由 0.06169 增至 0.08397。三个种子均呈现这一变化方向。两种网络均受益于整体幅相偏差的减小，局部波形形状对监督参考的响应与网络结构有关。
+
+\newpage
+\par\begingroup\Sub{4.4.3 投影与精修的作用}\endgroup\nopagebreak[4]
+第一阶段利用局部字典定位并扣除转发干扰主体。第二阶段修正正则化投影留下的残差。对同一个完整模型的两级输出进行配对比较，在 2048 个独立场景上，精修将受扰无目标残差从 0.487 降至 0.0380，将目标形状误差从 0.14367 降至 0.04486。同期复增益偏差由 0.00053 增至 0.00770，形状误差的降幅使总损伤由 0.14420 降至 0.05257。
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\CaptionLine{\textbf{表 5 投影和精修的结构消融。} 各训练结构采用同噪声参考，使用种子 17、41 和 97 训练 512 轮。第一阶段截断直接读取完整模型的中间输出。$E_U$ 和 $D_S$ 来自主网格，形状误差来自独立评价集。}\vspace{4pt}
+\centering\fontsize{9.0}{13.2}\selectfont
+\begin{tabular}{@{}lrrrr@{}}\toprule
+结构或输出 & 有效实参数 & $E_U$ & $D_S$ & 形状误差 \\ \midrule
+完整模型 & 57,525 & 0.1303 & 0.0742 & 0.0465 \\
+第一阶段截断 & 28,948 & 4.4801 & 0.1022 & 0.1432 \\
+单独训练第一阶段 & 28,948 & 4.3177 & 0.1081 & 0.1472 \\
+单独训练扩宽的第一阶段 & 57,306 & 4.4298 & 0.1154 & 0.1492 \\
+单独训练精修网络 & 28,577 & 0.2964 & 0.1389 & 0.0722 \\
+\bottomrule\end{tabular}
+\end{minipage}\par\smallskip
+表 5 中，扩宽后的第一阶段与完整模型的参数量相差约 0.4\%，$E_U$ 分别为 4.4298 和 0.1303。单独训练精修网络时，$E_U$ 为 0.2964，目标损伤为 0.1389，均高于完整模型。两组对照表明，投影提供的干扰估计与精修的残差修正具有互补作用。
+
+在开发集的固定权重检验中，移除逐原子学习正则或将精修的脉冲级门 $\alpha$ 固定为 1，均使纯噪声上的 $E_\epsilon$ 增大，由 $2.12\times10^{-6}$ 分别升至 0.0728 和 2.97。两种约束分别控制第一阶段在弱匹配证据下的扣除量和第二阶段的修正幅度。强回波也会产生较高的模板匹配响应。在 20 dB SNR、20 dB JSR 下，三个种子的 $D_S$ 为 0.186、0.409 和 0.591，强回波下的保真程度随训练实例而变。
+
+\end{document}

@@ -1,0 +1,16 @@
+seed,epoch,parents,output,K,control,metric,value
+97,512,256,stage1,16,learned,u_nmse,0.38494116060195
+97,512,256,stage1,16,learned,damage,0.11914753082627
+97,512,256,stage1,16,learned,noise_nmse,1.4972544721641e-07
+97,512,256,stage1,16,noreg,u_nmse,0.43017961347271
+97,512,256,stage1,16,noreg,damage,1.3387293392077
+97,512,256,stage1,16,noreg,noise_nmse,0.063425596001456
+97,512,256,final,16,learned,u_nmse,0.040196665093529
+97,512,256,final,16,learned,damage,0.051120076393936
+97,512,256,final,16,learned,noise_nmse,2.1217489849677e-06
+97,512,256,final,16,noreg,u_nmse,0.098299414927766
+97,512,256,final,16,noreg,damage,1.1083923154264
+97,512,256,final,16,noreg,noise_nmse,0.072795047481823
+97,512,256,final,16,alpha1,u_nmse,22.424520244045
+97,512,256,final,16,alpha1,damage,24.55211963064
+97,512,256,final,16,alpha1,noise_nmse,2.9700429784559
