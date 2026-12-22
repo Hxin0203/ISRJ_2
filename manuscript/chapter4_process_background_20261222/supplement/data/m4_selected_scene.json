@@ -1,0 +1,122 @@
+{
+  "case": 20,
+  "parent_index": 34,
+  "parent_id": 2026112901000034,
+  "pulse_1based": 2,
+  "snr_db": -2,
+  "jsr_db": 15,
+  "M": 4,
+  "width_samples": 54,
+  "period_samples": 271,
+  "target_delay_samples": 776.8263775981112,
+  "target_delay_bin": 775,
+  "target_support": [
+    777,
+    1377
+  ],
+  "target_doppler_hz": 100575.63301439187,
+  "target_amplitude": 1.710578203201294,
+  "jammed_pulses": 4,
+  "component_sha256": "a3f6c782b64c946d0af7fb519a3f5708318cfe0c436261235ede1b9add19fde5",
+  "checked_burst": [
+    1103,
+    1319
+  ],
+  "min_copy_correlation": 1.0,
+  "whole_burst_count": 3,
+  "pulse_E_U_input": 5.85483130117681,
+  "pulse_E_U_stage1": 0.6449655239634686,
+  "pulse_E_U_final": 0.2523170109093602,
+  "frame_E_U_final": 0.08710925853183016,
+  "ridge_windows": 142,
+  "ridge_windows_at_least_minus6": 142,
+  "ridge_worst_db": -5.2077720041878806,
+  "ridge_p10_db": -4.736429316218867,
+  "server_plot_input_sha256": "896c4983644440c9c7fdcbc485f3250487318ca41c18d637374b4d8284610bc7",
+  "rx_samples": 1800,
+  "pc_delay_bins": 1201,
+  "range_guard_bins": 12,
+  "copy_intervals_samples": [
+    [
+      1103,
+      1157
+    ],
+    [
+      1157,
+      1211
+    ],
+    [
+      1211,
+      1265
+    ],
+    [
+      1265,
+      1319
+    ]
+  ],
+  "copy_intervals_us": [
+    [
+      18.383333333333333,
+      19.283333333333335
+    ],
+    [
+      19.283333333333335,
+      20.183333333333334
+    ],
+    [
+      20.183333333333334,
+      21.083333333333332
+    ],
+    [
+      21.083333333333332,
+      21.983333333333334
+    ]
+  ],
+  "stft_window": 80,
+  "stft_hop": 4,
+  "stft_fft": 512,
+  "native_doppler_spacing_hz": 4166.666666666667,
+  "rd_display_fft": 64,
+  "stft_reference_power": 4801.85228717231,
+  "readouts": [
+    {
+      "stage": "reference",
+      "strongest_delay_bin": 775,
+      "target_pc_power_db": 0.0,
+      "strongest_off_target_rd_db": -23.784848217761233,
+      "target_rd_peak_db": 0.0
+    },
+    {
+      "stage": "input",
+      "strongest_delay_bin": 775,
+      "target_pc_power_db": 0.23778358433832356,
+      "strongest_off_target_rd_db": -4.627464430648654,
+      "target_rd_peak_db": 0.2210117374971349
+    },
+    {
+      "stage": "stage1",
+      "strongest_delay_bin": 775,
+      "target_pc_power_db": 0.18703978220658185,
+      "strongest_off_target_rd_db": -18.71123919684559,
+      "target_rd_peak_db": 0.17383679780195538
+    },
+    {
+      "stage": "output",
+      "strongest_delay_bin": 775,
+      "target_pc_power_db": -1.053153241182582,
+      "strongest_off_target_rd_db": -22.853190235957474,
+      "target_rd_peak_db": -1.1081124459905238
+    }
+  ],
+  "plotted_stft_limits_db": [
+    -15,
+    15
+  ],
+  "process_reference_rms": 2.767212152481079,
+  "process_time_limits_us": [
+    11.0,
+    25.0
+  ],
+  "plotted_window_definition": "maximum of the 16 normalized candidate masks at each sample",
+  "pulse_refinement_error_reduction": 0.6087899251438877
+}

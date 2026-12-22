@@ -1,0 +1,280 @@
+{
+  "master_sha256": "0c7f029b0d89c2fdaa9503dafd45c63e52874885337e139f63543622cafb6235",
+  "checkpoint_sha256": "432bef570d09f9fd87668b504d312d6840319d1afbc6020e73301141c7ac48ed",
+  "solver": "B0",
+  "bandwidth_hz": 30000000.0,
+  "pulse_width_s": 1e-05,
+  "selection": "Ten distinct sources and central matched-filter delays selected before inference",
+  "cases": [
+    {
+      "case": 11,
+      "parent_index": 13,
+      "parent_id": 2026112901000013,
+      "pulse_1based": 1,
+      "snr_db": 4,
+      "jsr_db": 15,
+      "M": 4,
+      "width_samples": 54,
+      "period_samples": 271,
+      "target_delay_samples": 621.0466163885878,
+      "target_delay_bin": 621,
+      "target_support": [
+        622,
+        1222
+      ],
+      "target_doppler_hz": 22727.63499542157,
+      "target_amplitude": 1.8868062496185303,
+      "jammed_pulses": 8,
+      "component_sha256": "a3f6c782b64c946d0af7fb519a3f5708318cfe0c436261235ede1b9add19fde5",
+      "checked_burst": [
+        948,
+        1164
+      ],
+      "min_copy_correlation": 1.0,
+      "whole_burst_count": 3
+    },
+    {
+      "case": 12,
+      "parent_index": 114,
+      "parent_id": 2026112901000114,
+      "pulse_1based": 1,
+      "snr_db": 2,
+      "jsr_db": 16,
+      "M": 4,
+      "width_samples": 72,
+      "period_samples": 361,
+      "target_delay_samples": 648.6980549756113,
+      "target_delay_bin": 650,
+      "target_support": [
+        649,
+        1249
+      ],
+      "target_doppler_hz": -71631.82408085103,
+      "target_amplitude": 1.875030279159546,
+      "jammed_pulses": 4,
+      "component_sha256": "1c2fc5a6bda3359cf60e25916b77969395154c333d5f9f43fbe1dea3c447200e",
+      "checked_burst": [
+        722,
+        1010
+      ],
+      "min_copy_correlation": 0.9999997615814209,
+      "whole_burst_count": 2
+    },
+    {
+      "case": 13,
+      "parent_index": 12,
+      "parent_id": 2026112901000012,
+      "pulse_1based": 1,
+      "snr_db": 0,
+      "jsr_db": 20,
+      "M": 4,
+      "width_samples": 54,
+      "period_samples": 271,
+      "target_delay_samples": 666.1414998835826,
+      "target_delay_bin": 669,
+      "target_support": [
+        667,
+        1267
+      ],
+      "target_doppler_hz": -147856.63999769517,
+      "target_amplitude": 1.8289778232574463,
+      "jammed_pulses": 4,
+      "component_sha256": "a3f6c782b64c946d0af7fb519a3f5708318cfe0c436261235ede1b9add19fde5",
+      "checked_burst": [
+        993,
+        1209
+      ],
+      "min_copy_correlation": 0.9999998807907104,
+      "whole_burst_count": 3
+    },
+    {
+      "case": 14,
+      "parent_index": 33,
+      "parent_id": 2026112901000033,
+      "pulse_1based": 1,
+      "snr_db": 6,
+      "jsr_db": 13,
+      "M": 4,
+      "width_samples": 72,
+      "period_samples": 361,
+      "target_delay_samples": 694.9545461588749,
+      "target_delay_bin": 694,
+      "target_support": [
+        695,
+        1295
+      ],
+      "target_doppler_hz": 56924.758752913185,
+      "target_amplitude": 1.5499624013900757,
+      "jammed_pulses": 4,
+      "component_sha256": "1c2fc5a6bda3359cf60e25916b77969395154c333d5f9f43fbe1dea3c447200e",
+      "checked_burst": [
+        768,
+        1056
+      ],
+      "min_copy_correlation": 1.0,
+      "whole_burst_count": 2
+    },
+    {
+      "case": 15,
+      "parent_index": 66,
+      "parent_id": 2026112901000066,
+      "pulse_1based": 3,
+      "snr_db": 0,
+      "jsr_db": 16,
+      "M": 4,
+      "width_samples": 36,
+      "period_samples": 181,
+      "target_delay_samples": 709.148401086557,
+      "target_delay_bin": 710,
+      "target_support": [
+        710,
+        1310
+      ],
+      "target_doppler_hz": -32821.74694850246,
+      "target_amplitude": 1.906432867050171,
+      "jammed_pulses": 2,
+      "component_sha256": "7a095b9d0201cfcfc05bef722af128575d634161c83f4ed46c211abd02ee6a4c",
+      "checked_burst": [
+        928,
+        1072
+      ],
+      "min_copy_correlation": 1.0,
+      "whole_burst_count": 4
+    },
+    {
+      "case": 16,
+      "parent_index": 99,
+      "parent_id": 2026112901000099,
+      "pulse_1based": 1,
+      "snr_db": -3,
+      "jsr_db": 20,
+      "M": 4,
+      "width_samples": 72,
+      "period_samples": 361,
+      "target_delay_samples": 726.2449212550732,
+      "target_delay_bin": 728,
+      "target_support": [
+        727,
+        1327
+      ],
+      "target_doppler_hz": -92244.92024465518,
+      "target_amplitude": 0.7847943902015686,
+      "jammed_pulses": 8,
+      "component_sha256": "1c2fc5a6bda3359cf60e25916b77969395154c333d5f9f43fbe1dea3c447200e",
+      "checked_burst": [
+        800,
+        1088
+      ],
+      "min_copy_correlation": 0.9999998807907104,
+      "whole_burst_count": 2
+    },
+    {
+      "case": 17,
+      "parent_index": 40,
+      "parent_id": 2026112901000040,
+      "pulse_1based": 4,
+      "snr_db": 3,
+      "jsr_db": 14,
+      "M": 4,
+      "width_samples": 36,
+      "period_samples": 181,
+      "target_delay_samples": 752.6738402055668,
+      "target_delay_bin": 752,
+      "target_support": [
+        753,
+        1353
+      ],
+      "target_doppler_hz": 40753.1204114696,
+      "target_amplitude": 0.3402268588542938,
+      "jammed_pulses": 2,
+      "component_sha256": "7a095b9d0201cfcfc05bef722af128575d634161c83f4ed46c211abd02ee6a4c",
+      "checked_burst": [
+        971,
+        1115
+      ],
+      "min_copy_correlation": 0.9999998807907104,
+      "whole_burst_count": 4
+    },
+    {
+      "case": 18,
+      "parent_index": 123,
+      "parent_id": 2026112901000123,
+      "pulse_1based": 1,
+      "snr_db": 1,
+      "jsr_db": 18,
+      "M": 4,
+      "width_samples": 54,
+      "period_samples": 271,
+      "target_delay_samples": 767.9887441892075,
+      "target_delay_bin": 765,
+      "target_support": [
+        768,
+        1368
+      ],
+      "target_doppler_hz": 133506.19730645092,
+      "target_amplitude": 1.7776633501052856,
+      "jammed_pulses": 8,
+      "component_sha256": "a3f6c782b64c946d0af7fb519a3f5708318cfe0c436261235ede1b9add19fde5",
+      "checked_burst": [
+        1094,
+        1310
+      ],
+      "min_copy_correlation": 1.0000001192092896,
+      "whole_burst_count": 3
+    },
+    {
+      "case": 19,
+      "parent_index": 105,
+      "parent_id": 2026112901000105,
+      "pulse_1based": 1,
+      "snr_db": 5,
+      "jsr_db": 12,
+      "M": 4,
+      "width_samples": 72,
+      "period_samples": 361,
+      "target_delay_samples": 766.3870457770886,
+      "target_delay_bin": 767,
+      "target_support": [
+        767,
+        1367
+      ],
+      "target_doppler_hz": -15636.513223831367,
+      "target_amplitude": 1.1991856098175049,
+      "jammed_pulses": 2,
+      "component_sha256": "1c2fc5a6bda3359cf60e25916b77969395154c333d5f9f43fbe1dea3c447200e",
+      "checked_burst": [
+        840,
+        1128
+      ],
+      "min_copy_correlation": 0.9999998807907104,
+      "whole_burst_count": 2
+    },
+    {
+      "case": 20,
+      "parent_index": 34,
+      "parent_id": 2026112901000034,
+      "pulse_1based": 2,
+      "snr_db": -2,
+      "jsr_db": 15,
+      "M": 4,
+      "width_samples": 54,
+      "period_samples": 271,
+      "target_delay_samples": 776.8263775981112,
+      "target_delay_bin": 775,
+      "target_support": [
+        777,
+        1377
+      ],
+      "target_doppler_hz": 100575.63301439187,
+      "target_amplitude": 1.710578203201294,
+      "jammed_pulses": 4,
+      "component_sha256": "a3f6c782b64c946d0af7fb519a3f5708318cfe0c436261235ede1b9add19fde5",
+      "checked_burst": [
+        1103,
+        1319
+      ],
+      "min_copy_correlation": 1.0,
+      "whole_burst_count": 3
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "state": "VERIFIED",
+  "verified_at_utc": "2026-12-22T13:09:15.827186+00:00",
+  "manuscript_sha256": "988d2fee6150eba323ac11935ac39722521d5fc21665f57aa4ab428e9398d648",
+  "pdf_sha256": "09f3635d66bfaf81b4c2ff6e587a40d84b564df07a5842ef7bae0d7ab5b3d6a4",
+  "pdf_pages": 6,
+  "figure_numbers": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "table_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "waveform_comparison_panels": [
+    "a",
+    "b"
+  ],
+  "width_combinations": [
+    [
+      2,
+      0.3
+    ],
+    [
+      2,
+      0.6
+    ],
+    [
+      2,
+      1.2
+    ],
+    [
+      4,
+      0.3
+    ],
+    [
+      4,
+      0.6
+    ],
+    [
+      4,
+      1.2
+    ]
+  ],
+  "width_grid_points": 66,
+  "background_section": "4.3.3",
+  "background_display": "Table 2, mean and 90th percentile in separate columns",
+  "background_physical_parents": 128,
+  "background_table_rounding": "verified against paired records",
+  "fixed_detection_threshold": 14.036726631195176,
+  "selected_case": 20,
+  "m4_evaluated_candidates": 20,
+  "ridge_continuity_windows": [
+    142,
+    142
+  ],
+  "figures": {
+    "Fig3_four_stage_STFT.png": {
+      "pixels": [
+        4161,
+        2450
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 121,
+      "raster_objects": 5
+    },
+    "Fig4_time_domain_process.png": {
+      "pixels": [
+        3996,
+        2923
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 108,
+      "raster_objects": 0
+    },
+    "Fig5_range_and_Doppler.png": {
+      "pixels": [
+        4059,
+        2839
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 1703,
+      "raster_objects": 0
+    },
+    "Fig6_waveform_error.png": {
+      "pixels": [
+        4030,
+        1421
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 316,
+      "raster_objects": 0
+    },
+    "Fig7_fixed_threshold_detection.png": {
+      "pixels": [
+        4032,
+        1211
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 200,
+      "raster_objects": 0
+    },
+    "Fig8_slice_width_joint.png": {
+      "pixels": [
+        4032,
+        1654
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 414,
+      "raster_objects": 0
+    },
+    "Fig9_target_increment_fidelity.png": {
+      "pixels": [
+        4026,
+        1618
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 251,
+      "raster_objects": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "base_directory": "G:/Files/Markdown/ISRJ_2/草稿/chapter4_revision/M4_fixed_threshold",
+  "base_commit": "ef5a0402736afd346750f71d521459f8056ad37e",
+  "base_files": [
+    {
+      "path": "第四章_四次转发修订稿.md",
+      "sha256": "810829d67b1d29a10b765bdca3552ebdec249723df55bfab2b8827f0e7a3690b"
+    },
+    {
+      "path": "matlab/render_chapter4_m4.m",
+      "sha256": "6ed357983dbb41431ab96848a91a47995911a2481bd2de570704d3704fcfd2f7"
+    },
+    {
+      "path": "supplement/analysis/export_m4_scene.py",
+      "sha256": "ae7a95e05005c5f849b2fc09f16fe9eec0ea082dad250c70445d442ddc4e26c5"
+    },
+    {
+      "path": "supplement/analysis/build_proof.py",
+      "sha256": "50f6372b39cdbca612ce22909f1b640f9520305fa8695202bf19cb1de109590c"
+    },
+    {
+      "path": "supplement/analysis/prepare_tables.py",
+      "sha256": "280d144447e83748a022315dfec0482f9de6429cd8f50a4a8c2cc102be24cd88"
+    },
+    {
+      "path": "supplement/analysis/verify_delivery.py",
+      "sha256": "fd80c00ddea2146c404fb1407d70a96d1b5555e0db26683b09f208ce511b4455"
+    }
+  ]
+}
