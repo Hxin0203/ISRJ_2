@@ -1,30 +1,30 @@
 {
-  "base_directory": "G:/Files/Markdown/ISRJ_2/草稿/chapter4_revision/M4_fixed_threshold",
-  "base_commit": "ef5a0402736afd346750f71d521459f8056ad37e",
+  "base_directory": "G:/Files/Markdown/ISRJ_2/草稿/chapter4_revision/M4_process_background_20261222",
+  "base_commit": "8b9f82e2d539385661f6998f16e333d7647d9e83",
   "base_files": [
     {
-      "path": "第四章_四次转发修订稿.md",
-      "sha256": "810829d67b1d29a10b765bdca3552ebdec249723df55bfab2b8827f0e7a3690b"
+      "path": "第四章_处理过程与无目标稳定性修订稿.md",
+      "sha256": "988d2fee6150eba323ac11935ac39722521d5fc21665f57aa4ab428e9398d648"
     },
     {
-      "path": "matlab/render_chapter4_m4.m",
-      "sha256": "6ed357983dbb41431ab96848a91a47995911a2481bd2de570704d3704fcfd2f7"
+      "path": "第四章_处理过程与无目标稳定性修订稿.pdf",
+      "sha256": "09f3635d66bfaf81b4c2ff6e587a40d84b564df07a5842ef7bae0d7ab5b3d6a4"
     },
     {
-      "path": "supplement/analysis/export_m4_scene.py",
-      "sha256": "ae7a95e05005c5f849b2fc09f16fe9eec0ea082dad250c70445d442ddc4e26c5"
+      "path": "matlab/render_chapter4_revision.m",
+      "sha256": "34302b683a52d4f0485a93d7da2f31278470ab27ae737a37a2e81ddba02156fa"
     },
     {
-      "path": "supplement/analysis/build_proof.py",
-      "sha256": "50f6372b39cdbca612ce22909f1b640f9520305fa8695202bf19cb1de109590c"
+      "path": "supplement/data/figure6_fixed_pd.csv",
+      "sha256": "f1dfffe19567abb46537cb49a520a3a2c2f787b8e99231c1375846087be18093"
     },
     {
       "path": "supplement/analysis/prepare_tables.py",
-      "sha256": "280d144447e83748a022315dfec0482f9de6429cd8f50a4a8c2cc102be24cd88"
+      "sha256": "9538b1a61e736046060d32e9d253ec2491300736f3497b4f89fc39b50211359d"
     },
     {
       "path": "supplement/analysis/verify_delivery.py",
-      "sha256": "fd80c00ddea2146c404fb1407d70a96d1b5555e0db26683b09f208ce511b4455"
+      "sha256": "94dbb5bcb09d91227c70e3df5a8f135d3a6398bbb098f4157e1ed6d541d95204"
     }
   ]
 }

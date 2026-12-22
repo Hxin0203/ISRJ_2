@@ -1,8 +1,8 @@
 {
   "state": "VERIFIED",
-  "verified_at_utc": "2026-12-22T13:09:15.827186+00:00",
-  "manuscript_sha256": "988d2fee6150eba323ac11935ac39722521d5fc21665f57aa4ab428e9398d648",
-  "pdf_sha256": "09f3635d66bfaf81b4c2ff6e587a40d84b564df07a5842ef7bae0d7ab5b3d6a4",
+  "verified_at_utc": "2026-12-22T15:13:38.545682+00:00",
+  "manuscript_sha256": "3bf09114a7cef6e3563a5323f4559c19f5315f0ec6f06841c3abc81df62c1bd1",
+  "pdf_sha256": "8faae5b7657aa3af05068b400227b3ecbbc4eaaa8a89cc6ffc91d10fde374349",
   "pdf_pages": 6,
   "figure_numbers": [
     3,
@@ -56,6 +56,18 @@
   "background_physical_parents": 128,
   "background_table_rounding": "verified against paired records",
   "fixed_detection_threshold": 14.036726631195176,
+  "detection_jsr_points_db": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+  ],
+  "detection_jsr_new_measured_points": 15,
+  "detection_jsr_anchor_rows_reproduced": 20,
   "selected_case": 20,
   "m4_evaluated_candidates": 20,
   "ridge_continuity_windows": [
@@ -120,7 +132,7 @@
         599.9988,
         599.9988
       ],
-      "vector_objects": 200,
+      "vector_objects": 224,
       "raster_objects": 0
     },
     "Fig8_slice_width_joint.png": {

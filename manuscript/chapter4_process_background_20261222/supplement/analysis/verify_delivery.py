@@ -71,6 +71,58 @@ def check_background_table(chapter, data):
             assert abs(value - expected) <= 0.501 * resolution, (method, metric, statistic)
 
 
+def check_detection(data, grid):
+    provenance = data.parent / "provenance"
+    plan_path = provenance / "jsr5db_protocol.json"
+    measured_path = data / "jsr5db_measured.csv"
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    done = json.loads((provenance / "jsr5db_done.json").read_text(encoding="utf-8"))
+    assert done["state"] == "COMPLETED_VERIFIED"
+    assert done["registration"]["protocol_sha256"] == sha(plan_path)
+    assert done["registration"]["runner_sha256"] == sha(
+        data.parent / "analysis/evaluate_jsr5db_detection.py")
+    assert done["result_sha256"] == sha(measured_path)
+    assert len(set(done["registration"]["parent_ids"])) == 256
+    assert plan["snr_db"] == -22 and plan["ca_score_threshold"] == THRESHOLD
+
+    measured = read(measured_path)
+    assert len(measured) == 80 and measured.snr_db.eq(-22).all()
+    assert measured.physical_parents.eq(256).all()
+    assert set(measured.method) == set(NAMES) and sorted(measured.jsr_db.unique()) == [5, 15, 25, 35]
+    assert measured.groupby(["method", "jsr_db"]).mechanism.nunique().eq(4).all()
+    assert measured.hits.ge(0).all() and measured.hits.le(measured.target_trials).all()
+    assert np.allclose(measured.ca_score_threshold, THRESHOLD, rtol=0, atol=1e-11)
+    assert np.allclose(measured.pd, measured.hits / measured.target_trials, rtol=0, atol=1e-14)
+    aggregate = measured[measured.mechanism.eq("equal_weight")]
+    per_mode = measured[~measured.mechanism.eq("equal_weight")]
+    assert aggregate.target_trials.eq(768).all() and per_mode.target_trials.eq(256).all()
+    assert (per_mode.groupby(["method", "jsr_db"]).hits.sum() ==
+            aggregate.set_index(["method", "jsr_db"]).hits.sort_index()).all()
+    anchors = measured.loc[measured.jsr_db.eq(35), ["method", "mechanism", "target_trials", "hits"]]
+    order = ["method", "mechanism"]
+    pd.testing.assert_frame_equal(anchors.sort_values(order).reset_index(drop=True),
+                                   pd.DataFrame(plan["anchor_reference"]).sort_values(order).reset_index(drop=True))
+
+    plotted = read(data / "figure6_fixed_pd.csv")
+    assert len(plotted) == 185 and set(plotted.method) == set(NAMES)
+    assert plotted.pd.between(0, 1).all() and plotted.physical_parents.eq(256).all()
+    jsr = plotted[plotted.panel.eq("JSR")]
+    assert jsr.snr_db.eq(-22).all() and jsr.x.eq(jsr.jsr_db).all()
+    for _, points in jsr.groupby("method"):
+        assert sorted(points.jsr_db.tolist()) == list(range(0, 36, 5))
+    columns = ["method", "snr_db", "jsr_db", "pd"]
+    for label, evidence, count in (
+        ("new_frozen_inference", aggregate[aggregate.jsr_db.ne(35)], 15),
+        ("registered_MAIN145", grid[grid.mechanism.eq("equal_weight") &
+                                     grid.endpoint.isin(("97", "sealed", "fixed"))], 170),
+    ):
+        rows = plotted[plotted.source.eq(label)]
+        compared = rows.merge(evidence[columns], on=columns[:-1],
+                              suffixes=("_plotted", "_source"), validate="many_to_one")
+        assert len(rows) == len(compared) == count
+        assert np.allclose(compared.pd_plotted, compared.pd_source, rtol=0, atol=1e-14)
+
+
 def check_data(data):
     grid = read(data / "main145_by_mechanism_seed.csv")
     assert len(grid) == 5220 and set(grid.method) == set(NAMES)
@@ -82,8 +134,7 @@ def check_data(data):
     assert len(error) == 95 and set(error.method) == set(NAMES)
     assert sorted(error.loc[error.panel.eq("SNR"), "x"].unique()) == list(range(-30, 21, 5))
     assert sorted(error.loc[error.panel.eq("JSR"), "x"].unique()) == list(range(0, 36, 5))
-    detection = read(data / "figure6_fixed_pd.csv")
-    assert set(detection.method) == set(NAMES) and detection.pd.between(0, 1).all()
+    check_detection(data, grid)
     independent = read(data / "independent_fixed_pd.csv")
     assert set(independent.method) == set(NAMES)
     assert np.allclose(independent.threshold, THRESHOLD, rtol=0, atol=1e-11)
@@ -189,6 +240,9 @@ def check(root):
         background_physical_parents=128,
         background_table_rounding="verified against paired records",
         fixed_detection_threshold=THRESHOLD,
+        detection_jsr_points_db=list(range(0, 36, 5)),
+        detection_jsr_new_measured_points=15,
+        detection_jsr_anchor_rows_reproduced=20,
         selected_case=scene["case"],
         m4_evaluated_candidates=20,
         ridge_continuity_windows=[scene["ridge_windows_at_least_minus6"], scene["ridge_windows"]],

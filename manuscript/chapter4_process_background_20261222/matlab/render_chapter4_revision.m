@@ -1,11 +1,19 @@
-function render_chapter4_revision()
+function render_chapter4_revision(detectionOnly)
 % MATLAB R2021a. All plots use registered measured values and share their scales.
+arguments
+    detectionOnly (1,1) logical = false
+end
 root = fileparts(fileparts(mfilename('fullpath')));
 data = fullfile(root,'supplement','data');
 figures = fullfile(root,'figures');
 names = {'ReCoVP-Hybrid','MREDNet','CVED-Net','GMM-OMP','Max-TF'};
 color = [0.01 0.33 0.57; 0.80 0.32 0.08; 0.46 0.24 0.63; 0.11 0.49 0.38; 0.37 0.38 0.40];
 marks = {'o','s','^','d','v'};
+if detectionOnly
+    plotDetection(data,figures,names,color,marks);
+    fprintf('MATLAB %s rendered Figure 7.\n',version('-release'));
+    return
+end
 S = load(fullfile(data,'figure3_4_plot_values.mat'));
 plotSpectrograms(S,figures);
 plotProcess(S,figures);
@@ -265,6 +273,12 @@ end
 function plotDetection(data,folder,names,color,marks)
 f=newFigure(2.15); tiledlayout(f,1,2,'Padding','compact','TileSpacing','compact');
 T=loadTable(fullfile(data,'figure6_fixed_pd.csv'));
+jsrTicks=0:5:35;
+jsrRows=T(T.panel=="JSR",:);
+for k=1:numel(names)
+    assert(isequal(sort(jsrRows.x(jsrRows.method==string(names{k}))).',jsrTicks), ...
+        'Each receiver must have one measured value at every 5 dB JSR point.');
+end
 for k=1:2
     ax=nexttile(k);
     if k==1
@@ -273,9 +287,9 @@ for k=1:2
         xlim(ax,[-31 21]); xticks(ax,-30:10:20);
         key(ax,h,names,'southeast');
     else
-        curves(ax,T(T.panel=="JSR",:),names,color,marks,'pd',100,false);
+        curves(ax,jsrRows,names,color,marks,'pd',100,false);
         lab(ax,{'JSR (dB)','(b)'},'P_D (%)');
-        xlim(ax,[-1 36]); xticks(ax,[0 10 20 30 35]);
+        xlim(ax,[-1 36]); xticks(ax,jsrTicks);
     end
     ylim(ax,[0 104]); yticks(ax,0:20:100);
 end

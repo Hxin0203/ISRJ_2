@@ -97,13 +97,13 @@ Max-TF & 2.0690 & 8.9567 & 3.64 & 1 & 0 \\
 CVED-Net 取得最小 $D_S$ 的八个工况均处于 18 或 20 dB SNR。以 20 dB SNR、20 dB JSR 为例，本文方法的 $E_U$ 为 0.590，低于 CVED-Net 的 0.799，$D_S$ 则分别为 0.591 和 0.366。整帧恢复误差与目标损伤在此处出现不同排序，第 4.4 节进一步分析目标幅相及形状的保留情况。
 
 \par\begingroup\Sub{4.3.2 固定门限下的检测性能}\endgroup\nopagebreak[4]
-图 7 在同一个门限下比较五种前端。在 SNR 为 \ensuremath{-}22 dB、JSR 为 35 dB 的弱目标工况，ReCoVP-Hybrid 的检出概率为 79.56\%，MREDNet、CVED-Net、GMM-OMP 和 Max-TF 分别为 60.55\%、6.51\%、20.70\% 和 48.31\%。同一门限用于 2048 个独立场景时，ReCoVP-Hybrid 和 CVED-Net 分别获得 88.88\% 和 98.13\% 的检出率。两批场景的强度分布不同，各自的检出率反映前端在相应场景下的响应。
+图 7 比较同一门限下的检出率。在 \ensuremath{-}22 dB SNR、25 dB JSR 的补测点，ReCoVP-Hybrid 的检出率为 81.12\%，比 MREDNet 高 6.25 个百分点。JSR 升至 35 dB 时，ReCoVP-Hybrid、MREDNet、CVED-Net、GMM-OMP 和 Max-TF 的检出率依次为 79.56\%、60.55\%、6.51\%、20.70\% 和 48.31\%。在强度分布不同的 2048 个独立场景上，ReCoVP-Hybrid 和 CVED-Net 分别获得 88.88\% 和 98.13\% 的检出率。
 
 \par\smallskip\noindent\begin{minipage}{\linewidth}
 \centering
 \includegraphics[width=\linewidth,height=.21\textheight,keepaspectratio]{figures/Fig7_fixed_threshold_detection.pdf}
 \par\vspace{3pt}
-\CaptionLine{\textbf{图 7 同一固定门限下的两条检出曲线。}（a）固定 JSR 为 35 dB。（b）固定 SNR 为 \ensuremath{-}22 dB。}
+\CaptionLine{\textbf{图 7 同一固定门限下的两条检出曲线。}（a）固定 JSR 为 35 dB。（b）固定 SNR 为 \ensuremath{-}22 dB，JSR 从 0 至 35 dB，以 5 dB 为步长。两幅图均使用同一批 256 个基础场景，对三类转发等权统计。}
 \end{minipage}\par\smallskip
 \par\begingroup\Sub{4.3.3 无目标输入与背景改动}\endgroup\nopagebreak[4]
 检测比较之后，将目标从输入中撤去，检验前端对原有背景的保持。使用同一批 128 个基础场景，分别输入纯噪声 $\mathbf E$ 和干扰叠加噪声 $\mathbf J+\mathbf E$。纯噪声输入以式（9）的 $E_\epsilon$ 衡量改动；受扰无目标输入取 $R_{01}=\lVert F_\theta(\mathbf J+\mathbf E)-\mathbf E\rVert_F^2/\lVert\mathbf E\rVert_F^2$，同时反映残余干扰和背景改动。两项均为无量纲能量比，数值越小表示输出越接近输入中的同一次噪声实现。表 2 同时报告均值和第 90 百分位 $P_{90}$，后者给出约 90\% 场景的改动上限。

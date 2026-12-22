@@ -101,7 +101,21 @@ def prepare_grid(b, out):
         displayed[displayed.jsr_db.eq(35)].assign(panel="SNR", x=lambda x: x.snr_db),
         displayed[displayed.snr_db.eq(-22)].assign(panel="JSR", x=lambda x: x.jsr_db),
     ), ignore_index=True)
-    write(detect[["method", "panel", "x", "snr_db", "jsr_db", "pd", "physical_parents"]],
+    detect = detect.assign(source="registered_MAIN145")
+    measurement_path = out / "jsr5db_measured.csv"
+    receipt = json.loads((out.parent / "provenance/jsr5db_done.json").read_text(encoding="utf-8"))
+    assert receipt["state"] == "COMPLETED_VERIFIED" and sha(measurement_path) == receipt["result_sha256"]
+    measured = read(measurement_path)
+    points = measured[measured.purpose.eq("new_grid_point") & measured.mechanism.eq("equal_weight")]
+    assert len(points) == 15 and points.groupby("method").size().reindex(NAMES).eq(3).all()
+    assert points.snr_db.eq(-22).all() and sorted(points.jsr_db.unique()) == [5, 15, 25]
+    extra = points.assign(panel="JSR", x=points.jsr_db, source="new_frozen_inference")
+    columns = ["method", "panel", "x", "snr_db", "jsr_db", "pd", "physical_parents", "source"]
+    detect = pd.concat((detect[columns], extra[columns]), ignore_index=True)
+    jsr_rows = detect[detect.panel.eq("JSR")]
+    for _, rows in jsr_rows.groupby("method"):
+        assert sorted(rows.x) == list(range(0, 36, 5))
+    write(detect.sort_values(["panel", "method", "x"], ascending=[False, True, True]),
           out / "figure6_fixed_pd.csv")
     e = read(b / "figure5_EU.csv")
     for panel, expected in (("SNR", list(range(-30, 21, 5))), ("JSR", list(range(0, 36, 5)))):
