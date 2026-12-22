@@ -1,0 +1,123 @@
+{
+  "state": "VERIFIED",
+  "verified_at_utc": "2026-12-22T09:45:11.251949+00:00",
+  "manuscript_sha256": "810829d67b1d29a10b765bdca3552ebdec249723df55bfab2b8827f0e7a3690b",
+  "pdf_sha256": "4575aa74f820379bd001b89ec91c715eff22d11ba1705a4fdf308a5d36e34c18",
+  "pdf_pages": 7,
+  "figure_numbers": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "table_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "figure6_panels": [
+    "a",
+    "b"
+  ],
+  "background_display": "Table 2, mean and median in separate columns",
+  "background_physical_parents": 128,
+  "background_table_rounding": "verified against paired records",
+  "fixed_detection_threshold": 14.036726631195176,
+  "selected_case": 20,
+  "m4_evaluated_candidates": 20,
+  "ridge_continuity_windows": [
+    142,
+    142
+  ],
+  "figures": {
+    "Fig3_ISRRJ_waveform_and_residual.png": {
+      "pixels": [
+        4102,
+        3920
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 347,
+      "raster_objects": 5
+    },
+    "Fig4_range_and_Doppler.png": {
+      "pixels": [
+        4059,
+        2839
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 1703,
+      "raster_objects": 0
+    },
+    "Fig5_waveform_error.png": {
+      "pixels": [
+        4030,
+        2423
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 634,
+      "raster_objects": 0
+    },
+    "Fig6_fixed_threshold_detection.png": {
+      "pixels": [
+        4032,
+        1211
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 200,
+      "raster_objects": 0
+    },
+    "Fig7_slice_width_J20.png": {
+      "pixels": [
+        4032,
+        2363
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 670,
+      "raster_objects": 0
+    },
+    "Fig8_target_increment_fidelity.png": {
+      "pixels": [
+        4026,
+        1618
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 251,
+      "raster_objects": 0
+    },
+    "Fig9_slow_time_coherence.png": {
+      "pixels": [
+        4009,
+        1694
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 157,
+      "raster_objects": 0
+    }
+  }
+}
