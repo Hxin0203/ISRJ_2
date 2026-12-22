@@ -1,0 +1,163 @@
+{
+  "state": "VERIFIED",
+  "verified_at_utc": "2026-12-22T16:13:54.384513+00:00",
+  "manuscript_sha256": "434d11737152f96234bf5dffeaf718ee187bfd0d9b447e637e4d16433a7b4daf",
+  "pdf_sha256": "61bf9d5bbfd8143531a7dbb41b54aa5a4d98c7a0c1c4058643c7b0977e8455b6",
+  "pdf_pages": 6,
+  "sections": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4"
+  ],
+  "figure_numbers": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "table_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "manuscript_table_values_checked": 90,
+  "waveform_comparison_panels": [
+    "a",
+    "b"
+  ],
+  "width_combinations": [
+    [
+      2,
+      0.3
+    ],
+    [
+      2,
+      0.6
+    ],
+    [
+      2,
+      1.2
+    ],
+    [
+      4,
+      0.3
+    ],
+    [
+      4,
+      0.6
+    ],
+    [
+      4,
+      1.2
+    ]
+  ],
+  "width_grid_points": 66,
+  "background_section": "4.3.3",
+  "background_display": "Table 3, mean and 90th percentile in separate columns",
+  "background_physical_parents": 128,
+  "background_table_rounding": "verified against paired records",
+  "fixed_detection_threshold": 14.036726631195176,
+  "detection_jsr_points_db": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+  ],
+  "detection_jsr_new_measured_points": 15,
+  "detection_jsr_anchor_rows_reproduced": 20,
+  "selected_case": 20,
+  "m4_evaluated_candidates": 20,
+  "ridge_continuity_windows": [
+    142,
+    142
+  ],
+  "figures": {
+    "Fig3_four_stage_STFT.png": {
+      "pixels": [
+        4272,
+        2550
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 126,
+      "raster_objects": 5,
+      "minimum_panel_label_bottom_margin_pt": 10.41
+    },
+    "Fig4_time_domain_process.png": {
+      "pixels": [
+        4272,
+        3060
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 112,
+      "raster_objects": 0,
+      "minimum_panel_label_bottom_margin_pt": 11.21
+    },
+    "Fig5_range_and_Doppler.png": {
+      "pixels": [
+        4272,
+        3120
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 1703,
+      "raster_objects": 0,
+      "minimum_panel_label_bottom_margin_pt": 27.16
+    },
+    "Fig6_waveform_error.png": {
+      "pixels": [
+        4272,
+        1500
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 317,
+      "raster_objects": 0,
+      "minimum_panel_label_bottom_margin_pt": 10.85
+    },
+    "Fig7_fixed_threshold_detection.png": {
+      "pixels": [
+        4272,
+        1290
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 225,
+      "raster_objects": 0,
+      "minimum_panel_label_bottom_margin_pt": 10.56
+    },
+    "Fig8_slice_width_joint.png": {
+      "pixels": [
+        4272,
+        1740
+      ],
+      "dpi": [
+        599.9988,
+        599.9988
+      ],
+      "vector_objects": 415,
+      "raster_objects": 0,
+      "minimum_panel_label_bottom_margin_pt": 10.56
+    }
+  }
+}

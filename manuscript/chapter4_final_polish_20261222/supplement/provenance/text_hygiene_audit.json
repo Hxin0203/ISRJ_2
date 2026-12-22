@@ -1,0 +1,43 @@
+{
+  "baseline_unicode_flags": 0,
+  "mode": "offline detect-only",
+  "records": [
+    {
+      "path": "supplement/README.md",
+      "sha256": "b12cc346df8baa2581d2f614b529191ae2c344f348f837e53b8f980963d4d812",
+      "flagged_unicode": 0
+    },
+    {
+      "path": "修订说明.md",
+      "sha256": "29b07d285c1db951c13a109524d6e6720d980e1395a3accbc08cd1f3e2a996a9",
+      "flagged_unicode": 0
+    },
+    {
+      "path": "全文联动清单.md",
+      "sha256": "54997b223cd76bafccb670abcdcc727db58ece56484249b148c0da3c3fe11e7f",
+      "flagged_unicode": 0
+    },
+    {
+      "path": "第四章_定稿.md",
+      "sha256": "434d11737152f96234bf5dffeaf718ee187bfd0d9b447e637e4d16433a7b4daf",
+      "flagged_unicode": 0
+    }
+  ],
+  "figure_and_table_first_references_verified": true,
+  "citations_resolved_in_reference_manuscript": [
+    "4",
+    "6",
+    "9",
+    "11",
+    "23"
+  ],
+  "formula_references_verified": [
+    "5",
+    "8",
+    "9",
+    "10",
+    "20",
+    "22"
+  ],
+  "numerical_sources_equal_to_prior_delivery": true
+}
