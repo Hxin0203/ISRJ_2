@@ -33,3 +33,13 @@ python -B manuscript/supplement_1223/check_scores.py `
 - The six MATLAB plots have vector PDF versions and 600 dpi PNG versions. Recomputing from the distributed source tables reproduced all 36 numerical arrays in the plotting file, including the missing independent-noise arm for MREDNet.
 
 The manuscript, simulation inputs, model weights, evaluation archives and numerical delivery package are retained in the author's local workspace.
+
+## MREDNet implementation in Section S2.5
+
+Table S4a uses **MREDNet-1D** for the `MultiResidualED` class registered as `mred_receiver` in `tools/rev_supp_20261207/wave2a_models.py`. The archived tables and the legend in Fig. S4 abbreviate this name to `MREDNet`.
+
+Wang et al. (Signal Processing 217, 109329, DOI `10.1016/j.sigpro.2023.109329`, Sections 3.2–3.3, Table 1, Fig. 8 and Eqs. 14–20) describe joint processing of 64 pulses with 800 samples per pulse in the illustrated configuration. The model uses 2D convolutions, channel-wise min–max scaling, a transposed convolution decoder and a clean LFM waveform target with an RMSE loss.
+
+The local receiver processes each of eight pulses separately. It scales the two I/Q channels by a common RMS, applies a 1D encoder with widths 24, 40 and 56, three residual convolutions and a decoder with linear interpolation and additive skip connections. Its 18 trainable tensors contain 60,962 real parameters. The receiver subtracts the predicted correction from each 1,800-sample observation before coherent processing. Both training arms use waveform, pulse-compression and target-increment losses with weights 1, 0.1 and 1.
+
+The 870 equally weighted mechanism summaries cover 145 conditions, two supervision targets and three seeds (17, 41 and 97) at epoch 256. Recomputing from `controls13/WAVE2A_MAIN145_BY_SEED.csv` gives mean target-increment damage of 0.3128 with clean targets and 0.1988 with shared-noise targets. The shared-noise run for seed 97 gives 0.2052. The within-architecture comparison measures the effect of the reference on this adapted receiver. The original multi-pulse network would require a separate evaluation.
