@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="175mm" height="87.5mm" viewBox="0 0 1120 560" text-rendering="geometricPrecision"><title>间歇采样转发干扰的等时隙调度</title>
+<rect x="0" y="0" width="1120" height="560" fill="#FFFFFF" />
+<g id="period-guides">
+<line x1="220" y1="134" x2="220" y2="412" stroke="#B0BECB" stroke-width="1" stroke-dasharray="4,4" />
+<line x1="492" y1="134" x2="492" y2="412" stroke="#B0BECB" stroke-width="1" stroke-dasharray="4,4" />
+<line x1="764" y1="134" x2="764" y2="412" stroke="#B0BECB" stroke-width="1" stroke-dasharray="4,4" />
+<line x1="1036" y1="134" x2="1036" y2="412" stroke="#B0BECB" stroke-width="1" stroke-dasharray="4,4" />
+</g>
+<g id="unsampled-and-idle">
+<rect id="pulse-slot-1" x="288" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-2" x="356" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-3" x="424" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-5" x="560" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-6" x="628" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-7" x="696" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-9" x="832" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-10" x="900" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="pulse-slot-11" x="968" y="134" width="68" height="44" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<rect id="ISDRJ-slot-2" x="356" y="212" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISDRJ-slot-3" x="424" y="212" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISDRJ-slot-6" x="628" y="212" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISDRJ-slot-7" x="696" y="212" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISDRJ-slot-10" x="900" y="212" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISDRJ-slot-11" x="968" y="212" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISCRJ-slot-2" x="356" y="368" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISCRJ-slot-3" x="424" y="368" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<rect id="ISCRJ-slot-7" x="696" y="368" width="68" height="44" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+</g>
+<g id="sampling-and-replay">
+<rect id="pulse-slot-0" x="220" y="134" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="pulse-slot-4" x="492" y="134" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="pulse-slot-8" x="764" y="134" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISDRJ-slot-0" x="220" y="212" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISDRJ-slot-1" x="288" y="212" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<rect id="ISDRJ-slot-4" x="492" y="212" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISDRJ-slot-5" x="560" y="212" width="68" height="44" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<rect id="ISDRJ-slot-8" x="764" y="212" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISDRJ-slot-9" x="832" y="212" width="68" height="44" fill="#F2C4C0" stroke="#A85852" stroke-width="1.6" />
+<rect id="ISRRJ-slot-0" x="220" y="290" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISRRJ-slot-1" x="288" y="290" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<rect id="ISRRJ-slot-2" x="356" y="290" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<rect id="ISRRJ-slot-3" x="424" y="290" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<rect id="ISRRJ-slot-4" x="492" y="290" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISRRJ-slot-5" x="560" y="290" width="68" height="44" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<rect id="ISRRJ-slot-6" x="628" y="290" width="68" height="44" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<rect id="ISRRJ-slot-7" x="696" y="290" width="68" height="44" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<rect id="ISRRJ-slot-8" x="764" y="290" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISRRJ-slot-9" x="832" y="290" width="68" height="44" fill="#F2C4C0" stroke="#A85852" stroke-width="1.6" />
+<rect id="ISRRJ-slot-10" x="900" y="290" width="68" height="44" fill="#F2C4C0" stroke="#A85852" stroke-width="1.6" />
+<rect id="ISRRJ-slot-11" x="968" y="290" width="68" height="44" fill="#F2C4C0" stroke="#A85852" stroke-width="1.6" />
+<rect id="ISCRJ-slot-0" x="220" y="368" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISCRJ-slot-1" x="288" y="368" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<rect id="ISCRJ-slot-4" x="492" y="368" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISCRJ-slot-5" x="560" y="368" width="68" height="44" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<rect id="ISCRJ-slot-6" x="628" y="368" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<rect id="ISCRJ-slot-8" x="764" y="368" width="68" height="44" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<rect id="ISCRJ-slot-9" x="832" y="368" width="68" height="44" fill="#F2C4C0" stroke="#A85852" stroke-width="1.6" />
+<rect id="ISCRJ-slot-10" x="900" y="368" width="68" height="44" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<rect id="ISCRJ-slot-11" x="968" y="368" width="68" height="44" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+</g>
+<g id="slice-symbols">
+<text x="254.0" y="161.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="526.0" y="161.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="798.0" y="161.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="254.0" y="239.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="322.0" y="239.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="526.0" y="239.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="594.0" y="239.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="798.0" y="239.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="866.0" y="239.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="254.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="322.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="390.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="458.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="526.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="594.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="662.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="730.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="798.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="866.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="934.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="1002.0" y="317.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="254.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="322.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="526.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="594.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="662.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<text x="798.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="866.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<text x="934.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<text x="1002.0" y="395.6" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="23.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="700">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+</g>
+<g id="row-labels">
+<text x="196" y="152.5" text-anchor="end" fill="#1A1A1A" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="20.5" font-weight="700" font-style="normal">雷达发射脉冲</text>
+<text x="196" y="174.8" text-anchor="end" fill="#374151" font-family="SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="18.5" font-weight="400" font-style="normal">采样窗口</text>
+<text x="196" y="230.5" text-anchor="end" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="22" font-weight="700" font-style="normal">ISDRJ</text>
+<text x="196" y="252.8" text-anchor="end" fill="#374151" font-family="SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="18.5" font-weight="400" font-style="normal">直接转发</text>
+<text x="196" y="308.5" text-anchor="end" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="22" font-weight="700" font-style="normal">ISRRJ</text>
+<text x="196" y="330.8" text-anchor="end" fill="#374151" font-family="SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="18.5" font-weight="400" font-style="normal">重复转发</text>
+<text x="196" y="386.5" text-anchor="end" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="22" font-weight="700" font-style="normal">ISCRJ</text>
+<text x="196" y="408.8" text-anchor="end" fill="#374151" font-family="SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="18.5" font-weight="400" font-style="normal">循环转发</text>
+</g>
+<g id="time-dimensions">
+<line x1="220" y1="34" x2="220" y2="128" stroke="#4A657B" stroke-width="0.9" />
+<g id="duration-Tp">
+<line x1="1036" y1="34" x2="1036" y2="128" stroke="#4A657B" stroke-width="0.9" />
+<line x1="229" y1="41" x2="1027" y2="41" stroke="#2C4A63" stroke-width="1.4" />
+<polygon points="220,41 230,36.4 230,45.6" fill="#2C4A63" />
+<polygon points="1036,41 1026,36.4 1026,45.6" fill="#2C4A63" />
+<text x="628.0" y="29.5" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="21.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">p</tspan></text>
+</g>
+<g id="duration-Ts">
+<line x1="492" y1="70" x2="492" y2="128" stroke="#4A657B" stroke-width="0.9" />
+<line x1="229" y1="77" x2="483" y2="77" stroke="#2C4A63" stroke-width="1.4" />
+<polygon points="220,77 230,72.4 230,81.6" fill="#2C4A63" />
+<polygon points="492,77 482,72.4 482,81.6" fill="#2C4A63" />
+<text x="356.0" y="65.5" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="21.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">s</tspan></text>
+</g>
+<g id="duration-Tw">
+<line x1="288" y1="106" x2="288" y2="128" stroke="#4A657B" stroke-width="0.9" />
+<line x1="229" y1="113" x2="279" y2="113" stroke="#2C4A63" stroke-width="1.4" />
+<polygon points="220,113 230,108.4 230,117.6" fill="#2C4A63" />
+<polygon points="288,113 278,108.4 278,117.6" fill="#2C4A63" />
+<text x="254.0" y="101.5" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="21.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">w</tspan></text>
+</g>
+</g>
+<g id="time-axis">
+<line x1="220" y1="412" x2="1051" y2="412" stroke="#2C4A63" stroke-width="1.5" />
+<polygon points="1060,412 1050,407.4 1050,416.6" fill="#2C4A63" />
+<line x1="220" y1="412" x2="220" y2="418" stroke="#2C4A63" stroke-width="1.5" />
+<text x="220" y="441" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="20" font-weight="400" font-style="normal"><tspan>0</tspan></text>
+<line x1="492" y1="412" x2="492" y2="418" stroke="#2C4A63" stroke-width="1.5" />
+<text x="492" y="441" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="20" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">s</tspan></text>
+<line x1="764" y1="412" x2="764" y2="418" stroke="#2C4A63" stroke-width="1.5" />
+<text x="764" y="441" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="20" font-weight="400" font-style="normal"><tspan>2</tspan><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">s</tspan></text>
+<line x1="1036" y1="412" x2="1036" y2="418" stroke="#2C4A63" stroke-width="1.5" />
+<text x="1036" y="441" text-anchor="middle" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="20" font-weight="400" font-style="normal"><tspan>3</tspan><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">s</tspan></text>
+<text x="1068" y="418.5" text-anchor="start" fill="#1A1A1A" font-family="SimSun, Songti SC, Noto Serif CJK SC, serif" font-size="18.5" font-weight="400" font-style="normal">时间</text>
+</g>
+<g id="legend">
+<rect id="key-sample" x="120" y="472" width="24" height="14" fill="#FDE4C3" stroke="#B87333" stroke-width="1.6" />
+<text x="152" y="485" text-anchor="start" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">切片采样</tspan></text>
+<rect id="key-replay1" x="267" y="472" width="24" height="14" fill="#AED0EE" stroke="#2F5E8C" stroke-width="1.6" />
+<text x="299" y="485" text-anchor="start" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">转发</tspan><tspan> </tspan><tspan font-style="italic" font-weight="400">S</tspan><tspan font-size="70%" dy="4" font-style="normal">1</tspan></text>
+<rect id="key-replay2" x="421" y="472" width="24" height="14" fill="#B7D6D6" stroke="#3B6E73" stroke-width="1.6" />
+<text x="453" y="485" text-anchor="start" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">转发</tspan><tspan> </tspan><tspan font-style="italic" font-weight="400">S</tspan><tspan font-size="70%" dy="4" font-style="normal">2</tspan></text>
+<rect id="key-replay3" x="575" y="472" width="24" height="14" fill="#F2C4C0" stroke="#A85852" stroke-width="1.6" />
+<text x="607" y="485" text-anchor="start" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">转发</tspan><tspan> </tspan><tspan font-style="italic" font-weight="400">S</tspan><tspan font-size="70%" dy="4" font-style="normal">3</tspan></text>
+<rect id="key-unsampled" x="729" y="472" width="24" height="14" fill="#EEF1F6" stroke="#B0BECB" stroke-width="1.2" />
+<text x="761" y="485" text-anchor="start" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">未采样脉冲</tspan></text>
+<rect id="key-idle" x="918" y="472" width="24" height="14" fill="#F8FAFC" stroke="#DCE4EC" stroke-width="1.0" />
+<text x="950" y="485" text-anchor="start" fill="#1A1A1A" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">空闲时段</tspan></text>
+</g>
+<g id="time-assumptions">
+<text x="560.0" y="535" text-anchor="middle" fill="#374151" font-family="Times New Roman, STIX Two Text, Liberation Serif, Georgia, serif" font-size="17.5" font-weight="400" font-style="normal"><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">p</tspan><tspan dy="-4"> = 3</tspan><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">s</tspan><tspan dy="-4"> = 12</tspan><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">w</tspan><tspan dy="-4" font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">，</tspan><tspan font-style="italic" font-weight="400">τ</tspan><tspan font-size="70%" dy="4" font-style="italic">f</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic" font-weight="400">T</tspan><tspan font-size="70%" dy="4" font-style="italic">g</tspan><tspan dy="-4"> = 0</tspan><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">；</tspan><tspan>ISCRJ </tspan><tspan font-family="SimSun, Songti SC, Noto Serif CJK SC, serif">按最新切片优先顺序循环重放。</tspan></text>
+</g>
+</svg>
