@@ -1,0 +1,21 @@
+{
+  "revision": "comparison_scope_20261224",
+  "checks_passed": 471,
+  "checks_failed": [],
+  "revised_comparison_figures": 5,
+  "bilingual_manuscripts": 4,
+  "source_inputs_unchanged": true,
+  "retained_measurements_verified": true,
+  "latex_overfull_boxes": 0,
+  "latex_missing_characters": 0,
+  "pdf_pages": [
+    20,
+    22,
+    31,
+    31
+  ],
+  "verification_script": "verify.py",
+  "input_binding_script": "prepare.py",
+  "data_curation_script": "data.py",
+  "matlab_renderer": "render_comparisons.m"
+}
