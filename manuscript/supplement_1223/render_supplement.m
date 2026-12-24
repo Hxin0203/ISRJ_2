@@ -1,5 +1,5 @@
 function render_supplement(root)
-% Rebuild the six supplementary figures from the tabulated aggregates.
+% Rebuild the original six figures and, when supplied, the peak-error study.
 if nargin==0
     root=fileparts(fileparts(mfilename('fullpath')));
 end
@@ -154,7 +154,12 @@ for row=1:2
         letter(f,ax,(row-1)*3+col,pos(2)-.114);
     end
 end
-publish(f,dest,'S6');
+if isfile(fullfile(root,'data','review','peak_tail.csv'))
+    publish(f,dest,'S7');
+    render_peak_errors(root,dest);
+else
+    publish(f,dest,'S6');
+end
 end
 
 function f=canvas(w,h)
