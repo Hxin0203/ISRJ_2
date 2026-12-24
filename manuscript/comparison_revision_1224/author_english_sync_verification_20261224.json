@@ -1,0 +1,35 @@
+{
+  "task": "author_marked_english_manuscript_synchronization",
+  "completed_at": "2026-12-24T06:09:49.046872-08:00",
+  "chinese_input_sha256": "8cf09e3e29020a70027c0cca7d4d7068373c35f5a97df1d23739edc706fef5ea",
+  "english_before_sha256": "d8e56cb420d73673924bb1a8c598c2a5f715812075d656610d16f37e4f967219",
+  "english_after_sha256": "74de0af2198f2d3b06828c97b68583fc6366e3e86281b800a4b2996fd0b52545",
+  "english_pdf_sha256": "ad890e8207d9cf51b98ccdd9ff82feceb509e4b5cdebccac4766d9b4dee7f162",
+  "marked_passages_synchronized": 2,
+  "sections": [
+    "4.1",
+    "4.4.1"
+  ],
+  "english_changed_line_numbers": [
+    336,
+    429
+  ],
+  "checks": {
+    "expected_edits_only": true,
+    "chinese_source_preserved": true,
+    "formulas_preserved": true,
+    "citation_sequence_preserved": true,
+    "references_preserved": true,
+    "author_emphasis_mirrored": true,
+    "english_pdf_contains_updated_sentences": true,
+    "pdf_pages": 22,
+    "pdf_pages_visually_reviewed": [
+      11,
+      17
+    ],
+    "overfull_boxes": 0,
+    "missing_characters": 0,
+    "offline_prose_unicode_flags": 0,
+    "manifest_files_verified": 215
+  }
+}
