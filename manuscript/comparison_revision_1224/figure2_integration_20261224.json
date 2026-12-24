@@ -1,0 +1,47 @@
+{
+  "task": "Bilingual manuscript Figure 2 placement",
+  "source_version": "v12/outputs/blue",
+  "section": "3.1",
+  "figure_number": 2,
+  "manuscripts": {
+    "zh": {
+      "markdown_figure_line": 185,
+      "figure_page": 7,
+      "page_count": 20,
+      "figure_source_streams_match": true,
+      "figure_and_caption_same_page": true,
+      "visual_review": "passed",
+      "only_image_link_changed_in_markdown": true,
+      "caption_unicode_flags": 0,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "markdown_sha256": "9f994f1a57db1a93101681fa48117581e37257383daa36ab96fbc25aa873de6b",
+      "pdf_sha256": "d75df5d7d2e4e52360e91563a1bb8fba76df97eab241ddae5b402e770b3d3eb3",
+      "asset_sha256": {
+        "pdf": "c4b97c43fd77a14b23de3f3891f1819f40f9606570e42ca082d9bcd9c78b445f",
+        "svg": "765b6fe2c1a8678237d5f9947a961684c9e5f683f166c7d0d07969ec15983ba1",
+        "png": "75dd088cebf3cad21194921fa7ec69505e34f4b4ce082b5722c32b0418c1cf84"
+      }
+    },
+    "en": {
+      "markdown_figure_line": 178,
+      "figure_page": 7,
+      "page_count": 22,
+      "figure_source_streams_match": true,
+      "figure_and_caption_same_page": true,
+      "visual_review": "passed",
+      "only_image_link_changed_in_markdown": true,
+      "caption_unicode_flags": 0,
+      "overfull_boxes": 0,
+      "missing_characters": 0,
+      "markdown_sha256": "b5a2c09d4f9a76ddbfd957c785f7e64a39ab318a5a074355a38a404177129a2e",
+      "pdf_sha256": "a23668e7bd7957d1e521df936d1aab6500db7289ef9012fd9a81a784c1e8ed21",
+      "asset_sha256": {
+        "pdf": "7391a877c28322982ad41d81c004d7770b4fc412a68fdf25a786b8b65b05a78f",
+        "svg": "9cdc2e2f6c7de62855125729a84a97fe4d9d49c2b4cdb4cc2af3aed3dd6d0eb2",
+        "png": "94e8cd6e577e541990a7390d2ecdabb881c00a22ed549bb3418fb94b429d585f"
+      }
+    }
+  },
+  "delivery_manifest_files_verified": 222
+}
