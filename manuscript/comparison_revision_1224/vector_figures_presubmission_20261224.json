@@ -1,0 +1,111 @@
+{
+  "task": "Bilingual vector figure placement and presubmission review",
+  "figure_1_source_commit": "59edb2bf47906994ef19c0f272cff6209c507cd6",
+  "figure_2_source_version": "v12/outputs/blue",
+  "manuscripts": {
+    "zh": {
+      "markdown_sha256": "a85a05d51df2d33ab1a7168ce7bfed313b7e633facb40824afd9a80d458a2d83",
+      "tex_sha256": "c54538a17f0e0ba5a58c2026dca4bafa9c09a20f8cca0d4d2d9cedf3c2c510d6",
+      "pdf_sha256": "4ccc5a06f9f03e045f79287a2af57cf41861b6a1180285dd7c1974dc977255fb",
+      "page_count": 20,
+      "markdown_byte_differences_limited_to_figure_links": [
+        1,
+        2
+      ],
+      "tex_byte_differences_limited_to_figure_links": [
+        1
+      ],
+      "graphics": {
+        "1": {
+          "section": "2.1",
+          "markdown_line": 70,
+          "page": 3,
+          "vector_objects": 78,
+          "raster_images": 0,
+          "embedded_streams_identical": true,
+          "caption_on_page": true,
+          "svg_image_elements": 0,
+          "figure_pdf_fonts_embedded": true,
+          "source_sha256": {
+            "pdf": "5342d5eb4029070791f072aa5909081ad84005f3fbc1ea611381cca55c74b763",
+            "svg": "6f2dc111aa8be009ba863e965a1b98488039e19014eb227ff44ee45c5eb4b6c9"
+          }
+        },
+        "2": {
+          "section": "3.1",
+          "markdown_line": 185,
+          "page": 7,
+          "vector_objects": 597,
+          "raster_images": 0,
+          "embedded_streams_identical": true,
+          "caption_on_page": true,
+          "svg_image_elements": 0,
+          "figure_pdf_fonts_embedded": true,
+          "source_sha256": {
+            "pdf": "c4b97c43fd77a14b23de3f3891f1819f40f9606570e42ca082d9bcd9c78b445f",
+            "svg": "765b6fe2c1a8678237d5f9947a961684c9e5f683f166c7d0d07969ec15983ba1"
+          }
+        }
+      }
+    },
+    "en": {
+      "markdown_sha256": "cb3059b170779fc8d812ebd27953cbbcacb9f756c96513515830d7e46aa0db63",
+      "tex_sha256": "f2e9adb47afcb5f99c8d75b0c9377137acd70c9353f1ed67431e4a722c8f89fd",
+      "pdf_sha256": "5171a8532b53d64da6b5a8c0051b933223446d5c2c61fc970390f672b87132e4",
+      "page_count": 22,
+      "markdown_byte_differences_limited_to_figure_links": [
+        1,
+        2
+      ],
+      "tex_byte_differences_limited_to_figure_links": [
+        1
+      ],
+      "graphics": {
+        "1": {
+          "section": "2.1",
+          "markdown_line": 62,
+          "page": 4,
+          "vector_objects": 78,
+          "raster_images": 0,
+          "embedded_streams_identical": true,
+          "caption_on_page": true,
+          "svg_image_elements": 0,
+          "figure_pdf_fonts_embedded": true,
+          "source_sha256": {
+            "pdf": "d7c4a2d5753c7722ff210adc7b5fa9ae2378fb15e4ee385729d69a72b9f5dc2a",
+            "svg": "c017ffa3ac887c4019654f27928c75e3c213f49c38f3bd4d7549b7f4eca7807f"
+          }
+        },
+        "2": {
+          "section": "3.1",
+          "markdown_line": 178,
+          "page": 7,
+          "vector_objects": 597,
+          "raster_images": 0,
+          "embedded_streams_identical": true,
+          "caption_on_page": true,
+          "svg_image_elements": 0,
+          "figure_pdf_fonts_embedded": true,
+          "source_sha256": {
+            "pdf": "7391a877c28322982ad41d81c004d7770b4fc412a68fdf25a786b8b65b05a78f",
+            "svg": "9cdc2e2f6c7de62855125729a84a97fe4d9d49c2b4cdb4cc2af3aed3dd6d0eb2"
+          }
+        }
+      }
+    }
+  },
+  "supplement_markdown_tex_and_pdf_hashes_preserved": true,
+  "review": {
+    "pages_checked": 104,
+    "priority_items": 6,
+    "main_table_numeric_cells_checked": 72,
+    "main_table_numeric_discrepancies": 0,
+    "recomputed_csv_files": 5,
+    "matching_plot_variables": 23,
+    "verified_source_files": 23,
+    "verified_checkpoint_hashes": 2,
+    "report_sha256": "d20aedb05add1d7b5cc278eded7857111cea0ae71c509b24557e43198a79c02b"
+  },
+  "delivery_manifest_files_verified": 227,
+  "delivery_manifest_sha256": "7b9f7fcc382811ef199abe61c17fd821afdf65b20026a1c0999ea6448d9c8620"
+}
