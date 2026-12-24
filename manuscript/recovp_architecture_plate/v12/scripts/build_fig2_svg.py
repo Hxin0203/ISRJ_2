@@ -1,6 +1,7 @@
 """Build both editable Fig. 2 plates from three MATLAB traces and two matrix maps.
 
-Run python scripts/build_fig2_svg.py --lang en (or zh, both).
+Run python scripts/build_fig2_svg.py --lang both --blue-projection for the
+light blue projection panel. The color variant is saved in outputs/blue.
 The SVG canvas uses print points throughout. Chrome prints the SVG as vectors,
 then PyMuPDF sets the exact physical page box and renders the 600 dpi proof.
 """
@@ -37,6 +38,7 @@ DICTIONARY_SIDE, PENALTY_SIDE = 32, 28
 STAGE, LABEL, DETAIL, SCRIPT = 9.5, 8.5, 7.5, 6.0
 INK = "#111B25"
 BLUE, ORANGE = "#1E466E", "#C86D3B"
+PROJECTION_FILL = "#FFFFFF"
 SAND, BORDER = "#FBF0D9", "#D4955A"
 TEAL, OCEAN, SKIP = "#B7D5DD", "#3B6D7C", "#4A7C8C"
 ROMAN = "Times New Roman, TeX Gyre Termes, STIX Two Text, Nimbus Roman, serif"
@@ -248,7 +250,7 @@ def stage_one(parent, zh):
     matrix(stage, "dictionary", "B", DICTIONARY, MAIN, DICTIONARY_SIDE)
     mixed_label(stage, DICTIONARY, 122.9, "自适应字典" if zh else "Adaptive Dictionary", "B", zh)
     vp = group(stage, "variable-projection")
-    rect(vp, PROJECTION-40.25, MAIN-20.5, 80.5, 41, "#FFFFFF", BLUE)
+    rect(vp, PROJECTION-40.25, MAIN-20.5, 80.5, 41, PROJECTION_FILL, BLUE)
     if zh:
         text(vp, PROJECTION, MAIN-4.25, "闭式变量投影", chinese=True)
     else:
@@ -465,7 +467,12 @@ def publish(svg_path, work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lang", choices=["en", "zh", "both"], default="both")
+    parser.add_argument("--blue-projection", action="store_true",
+                        help="Use a light blue fill for the closed-form projection block.")
     args = parser.parse_args()
+    if args.blue_projection:
+        PROJECTION_FILL = "#B3D5F2"
+        OUTPUT = OUTPUT / "blue"
     evidence = json.loads((ASSETS/"verification.json").read_text(encoding="utf-8"))
     assert evidence["replayed_input_exact"] and evidence["copies_per_slice"] == 4
     matrices = json.loads((ASSETS/"matrix_verification.json").read_text(encoding="utf-8"))
@@ -481,7 +488,7 @@ if __name__ == "__main__":
         content = (ASSETS / f"asset_{key}.svg").read_bytes().replace(b"\r\n", b"\n")
         if hashlib.sha256(content).hexdigest() != matrices["svg_sha256"][key]:
             raise ValueError(f"Asset changed since the MATLAB replay: {key}")
-    OUTPUT.mkdir(exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
         for language in (["en", "zh"] if args.lang=="both" else [args.lang]):
             publish(build(language), Path(tmp))
