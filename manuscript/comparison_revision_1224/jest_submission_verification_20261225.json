@@ -1,0 +1,27 @@
+{
+  "task": "JEST manuscript and supplementary header revision",
+  "prior_verification": "jest_submission_verification_20261224.json",
+  "manuscript": {
+    "deleted_author_specified_paragraph_words": 94,
+    "other_body_text_matches": true,
+    "pages": 20,
+    "repaginated_pages": [
+      19,
+      20
+    ],
+    "other_docx_parts_identical": true,
+    "mathtype_objects": 345,
+    "docx_sha256": "d758e70373897f5bb75efd7fea89a04056902c4af222b55196c65a2d09544abd",
+    "pdf_sha256": "24af10d558e82afe7a9192c86dba4b7b13358dcfb9e00da4ff8c27994aa2da3e"
+  },
+  "supplement": {
+    "left_header": "ReCoVP-Hybrid",
+    "right_header": "",
+    "pages_checked": 38,
+    "bookmarks": 74,
+    "all_pages_identical_below_header": true,
+    "pdf_sha256": "4989175e590820aee76db8baa3372078984054f623c435d2e09a7b34c05649d1",
+    "source_zip_sha256": "44fa7b9e14417392cc1654121eab9b80d71222611bcb4700596eebb295461f42"
+  },
+  "submission_performed": false
+}
