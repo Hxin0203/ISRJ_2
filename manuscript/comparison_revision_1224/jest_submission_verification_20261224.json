@@ -1,0 +1,93 @@
+{
+  "task": "JEST English manuscript and supplementary material, format-only preflight",
+  "status": "awaiting_author_content_corrections_and_title_page",
+  "template_sha256": "0f4c8d2b53fa054333b6833bdf59f18b636e5a825ec98360cc4fb05f94c779db",
+  "source_files_verified": 105,
+  "output_digests": {
+    "manuscript": {
+      "sha256": "1a26c4349610fe3eb841b0e18936ec6e468367c53c768fd50a3e7cb11b4d92a2"
+    },
+    "proof": {
+      "sha256": "184049a398f1b675feae4d2a8a296848de146faf34d2dc9f6a16f8e58fbda6cf",
+      "pages": 20
+    },
+    "supplement": {
+      "sha256": "24e98da035a44b6c967ab74f410006d64208a915987fdb63dbfeb78db379b5a5",
+      "pages": 38
+    },
+    "title_page_pending_author_input": {
+      "sha256": "12089c4fb3e3efce0e096e3b14d14bde61efe23f618f6cfe352b672f0b1029da"
+    },
+    "author_review": {
+      "sha256": "21a10a4e2ca8cfd83e955c95b158a6108425f53e421063b42f8681f799f4c3af",
+      "pages": 7
+    },
+    "author_source": {
+      "sha256": "c6817f9dcec5f9940ef7bf752e7268c1597fba086f532c7298fd5e64a0fe8f75"
+    },
+    "Fig1": {
+      "sha256": "d7c4a2d5753c7722ff210adc7b5fa9ae2378fb15e4ee385729d69a72b9f5dc2a",
+      "pages": 1
+    },
+    "Fig2": {
+      "sha256": "7391a877c28322982ad41d81c004d7770b4fc412a68fdf25a786b8b65b05a78f",
+      "pages": 1
+    },
+    "Fig3": {
+      "sha256": "88b415d3ab160cd5b1f3779156ef2aa5c45a8cfb980a683afe4249018265a20c",
+      "pages": 1
+    },
+    "Fig4": {
+      "sha256": "018fa2cece7b526b3660ebdc66d01fd81aa046379d8c12813a5941f7cba0f158",
+      "pages": 1
+    },
+    "Fig5": {
+      "sha256": "4faa3b7e94a5a8c8fa81824b314e800d2fc07698c38e2457ee4c9d3a1d118d8d",
+      "pages": 1
+    },
+    "Fig6": {
+      "sha256": "ecb6770e81c14d220d513125fcd47ec3bb9bd29ddf71896e1ceb935cc28172f4",
+      "pages": 1
+    },
+    "Fig7": {
+      "sha256": "71fc4c3ab27ff7a83750ffb9e68750b8ce4c33449136090d8103feeb8a17473d",
+      "pages": 1
+    },
+    "Fig8": {
+      "sha256": "b10d5f5e82bba266478204daa77f8c96819edf1390fb35e367dd83e97071f7be",
+      "pages": 1
+    }
+  },
+  "verification": {
+    "template_style_font_theme_numbering_match": true,
+    "main_figures": 8,
+    "main_tables": 5,
+    "main_equation_labels": 24,
+    "main_mathtype_objects": 345,
+    "supplement_figures": 6,
+    "supplement_tables": 38,
+    "supplement_equation_labels": 42,
+    "supplement_archive_rebuild_matches_pages": 38,
+    "main_numeric_items": 72,
+    "supplement_numeric_items": 1422,
+    "outside_display_precision": 0,
+    "recomputed_summary_files": 5,
+    "recomputed_plot_variables": 23,
+    "recomputed_paired_tables": 9,
+    "independent_scene_ids_aligned": 2048,
+    "fixed_threshold_methods_checked": 4,
+    "verified_source_digests": 23,
+    "verified_checkpoint_digests": 2,
+    "main_references": 24,
+    "supplement_references": 12,
+    "source_prose_and_report_offline_audited": true,
+    "submission_performed": false
+  },
+  "author_review": [
+    "Author and disclosure information",
+    "Abstract length",
+    "Three supplementary mathematical issues",
+    "Five outdated article-to-supplement references",
+    "Statistical descriptions, claims and language"
+  ]
+}
