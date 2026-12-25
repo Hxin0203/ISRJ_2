@@ -1,0 +1,43 @@
+{
+  "task": "JEST final pre-submission review, read-only",
+  "reviewed_on": "2026-12-25",
+  "status": "revision_advised",
+  "documents_unchanged": true,
+  "files": {
+    "anonymous_manuscript": {
+      "sha256": "3940f2e80706f346dedab9d500b73c9c292e09b601aeeb1c5afb2906bff8e664",
+      "pages": 14
+    },
+    "supplement": {
+      "sha256": "d14987017daafdb10340b6e3c668dc332cf4f52157451a858922c9c7f1ce50f1",
+      "pages": 38
+    },
+    "title_page": {
+      "sha256": "00b6beda27d5ff088aa308d1863ae00a400cdce9f5e13fea6427355e570d9127",
+      "pages": 1
+    }
+  },
+  "word_counts": {
+    "inline": 7,
+    "tbl": 5,
+    "object": 174,
+    "ins": 0,
+    "del": 0,
+    "commentReference": 0,
+    "vanish": 0
+  },
+  "main_grid_conditions": 145,
+  "strict_wins": {
+    "E_U": 140,
+    "D_S": 137,
+    "sjrif_db": 106
+  },
+  "required_corrections": [
+    "Manuscript 4.3.1: align the ordinary SNR band and aggregation with Table S11.",
+    "Manuscript 4.4.1: use the development-set baseline from Table S24.",
+    "Reconcile the conditional-mean assumption and scope, the ridge identity, the operator proof and the two-stage equivariance proof.",
+    "Reconcile matched-filter normalization, cross-references, data attachment claims and title-page requirements."
+  ],
+  "internal_review_sha256": "10a7f0d0cae223b75b2c55a4638dfd4a9785414a04b71675357db5774451015b",
+  "checks": "Archived data and formatted document checks. No retraining or submission."
+}
