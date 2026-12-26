@@ -1,0 +1,34 @@
+{
+  "task": "JEST concise bilingual cover letters",
+  "letter_date": "2026-12-25",
+  "source_sha256": "3d871454825df2775c51ea35d15dc347ecc7563877fa221b84ee689ecffc1939",
+  "source_preserved": true,
+  "body_scope": "Submission request through closing thanks, excluding date, recipient, salutation, and signature block",
+  "english_source_body_words": 372,
+  "checks": {
+    "titles_match_respective_manuscripts": true,
+    "author_order_and_contact_checked": true,
+    "numeric_results_removed": true,
+    "originality_author_approval_and_interest_declarations_retained": true,
+    "renderer": "Microsoft Word 16.0",
+    "visual_check": "Both single-page proofs inspected"
+  },
+  "artifacts": {
+    "en": {
+      "sha256": "7c2f4dab44def6333270f1e75a0e7d08d419ab810b24064df0aab4fe5a77ffb4",
+      "body_words": 203,
+      "unicode_flags": 0,
+      "pages": 1,
+      "comments": 0,
+      "revisions": 0
+    },
+    "zh": {
+      "sha256": "982d70c9931545d0d1ba4a869e936546eafc3b7dfcb33f4ecf907be878ace702",
+      "body_chars": 461,
+      "unicode_flags": 0,
+      "pages": 1,
+      "comments": 0,
+      "revisions": 0
+    }
+  }
+}
