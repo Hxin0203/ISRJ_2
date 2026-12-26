@@ -1,0 +1,62 @@
+{
+  "task": "JEST bilingual submission package",
+  "date": "2026-12-26",
+  "submission_sent": false,
+  "archive_sha256": "e3d60d3529bcfe385bd285ba68c5be3f3b0957efc4cd148988202005390ed5a6",
+  "inventory_sha256": "737b968eddb937d6f1b0c152a63157cdc09f0141b69bee52df96af5ae24be496",
+  "contents": {
+    "html": 1,
+    "docx": 17,
+    "pdf": 19,
+    "zip": 1,
+    "txt": 2,
+    "md": 1
+  },
+  "checks": {
+    "word_version": "16.0",
+    "word_files_rendered_excluding_identical_copies": 13,
+    "word_comments_and_revisions": 0,
+    "pdf_page_count_all_files": 160,
+    "profile_record_cleanup": "Authorized account/device property only in new copies. Other Word parts and 31 rendered pages verified identical.",
+    "internal_links_verified": 38,
+    "archive_all_members_verified": true,
+    "upload_main": {
+      "tables": 5,
+      "inline_math": 0,
+      "embeddings": 174,
+      "svg": 7
+    },
+    "numbered_tables_in_each_supplement": 38,
+    "source_files_preserved": true,
+    "screened_for_author_names_affiliations_email_grants_and_local_paths": true,
+    "data_rows_by_file": {
+      "S12_Conditions.csv": 2320,
+      "S12_JSR_means.csv": 80,
+      "S13_Paired_intervals.csv": 48,
+      "R7_Slice_width.csv": 275
+    },
+    "data_checks": [
+      "S12 pooled means (20 condition summaries for both measures)",
+      "S13 pooled means and intervals (12 cells)",
+      "S29 all 30 entries",
+      "S6 selected values from R7.3"
+    ]
+  },
+  "pages": {
+    "manuscript_anonymous": 14,
+    "full_en": 15,
+    "full_zh": 15,
+    "supplement_submission": 38,
+    "supplement_word_en": 34,
+    "supplement_word_zh": 31
+  },
+  "scope": "Existing submission text retained. Author bios and photographs deferred by author. Outstanding manuscript and supplement review items documented for author confirmation.",
+  "submission_file_sha256": {
+    "1": "9656d08a09339ea939a9992e253808f3b1dad051366053bcbf330442aafaea53",
+    "2": "d14987017daafdb10340b6e3c668dc332cf4f52157451a858922c9c7f1ce50f1",
+    "3": "cf2b616bbf2d8e8b0dbcd5e9c1d26ce3b17d63b1611b07631cd616c880efb148",
+    "4": "7c2f4dab44def6333270f1e75a0e7d08d419ab810b24064df0aab4fe5a77ffb4",
+    "5": "7cdbc35aa81fcf4e855c540e756bc6b0b29bd5284000a7678e93122a799f5151",
+    "6": "7cbb3261d0b945f0414b6dce93d7d0dc0e5597a5ee7a7ec35b8da746fd9e39f1"
+  }
+}
